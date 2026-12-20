@@ -1,0 +1,220 @@
+{
+ "fecha": "2026-12-20T21:21:16+01:00",
+ "script_sha256": "ff854f5fb2303eb308e88d28ecd4a01feec9bca1016e06b401c9216012c9948c",
+ "script_prueba_60_sha256": "b3f862384ce315bfa8c1a3ad4813e4d8483b296a354a5de0fc48cfd984f43c48",
+ "barajado": "corregido (prueba 59)",
+ "objetivo_voynich": {
+  "iniciales_bits": {
+   "min": 0.09591430194130708,
+   "max": 0.17016954834074277,
+   "media": 0.128634100540811
+  },
+  "misma_inicial_dif": {
+   "min": -8.129363449691994,
+   "max": -3.5619412515964246,
+   "media": -6.554110397118214
+  },
+  "sin_iguales_bits": {
+   "min": 0.09398094251475786,
+   "max": 0.11586291179143221,
+   "media": 0.10129649097209435
+  },
+  "iniciales_a2_bits": {
+   "min": 0.010528721877955033,
+   "max": 0.030524208285461985,
+   "media": 0.020386137948110113
+  }
+ },
+ "escalas_distancia": {
+  "iniciales_bits": 0.03,
+  "misma_inicial_dif": 2.5,
+  "sin_iguales_bits": 0.015
+ },
+ "textos_calibracion": [
+  "Latín (César)",
+  "Italiano antiguo (Dante)",
+  "Occitano (trovadores)",
+  "Alemán medio (Nibelungos)"
+ ],
+ "textos_nuevos": [
+  "Piamontés antiguo",
+  "Hebreo (Nissim de Gerona)",
+  "Árabe (Ibn Battuta)",
+  "Turco anatolio (Dede Korkut)"
+ ],
+ "variantes": {
+  "T2": {
+   "nombre": "Tabla común, un sucesor",
+   "q": 0.075,
+   "p": 0.5,
+   "distancia": 1.32763456354732,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.11304089751268667,
+     "sd_calibracion": 0.021112642582704264,
+     "intervalo_por_texto": [
+      0.07081561234727815,
+      0.1552661826780952
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -4.165297790807883,
+     "sd_calibracion": 1.7694397786890093,
+     "intervalo_por_texto": [
+      -7.704177348185901,
+      -0.6264182334298645
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.09559566142029641,
+     "sd_calibracion": 0.02184721762046065,
+     "intervalo_por_texto": [
+      0.05190122617937511,
+      0.13929009666121772
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": 0.005493663283363745,
+     "sd_calibracion": 0.009623118483657704,
+     "intervalo_por_texto": [
+      -0.013752573683951663,
+      0.024739900250679153
+     ]
+    }
+   },
+   "tabla": {
+    "k": {
+     "d": 1.0
+    },
+    "y": {
+     "o": 1.0
+    },
+    "p": {
+     "d": 1.0
+    },
+    "o": {
+     "q": 1.0
+    },
+    "s": {
+     "q": 1.0
+    },
+    "d": {
+     "q": 1.0
+    },
+    "q": {
+     "c": 1.0
+    },
+    "c": {
+     "o": 1.0
+    },
+    "t": {
+     "y": 1.0
+    },
+    "f": {
+     "o": 1.0
+    }
+   }
+  },
+  "T3": {
+   "nombre": "Tabla común, dos sucesores con pesos",
+   "q": 0.1,
+   "p": 0.5,
+   "distancia": 1.0922210075988041,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.10888718095332255,
+     "sd_calibracion": 0.020559712568900424,
+     "intervalo_por_texto": [
+      0.06776775581552169,
+      0.1500066060911234
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -4.532076310220533,
+     "sd_calibracion": 1.3121729401065683,
+     "intervalo_por_texto": [
+      -7.15642219043367,
+      -1.9077304300073963
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.10233289430203206,
+     "sd_calibracion": 0.025269369719954846,
+     "intervalo_por_texto": [
+      0.05179415486212237,
+      0.15287163374194174
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": 0.003581670564483728,
+     "sd_calibracion": 0.006704626872504819,
+     "intervalo_por_texto": [
+      -0.009827583180525911,
+      0.016990924309493366
+     ]
+    }
+   },
+   "tabla": {
+    "k": {
+     "d": 12.06,
+     "y": 4.82
+    },
+    "o": {
+     "q": 26.99,
+     "t": 5.38
+    },
+    "d": {
+     "q": 9.25,
+     "s": 4.87
+    },
+    "q": {
+     "c": 13.57,
+     "y": 2.11
+    },
+    "y": {
+     "o": 15.29,
+     "d": 3.95
+    },
+    "s": {
+     "q": 11.1,
+     "t": 3.43
+    },
+    "p": {
+     "d": 6.34,
+     "o": 2.06
+    },
+    "t": {
+     "y": 6.88,
+     "o": 4.7
+    },
+    "c": {
+     "o": 5.91,
+     "d": 2.05
+    },
+    "f": {
+     "o": 2.01,
+     "d": 1.6
+    },
+    "l": {
+     "o": 1.3,
+     "s": 0.76
+    },
+    "a": {
+     "t": 0.87,
+     "y": 0.57
+    },
+    "r": {
+     "o": 0.61
+    }
+   }
+  }
+ },
+ "predicciones": [
+  "P1: en los textos nuevos, al menos el 80 % de las ejecuciones cae en el intervalo por texto de la calibración (media ± 2 sd) en enlace, misma inicial y enlace sin parejas iguales.",
+  "P2: las medias de los textos nuevos caen en el rango de los tres tramos del Voynich (barajado corregido) en las tres medidas a la vez.",
+  "P3: a dos líneas, media entre -0,02 y 0,04 bits.",
+  "P4: las preferencias de parejas (textos nuevos juntos) correlacionan con las de los escribas 2 y 3 con r > 0 y z > 2 en los tres grupos.",
+  "P5: se mantienen al menos 8 de los 12 rasgos de la prueba 36 de media.",
+  "Control: con la tabla de sucesores al azar (TA, mismos q y p que T2), las correlaciones de P4 no pasan de |z| 2."
+ ]
+}

@@ -2014,6 +2014,304 @@ def seccion_61(L, t, n):
     return h
 
 
+P62 = _csv("prueba_lineas_reales.csv")
+P64 = _csv("prueba_cadena_margen.csv")
+P65 = {r["medida"]: r for r in _csv("prueba_tinta_margen.csv")}
+P66 = _csv("prueba_etiquetas_anillos.csv")
+P67V = _csv("prueba_ajuste_reglas_veredicto.csv")
+P67P = json.loads((RES / "prueba_ajuste_reglas_prediccion.json").read_text(encoding="utf-8"))
+P68 = _csv("prueba_forma_tabla.csv")
+P68C = _csv("prueba_forma_tabla_ciclo.csv")
+P69 = _csv("prueba_columna_mensaje.csv")
+
+
+def secciones_62_69(L, t, n):
+    es = L == "es"
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda s: f'<span style="white-space:normal">{s}</span>'        # noqa: E731
+    h = []
+
+    # ---------------------------------------------------------------- 62 y 63
+    def fila62(r):
+        fuente = r["fuente"]
+        fuente = {"Voynich, Currier A": "Voynich, Currier A", "Voynich, Currier B": "Voynich, Currier B",
+                  "CREMMA, todos los manuscritos juntos": t("CREMMA, todos los manuscritos", "CREMMA, all manuscripts")}.get(fuente, nombre(fuente, L))
+        rima = f"{F(r['rima_bits'], 3)} / {F(r['rima_a2_bits'], 3)}" if r.get("rima_bits") else "—"
+        return [W(fuente), f"{int(r['lineas']):,}".replace(",", "." if es else ","), F(r["enlace_bits"], 3), F(r["enlace_z"], 1),
+                f"{F(r['misma_pct'], 1)} / {F(r['misma_esperada_pct'], 1)}", F(r["misma_dif"], 1), rima]
+    sel = [r for r in P62 if r["tipo"] in ("Voynich", "Manuscritos juntos", "Verso")]
+    ms = [r for r in P62 if r["tipo"] == "Manuscrito"]
+    cab = [t("Texto", "Text"), t("Líneas", "Lines"), t("Enlace (bits)", "Link (bits)"), "z", t("Misma inicial: real / esperado (%)", "Same initial: actual / expected (%)"),
+           t("Diferencia (puntos)", "Difference (points)"), t("Rima: a una / a dos líneas (bits)", "Rhyme: one / two lines apart (bits)")]
+    tab62 = tabla(cab, [fila62(r) for r in sel if r["tipo"] != "Verso"], ["voy" if r["tipo"] == "Voynich" else "" for r in sel if r["tipo"] != "Verso"])
+    tab63 = tabla(cab, [fila62(r) for r in sel if r["tipo"] != "Manuscritos juntos"], ["voy" if r["tipo"] == "Voynich" else "" for r in sel if r["tipo"] != "Manuscritos juntos"])
+    zms = [float(r["enlace_z"]) for r in ms]
+    dms = [float(r["misma_dif"]) for r in ms]
+    ver = [r for r in P62 if r["tipo"] == "Verso"]
+    bv = [float(r["enlace_bits"]) for r in ver]
+    h.append(f"""<h2 id="p62">{t("Prueba 62: ¿enlazan las iniciales los copistas medievales?", "Test 62: do medieval copyists link their initials?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Los copistas no lo hacen", "Copyists do not do it")}</span>
+<p>{t(f"Hasta ahora las lenguas de control se medían cortadas en líneas artificiales. Aquí se mide el enlace en líneas reales de manuscritos latinos de los siglos XII a XVI, transcritas línea a línea tal como las escribió el copista, con sus abreviaturas (CREMMA). Si cortar las palabras al final de la línea o abreviar produjera por sí solo una regla de iniciales, saldría aquí. No sale: con todos los manuscritos juntos el enlace es de {F(sel[2]['enlace_bits'], 3)} bits (z {F(sel[2]['enlace_z'], 1)}) y no hay evitación de la misma inicial ({F(sel[2]['misma_dif'], 1)} puntos); manuscrito a manuscrito, z {rango(zms, L, 1)}. El Voynich da 0,164 (A) y 0,088 bits (B), con z de 15 a 20 y de 6 a 8 puntos de evitación.",
+      f"Until now the control languages were measured cut into artificial lines. Here the link is measured on real lines of Latin manuscripts from the 12th to the 16th century, transcribed line by line as the copyist wrote them, with their abbreviations (CREMMA). If breaking words at the line end or abbreviating produced a rule of initials on its own, it would show here. It does not: with all manuscripts together the link is {F(sel[2]['enlace_bits'], 3)} bits (z {F(sel[2]['enlace_z'], 1)}) and there is no avoidance of the same initial ({F(sel[2]['misma_dif'], 1)} points); manuscript by manuscript, z {rango(zms, L, 1)}. The Voynich gives 0.164 (A) and 0.088 bits (B), with z of 15 to 20 and 6 to 8 points of avoidance.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"Las mismas medidas que en las pruebas 52 a 59, con el barajado corregido: información mutua entre las iniciales de líneas seguidas del mismo párrafo, menos la del barajado dentro de la página (200 veces), y porcentaje de líneas seguidas con la misma inicial frente al esperado. CREMMA: las 21 carpetas del repositorio (prueba 29); se muestran juntas y, en el texto, los {len(ms)} manuscritos con 150 parejas o más. Control de que la medida ve estructura de línea: la «rima», el mismo cálculo con la última letra de cada línea. Semilla 20261262.",
+      f"The same measures as in tests 52 to 59, with the corrected shuffle: mutual information between the initials of consecutive lines of the same paragraph, minus that of the shuffle within the page (200 times), and the share of consecutive lines with the same initial against the expected share. CREMMA: the repository's 21 folders (test 29); shown together and, in the text, the {len(ms)} manuscripts with 150 pairs or more. Control that the measure sees line structure: «rhyme», the same calculation with the last letter of each line. Seed 20261262.")}</p>
+{tab62}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t(f"Son copias en prosa latina; la misma inicial por manuscrito varía de {F(min(dms), 1)} a {F(max(dms), 1)} puntos sin ninguna evitación clara.", f"These are copies in Latin prose; same-initial difference per manuscript ranges from {F(min(dms), 1)} to {F(max(dms), 1)} points with no clear avoidance.")}</p>""")
+    h.append(f"""<h2 id="p63">{t("Prueba 63: ¿y la poesía, con sus versos reales?", "Test 63: and poetry, with its real lines?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("El verso tampoco", "Verse does not either")}</span>
+<p>{t(f"En el verso cada línea es una unidad, como en el Voynich. Siete textos en verso, con sus versos reales, dan un enlace de iniciales de {rango(bv, L, 3)} bits: de dos a cuarenta veces menos que el Voynich. Solo Dante evita algo la misma inicial (−2,4 puntos). La medida sí ve la estructura del verso: la rima sale muy fuerte donde la hay (Nibelungos 0,92 bits; turco en verso 0,89), y a dos versos en la <em>terza rima</em> de Dante (1,95 bits) y en los pareados de Hafez y Atayi. En el Voynich, el final de línea no rima (0,00 y 0,02 bits): su estructura está al principio de la línea, no al final.",
+      f"In verse each line is a unit, as in the Voynich. Seven verse texts, with their real lines, give an initials link of {rango(bv, L, 3)} bits: two to forty times less than the Voynich. Only Dante avoids the same initial a little (−2.4 points). The measure does see verse structure: rhyme comes out very strong where there is rhyme (Nibelungenlied 0.92 bits; Turkish verse 0.89), and two lines apart in Dante's <em>terza rima</em> (1.95 bits) and in Hafez's and Atayi's couplets. In the Voynich, the line end does not rhyme (0.00 and 0.02 bits): its structure is at the start of the line, not at the end.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Como en la prueba 62. Estrofas (separadas por líneas en blanco) como párrafos y 40 versos por página. Textos: Dante, los Nibelungos, los trovadores de Lommatzsch, Peire Raimon, Hafez, el turco anatolio en verso y las gacelas de Atayi.",
+      "As in test 62. Stanzas (separated by blank lines) as paragraphs and 40 lines per page. Texts: Dante, the Nibelungenlied, Lommatzsch's troubadours, Peire Raimon, Hafez, Anatolian Turkish verse and Atayi's ghazals.")}</p>
+{tab63}""")
+
+    # ---------------------------------------------------------------- 64
+    TIPO = {"Dentro del párrafo (barajado en la página)": t("Dentro del párrafo (barajado en la página)", "Within the paragraph (shuffle within the page)"),
+            "Dentro del párrafo (barajado en lengua y sección)": t("Dentro del párrafo (barajado en lengua y sección)", "Within the paragraph (shuffle within language and section)"),
+            "Entre párrafos de la misma página": t("Entre párrafos de la misma página", "Between paragraphs on the same page"),
+            "Entre páginas seguidas": t("Entre páginas seguidas", "Between consecutive pages")}
+    f64 = [[r["grupo"], W(TIPO[r["tipo"]]), r["parejas"], F(r["enlace_bits"], 3), F(r["z"], 1), f"{F(r['misma_pct'], 1)} / {F(r['misma_esperada_pct'], 1)}",
+            f"{F(r['potencia_pct_z2'], 0)} %" if r["potencia_pct_z2"] else "—"] for r in P64]
+    tab64 = tabla([t("Grupo", "Group"), t("Parejas de líneas", "Line pairs"), t("Parejas", "Pairs"), t("Enlace (bits)", "Link (bits)"), "z",
+                   t("Misma inicial: real / esperado (%)", "Same initial: actual / expected (%)"), t("Potencia (z > 2)", "Power (z > 2)")], f64,
+                  ["voy" if r["tipo"].startswith("Dentro") else "" for r in P64])
+    h.append(f"""<h2 id="p64">{t("Prueba 64: ¿cruza la cadena los párrafos y las páginas?", "Test 64: does the chain cross paragraphs and pages?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("La cadena se corta en cada párrafo", "The chain breaks at each paragraph")}</span>
+<p>{t("Si el escriba recordara la inicial de la línea anterior al escribir, la cadena seguiría al empezar un párrafo nuevo. No sigue: entre la última línea de un párrafo y la primera del siguiente no hay enlace (z 0,3 en A y 0,9 en B), aunque con ese número de parejas el enlace de dentro del párrafo se vería en el 85 % (A) y el 100 % (B) de las submuestras. La regla vive dentro del párrafo. Entre páginas tampoco hay enlace, pero son pocas parejas y no se puede concluir.",
+      "If the scribe remembered the previous line's initial while writing, the chain would continue into a new paragraph. It does not: between the last line of a paragraph and the first of the next there is no link (z 0.3 in A and 0.9 in B), although with that number of pairs the within-paragraph link would show in 85% (A) and 100% (B) of subsamples. The rule lives inside the paragraph. Between pages there is no link either, but there are few pairs and no conclusion can be drawn.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Parejas de líneas seguidas de tres tipos: dentro del párrafo, de un párrafo al siguiente en la misma página, y de la última línea de una página a la primera de la siguiente (orden del manuscrito, misma lengua de Currier). Las primeras líneas de párrafo empiezan casi siempre por una horca; el barajado conserva esa distribución porque solo reparte iniciales de abajo del mismo tipo de pareja, dentro de cada caja de lengua y sección. Potencia: 40 submuestras de parejas de dentro del párrafo del mismo tamaño que cada cruce. Semilla 20261264.",
+      "Pairs of consecutive lines of three kinds: within the paragraph, from one paragraph to the next on the same page, and from the last line of a page to the first of the next (manuscript order, same Currier language). Paragraph-initial lines almost always start with a gallows; the shuffle keeps that distribution because it only redistributes lower initials of the same kind of pair, within each box of language and section. Power: 40 subsamples of within-paragraph pairs of the same size as each crossing. Seed 20261264.")}</p>
+{tab64}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La primera línea de un párrafo empieza casi siempre con una horca (p, t, k, f), así que allí hay menos margen para elegir la inicial; la potencia se mide con parejas de dentro del párrafo, que no tienen esa restricción.", "A paragraph's first line almost always starts with a gallows (p, t, k, f), so there is less room to choose the initial there; power is measured with within-paragraph pairs, which lack that restriction.")}</p>""")
+
+    # ---------------------------------------------------------------- 65
+    M65 = [("r_columna", t("Palabra 1 con la palabra 1 de la línea siguiente (columna)", "Word 1 with word 1 of the next line (column)")),
+           ("r_vertical_2", t("Palabra 2 con la palabra 2 de la línea siguiente", "Word 2 with word 2 of the next line")),
+           ("r_vertical_ultima", t("Última palabra con la última de la línea siguiente", "Last word with the last of the next line")),
+           ("r_fila_1_2", t("Palabra 1 con la palabra 2 de su línea", "Word 1 with word 2 of its line")),
+           ("r_fila_2_3", t("Palabra 2 con la palabra 3 de su línea", "Word 2 with word 3 of its line")),
+           ("columna_menos_vertical_2", t("Columna menos palabra 2 vertical", "Column minus vertical word 2")),
+           ("columna_menos_fila_1_2", t("Columna menos palabras 1-2 de la línea", "Column minus words 1-2 of the line")),
+           ("corte_1_2_menos_2_3", t("Salto de tinta 1-2 menos 2-3 (niveles de gris)", "Ink jump 1-2 minus 2-3 (grey levels)"))]
+    f65 = [[W(nm), F(P65[k]["valor"]), f"{F(P65[k]['ic95_inferior'])} {t('a', 'to')} {F(P65[k]['ic95_superior'])}", P65[k]["parejas"] or "—"] for k, nm in M65]
+    tab65 = tabla([t("Medida (correlación de la oscuridad)", "Measure (darkness correlation)"), t("Valor", "Value"), t("IC 95 %", "95% CI"), t("Parejas", "Pairs")], f65,
+                  ["voy" if k == "r_columna" else "" for k, _ in M65])
+    h.append(f"""<h2 id="p65">{t("Prueba 65: ¿se escribió aparte la columna de iniciales?", "Test 65: was the column of initials written separately?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin pasada aparte", "No separate pass")}</span>
+<p>{t("Si el escriba hubiera escrito primero las palabras iniciales de arriba abajo y luego el resto, las primeras palabras de líneas seguidas compartirían tinta. No es así: la primera palabra se parece en tinta a la segunda de su propia línea (r 0,27) y apenas a la primera de la línea siguiente (r 0,05, intervalo que incluye el cero), y el salto de tinta entre la primera y la segunda palabra no es mayor que entre la segunda y la tercera. La palabra inicial se escribía con su línea.",
+      "If the scribe had first written the initial words from top to bottom and then the rest, the first words of consecutive lines would share ink. They do not: the first word resembles in ink the second word of its own line (r 0.27) and barely the first word of the next line (r 0.05, an interval that includes zero), and the ink jump between the first and second words is no larger than between the second and third. The initial word was written with its line.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Oscuridad palabra a palabra de la prueba 49 (100 páginas del herbario con 20 palabras o más, a 2000 px). En cada página se quita a la oscuridad un ajuste en la posición horizontal y vertical (grado 2), para descontar la sombra del lomo y la iluminación. Intervalos del 95 % remuestreando páginas (2000 veces). Semilla 20261265.",
+      "Word-by-word darkness from test 49 (100 herbal pages with 20 words or more, at 2000 px). On each page, a fit in horizontal and vertical position (degree 2) is removed from the darkness, to discount the spine shadow and the lighting. 95% intervals resampling pages (2000 times). Seed 20261265.")}</p>
+{tab65}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las palabras se separan por huecos en la imagen, no por la transliteración; la «palabra 1» de la imagen puede no coincidir siempre con la primera palabra transcrita. La columna se parece algo más que la palabra 2 en vertical (0,11, intervalo que roza el cero).", "Words are separated by gaps in the image, not by the transliteration; the image's «word 1» may not always match the first transcribed word. The column agrees somewhat more than vertical word 2 (0.11, an interval that touches zero).")}</p>""")
+
+    # ---------------------------------------------------------------- 66
+    U = {"Etiquetas": t("Etiquetas", "Labels"), "Radios y sectores": t("Radios y sectores", "Radii and sectors"), "Vueltas de anillo": t("Vueltas de anillo", "Ring turns"),
+         "Líneas de párrafo (en páginas con etiquetas o diagramas)": t("Líneas de párrafo (en esas mismas páginas)", "Paragraph lines (on those same pages)")}
+    f66 = [[W(U[r["unidad"]]), r["paginas"], r["parejas"], F(r["enlace_bits"], 3), F(r["z"], 1), f"{F(r['misma_pct'], 1)} / {F(r['misma_esperada_pct'], 1)}"] for r in P66]
+    tab66 = tabla([t("Unidad", "Unit"), t("Páginas", "Pages"), t("Parejas", "Pairs"), t("Enlace (bits)", "Link (bits)"), "z", t("Misma inicial: real / esperado (%)", "Same initial: actual / expected (%)")],
+                  f66, ["voy" if r["unidad"].startswith("Líneas") else "" for r in P66])
+    h.append(f"""<h2 id="p66">{t("Prueba 66: ¿hay enlace en las etiquetas, los radios y los anillos?", "Test 66: is there a link in labels, radii and rings?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Solo en las líneas de párrafo", "Only in paragraph lines")}</span>
+<p>{t("Si la regla valiera para cualquier secuencia de unidades escritas una tras otra, aparecería también entre etiquetas seguidas o entre los textos de los radios de los diagramas. No aparece: 830 parejas de etiquetas dan z 0,8 y ninguna evitación, y los radios, z −0,8. En esas mismas páginas, las líneas de párrafo sí enlazan (z 6,8, −8,5 puntos). La regla es de las líneas de párrafo.",
+      "If the rule applied to any sequence of units written one after another, it would also appear between consecutive labels or between the texts on the radii of the diagrams. It does not: 830 pairs of labels give z 0.8 and no avoidance, and the radii z −0.8. On those same pages, paragraph lines do link (z 6.8, −8.5 points). The rule belongs to paragraph lines.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Unidades de la transliteración ZL: etiquetas (loci L), textos de radios y sectores (loci R) y vueltas de un texto en anillo (loci C), en el orden de la transliteración; inicial de una unidad frente a la de la siguiente en la misma página, con el barajado corregido. Semilla 20261266.",
+      "Units of the ZL transliteration: labels (L loci), radius and sector texts (R loci) and turns of a ring text (C loci), in transliteration order; initial of one unit against that of the next on the same page, with the corrected shuffle. Seed 20261266.")}</p>
+{tab66}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("El orden de las etiquetas es el de la transliteración, que no tiene por qué ser el orden en que se escribieron; y las vueltas de anillo seguidas son solo 10 parejas.", "The order of the labels is the transliteration's, which need not be the order in which they were written; and consecutive ring turns are only 10 pairs.")}</p>""")
+
+    # ---------------------------------------------------------------- 67
+    V = {(r["variante"], r["prediccion"], r["medida"]): r for r in P67V}
+    MED = {"iniciales_bits": t("enlace", "link"), "misma_inicial_dif": t("misma inicial", "same initial"), "sin_iguales_bits": t("enlace sin parejas iguales", "link without equal pairs"),
+           "iniciales_a2_bits": t("a dos líneas", "two lines apart"), "r con escribas 2 y 3": t("r con escribas 2 y 3", "r with scribes 2 and 3"), "rasgos dentro": t("rasgos dentro", "features inside")}
+    TXT = {"P1": t("80 % de textos en el intervalo de calibración", "80% of texts within the calibration interval"),
+           "P2": t("Media en el rango del Voynich", "Mean within the Voynich range"), "P3": t("A dos líneas, entre −0,02 y 0,04", "Two lines apart, between −0.02 and 0.04"),
+           "P4": t("Preferencias de los escribas 2 y 3 (r > 0, z > 2)", "Preferences of scribes 2 and 3 (r > 0, z > 2)"), "P5": t("8 de 12 rasgos o más", "8 of 12 features or more")}
+
+    def celda(r):
+        v = r["valor"]
+        if es:
+            v = re.sub(r"(\d)\.(\d)", r"\1,\2", v).replace("-", "−")
+        else:
+            v = v.replace("media", "mean").replace(" a ", " to ").replace("dentro de", "within").replace(" %", "%").replace("-", "−")
+        return f"{'✔' if r['cumple'] == 'True' else '✘'} {v}"
+    filas, cl = [], []
+    for (cod, pr, med) in sorted([k for k in V if k[0] == "T2"], key=lambda k: k[1]):
+        filas.append([pr, W(f"{TXT[pr]}: {MED[med]}" if pr in ("P1", "P2") else TXT[pr]), W(celda(V[("T2", pr, med)])), W(celda(V[("T3", pr, med)]))])
+        cl.append("")
+    filas.append([t("Control", "Control"), W(t("Tabla al azar (TA): sin parecido a los escribas 2 y 3 (|z| < 2)", "Random table (TA): no resemblance to scribes 2 and 3 (|z| < 2)")),
+                  W(celda(V[("TA", "Control", "r con escribas 2 y 3")])), ""])
+    cl.append("voy")
+    q = P67P["variantes"]
+    tab67 = tabla([t("Predicción", "Prediction"), t("Qué se predijo", "What was predicted"),
+                   t(f"T2: un sucesor (q = {F(q['T2']['q'], 3)}, p = {F(q['T2']['p'], 2)})", f"T2: one successor (q = {F(q['T2']['q'], 3)}, p = {F(q['T2']['p'], 2)})"),
+                   t(f"T3: dos sucesores (q = {F(q['T3']['q'], 3)}, p = {F(q['T3']['p'], 2)})", f"T3: two successors (q = {F(q['T3']['q'], 3)}, p = {F(q['T3']['p'], 2)})")], filas, cl)
+    fecha = P67P["fecha"][:16].replace("T", " ")
+    h.append(f"""<h2 id="p67">{t("Prueba 67: ajuste fino de la regla combinada (predicción registrada)", "Test 67: fine-tuning the combined rule (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Cumple cuatro de cinco predicciones", "Meets four of five predictions")}</span>
+<p>{t("La prueba 60 se quedó cerca. Calibrando con cuatro textos en vez de dos y con una rejilla más fina, el escriba que cambia la inicial con la tabla común en una de cada diez a trece líneas, y la mitad de las veces que la repetiría, cumple en cuatro textos nuevos (piamontés antiguo, hebreo de Nissim, árabe de Ibn Battuta y turco de Dede Korkut) las predicciones P1, P2, P3 y P5: enlace, evitación y enlace sin parejas iguales en el rango del Voynich, nada a dos líneas y 8 de 12 rasgos. Falla P4 por poco: las preferencias de los escribas 2 y 3 se reproducen con z de 1,3 a 2,7, y en uno o dos grupos no pasan de 2. La tabla al azar no se parece a ningún escriba. Es el mejor modelo de la serie, pero sigue siendo un modelo ajustado, no una demostración.",
+      "Test 60 came close. Calibrating with four texts instead of two and a finer grid, the scribe who swaps the initial with the common table on one line in ten to thirteen, and half the times it would repeat, meets predictions P1, P2, P3 and P5 on four new texts (Old Piedmontese, Nissim's Hebrew, Ibn Battuta's Arabic and the Turkish Dede Korkut): link, avoidance and link without equal pairs within the Voynich range, nothing two lines apart and 8 of 12 features. P4 narrowly fails: the preferences of scribes 2 and 3 are reproduced with z from 1.3 to 2.7, and in one or two groups they do not exceed 2. The random table resembles no scribe. It is the best model of the series, but it remains a tuned model, not a proof.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"El mismo código de la prueba 60, sin cambios (su huella se guarda con la predicción). Rejilla q ∈ {{0,05; 0,075; 0,1; 0,125}} × p ∈ {{0,5; 0,75}} con César, Dante, el occitano y los Nibelungos. Tablas sacadas solo del escriba 1: T2 (un sucesor por inicial) y T3 (los dos sucesores de más peso). La predicción se escribió el {fecha} con la huella del script y una copia de él, y se comprobó con cuatro textos que ninguna prueba de iniciales había usado. Semilla 20261267.",
+      f"The same code as test 60, unchanged (its hash is stored with the prediction). Grid q ∈ {{0.05; 0.075; 0.1; 0.125}} × p ∈ {{0.5; 0.75}} with Caesar, Dante, the Occitan and the Nibelungenlied. Tables taken only from scribe 1: T2 (one successor per initial) and T3 (the two heaviest successors). The prediction was written on {fecha} with the script's hash and a copy of it, and checked with four texts no initials test had used. Seed 20261267.")}</p>
+{tab67}""")
+
+    # ---------------------------------------------------------------- 68
+    GR = {"Todas las líneas": t("Todas las líneas", "All lines"), "Currier A": "Currier A", "Currier B": "Currier B"}
+    RA = {"familia de forma": t("familia de forma", "shape family"), "altura": t("altura", "height")}
+    f68 = [[GR[r["grupo"]], RA[r["rasgo"]], r["casillas_mismo_rasgo"], F(r["diferencia"]), F(r["z"], 1), F(r["p_evitacion"], 3)] for r in P68]
+    tab68 = tabla([t("Grupo", "Group"), t("Rasgo", "Feature"), t("Casillas con el mismo rasgo", "Cells sharing the feature"), t("Diferencia de residuo", "Residual difference"), "z", t("p (evitación)", "p (avoidance)")], f68)
+    f68c = [[GR[r["grupo"]], W(r["orden"].replace("→", " → ").replace("  ", " ")), F(r["z_sin_enlace"], 1), F(r["z_reetiquetado"], 1), F(r["p_reetiquetado"]),
+             f"{r['sucesores_preferidos_distintos']}/{r['iniciales_con_preferido']}"] for r in P68C]
+    tab68c = tabla([t("Grupo", "Group"), t("Mejor orden cíclico", "Best cyclic order"), t("z frente a tablas sin enlace", "z against tables without link"),
+                    t("z frente a la tabla reetiquetada", "z against the relabelled table"), "p", t("Sucesores preferidos distintos", "Distinct preferred successors")], f68c)
+    h.append(f"""<h2 id="p68">{t("Prueba 68: ¿sale la tabla de la forma de los signos o de un orden de alfabeto?", "Test 68: does the table come from glyph shape or an alphabet order?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Ni forma ni orden de alfabeto", "Neither shape nor alphabet order")}</span>
+<p>{t("Dos explicaciones sencillas de la tabla del margen no se sostienen. Forma: evitar un signo parecido al de la línea anterior, no solo el mismo, daría residuos negativos entre signos de la misma familia; solo hay un indicio en Currier A (p 0,017), que no resiste la corrección por seis comparaciones, y nada en B ni por altura. Orden de alfabeto: si el sucesor preferido fuera «el siguiente» de un orden fijo, cada inicial tendría un sucesor distinto y el mejor ciclo superaría al de la misma tabla con los sucesores cambiados de nombre. No: los sucesores preferidos se concentran en unos pocos signos (q, o, d…; de 5 a 7 distintos para 9 a 11 iniciales) y el mejor ciclo no supera al reetiquetado (z de 0,8 a 1,2). La tabla es un embudo hacia pocos signos, con un solo ciclo que pasa siempre por o → q → c (en A se cierra ahí: o → q → c → o), no un alfabeto en orden.",
+      "Two simple explanations of the margin table do not hold. Shape: avoiding a glyph similar to the previous line's, not only the same one, would give negative residuals between glyphs of the same family; there is only a hint in Currier A (p 0.017), which does not survive correction for six comparisons, and nothing in B or by height. Alphabet order: if the preferred successor were «the next one» in a fixed order, each initial would have a different successor and the best cycle would beat that of the same table with the successors renamed. No: the preferred successors concentrate on a few glyphs (q, o, d…; 5 to 7 distinct for 9 to 11 initials) and the best cycle does not beat the relabelled one (z from 0.8 to 1.2). The table is a funnel towards a few glyphs, with a single cycle that always runs through o → q → c (in A it closes there: o → q → c → o), not an alphabet in order.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Tabla de residuos de las pruebas 51 y 61 (sin la diagonal; casillas con esperado ≥ 2). Familias de forma definidas a mano antes de mirar el resultado: horcas (k, t, p, f), redondos (o, a, y, d), curvas abiertas (c, s, e), trazos (i, r, l, n, m) y q; altura: altos (k, t, p, f, d, l) y bajos. Nulo: etiquetas repartidas al azar entre los signos (10 000 veces). Orden cíclico: búsqueda local con 300 arranques entre las iniciales con 30 parejas o más, frente a 100 tablas de parejas barajadas y 100 copias de la tabla real con los sucesores reetiquetados al azar (solo este nulo dice si hay orden). Semilla 20261268.",
+      "Residual table from tests 51 and 61 (no diagonal; cells with expected count ≥ 2). Shape families defined by hand before looking at the result: gallows (k, t, p, f), round (o, a, y, d), open curves (c, s, e), strokes (i, r, l, n, m) and q; height: tall (k, t, p, f, d, l) and short. Null: labels assigned at random to glyphs (10,000 times). Cyclic order: local search with 300 starts over the initials with 30 pairs or more, against 100 tables of shuffled pairs and 100 copies of the real table with successors relabelled at random (only this null says whether there is an order). Seed 20261268.")}</p>
+{tab68}
+{tab68c}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las familias de forma son una clasificación gruesa hecha a mano; otra clasificación podría dar otro resultado. La prueba 71 matiza el «embudo»: la concentración en q, o y d se debe sobre todo a que son las iniciales más frecuentes.", "The shape families are a coarse hand-made classification; another classification could give a different result. Test 71 qualifies the «funnel»: the concentration on q, o and d is mainly due to their being the most frequent initials.")}</p>""")
+
+    # ---------------------------------------------------------------- 69
+    f69 = [[W(nombre(r["lengua"], L)), r["alfabeto"], F(r["A_z"], 1), F(r["B_z"], 1), F(r["control_z"], 1)] for r in P69]
+    tab69 = tabla([t("Lengua", "Language"), t("Letras", "Letters"), t("Columna de A (z)", "Column of A (z)"), t("Columna de B (z)", "Column of B (z)"), t("Control con mensaje (z)", "Control with a message (z)")], f69)
+    za, zb = [float(r["A_z"]) for r in P69], [float(r["B_z"]) for r in P69]
+    nc = sum(float(r["control_z"]) > 2 for r in P69)
+    h.append(f"""<h2 id="p69">{t("Prueba 69: ¿es un mensaje la columna de iniciales?", "Test 69: is the column of initials a message?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("La columna no es un mensaje", "The column is not a message")}</span>
+<p>{t(f"Leída de arriba abajo, la columna de iniciales podría ser un texto escondido cifrado por sustitución. Descifrada con trigramas de letras de cada una de las 26 lenguas del proyecto, no encaja mejor que columnas falsas con las mismas parejas: z de {F(min(za), 1)} a {F(max(za), 1)} en Currier A y de {F(min(zb), 1)} a {F(max(zb), 1)} en B, ninguna por encima de 2. Con el mismo largo, un trozo de la propia lengua cifrado sí se reconoce en {nc} de las 26 lenguas. Confirma las pruebas 39 y 57: la columna no tiene nada más que sus parejas.",
+      f"Read from top to bottom, the column of initials could be a hidden text enciphered by substitution. Deciphered with letter trigrams of each of the project's 26 languages, it fits no better than fake columns with the same pairs: z from {F(min(za), 1)} to {F(max(za), 1)} in Currier A and from {F(min(zb), 1)} to {F(max(zb), 1)} in B, none above 2. At the same length, an enciphered stretch of the language itself is recognised in {nc} of the 26 languages. It confirms tests 39 and 57: the column has nothing beyond its pairs.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Columna de iniciales en el orden del manuscrito, párrafo tras párrafo (1.557 signos en A, 2.477 en B). Descifrado por ascenso de colina de la clave (signo → letra, sin repetir), 8 arranques de 6000 pasos, puntuado con trigramas de letras de la lengua (log-probabilidad media por signo). Un solver de parejas no podría ir más allá de la tabla de parejas, que ya se conoce; los trigramas sí. Columnas falsas: 10 cadenas de Markov con las mismas parejas y el mismo largo. Control: un trozo de la lengua del mismo largo, cifrado al azar, frente a sus propias cadenas de Markov; el modelo sale del resto del texto. Semilla 20261269.",
+      "Column of initials in manuscript order, paragraph after paragraph (1,557 glyphs in A, 2,477 in B). Hill-climbing decipherment of the key (glyph → letter, no repeats), 8 starts of 6000 steps, scored with the language's letter trigrams (mean log-probability per glyph). A pair-based solver could not go beyond the pair table, which is already known; trigrams can. Fake columns: 10 Markov chains with the same pairs and length. Control: a stretch of the language of the same length, enciphered at random, against its own Markov chains; the model comes from the rest of the text. Seed 20261269.")}</p>
+<details><summary>{t("Resultado por lengua", "Result by language")}</summary>
+{tab69}
+</details>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Solo cubre una sustitución simple letra a letra de las 26 lenguas; el control falla en el veneciano y es débil en cinco textos (z de 2,6 a 4,0).", "It only covers a simple letter-for-letter substitution of the 26 languages; the control fails for Venetian and is weak in five texts (z from 2.6 to 4.0).")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P70R = _csv("prueba_tabla_escriba2_repartos.csv")
+P70P = _csv("prueba_tabla_escriba2_potencia.csv")
+P71 = _csv("prueba_signos_embudo.csv")
+P71C = _csv("prueba_signos_embudo_concentracion.csv")
+
+
+def secciones_70_71(L, t, n):
+    es = L == "es"
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda s: f'<span style="white-space:normal">{s}</span>'        # noqa: E731
+
+    def G(s):
+        if es:
+            return s.replace("los otros cuatro grupos (a posteriori)", "los otros cuatro grupos juntos (a posteriori)")
+        for a, b in (("los otros cuatro grupos (a posteriori)", "the other four groups together (post hoc)"), ("Escriba", "Scribe"),
+                     ("herbario", "herbal"), ("farmacia", "pharmaceutical"), ("estrellas", "stars"), ("balneológica", "balneological"),
+                     (" (real)", " (actual)")):
+            s = s.replace(a, b)
+        return s
+    h = []
+
+    # ---------------------------------------------------------------- 70
+    pares = [r for r in P70R if "otros" not in r["grupo_2"]]
+    resto = [r for r in P70R if "otros" in r["grupo_2"]]
+    def f70(r):
+        return [W(G(r["grupo_1"])), W(G(r["grupo_2"])), f"{r['parejas_1']} / {r['parejas_2']}", F(r["r"]),
+                f"{F(r['r_repartos_media'])} ± {F(r['r_repartos_sd'])}", F(r["z"], 1), F(r["p_bajo"], 3),
+                f"{r['sucesor_igual']}/{r['iniciales_comparadas']} ({F(r['sucesor_igual_repartos'], 1)})"]
+    cab70 = [t("Grupo", "Group"), t("Frente a", "Against"), t("Parejas", "Pairs"), t("r real", "Actual r"), t("r de los repartos al azar", "r of random splits"),
+             "z", t("p (más baja)", "p (lower)"), t("Mismo sucesor preferido (repartos)", "Same preferred successor (splits)")]
+    tab70 = tabla(cab70, [f70(r) for r in pares], ["voy" if r["con_herbario_B"] == "True" else "" for r in pares])
+    tab70r = tabla(cab70, [f70(r) for r in resto], ["voy" if r["con_herbario_B"] == "True" else "" for r in resto])
+    real = P70P[0]
+    def f70p(r):
+        if r["r_p10"] == "":
+            return [W(G(r["origen"])), "—", r["parejas_media"], F(r["r_mediana"]), F(r["z_mediana"], 1), "—", "—"]
+        return [W(G(r["origen"])), r["submuestras"], F(r["parejas_media"], 0), f"{F(r['r_mediana'])} [{F(r['r_p10'])}; {F(r['r_p90'])}]",
+                F(r["z_mediana"], 1), F(r["pct_z_mayor_2"], 0) + " %", f"{F(r['percentil_r_herbario_B'], 0)} / {F(r['percentil_z_herbario_B'], 0)}"]
+    tab70p = tabla([t("Origen", "Source"), t("Submuestras", "Subsamples"), t("Parejas", "Pairs"), t("r con el escriba 1: mediana [p10; p90]", "r with scribe 1: median [p10; p90]"),
+                    t("z mediana", "Median z"), t("Submuestras con z > 2", "Subsamples with z > 2"), t("Percentil del herbario B (r / z)", "Herbal B percentile (r / z)")],
+                   [f70p(r) for r in P70P], ["voy"] + [""] * (len(P70P) - 1))
+    ph = [float(r["p_bajo"]) for r in pares if r["con_herbario_B"] == "True" and "estrellas" not in r["grupo_1"]]
+    phe = [float(r["p_bajo"]) for r in pares if r["con_herbario_B"] == "True" and "estrellas" in r["grupo_1"]][0]
+    pr = [float(r["p_bajo"]) for r in resto]
+    est = [r for r in pares if "estrellas" in r["grupo_1"] + r["grupo_2"]]
+    zest = [float(r["z"]) for r in est]
+    bal = P70P[1]
+    h.append(f"""<h2 id="p70">{t("Prueba 70: ¿tiene el escriba 2 en el herbario B otra tabla?", "Test 70: does scribe 2 in herbal B have another table?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("La misma tabla; le falta muestra", "The same table; it lacks sample")}</span>
+<p>{t(f"En las pruebas 60 y 67 la regla combinada falló por poco en reproducir el herbario B del escriba 2. Es el grupo más pequeño ({real['parejas_media']} parejas de líneas seguidas) y el menos fiable: dos mitades de sus páginas solo se parecen con r {F(pares[3]['techo_2'])}. Su tabla no es distinta de las demás: frente a tres de los otros cuatro grupos su correlación es la que dan repartos al azar de las mismas páginas (p de {F(min(ph), 2)} a {F(max(ph), 2)}); frente a las estrellas del escriba 3 sale algo baja (p {F(phe, 3)}), como todas las comparaciones con las estrellas, y ningún grupo se separa del resto (p ≥ {F(min(pr), 3)}). Comparado directamente con la tabla del escriba 1 da r {F(real['r_mediana'])} (z {F(real['z_mediana'], 1)}), justo en la mitad de lo que dan submuestras del mismo tamaño del propio escriba 2 en la sección balneológica, que solo pasan de z 2 en el {F(bal['pct_z_mayor_2'], 0)} % de los casos. El fallo de P4 es falta de muestra, no otra regla: hay una sola tabla para los cinco grupos.",
+      f"In tests 60 and 67 the combined rule narrowly failed to reproduce scribe 2's herbal B. It is the smallest group ({real['parejas_media']} pairs of consecutive lines) and the least reliable: two halves of its pages resemble each other with only r {F(pares[3]['techo_2'])}. Its table is no different from the others: against three of the other four groups its correlation is what random splits of the same pages give (p from {F(min(ph), 2)} to {F(max(ph), 2)}); against scribe 3's stars it comes out somewhat low (p {F(phe, 3)}), like every comparison with the stars, and no group stands apart from the rest (p ≥ {F(min(pr), 3)}). Compared directly with scribe 1's table it gives r {F(real['r_mediana'])} (z {F(real['z_mediana'], 1)}), right in the middle of what same-size subsamples of scribe 2's own balneological section give, which exceed z 2 in only {F(bal['pct_z_mayor_2'], 0)}% of cases. The P4 failure is lack of sample, not another rule: there is a single table for the five groups.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Tabla de residuos de las pruebas 51 y 61 (parejas de inicial distinta, sin la diagonal, casillas con esperado ≥ 2 en las dos), con el esperado exacto del barajado corregido de la prueba 59. Repartos: se juntan las páginas de dos grupos y se reparten al azar en dos grupos con el mismo número de páginas que los reales (1000 veces); con una tabla común, la correlación real debe ser como la de los repartos, que tienen el mismo ruido. Potencia: 300 submuestras de páginas de otros grupos con tantas parejas como el herbario B, comparadas con la tabla del escriba 1 (sin las páginas de la submuestra) y con z frente a 60 barajados. Semilla 20261270.",
+      "Residual table from tests 51 and 61 (pairs with different initials, no diagonal, cells with expected count ≥ 2 in both), with the exact expectation of test 59's corrected shuffle. Splits: the pages of two groups are pooled and split at random into two groups with the same number of pages as the real ones (1000 times); with a common table, the actual correlation should be like that of the splits, which have the same noise. Power: 300 page subsamples of other groups with as many pairs as herbal B, compared with scribe 1's table (without the subsample's pages) and with z against 60 shuffles. Seed 20261270.")}</p>
+{tab70}
+<p>{t("Cada grupo frente a los otros cuatro juntos (añadido después de ver la primera ejecución):", "Each group against the other four together (added after seeing the first run):")}</p>
+{tab70r}
+{tab70p}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t(f"Las cuatro comparaciones con las estrellas del escriba 3 salen algo bajas (z {rango(zest, L, 1)}); ninguna resiste la corrección por diez comparaciones, y frente a los otros cuatro grupos juntos da p {F(resto[2]['p_bajo'], 2)}. Con estas muestras no se puede descartar una diferencia pequeña.",
+      f"The four comparisons with scribe 3's stars come out somewhat low (z {rango(zest, L, 1)}); none survives correction for ten comparisons, and against the other four groups together it gives p {F(resto[2]['p_bajo'], 2)}. With these samples a small difference cannot be ruled out.")}</p>""")
+
+    # ---------------------------------------------------------------- 71
+    f71c = [[r["grupo"], f"{r['sucesores_distintos']}/{r['iniciales']}", F(r["distintos_barajado"], 1), F(r["p_distintos"], 3),
+             r["preferidos_q_o_d"], F(r["q_o_d_barajado"], 1), F(r["p_q_o_d"], 3), W(r["preferidos"].replace("→", " → "))] for r in P71C]
+    tab71c = tabla([t("Grupo", "Group"), t("Sucesores preferidos distintos", "Distinct preferred successors"), t("Barajado", "Shuffled"), "p",
+                    t("Preferidos que son q, o o d", "Preferred that are q, o or d"), t("Barajado", "Shuffled"), "p", t("Sucesores preferidos", "Preferred successors")], f71c)
+    def med(s):
+        if es:
+            return s
+        for a, b in (("sucesor exacto", "exact successor"), ("dos clases: ", "two classes: "), (" frente al resto (a posteriori)", " against the rest (post hoc)"),
+                     (" frente al resto", " against the rest"), ("la mejor de ", "the best of "), (" (elegida aquí)", " (chosen here)"),
+                     (" (validación)", " (validation)"), ("alternancia: clase de arriba → clase de abajo", "alternation: class above → class below")):
+            s = s.replace(a, b)
+        return s
+    def nota(s):
+        if es:
+            return s
+        for a, b in (("puesto", "rank"), (" de ", " of "), ("tríos", "trios"), (" frente a ", " against "), ("raros", "rare"),
+                     ("observado/esperado", "observed/expected"), ("otro", "other"), ("un signo", "one glyph")):
+            s = s.replace(a, b)
+        return s
+    def f71(r):
+        return [r["grupo"], W(med(r["medida"])), F(r["bits_exceso"], 4), F(r["z"], 1), F(r["parte_del_enlace_pct"], 0) + " %", W(nota(r["nota"]))]
+    cab71 = [t("Grupo", "Group"), t("Sucesor medido como", "Successor measured as"), t("Bits sobre el barajado", "Bits above shuffle"), "z",
+             t("Parte del enlace", "Share of the link"), t("Nota", "Note")]
+    bc = [r for r in P71 if r["parte"] in ("B", "C") and "a posteriori" not in r["medida"]]
+    sol = [r for r in P71 if "a posteriori" in r["medida"]]
+    tab71 = tabla(cab71, [f71(r) for r in bc], ["voy" if "{q, o, d}" in r["medida"] else "" for r in bc])
+    tab71s = tabla(cab71[:5], [f71(r)[:5] for r in sol])
+    dd = [r for r in P71 if r["parte"] == "D"]
+    def medd(s):
+        return s if es else s.replace("longitud de la línea de arriba (palabras)", "length of the line above (words)").replace("longitud de la línea (palabras)", "line length (words)")
+    tab71d = tabla([t("Grupo", "Group"), t("Medida", "Measure"), t("q, o, d − resto (palabras)", "q, o, d − rest (words)"), "z", t("Líneas", "Lines")],
+                   [[r["grupo"], medd(r["medida"]), F(r["diferencia"]), F(r["z"], 1), W(r["nota"].split("); ")[1] if es else r["nota"].split("); ")[1].replace("líneas q/o/d", "q/o/d lines").replace("otras", "others"))] for r in dd])
+    qod = {r["grupo"]: r for r in bc if r["medida"].startswith("dos clases: {q, o, d}")}
+    alt = {r["grupo"]: r for r in bc if r["parte"] == "C"}
+    val = {r["grupo"]: r for r in bc if "validación" in r["medida"]}
+    solq = {r["grupo"]: r for r in sol if r["medida"].startswith("dos clases: q ")}
+    solc = {r["grupo"]: r for r in sol if r["medida"].startswith("dos clases: c ")}
+    A, B = "Currier A", "Currier B"
+    h.append(f"""<h2 id="p71">{t("Prueba 71: ¿son q, o y d una clase con papel propio?", "Test 71: are q, o and d a class with a role of their own?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("No son una clase", "They are not a class")}</span>
+<p>{t(f"La prueba 68 vio que muchas iniciales prefieren, en la línea siguiente, q, o o d, y lo llamó un «embudo». No es una clase con papel propio. Son las iniciales más frecuentes, y las frecuencias explican casi toda la concentración: los sucesores preferidos distintos son los que da el azar, y solo en Currier A hay más q, o y d de lo esperado ({P71C[0]['preferidos_q_o_d']} de {P71C[0]['iniciales']} frente a {F(P71C[0]['q_o_d_barajado'], 1)}). Reducir el sucesor a «q, o o d, sí o no» recoge solo el {F(qod[A]['parte_del_enlace_pct'], 0)} % (A) y el {F(qod[B]['parte_del_enlace_pct'], 0)} % (B) del enlace, menos que la mayoría de los tríos de signos posibles. No hay alternancia entre líneas q, o, d y las demás ({F(alt[A]['parte_del_enlace_pct'], 0)} % y {F(alt[B]['parte_del_enlace_pct'], 0)} %), ni marca de maqueta clara. La regla es una tabla de parejas concretas; su pieza mayor es «¿empieza la línea siguiente por q?» ({F(solq[A]['parte_del_enlace_pct'], 0)} % en A, {F(solq[B]['parte_del_enlace_pct'], 0)} % en B), seguida de c ({F(solc[A]['parte_del_enlace_pct'], 0)} % y {F(solc[B]['parte_del_enlace_pct'], 0)} %).",
+      f"Test 68 saw that many initials prefer q, o or d on the next line, and called it a «funnel». It is not a class with a role of its own. They are the most frequent initials, and frequencies explain almost all the concentration: the number of distinct preferred successors is what chance gives, and only in Currier A are there more q, o and d than expected ({P71C[0]['preferidos_q_o_d']} of {P71C[0]['iniciales']} against {F(P71C[0]['q_o_d_barajado'], 1)}). Reducing the successor to «q, o or d, yes or no» captures only {F(qod[A]['parte_del_enlace_pct'], 0)}% (A) and {F(qod[B]['parte_del_enlace_pct'], 0)}% (B) of the link, less than most possible trios of glyphs. There is no alternation between q, o, d lines and the others ({F(alt[A]['parte_del_enlace_pct'], 0)}% and {F(alt[B]['parte_del_enlace_pct'], 0)}%), nor a clear layout mark. The rule is a table of specific pairs; its largest piece is «does the next line start with q?» ({F(solq[A]['parte_del_enlace_pct'], 0)}% in A, {F(solq[B]['parte_del_enlace_pct'], 0)}% in B), followed by c ({F(solc[A]['parte_del_enlace_pct'], 0)}% and {F(solc[B]['parte_del_enlace_pct'], 0)}%).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Tabla de residuos y esperado exacto como en la prueba 70, por lengua de Currier. Concentración: sucesores preferidos de las iniciales con 30 parejas o más, frente a 300 barajados en la página (sin enlace: los signos frecuentes tienen más casillas con esperado ≥ 2). Clases: bits del enlace (divergencia entre lo observado y lo esperado, parejas de inicial distinta) con el sucesor exacto y reducido a dos clases, menos la media de 200 barajados; {q, o, d} frente a todos los tríos de sucesores frecuentes y frente a la mejor partición en dos clases (búsqueda exhaustiva), elegida en una lengua y validada en la otra. Maqueta: líneas interiores del párrafo, con las clases repartidas al azar dentro de la página (2000 veces). Semilla 20261271.",
+      "Residual table and exact expectation as in test 70, by Currier language. Concentration: preferred successors of the initials with 30 pairs or more, against 300 shuffles within the page (no link: frequent glyphs have more cells with expected count ≥ 2). Classes: link bits (divergence between observed and expected, pairs with different initials) with the exact successor and reduced to two classes, minus the mean of 200 shuffles; {q, o, d} against all trios of frequent successors and against the best two-class partition (exhaustive search), chosen in one language and validated in the other. Layout: interior lines of the paragraph, with classes assigned at random within the page (2000 times). Seed 20261271.")}</p>
+{tab71c}
+{tab71}
+<details><summary>{t("Cada sucesor frecuente frente al resto (a posteriori)", "Each frequent successor against the rest (post hoc)")}</summary>
+{tab71s}
+</details>
+{tab71d}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t(f"Las líneas que empiezan por q, o o d son algo más largas en A (+{F(dd[0]['diferencia'])} palabras, z {F(dd[0]['z'], 1)}), no en B; es una de cuatro comparaciones. La mejor partición elegida en una lengua recoge en la otra el {F(val[B]['parte_del_enlace_pct'], 0)} % (B) y el {F(val[A]['parte_del_enlace_pct'], 0)} % (A) del enlace; las dos incluyen q.",
+      f"Lines starting with q, o or d are slightly longer in A (+{F(dd[0]['diferencia'])} words, z {F(dd[0]['z'], 1)}), not in B; it is one of four comparisons. The best partition chosen in one language captures {F(val[B]['parte_del_enlace_pct'], 0)}% (B) and {F(val[A]['parte_del_enlace_pct'], 0)}% (A) of the link in the other; both include q.")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
 def informe(L):
     es = L == "es"
     t = (lambda a, b: a if es else b)
@@ -2150,6 +2448,14 @@ def informe(L):
 <span class="veredicto parcial">{t("parcial", "partial")}</span>
 {t("(pruebas 60 y 61). Un escriba que cambia la inicial con la tabla común en una de cada diez líneas y además evita repetirla deja a la vez en el rango del Voynich el enlace y la evitación, en textos nuevos; la predicción registrada no se cumple entera. La tabla de iniciales del margen no es la gramática de dentro de las líneas: es una regla aparte, la misma en A y en B.",
    "(tests 60 and 61). A scribe who swaps the initial with the common table on one line in ten, and also avoids repeating it, puts both the link and the avoidance within the Voynich range on new texts; the registered prediction is not fully met. The table of margin initials is not the grammar inside the lines: it is a separate rule, the same in A and in B.")}</p>
+<p><strong>{t("Dónde vive la regla", "Where the rule lives")}</strong>
+<span class="veredicto dato">{t("dato", "finding")}</span>
+{t("(pruebas 62 a 69). Ni los copistas latinos con sus líneas reales ni la poesía con sus versos enlazan las iniciales así. En el Voynich la cadena se corta en cada párrafo, no aparece en las etiquetas ni en los radios de los diagramas, y la tinta no muestra que la columna de iniciales se escribiera aparte. La tabla no sale de la forma de los signos ni de un orden de alfabeto. Leída como texto, la columna no esconde ningún mensaje en 26 lenguas. Con una calibración más amplia, el escriba con la regla combinada cumple cuatro de las cinco predicciones registradas en textos nuevos.",
+   "(tests 62 to 69). Neither Latin copyists with their real lines nor poetry with its verses link initials like this. In the Voynich the chain breaks at each paragraph, it does not appear in labels or in the radii of the diagrams, and the ink does not show that the column of initials was written separately. The table does not come from glyph shape or an alphabet order. Read as text, the column hides no message in 26 languages. With a broader calibration, the scribe with the combined rule meets four of the five registered predictions on new texts.")}</p>
+<p><strong>{t("Una sola tabla de parejas", "A single table of pairs")}</strong>
+<span class="veredicto dato">{t("dato", "finding")}</span>
+{t("(pruebas 70 y 71). El escriba 2 en el herbario B no tiene otra tabla: su resultado flojo en las pruebas 60 y 67 es el que se espera con sus pocas parejas, y ningún grupo se separa de los demás. Los signos q, o y d no forman una clase: concentran preferencias sobre todo porque son las iniciales más frecuentes. La regla es una tabla de parejas concretas, cuya pieza mayor es si la línea siguiente empieza por q.",
+   "(tests 70 and 71). Scribe 2 in herbal B does not have another table: its weak result in tests 60 and 67 is what its few pairs lead one to expect, and no group stands apart from the others. The glyphs q, o and d do not form a class: they gather preferences mainly because they are the most frequent initials. The rule is a table of specific pairs, whose largest piece is whether the next line starts with q.")}</p>
 <p><strong>{t("Corrección del barajado", "Shuffle correction")}</strong>
 <span class="veredicto parcial">{t("método", "method")}</span>
 {t("(prueba 59). El barajado usado desde la prueba 39 podía emparejar una línea consigo misma. Corregido, el enlace del Voynich sale algo mayor y la evitación de la misma inicial algo menor (unos −8 puntos en lugar de −14 en Currier A), y la pequeña evitación que parecían tener las lenguas desaparece. Las conclusiones no cambian.",
@@ -2236,6 +2542,16 @@ def informe(L):
 <li><a href="#p59">{t("Prueba 59: corrección del barajado", "Test 59: shuffle correction")}</a></li>
 <li><a href="#p60">{t("Prueba 60: las dos reglas juntas", "Test 60: both rules together")}</a></li>
 <li><a href="#p61">{t("Prueba 61: origen de la tabla", "Test 61: origin of the table")}</a></li>
+<li><a href="#p62">{t("Prueba 62: copistas medievales", "Test 62: medieval copyists")}</a></li>
+<li><a href="#p63">{t("Prueba 63: verso con sus líneas", "Test 63: verse with its lines")}</a></li>
+<li><a href="#p64">{t("Prueba 64: párrafos y páginas", "Test 64: paragraphs and pages")}</a></li>
+<li><a href="#p65">{t("Prueba 65: tinta del margen", "Test 65: margin ink")}</a></li>
+<li><a href="#p66">{t("Prueba 66: etiquetas y anillos", "Test 66: labels and rings")}</a></li>
+<li><a href="#p67">{t("Prueba 67: ajuste fino", "Test 67: fine-tuning")}</a></li>
+<li><a href="#p68">{t("Prueba 68: forma u orden", "Test 68: shape or order")}</a></li>
+<li><a href="#p69">{t("Prueba 69: ¿un mensaje?", "Test 69: a message?")}</a></li>
+<li><a href="#p70">{t("Prueba 70: tabla del herbario B", "Test 70: herbal B table")}</a></li>
+<li><a href="#p71">{t("Prueba 71: q, o y d", "Test 71: q, o and d")}</a></li>
 <li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
 <li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
 </ol></nav>""")
@@ -3292,6 +3608,8 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
     h.extend(secciones_52_59(L, t, n))
     h.extend(seccion_60(L, t, n))
     h.extend(seccion_61(L, t, n))
+    h.extend(secciones_62_69(L, t, n))
+    h.extend(secciones_70_71(L, t, n))
 
     # ------------------------------------------------------------- legible
     h.append(f"""<h2 id="legible">{t("Lo único legible", "The only readable parts")}</h2>
@@ -3314,7 +3632,7 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
       "Context not verified in these tests: radiocarbon dating of the vellum to 1404-1438; languages A and B (Currier, 1976); five scribes (Davis, 2020).")}</li>
 <li>{t("Repetibilidad comprobada: al volver a ejecutar la prueba 4 en una carpeta aparte (10/12/2026), sus cuatro archivos de resultados salieron idénticos byte a byte. La prueba 1 y la comprobación en italiano de la prueba 2 también se repitieron con resultado idéntico; el resto de pruebas usa semillas fijas, pero no se ha repetido.",
       "Repeatability checked: re-running test 4 in a separate folder (10/12/2026) produced its four result files byte-for-byte identical. Test 1 and the Italian check of test 2 were also repeated with identical results; the other tests use fixed seeds but have not been repeated.")}</li>
-<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/generar_informes.py</code>.</li>
+<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/prueba_lineas_reales.py</code>, <code>analisis/prueba_cadena_margen.py</code>, <code>analisis/prueba_tinta_margen.py</code>, <code>analisis/prueba_etiquetas_anillos.py</code>, <code>analisis/prueba_ajuste_reglas.py</code>, <code>analisis/prueba_forma_tabla.py</code>, <code>analisis/prueba_columna_mensaje.py</code>, <code>analisis/prueba_tabla_escriba2.py</code>, <code>analisis/prueba_signos_embudo.py</code>, <code>analisis/generar_informes.py</code>.</li>
 </ul>
 </main></body></html>""")
     return "\n".join(h)

@@ -1,0 +1,3 @@
+grupo,iniciales,sucesores_distintos,distintos_barajado,p_distintos,preferidos_q_o_d,q_o_d_barajado,p_q_o_d,preferidos
+Currier A,9,5,6.13,0.21926910299003322,7,3.77,0.013289036544850499,"c→o, d→t, k→d, o→q, p→d, q→c, s→q, t→o, y→o"
+Currier B,10,7,6.786666666666667,0.7906976744186046,5,3.7866666666666666,0.3023255813953488,"c→t, d→q, k→o, l→s, o→q, p→o, q→c, s→p, t→p, y→d"

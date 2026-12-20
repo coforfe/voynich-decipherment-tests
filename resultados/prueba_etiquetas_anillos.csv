@@ -1,0 +1,5 @@
+unidad,paginas,parejas,enlace_bits,z,misma_pct,misma_esperada_pct,misma_dif,pareja_1,pareja_2
+Etiquetas,57,830,0.013047075829312527,0.8298214672502485,45.18072289156626,44.159036144578316,1.021686746987946,"t→o (7, esperado 3.5)","y→d (11, esperado 6.5)"
+Radios y sectores,11,129,-0.03263435688944921,-0.7507358394886436,31.007751937984494,31.5,-0.49224806201550564,"c→s (2, esperado 0.6)","d→y (3, esperado 1.7)"
+Vueltas de anillo,27,10,-0.1135789374242786,-0.7319625883672135,30.0,33.5,-3.5,"v→o (1, esperado 0.7)","o→d (1, esperado 0.7)"
+Líneas de párrafo (en páginas con etiquetas o diagramas),45,715,0.09508280998029492,6.760826431850099,8.391608391608392,16.852447552447554,-8.460839160839162,"d→q (44, esperado 25.8)","q→c (11, esperado 4.3)"

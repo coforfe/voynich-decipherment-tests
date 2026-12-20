@@ -1,0 +1,31 @@
+grupo,parte,medida,bits_exceso,z,parte_del_enlace_pct,nota,diferencia
+Currier A,B,sucesor exacto,0.07519175425516815,10.602902113117795,100.0,,
+Currier A,B,"dos clases: {q, o, d} frente al resto",0.006448916282774551,2.3221160507941745,8.576626980785326,puesto 25 de 35 tríos,
+Currier A,B,dos clases: la mejor de Currier A (elegida aquí),0.05051240771756479,17.75383444702685,67.17812108246288,"{q, s, t} frente a {c, d, o, y, raros}",
+Currier A,B,dos clases: la mejor de Currier B (validación),0.024514715219003873,8.832270797142256,32.602930283833494,"{c, q} frente a {d, o, s, t, y, raros}",
+Currier A,B,dos clases: c frente al resto (a posteriori),0.016116632772126584,6.43341734246518,21.434042777395156,un signo,
+Currier A,B,dos clases: d frente al resto (a posteriori),0.01480333491890886,6.0647298734202,19.687444541688404,un signo,
+Currier A,B,dos clases: o frente al resto (a posteriori),0.006171935813507465,2.5250929839629386,8.208261497081976,un signo,
+Currier A,B,dos clases: q frente al resto (a posteriori),0.033742703052584144,12.615621268005613,44.87553640266999,un signo,
+Currier A,B,dos clases: s frente al resto (a posteriori),0.008737486415495613,3.8580209835189634,11.620272065796442,un signo,
+Currier A,B,dos clases: t frente al resto (a posteriori),0.014063185303229643,5.856477395778942,18.703095096711404,un signo,
+Currier A,B,dos clases: y frente al resto (a posteriori),0.0020638514081680144,0.7333846501683664,2.744784223499028,un signo,
+Currier A,C,alternancia: clase de arriba → clase de abajo (2 × 2),0.002860154407474653,3.058626116502091,3.8038139099249255,q/o/d → q/o/d 0.99; q/o/d → otro 1.01; otro → q/o/d 1.08; otro → otro 0.88 (observado/esperado),
+Currier B,B,sucesor exacto,0.06326843154483433,11.743571404013592,100.0,,
+Currier B,B,"dos clases: {q, o, d} frente al resto",0.004150394205388382,1.8930428115780258,6.559976443302944,puesto 60 de 84 tríos,
+Currier B,B,dos clases: la mejor de Currier B (elegida aquí),0.027094429797675842,12.08116465376651,42.82456374546876,"{c, q} frente a {d, l, o, p, s, t, y, raros}",
+Currier B,B,dos clases: la mejor de Currier A (validación),0.018131348152857576,8.885154712133197,28.657811976908324,"{q, s, t} frente a {c, d, l, o, p, y, raros}",
+Currier B,B,dos clases: c frente al resto (a posteriori),0.018598920268962225,10.58011584207656,29.396841070388078,un signo,
+Currier B,B,dos clases: d frente al resto (a posteriori),0.007382331443766472,3.3982912123157853,11.668270041647991,un signo,
+Currier B,B,dos clases: l frente al resto (a posteriori),0.0010573369488716157,0.6174086892542474,1.6711919721328132,un signo,
+Currier B,B,dos clases: o frente al resto (a posteriori),0.011347910605301917,5.524878803565228,17.9361339110491,un signo,
+Currier B,B,dos clases: p frente al resto (a posteriori),0.006561442047273145,3.9329552610678724,10.37079928656595,un signo,
+Currier B,B,dos clases: q frente al resto (a posteriori),0.021228995817867777,11.062198928148746,33.553851896619456,un signo,
+Currier B,B,dos clases: s frente al resto (a posteriori),0.0011121559580450054,0.516663500731226,1.7578370933012475,un signo,
+Currier B,B,dos clases: t frente al resto (a posteriori),0.004095936053390147,2.0768179493949432,6.473901681105555,un signo,
+Currier B,B,dos clases: y frente al resto (a posteriori),-0.001193468037827414,-0.6834521652464067,-1.8863562896792831,un signo,
+Currier B,C,alternancia: clase de arriba → clase de abajo (2 × 2),0.0004473158466255712,0.7387643416298714,0.707012700810493,q/o/d → q/o/d 1.04; q/o/d → otro 0.98; otro → q/o/d 1.04; otro → otro 0.96 (observado/esperado),
+Currier A,D,longitud de la línea (palabras),,2.48825144778304,,"q/o/d − resto +0.24 palabras (barajado +0.01); 567 líneas q/o/d, 501 otras",0.23707083188121114
+Currier A,D,longitud de la línea de arriba (palabras),,1.4559882265202304,,"q/o/d − resto +0.15 palabras (barajado +0.02); 567 líneas q/o/d, 501 otras",0.15268933033404153
+Currier B,D,longitud de la línea (palabras),,-0.17227850669680553,,"q/o/d − resto -0.23 palabras (barajado -0.21); 717 líneas q/o/d, 776 otras",-0.22524766711239685
+Currier B,D,longitud de la línea de arriba (palabras),,-1.4343486992817267,,"q/o/d − resto -0.31 palabras (barajado -0.20); 717 líneas q/o/d, 776 otras",-0.31386504478856736

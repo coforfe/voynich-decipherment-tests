@@ -266,3 +266,18 @@ La prueba 60 (`analisis/prueba_reglas_combinadas.py`) usa ZL3b, las tablas regis
 de Albo y el árabe de Ibn al-Baytar, ya en el proyecto, para comprobar; su predicción quedó registrada en
 `resultados/prueba_reglas_combinadas_prediccion.json`. La prueba 61 (`analisis/prueba_origen_tabla.py`) usa solo ZL3b.
 Ninguna descarga nada.
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 62 a 69)
+
+Las pruebas 62 a 69 no descargan nada. La 62 usa las transcripciones de CREMMA ya en `raw/cremma/repo/` (prueba 29); la
+63, los textos en verso ya derivados en `derivados/` (Dante, Nibelungos, Lommatzsch, Peire Raimon, Hafez, turco en
+verso y gacelas de Atayi); la 65, `resultados/prueba_tinta_palabras_detalle.csv` de la prueba 49 (sin volver a leer
+imágenes); la 66 y la 68, solo ZL3b; la 67, las tablas registradas en `resultados/prueba_sustitutos_prediccion.json`,
+César, Dante, el occitano y los Nibelungos para calibrar, y el piamontés antiguo, el hebreo de Nissim de Gerona, el
+árabe de Ibn Battuta y el turco de *Dede Korkut* para comprobar; su predicción quedó registrada en
+`resultados/prueba_ajuste_reglas_prediccion.json`. La 69 usa las 26 lenguas de referencia ya en el proyecto.
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 70 y 71)
+
+Las pruebas 70 (`analisis/prueba_tabla_escriba2.py`) y 71 (`analisis/prueba_signos_embudo.py`) usan solo ZL3b, con sus
+campos de escriba, sección, lengua de Currier, página y párrafo. Ninguna descarga nada.
