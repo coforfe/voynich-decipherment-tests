@@ -120,6 +120,18 @@ Lo que sí está hecho y comprobado:
 42. **Sustitutos comunes** (prueba 51): los cinco escribas prefieren las mismas parejas de iniciales (r medio 0,44,
     z 6,6), también entre Currier A y B; una tabla del escriba 1 predice a los escribas 2 y 3 en una comprobación
     registrada de antemano, pero la preferencia afecta a todas las líneas, no solo a las que repetirían.
+43. **La regla del margen izquierdo** (pruebas 52-58): el enlace se mantiene con las transliteraciones de Takahashi y
+    Claston y frente a controles de lugar, longitud y maqueta; está solo en el primer signo de la línea (ni la palabra,
+    ni la última letra, ni otras posiciones: no hay rejilla ni rima); la columna de iniciales no tiene más estructura que
+    sus parejas ni lleva un contador. Una tabla común en todas las líneas da la fuerza, pero pierde la evitación.
+44. **Corrección del barajado** (prueba 59): el barajado usado desde la prueba 39 podía emparejar una línea consigo
+    misma. Corregido, el enlace del Voynich crece (A: 0,136 → 0,165 bits), su evitación de la misma inicial baja (de −14
+    a −8 puntos en A) pero sigue, y la de las lenguas desaparece (de −3,4 a +0,3). Las conclusiones no cambian.
+45. **Las dos reglas juntas** (prueba 60, predicción registrada): cambiar la inicial con la tabla común en una de cada
+    diez líneas y además evitar repetirla deja a la vez el enlace y la evitación en el rango del Voynich en textos nuevos
+    (T2); el resto sin parejas iguales se pasa por poco y la predicción no se cumple entera.
+46. **Origen de la tabla** (prueba 61): la tabla de iniciales del margen no se parece a la de palabras seguidas, letras
+    de contacto ni letras dentro de la palabra (r ≤ 0,21), pero sí la de A a la de B (r 0,59): es una regla aparte.
 
 ## Qué es lo que se ha guardado
 
@@ -1637,6 +1649,277 @@ Las preferencias de iniciales son del sistema, no de cada mano, y una tabla de u
 letra solo cuando se repetiría no alcanza la fuerza de esas preferencias sin pasarse en el enlace total: en el Voynich
 afectan a todas las líneas, no solo a las que repetirían.
 
+## Pruebas 52 a 58: la regla del margen izquierdo, a fondo (2026-12-20)
+
+Scripts: [analisis/prueba_iniciales_robustez.py](analisis/prueba_iniciales_robustez.py) (52-54, semilla 20261252),
+[analisis/prueba_tabla_todas_lineas.py](analisis/prueba_tabla_todas_lineas.py) (55, semilla 20261255) y
+[analisis/prueba_margen_vertical.py](analisis/prueba_margen_vertical.py) (56-58, semilla 20261256). Todas usan el
+barajado corregido de la prueba 59 (salvo la 55, registrada antes, que usa el de entonces para modelo y Voynich).
+
+### Quincuagésima segunda prueba: el enlace en otras transliteraciones
+
+Datos: `resultados/prueba_iniciales_transliteraciones.csv`. Enlace en bits (z); misma inicial, % real (esperado);
+r: correlación de los residuos por pareja de iniciales con la transliteración ZL.
+
+| Transliteración | Grupo | Enlace | Misma inicial | A dos líneas | Sin parejas iguales | r con ZL |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|
+| ZL (EVA) | Currier A | 0,165 (19,6) | 6,0 (14,2) | 0,021 (1,9) | 0,089 (8,5) | — |
+| ZL (EVA) | Currier B | 0,087 (13,3) | 9,8 (15,7) | 0,010 (1,1) | 0,097 (16,0) | — |
+| ZL (EVA) | Escriba 1 | 0,180 (18,2) | 6,0 (14,1) | 0,017 (1,3) | 0,095 (9,0) | — |
+| ZL (EVA) | Escriba 2 | 0,110 (10,9) | 9,2 (16,9) | 0,015 (1,1) | 0,107 (8,2) | — |
+| ZL (EVA) | Escriba 3 | 0,072 (6,2) | 10,4 (14,3) | 0,006 (0,3) | 0,076 (6,0) | — |
+| Takahashi IT2a (EVA) | Currier A | 0,171 (20,7) | 5,9 (14,1) | 0,022 (2,3) | 0,096 (10,5) | 0,981 |
+| Takahashi IT2a (EVA) | Currier B | 0,097 (12,9) | 9,5 (15,5) | 0,011 (1,1) | 0,099 (12,4) | 0,980 |
+| Takahashi IT2a (EVA) | Escriba 1 | 0,183 (18,2) | 6,0 (14,0) | 0,018 (1,7) | 0,101 (10,1) | 0,983 |
+| Takahashi IT2a (EVA) | Escriba 2 | 0,126 (11,3) | 8,8 (16,7) | 0,018 (1,3) | 0,113 (9,6) | 0,978 |
+| Takahashi IT2a (EVA) | Escriba 3 | 0,081 (6,9) | 10,1 (14,0) | −0,001 (0,0) | 0,079 (6,8) | 0,983 |
+| Claston GC2a (v101) | Currier A | 0,168 (12,6) | 4,4 (12,2) | 0,019 (1,3) | 0,080 (5,8) | — |
+| Claston GC2a (v101) | Currier B | 0,103 (9,7) | 7,9 (13,7) | 0,006 (0,5) | 0,095 (8,4) | — |
+| Claston GC2a (v101) | Escriba 1 | 0,179 (14,0) | 4,3 (12,1) | 0,016 (1,2) | 0,080 (5,6) | — |
+| Claston GC2a (v101) | Escriba 2 | 0,136 (8,4) | 7,6 (15,2) | 0,041 (2,3) | 0,115 (6,7) | — |
+| Claston GC2a (v101) | Escriba 3 | 0,080 (5,3) | 8,1 (12,2) | −0,028 (−1,1) | 0,068 (4,2) | — |
+
+Se mantiene en las tres transliteraciones, en Currier A y B y en cada escriba. Las parejas preferidas de Takahashi
+coinciden casi del todo con las de ZL (r ≥ 0,97).
+
+### Quincuagésima tercera prueba: ¿lugar de la línea o maqueta?
+
+Datos: `resultados/prueba_iniciales_posicion.csv`. Los controles de lugar barajan entre páginas, solo entre líneas del
+mismo escriba y sección en el mismo lugar del párrafo o de la página.
+
+| Grupo | Control | Enlace, bits (z) | Misma inicial, % (esperado) |
+|:--|:--|:--:|:--:|
+| Currier A | barajado en la página (referencia) | 0,165 (21,0) | 6,0 (14,3) |
+| Currier A | barajado entre páginas: mismo escriba, sección y lugar en el párrafo | 0,161 (21,5) | 6,0 (13,5) |
+| Currier A | barajado entre páginas: mismo escriba, sección y lugar en la página | 0,175 (22,6) | 6,0 (13,6) |
+| Currier A | barajado entre páginas: mismo escriba y sección (sin lugar) | 0,178 (26,6) | 6,0 (13,7) |
+| Currier A | barajado en la página entre líneas de longitud parecida (tercios) | 0,155 (16,3) | 6,0 (13,1) |
+| Currier A | sin la primera línea del párrafo ni la última | 0,184 (14,7) | 6,2 (15,5) |
+| Currier A | solo líneas largas (las dos > 7 palabras) | 0,182 (9,0) | 5,2 (11,6) |
+| Currier A | solo líneas cortas (las dos ≤ 7 palabras) | 0,143 (8,5) | 7,7 (14,7) |
+| Currier B | barajado en la página (referencia) | 0,087 (11,5) | 9,8 (15,7) |
+| Currier B | barajado entre páginas: mismo escriba, sección y lugar en el párrafo | 0,075 (11,0) | 9,8 (13,6) |
+| Currier B | barajado entre páginas: mismo escriba, sección y lugar en la página | 0,097 (14,6) | 9,8 (13,4) |
+| Currier B | barajado entre páginas: mismo escriba y sección (sin lugar) | 0,097 (16,1) | 9,8 (14,0) |
+| Currier B | barajado en la página entre líneas de longitud parecida (tercios) | 0,086 (13,4) | 9,8 (15,2) |
+| Currier B | sin la primera línea del párrafo ni la última | 0,082 (7,9) | 11,6 (19,1) |
+| Currier B | solo líneas largas (las dos > 10 palabras) | 0,099 (4,1) | 12,0 (13,8) |
+| Currier B | solo líneas cortas (las dos ≤ 10 palabras) | 0,116 (9,3) | 9,6 (16,5) |
+
+El enlace sobrevive a todos los controles con una fuerza parecida.
+
+### Quincuagésima cuarta prueba: ¿qué parte de la línea lleva el enlace?
+
+Datos: `resultados/prueba_iniciales_unidad.csv`. Bits (z); «más allá de» = barajado solo entre líneas que comparten lo
+que se descuenta. Lenguas: las 22 con 100 parejas o más.
+
+| De arriba → abajo | Currier A | Currier B | Estrellas (texto corrido) | Lenguas, z |
+|:--|:--:|:--:|:--:|:--:|
+| inicial → inicial | 0,163 (21,0) | 0,087 (12,7) | 0,075 (7,0) | −2,0 a 3,3 |
+| primera palabra → inicial, más allá de su inicial | −0,011 (−0,8) | −0,014 (−1,1) | 0,000 (0,0) | −2,4 a 2,3 |
+| inicial → segunda letra, más allá de la inicial | 0,000 (0,0) | 0,019 (3,0) | 0,038 (2,7) | −3,1 a 2,5 |
+| inicial → resto de la primera palabra, más allá de la inicial | 0,011 (0,8) | 0,029 (2,4) | 0,026 (1,4) | −1,6 a 2,0 |
+| última letra → inicial | −0,006 (−0,7) | −0,003 (−0,6) | 0,004 (0,4) | 2,6 a 19,2 |
+| última letra → última letra | −0,001 (−0,1) | 0,015 (3,2) | 0,015 (1,6) | −1,3 a 2,7 |
+| dos últimas letras → dos últimas letras | 0,000 (0,0) | −0,008 (−0,5) | 0,012 (0,4) | −1,7 a 2,9 |
+| longitud → inicial | 0,007 (1,3) | 0,002 (0,4) | 0,005 (0,8) | −1,3 a 2,8 |
+| inicial → longitud | 0,032 (6,4) | 0,044 (9,2) | 0,038 (5,2) | −1,6 a 2,1 |
+| inicial → longitud, más allá de la longitud de la línea de arriba | 0,026 (5,5) | 0,041 (10,0) | 0,040 (5,9) | −2,2 a 2,4 |
+| inicial → longitud, más allá de la de arriba y de si es la última del párrafo | 0,003 (0,5) | 0,017 (3,3) | 0,019 (2,5) | −2,0 a 2,3 |
+| longitud → longitud | 0,170 (13,6) | 0,153 (20,0) | −0,001 (−0,1) | −2,0 a 1,8 |
+
+El enlace está en el primer signo, no en la palabra; no hay «rima». En las lenguas la última letra de una línea anuncia
+la primera de la siguiente (texto corrido); en el Voynich no (como en la prueba 27). Las longitudes de líneas seguidas
+se parecen en A y B pero no en las estrellas: es la maqueta junto a los dibujos. Lo que la inicial dice de la longitud
+viene casi todo de que la última línea del párrafo es corta.
+
+### Quincuagésima quinta prueba: la tabla común en todas las líneas (predicción registrada)
+
+Predicción: `resultados/prueba_tabla_todas_prediccion.json` (2026-12-20 20:17 CET) y copia del script
+`resultados/prueba_tabla_todas_lineas_al_registrar.py.txt` (SHA-256 comprobado en la fase `comprobar`). Calibración
+con César y Dante: q = 0,20 para T1 (con pesos) y T2 (un sucesor), en el borde de la rejilla.
+Comprobación con Boccaccio, Curial e Güelfa, Justinger y Chiampel.
+
+| Predicción | T1 | T2 |
+|:--|:--|:--|
+| P1 iniciales_bits | sí (95 % dentro de [0,039; 0,118]) | sí (90 % dentro de [0,062; 0,148]) |
+| P2 iniciales_bits | no (media 0,072; Voynich 0,085 a 0,143) | sí (media 0,089; Voynich 0,085 a 0,143) |
+| P1 misma_inicial_dif | no (75 % dentro de [-2,648; 1,068]) | sí (80 % dentro de [-3,496; 2,411]) |
+| P2 misma_inicial_dif | no (media -0,814; Voynich -13,6 a -5,7) | no (media -1,714; Voynich -13,6 a -5,7) |
+| P1 sin_iguales_bits | sí (100 % dentro de [0,052; 0,144]) | sí (95 % dentro de [0,077; 0,173]) |
+| P2 sin_iguales_bits | no (media 0,089; Voynich 0,095 a 0,113) | sí (media 0,106; Voynich 0,095 a 0,113) |
+| P3 iniciales_a2_bits | sí (media -0,007) | sí (media -0,009) |
+| P4 r con escribas 2 y 3 | no (0,27 (z 1,6); 0,42 (z 2,5); 0,45 (z 1,9)) | no (0,21 (z 1,4); 0,43 (z 2,6); 0,44 (z 2,0)) |
+| P5 rasgos dentro | sí (media 8,1) | sí (media 8,1) |
+
+Con T2 el enlace y el enlace sin parejas iguales caen por fin en el rango del Voynich, pero desaparece la evitación de la
+misma inicial y las preferencias de los escribas 2 y 3 ya no se predicen bien (una z de 1,4). Ninguna regla probada da a
+la vez la fuerza y la evitación.
+
+### Quincuagésima sexta prueba: ¿rejilla?
+
+Datos: `resultados/prueba_rejilla.csv`. Primera letra de la palabra k de una línea frente a la de la palabra k de la
+siguiente (negativos: desde el final; 1 → 2, etc.: desalineadas). Bits (z).
+
+| Posición | Currier A | Currier B | Lenguas, z |
+|:--|:--:|:--:|:--:|
+| 1 → 1 | 0,165 (19,2) | 0,089 (12,9) | −3,1 a 1,8 |
+| 2 → 2 | 0,007 (0,8) | 0,024 (3,6) | −2,0 a 1,6 |
+| 3 → 3 | −0,003 (−0,3) | 0,008 (1,1) | −1,8 a 2,9 |
+| 4 → 4 | 0,015 (1,3) | 0,010 (1,4) | −1,6 a 2,5 |
+| 5 → 5 | −0,004 (−0,3) | 0,010 (1,3) | −0,9 a 2,5 |
+| 6 → 6 | −0,005 (−0,3) | −0,003 (−0,4) | −2,1 a 2,1 |
+| -1 → -1 | 0,012 (1,4) | 0,010 (1,4) | −2,5 a 1,4 |
+| -2 → -2 | 0,025 (2,3) | 0,006 (0,8) | −2,8 a 2,3 |
+| -3 → -3 | 0,008 (0,8) | 0,012 (1,8) | −1,4 a 1,5 |
+| 1 → 2 | −0,008 (−1,1) | 0,007 (1,0) | −1,6 a 3,0 |
+| 2 → 3 | 0,006 (0,5) | 0,016 (2,1) | −2,7 a 3,7 |
+| 3 → 4 | 0,008 (0,7) | 0,008 (1,1) | −1,8 a 2,9 |
+
+Solo la primera palabra. Que la misma palabra aparezca justo debajo es tan raro como entre dos líneas cualesquiera.
+
+### Quincuagésima séptima prueba: ¿secuencias de iniciales que se repiten en columna?
+
+Datos: `resultados/prueba_columnas.csv`. cmi: información de la línea i−1 sobre la i+1 sabida la i (bits); rep3 y
+rep4: tríos y cuartetos de iniciales presentes en dos páginas o más.
+
+| Grupo | Nulo | Medida | Real | Nulo (media) | z |
+|:--|:--|:--|:--:|:--:|:--:|
+| Currier A | barajado en la página | cmi | 0,364 | 0,517 | −7,1 |
+| Currier A | barajado en la página | rep3 | 212 | 255,6 | −5,9 |
+| Currier A | barajado en la página | rep4 | 146 | 80,0 | 8,7 |
+| Currier A | Markov de orden 1 | cmi | 0,364 | 0,307 | 2,5 |
+| Currier A | Markov de orden 1 | rep3 | 212 | 217,3 | −0,7 |
+| Currier A | Markov de orden 1 | rep4 | 146 | 138,9 | 0,8 |
+| Currier B | barajado en la página | cmi | 0,382 | 0,452 | −3,8 |
+| Currier B | barajado en la página | rep3 | 258 | 320,3 | −8,4 |
+| Currier B | barajado en la página | rep4 | 146 | 121,3 | 3,2 |
+| Currier B | Markov de orden 1 | cmi | 0,382 | 0,327 | 3,0 |
+| Currier B | Markov de orden 1 | rep3 | 258 | 273,8 | −1,8 |
+| Currier B | Markov de orden 1 | rep4 | 146 | 167,5 | −2,2 |
+
+Frente a la cadena de Markov de las parejas, apenas queda nada: no hay patrón más largo que las parejas.
+
+### Quincuagésima octava prueba: ¿un contador oculto?
+
+Datos: `resultados/prueba_contador.csv`. Información mutua de la inicial con cada variable, menos el barajado (dentro de
+la página, o dentro de escriba y sección para las del libro); «sobre Markov»: frente a la cadena de la prueba 57.
+
+| Grupo | Variable | Bits (z) | Sobre Markov |
+|:--|:--|:--:|:--:|
+| Currier A | lugar en el párrafo (2.ª a 6.ª o más) | 0,0491 (10,4) | 0,0155 (2,6) |
+| Currier A | lugar en la página (1.ª a 12.ª o más) | 0,0176 (2,6) | 0,0076 (1,1) |
+| Currier A | paridad del número de línea en la página | −0,0004 (−0,2) | −0,0011 (−0,4) |
+| Currier A | paridad del número de línea en el párrafo | 0,0101 (3,8) | 0,0021 (0,4) |
+| Currier A | posición del folio en el libro (deciles) | 0,0600 (7,7) | — |
+| Currier A | cuadernillo ($Q) | 0,0653 (8,7) | — |
+| Currier B | lugar en el párrafo (2.ª a 6.ª o más) | 0,0321 (5,8) | 0,0064 (1,1) |
+| Currier B | lugar en la página (1.ª a 12.ª o más) | 0,0039 (0,6) | 0,0105 (2,1) |
+| Currier B | paridad del número de línea en la página | 0,0038 (2,2) | 0,0030 (1,4) |
+| Currier B | paridad del número de línea en el párrafo | 0,0128 (7,0) | 0,0008 (0,2) |
+| Currier B | posición del folio en el libro (deciles) | 0,0272 (5,0) | — |
+| Currier B | cuadernillo ($Q) | 0,0145 (3,8) | — |
+
+Control: en 26 lenguas, la inicial frente a la posición en el texto (deciles) da de −0,0058
+a 0,0407 bits (z hasta 6,5). Lo que hay dentro de la página
+es eco de las parejas (la cadena de Markov lo reproduce casi todo) y lo que hay a lo largo del libro, deriva como la
+de cualquier texto. No hay contador.
+
+## Quincuagésima novena prueba: corrección del barajado de las iniciales (2026-12-20)
+
+Script: [analisis/prueba_barajado_sin_autopareja.py](analisis/prueba_barajado_sin_autopareja.py). Semilla 20261259.
+Datos: `resultados/prueba_barajado_auditoria.csv` y `resultados/prueba_barajado_resumen.csv`.
+
+El barajado de las pruebas 39-55 repartía las líneas de abajo entre las parejas de la página y podía dar a una pareja su
+propia línea de arriba; una línea siempre empieza igual que sí misma, así que el % esperado de misma inicial salía
+inflado (4-6 puntos) y el enlace algo desinflado. Se descubrió en la prueba 56. La corrección
+(`barajar_abajo` en `analisis/prueba_iniciales_secciones.py`) rechaza esos repartos. Con la variable de entorno
+`VOYNICH_BARAJADO_ANTERIOR=1` vuelve el barajado anterior, exacto: así se reprodujeron byte a byte
+`resultados/prueba_iniciales_secciones.csv` (prueba 47) y los tres CSV de la comprobación de la prueba 55. Medias frente al rango de los tres tramos del Voynich que sirvieron de objetivo:
+
+| Grupo | Barajado | Enlace (en rango; Voynich) | Misma inicial, puntos | Sin parejas iguales |
+|:--|:--|:--:|:--:|:--:|
+| Lengua real | anterior | −0,016 (no; Voynich 0,083 a 0,142) | −3,4 (no; −13,9 a −5,8) | −0,002 (no; 0,092 a 0,112) |
+| Modelo E7b | anterior | 0,199 (no; Voynich 0,083 a 0,142) | −11,0 (sí; −13,9 a −5,8) | 0,155 (no; 0,092 a 0,112) |
+| Modelo C2 | anterior | 0,109 (sí; Voynich 0,083 a 0,142) | −11,4 (sí; −13,9 a −5,8) | 0,058 (no; 0,092 a 0,112) |
+| Modelo T2 | anterior | 0,101 (sí; Voynich 0,083 a 0,142) | −1,3 (no; −13,9 a −5,8) | 0,116 (no; 0,092 a 0,112) |
+| Lengua real | corregido | 0,004 (no; Voynich 0,096 a 0,168) | 0,3 (no; −8,1 a −3,3) | 0,005 (no; 0,094 a 0,114) |
+| Modelo E7b | corregido | 0,209 (no; Voynich 0,096 a 0,168) | −7,4 (sí; −8,1 a −3,3) | 0,159 (no; 0,094 a 0,114) |
+| Modelo C2 | corregido | 0,117 (sí; Voynich 0,096 a 0,168) | −8,0 (sí; −8,1 a −3,3) | 0,062 (no; 0,094 a 0,114) |
+| Modelo T2 | corregido | 0,112 (sí; Voynich 0,096 a 0,168) | 2,0 (no; −8,1 a −3,3) | 0,119 (no; 0,094 a 0,114) |
+
+Voynich, Currier A entero: enlace 0,136 → 0,165 bits; misma inicial −14,1 → −8,3 puntos. Currier B: 0,071 → 0,087;
+−8,4 → −5,8. La evitación de las lenguas era del barajado; la del Voynich es real. El enlace sin parejas iguales no
+cambia. Ningún modelo reúne las tres medidas. Las cifras publicadas de las pruebas 39-51 y 55 se dejan como estaban.
+
+## Sexagésima prueba: las dos reglas de iniciales a la vez (predicción registrada) (2026-12-20)
+
+Script: [analisis/prueba_reglas_combinadas.py](analisis/prueba_reglas_combinadas.py) (fases `calibrar` y `comprobar`).
+Semilla 20261260. Predicción: `resultados/prueba_reglas_combinadas_prediccion.json` (2026-12-20 20:44 CET) y copia
+del script `resultados/prueba_reglas_combinadas_al_registrar.py.txt` (SHA-256 comprobado). Barajado corregido (prueba
+59) en todo, también en el objetivo del Voynich, calculado en la calibración: enlace 0,095-0,170,
+misma inicial de −8,1 a −3,5, sin parejas iguales 0,095-0,114.
+
+Regla: al empezar cada línea, con probabilidad q, la inicial se elige con la tabla común (del escriba 1) a partir de la
+inicial anterior; si aun así repetiría la anterior, con probabilidad p se cambia por otra de la tabla. Calibración en
+una rejilla q ∈ {0; 0,1; 0,2; 0,3} × p ∈ {0,5; 0,75; 1} con César y Dante: T1 (con pesos) q = 0,1, p = 0,75;
+T2 (un sucesor) q = 0,1, p = 0,50. Comprobación con Ackermann, milanés antiguo, hebreo
+(Albo) y árabe (Ibn al-Baytar). Control: tabla de sucesores al azar (TA) con los q y p de T2 (columna derecha).
+
+| Predicción | T1 | T2 (TA en el control) |
+|:--|:--|:--|
+| P1 iniciales_bits | sí (85 % dentro de [0,116; 0,217]) | no (50 % dentro de [0,114; 0,160]) |
+| P1 misma_inicial_dif | no (75 % dentro de [-10,386; -6,570]) | sí (95 % dentro de [-7,432; -0,417]) |
+| P1 sin_iguales_bits | sí (90 % dentro de [0,057; 0,147]) | no (55 % dentro de [0,083; 0,151]) |
+| P2 iniciales_bits | no (media 0,188; Voynich 0,095 a 0,170) | sí (media 0,141; Voynich 0,095 a 0,170) |
+| P2 misma_inicial_dif | no (media -9,696; Voynich -8,104 a -3,492) | sí (media -5,217; Voynich -8,104 a -3,492) |
+| P2 sin_iguales_bits | no (media 0,119; Voynich 0,095 a 0,114) | no (media 0,121; Voynich 0,095 a 0,114) |
+| P3 iniciales_a2_bits | sí (media 0,014) | sí (media 0,008) |
+| P4 r con escribas 2 y 3 | sí (0,33 (z 2,2); 0,51 (z 3,1); 0,48 (z 2,3)) | no (0,34 (z 2,0); 0,44 (z 3,2); 0,40 (z 1,9)) |
+| P5 rasgos dentro | sí (media 8,5) | sí (media 8,6) |
+| Control r con escribas 2 y 3 |  | sí (-0,05 (z -0,1); 0,09 (z 0,4); 0,03 (z 0,1)) |
+
+T2 deja por primera vez a la vez el enlace y la evitación en el rango del Voynich en textos nuevos; el resto sin parejas
+iguales se pasa por poco. Pero los textos nuevos varían más que los de calibración (P1 falla en dos medidas) y una de
+las tres correlaciones con los escribas 2 y 3 se queda en z 1,9. T1 sí predice a los escribas 2 y 3, pero se pasa de
+fuerza. La tabla al azar no predice nada: el parecido viene de la tabla del escriba 1.
+
+## Sexagésima primera prueba: ¿de dónde sale la tabla de iniciales? (2026-12-20)
+
+Script: [analisis/prueba_origen_tabla.py](analisis/prueba_origen_tabla.py). Semilla 20261261. Datos:
+`resultados/prueba_origen_tabla.csv` y `resultados/prueba_origen_tabla_preferidos.csv`.
+
+Tabla de iniciales de líneas seguidas (residuos sin diagonal, como en la prueba 51) frente a cuatro tablas de dentro de
+las líneas; z frente a las parejas de líneas barajadas en la página; techo: dos mitades de las páginas.
+
+| Grupo | Comparación | Casillas | r | z | Techo | Mismo sucesor preferido |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|
+| Currier A | inicial de palabra → inicial de la siguiente (misma línea) | 64 | 0,18 | 1,4 | 0,61 | 2/10 |
+| Currier A | inicial de la 1.ª palabra → inicial de la 2.ª (misma línea) | 59 | −0,06 | −0,4 | 0,61 | 1/10 |
+| Currier A | última letra de palabra → primera de la siguiente (misma línea) | 39 | −0,10 | −0,5 | 0,61 | 0/7 |
+| Currier A | letra → letra siguiente dentro de la palabra | 57 | −0,13 | −0,9 | 0,61 | 0/10 |
+| Currier B | inicial de palabra → inicial de la siguiente (misma línea) | 81 | 0,20 | 1,7 | 0,63 | 2/12 |
+| Currier B | inicial de la 1.ª palabra → inicial de la 2.ª (misma línea) | 65 | 0,21 | 1,7 | 0,63 | 2/11 |
+| Currier B | última letra de palabra → primera de la siguiente (misma línea) | 52 | −0,12 | −0,8 | 0,63 | 0/10 |
+| Currier B | letra → letra siguiente dentro de la palabra | 75 | −0,06 | −0,5 | 0,63 | 0/12 |
+| A frente a B | iniciales de líneas seguidas: A frente a B | 59 | 0,59 | 4,1 | — | 2/10 |
+
+Sucesores preferidos:
+
+- Currier A, inicial de palabra → inicial de la siguiente (misma línea): c→d, d→c, f→s, k→s, o→l, p→s, q→c, s→q, t→s, y→k
+- Currier A, inicial de la 1.ª palabra → inicial de la 2.ª (misma línea): c→d, d→c, f→s, k→s, o→a, p→s, q→c, s→t, t→s, y→t
+- Currier A, última letra de palabra → primera de la siguiente (misma línea): d→a, k→c, o→r, p→c, s→a, t→c, y→q
+- Currier A, letra → letra siguiente dentro de la palabra: c→h, d→a, f→c, k→c, o→l, p→c, q→o, s→h, t→c, y→k
+- Currier A, iniciales de líneas seguidas: c→o, d→t, f→o, k→d, o→q, p→d, q→c, s→q, t→o, y→o
+- Currier B, inicial de palabra → inicial de la siguiente (misma línea): a→o, c→l, d→s, f→d, k→d, l→r, o→a, p→s, q→c, s→q, t→s, y→c
+- Currier B, inicial de la 1.ª palabra → inicial de la 2.ª (misma línea): c→l, d→c, f→o, k→s, l→q, o→l, p→o, q→c, s→a, t→y, y→r
+- Currier B, última letra de palabra → primera de la siguiente (misma línea): a→l, d→y, f→o, k→c, l→k, o→l, p→c, s→a, t→s, y→q
+- Currier B, letra → letra siguiente dentro de la palabra: a→i, c→h, d→y, f→c, k→a, l→k, o→k, p→c, q→o, s→h, t→a, y→t
+- Currier B, iniciales de líneas seguidas: a→d, c→t, d→q, f→d, k→o, l→t, o→q, p→o, q→c, s→p, t→p, y→d
+
+La tabla del margen no es la gramática de dentro de las líneas (r ≤ 0,21, ninguna z por encima de 2, frente a un techo
+de 0,6), pero la de A se parece a la de B (r 0,59, z 4,1). Es una regla aparte, común a las dos «lenguas».
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -1667,8 +1950,12 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   - un generador sin significado que reúna a la vez el orden débil, las letras de contacto, el efecto de línea y
     las repeticiones del Voynich sin repetir parejas de palabras (las pruebas 5, 18 y 24 consiguen cada una solo
     una parte).
-- Probar una regla que elija la inicial de cada línea según la anterior con la tabla común (en todas las líneas, no solo
-  al repetir), registrando antes la predicción como en la prueba 51.
+- Afinar la regla combinada de la prueba 60 (q por debajo de 0,1, o una tabla intermedia entre T1 y T2) y volver a
+  registrarla con textos nuevos, sabiendo que cada ajuste es un parámetro más.
+- Buscar de dónde sale la tabla del margen (prueba 61): por ejemplo, si sigue el orden de algún alfabeto o la forma de
+  los signos.
+- Buscar por qué la segunda línea de cada párrafo y las líneas de longitud distinta prefieren ciertas iniciales (el poco
+  efecto que queda en las pruebas 54 y 58).
 - Repetir la prueba 49 con imágenes a resolución completa (unos 2800 px) y separando las palabras por su forma, para
   quitar el efecto de las palabras finales cortas.
 - Con las imágenes, rasgos más finos que el color y la forma general (tipo de hoja, flor o raíz) para la prueba 23,
@@ -1759,9 +2046,18 @@ python3 -I analisis/prueba_tinta_palabras.py .   # necesita datos/raw/beinecke/h
 python3 -I analisis/prueba_alternancia_iniciales.py .   # unos 3 minutos
 python3 -I analisis/prueba_sustitutos_comunes.py . compartir   # segundos
 python3 -I analisis/prueba_sustitutos_comunes.py . comprobar   # 2 minutos; usa la predicción ya registrada
+python3 -I analisis/prueba_iniciales_robustez.py .              # pruebas 52-54, unos 3 minutos
+VOYNICH_BARAJADO_ANTERIOR=1 python3 -I analisis/prueba_tabla_todas_lineas.py . comprobar   # prueba 55 tal como se registró, 1,5 minutos
+# (las pruebas 47-51 y 55 se publicaron con el barajado anterior: para repetirlas exactas, la misma variable de entorno)
+python3 -I analisis/prueba_margen_vertical.py .                 # pruebas 56-58, 1 minuto
+python3 -I analisis/prueba_barajado_sin_autopareja.py .         # prueba 59, 40 segundos
+python3 -I analisis/prueba_reglas_combinadas.py . comprobar     # prueba 60, 2 minutos; predicción ya registrada
+python3 -I analisis/prueba_origen_tabla.py .                    # prueba 61, 6 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
-python3 -I analisis/generar_video.py .      # vídeo de las 51 pruebas en inglés (voz Samantha de macOS): video/voynich_51_tests_en.mp4
-python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_51_pruebas_es.mp4
+python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_61_tests_en.mp4
+python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_61_pruebas_es.mp4
+# Los vídeos se actualizan cada 20 pruebas: el publicado es el de 51 (video/voynich_51_*) y el siguiente será el de
+# la prueba 71. Los guiones de analisis/video_49.py ya incluyen las diapositivas de las pruebas 52-61.
 # La primera diapositiva es un resumen ejecutivo con fecha (RESUMEN_* en analisis/video_49.py): se actualiza a mano.
 # Ambos empiezan con la introducción de video/index.html (en inglés, video/intro_en.html), capturada con Google Chrome
 # sin ventana, y usan las imágenes de datos/raw/beinecke/*_2000 (ver analisis/video_49.py). Con --diapositivas solo
@@ -1769,6 +2065,6 @@ python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica)
 python3 -I analisis/generar_informes.py .
 ```
 
-Segunda hipótesis: semilla 20261210, unos 5 minutos. Tercera: semilla 20261211, unos 10 segundos. Cuarta: semilla 20261212, unos 12 minutos. Quinta: semilla 20261213, unos 5 minutos. Sexta: semilla 20261214, unos 15 segundos. Séptima: semilla 20261215, unos 2 minutos con los veintiún textos de la prueba 14 (algo más con los veintitrés actuales). Octava: el descifrado en alemán medieval tarda 1 minuto; las semillas 20261216 y 20261217 se obtuvieron cambiando `SEED` en una copia del script y se guardan como `resultados/hipotesis_verbosa_alemán_medieval_semilla*.csv`. Novena: cada descifrado romance tarda unos 2 minutos; las semillas extra se obtuvieron igual y se guardan como `resultados/hipotesis_verbosa_{occitano,italiano}_medieval_semilla*.csv`. Décima: el descifrado en hebreo tarda unos 2 minutos (semillas extra igual que antes) y la comprobación de prefijos, unos 3 segundos (repetida con resultado idéntico). Undécima: el descifrado en árabe tarda unos 2 minutos (semillas extra igual que antes); la comprobación de prefijos se amplió con el árabe y con la medida de palabras de 4+ letras sin cambiar las filas anteriores (comprobado), y la comprobación con el nulo de autocopia tarda unos 5 minutos. Duodécima: el descifrado en catalán tarda unos 2 minutos (semillas extra igual que antes) y la comprobación con autocopia, ampliada con el catalán al final, unos 8 minutos. Decimotercera: el descifrado en veneciano y milanés tarda poco más de 1 minuto (semillas extra igual que antes) y la comprobación con autocopia, ampliada con estos dialectos al final, unos 16 minutos. Decimocuarta: cada descifrado alpino tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el alemánico y el romanche al final, unos 21 minutos, y la del diccionario estricto, unos 25. Decimoquinta: el descifrado en turco tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el turco al final, unos 18 minutos; la del diccionario estricto con el turco, unos 5, y el desglose de aciertos, unos 6. Decimosexta: el Voynich barajado tarda unos 5 minutos. Pruebas 17-24 (2026-12-20): `prueba_escribas.py` unos 50 segundos; `prueba_clave_apartada.py` y cada `prueba_voynich_barajado.py` con otra lengua, unos 4-5 minutos; `prueba_transliteraciones.py` 10 segundos; `prueba_dibujos.py` 15 segundos; `prueba_generador_bouchard.py` unos 12 segundos; `prueba_pares_repetidos.py` 2 segundos; el diccionario estricto con persa y chagatai, unos 10,5 minutos. Pruebas 25-32: entre 10 y 80 segundos cada una (la del zodíaco es la más lenta). Pruebas 33-51: entre 10 segundos y 3 minutos cada una, salvo la búsqueda de la prueba 36 (unos 9 minutos); las pruebas 33-38 comparten el motor `analisis/escriba_cifrador.py`. `hipotesis_sin_significado.py` y `prueba_escribas.py` se volvieron a ejecutar con el persa y el chagatai al final: las filas anteriores de la primera salieron idénticas; en la segunda, también las de lenguas y del Voynich, y las de la autocopia cambiaron ligeramente porque comparten el generador aleatorio. La prueba 4 se repitió en una carpeta aparte el 2026-12-10 y sus cuatro archivos de resultados salieron idénticos byte a byte. La comprobación solo en italiano se repite con
+Segunda hipótesis: semilla 20261210, unos 5 minutos. Tercera: semilla 20261211, unos 10 segundos. Cuarta: semilla 20261212, unos 12 minutos. Quinta: semilla 20261213, unos 5 minutos. Sexta: semilla 20261214, unos 15 segundos. Séptima: semilla 20261215, unos 2 minutos con los veintiún textos de la prueba 14 (algo más con los veintitrés actuales). Octava: el descifrado en alemán medieval tarda 1 minuto; las semillas 20261216 y 20261217 se obtuvieron cambiando `SEED` en una copia del script y se guardan como `resultados/hipotesis_verbosa_alemán_medieval_semilla*.csv`. Novena: cada descifrado romance tarda unos 2 minutos; las semillas extra se obtuvieron igual y se guardan como `resultados/hipotesis_verbosa_{occitano,italiano}_medieval_semilla*.csv`. Décima: el descifrado en hebreo tarda unos 2 minutos (semillas extra igual que antes) y la comprobación de prefijos, unos 3 segundos (repetida con resultado idéntico). Undécima: el descifrado en árabe tarda unos 2 minutos (semillas extra igual que antes); la comprobación de prefijos se amplió con el árabe y con la medida de palabras de 4+ letras sin cambiar las filas anteriores (comprobado), y la comprobación con el nulo de autocopia tarda unos 5 minutos. Duodécima: el descifrado en catalán tarda unos 2 minutos (semillas extra igual que antes) y la comprobación con autocopia, ampliada con el catalán al final, unos 8 minutos. Decimotercera: el descifrado en veneciano y milanés tarda poco más de 1 minuto (semillas extra igual que antes) y la comprobación con autocopia, ampliada con estos dialectos al final, unos 16 minutos. Decimocuarta: cada descifrado alpino tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el alemánico y el romanche al final, unos 21 minutos, y la del diccionario estricto, unos 25. Decimoquinta: el descifrado en turco tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el turco al final, unos 18 minutos; la del diccionario estricto con el turco, unos 5, y el desglose de aciertos, unos 6. Decimosexta: el Voynich barajado tarda unos 5 minutos. Pruebas 17-24 (2026-12-20): `prueba_escribas.py` unos 50 segundos; `prueba_clave_apartada.py` y cada `prueba_voynich_barajado.py` con otra lengua, unos 4-5 minutos; `prueba_transliteraciones.py` 10 segundos; `prueba_dibujos.py` 15 segundos; `prueba_generador_bouchard.py` unos 12 segundos; `prueba_pares_repetidos.py` 2 segundos; el diccionario estricto con persa y chagatai, unos 10,5 minutos. Pruebas 25-32: entre 10 y 80 segundos cada una (la del zodíaco es la más lenta). Pruebas 33-61: entre 10 segundos y 3 minutos (la calibración de la prueba 60, unos 17) cada una, salvo la búsqueda de la prueba 36 (unos 9 minutos); las pruebas 33-38 comparten el motor `analisis/escriba_cifrador.py`. `hipotesis_sin_significado.py` y `prueba_escribas.py` se volvieron a ejecutar con el persa y el chagatai al final: las filas anteriores de la primera salieron idénticas; en la segunda, también las de lenguas y del Voynich, y las de la autocopia cambiaron ligeramente porque comparten el generador aleatorio. La prueba 4 se repitió en una carpeta aparte el 2026-12-10 y sus cuatro archivos de resultados salieron idénticos byte a byte. La comprobación solo en italiano se repite con
 `python3 -I analisis/hipotesis_verbosa.py . italiano`. Escribe en `datos/derivados/`, `resultados/` y `figuras/`, y no toca
 `datos/raw/` ni `datos/referencia/`.

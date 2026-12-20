@@ -1,10 +1,10 @@
-# Manuscrito Voynich: 51 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 61 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
 ## Resumen ejecutivo
 
-*Última actualización: 20 de diciembre de 2026, tras la prueba 51. Este resumen se revisa a medida que avanza el análisis.*
+*Última actualización: 20 de diciembre de 2026, tras la prueba 61. Este resumen se revisa a medida que avanza el análisis.*
 
 - **Ninguna lengua debajo.** 25 textos en lenguas de la época y la región del manuscrito no dan ninguna señal. La
   sustitución simple y los cifrados verbosos también fallan.
@@ -14,15 +14,19 @@
   - Cada línea funciona como una unidad.
   - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
 - **Hallazgo nuevo: las iniciales de línea se enlazan.** La primera letra de cada línea depende de la de la línea
-  anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace.
-- **Es una regla compartida.** Los cinco escribas siguen las mismas preferencias, en los dos dialectos de Currier (A y
-  B). Una tabla sacada de un escriba predijo a otros dos, en una comprobación registrada de antemano.
+  anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
+  se mantiene con tres transliteraciones y frente a controles de posición, longitud y maqueta.
+- **Es una regla del margen, compartida por todos.** Está solo en el primer signo de la línea: no hay rejilla, ni rima,
+  ni contador oculto. Su tabla de preferencias no es la gramática de dentro de las líneas, y la comparten los cinco
+  escribas, en los dos dialectos de Currier (A y B). Una tabla sacada de un escriba predijo a otros dos, en
+  comprobaciones registradas de antemano.
 - **El mejor modelo, por ahora.** Un escriba sistemático que cifra con una clave que vuelve a empezar en cada línea y
-  rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Todavía no reproduce del todo la regla de las
-  iniciales.
+  rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Si además elige la inicial de cada línea con la
+  tabla común, alcanza en textos nuevos el enlace y la evitación del Voynich, aunque la predicción registrada no se
+  cumple entera.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 51 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 61 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -53,20 +57,24 @@ dónde salió, cuándo se descargó y su huella SHA-256.
    - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
    - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
-4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39, 47, 50 y 51).
-   - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,16 bits.
+4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39 y 47-61).
+   - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
    - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
-     frente al 20,3 % que daría el azar.
+     frente al 14,1 % que daría el azar (cifra corregida en la prueba 59).
+   - Se mantiene con las transliteraciones de Takahashi y Claston y frente a controles de lugar, longitud y maqueta
+     (pruebas 52-53). Está solo en el primer signo: no hay rejilla, ni rima, ni contador (pruebas 54 y 56-58).
    - Lo hacen tres de los escribas identificados por Lisa Fagin Davis (2020), en cuatro secciones. Ninguna de las 25
      lenguas lo hace.
    - Las parejas de iniciales preferidas (o-q, d-q, q-c…) son las mismas en todos los escribas y en Currier A y B:
      - la correlación media es 0,44 (z 6,6);
      - una tabla sacada solo del escriba 1 predice las preferencias de los escribas 2 y 3, en una comprobación
-       registrada de antemano.
+       registrada de antemano;
+     - esa tabla no es la gramática de dentro de las líneas (r ≤ 0,21): es una regla propia del margen (prueba 61).
 5. **El modelo que más se acerca es un escriba sistemático.**
    - El escriba cifra con una clave que vuelve a empezar en cada línea y rellena con palabras copiadas.
    - Ajustado con dos textos, reproduce 9 de 12 rasgos en textos nuevos.
-   - No llega a toda la fuerza de la regla de las iniciales.
+   - Con una regla que elige la inicial de la línea con la tabla común (pruebas 55 y 60), alcanza en textos nuevos el
+     enlace y la evitación del Voynich; la predicción registrada no se cumple entera.
 6. **La tinta.**
    - A 500 px no hay señal al empezar la línea.
    - A 2000 px hay un indicio débil, no significativo, de que la pluma se recargaba al empezar línea nueva.
@@ -80,7 +88,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 51 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 61 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -89,7 +97,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 Mientras el repositorio sea privado, hay que descargar los archivos HTML y abrirlos en el navegador: GitHub los muestra
 como código fuente.
 
-## Las 51 pruebas
+## Las 61 pruebas
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -144,10 +152,20 @@ como código fuente.
 | 49 | La tinta palabra a palabra, a 2000 px | Indicio débil de recarga al empezar línea |
 | 50 | El escriba con una regla de alternancia en la inicial | Una regla sencilla da el signo; la fuerza, no del todo |
 | 51 | ¿Comparten los escribas los sustitutos de la inicial? | Sí se comparten; la tabla común predice a otros escribas, pero no toda la fuerza |
+| 52 | El enlace de las iniciales en otras transliteraciones | Se mantiene en las tres |
+| 53 | ¿Lo explica el lugar de la línea o la maqueta? | No: sobrevive a todos los controles |
+| 54 | ¿Qué parte de la línea lleva el enlace? | La primera letra, y nada más |
+| 55 | La tabla común en todas las líneas (predicción registrada) | Da la fuerza, pero pierde la evitación |
+| 56 | ¿Está el texto escrito en rejilla? | No: solo la primera palabra |
+| 57 | ¿Secuencias de iniciales que se repiten en columna? | Nada más allá de las parejas |
+| 58 | ¿Lleva la inicial un contador oculto? | No: eco de las parejas y deriva |
+| 59 | Corrección del barajado de las iniciales | Cambian las cifras; las conclusiones se mantienen |
+| 60 | Las dos reglas de iniciales a la vez (predicción registrada) | La más cercana hasta ahora, pero la predicción no se cumple entera |
+| 61 | ¿De dónde sale la tabla de iniciales? | Es una tabla propia del margen |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
-*Las diapositivas son del vídeo narrado que resume las 51 pruebas.*
+*Las diapositivas son del vídeo narrado que resume las primeras 51 pruebas (el vídeo se actualiza cada 20 pruebas).*
 
 ## Organización del repositorio
 
@@ -188,9 +206,14 @@ Los informes se regeneran con:
 python3 -I analisis/generar_informes.py .
 ```
 
-La prueba 51 registró su predicción antes de comprobarla. La predicción está en
-`resultados/prueba_sustitutos_prediccion.json`, junto con una copia del script en ese momento, con la misma huella
-SHA-256.
+Las pruebas 51, 55 y 60 registraron su predicción antes de comprobarla, en
+`resultados/prueba_sustitutos_prediccion.json`, `resultados/prueba_tabla_todas_prediccion.json` y
+`resultados/prueba_reglas_combinadas_prediccion.json`. De cada una se guarda una copia del script en ese momento, con la
+misma huella SHA-256.
+
+La prueba 59 corrigió el barajado con que se mide el enlace de las iniciales (podía emparejar una línea consigo misma).
+Las pruebas 47-51 y 55 se publicaron con el barajado anterior; para repetirlas exactas, hay que fijar
+`VOYNICH_BARAJADO_ANTERIOR=1`.
 
 ## Límites
 

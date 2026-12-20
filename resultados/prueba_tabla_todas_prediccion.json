@@ -1,0 +1,218 @@
+{
+ "fecha": "2026-12-20T20:17:53+01:00",
+ "script_sha256": "484bfc126237e0200c7d3c3d7f0edf160f4434a3ef50d87a231519c3bf9414d4",
+ "tabla_unica_escriba_1": {
+  "k": {
+   "d": 1.0
+  },
+  "y": {
+   "o": 1.0
+  },
+  "p": {
+   "d": 1.0
+  },
+  "o": {
+   "q": 1.0
+  },
+  "s": {
+   "q": 1.0
+  },
+  "d": {
+   "q": 1.0
+  },
+  "q": {
+   "c": 1.0
+  },
+  "c": {
+   "o": 1.0
+  },
+  "t": {
+   "y": 1.0
+  },
+  "f": {
+   "o": 1.0
+  }
+ },
+ "tabla_pesos_escriba_1": {
+  "k": {
+   "o": 0.94,
+   "d": 12.06,
+   "y": 4.82
+  },
+  "o": {
+   "t": 5.38,
+   "q": 26.99
+  },
+  "d": {
+   "s": 4.87,
+   "q": 9.25,
+   "t": 3.5,
+   "r": 0.74,
+   "l": 1.18,
+   "a": 0.65,
+   "f": 0.68
+  },
+  "q": {
+   "s": 1.57,
+   "y": 2.11,
+   "c": 13.57,
+   "l": 1.07,
+   "a": 0.76
+  },
+  "y": {
+   "d": 3.95,
+   "o": 15.29,
+   "k": 2.9,
+   "c": 2.11
+  },
+  "s": {
+   "o": 2.0,
+   "y": 1.77,
+   "q": 11.1,
+   "t": 3.43
+  },
+  "p": {
+   "o": 2.06,
+   "d": 6.34,
+   "k": 0.79
+  },
+  "t": {
+   "d": 1.69,
+   "y": 6.88,
+   "o": 4.7,
+   "c": 1.85
+  },
+  "c": {
+   "o": 5.91,
+   "d": 2.05,
+   "t": 1.15
+  },
+  "f": {
+   "o": 2.01,
+   "s": 0.87,
+   "d": 1.6
+  },
+  "l": {
+   "o": 1.3,
+   "s": 0.76
+  },
+  "a": {
+   "y": 0.57,
+   "t": 0.87
+  },
+  "r": {
+   "o": 0.61
+  }
+ },
+ "objetivo_voynich": {
+  "iniciales_bits": [
+   0.11,
+   0.03
+  ],
+  "misma_inicial_dif": [
+   -10.2,
+   4.0
+  ],
+  "sin_iguales_bits": [
+   0.101,
+   0.03
+  ]
+ },
+ "textos_calibracion": [
+  "Latín (César)",
+  "Italiano antiguo (Dante)"
+ ],
+ "textos_nuevos": [
+  "Italiano antiguo (Boccaccio)",
+  "Catalán (Curial e Güelfa)",
+  "Alemánico (Justinger)",
+  "Romanche (Chiampel)"
+ ],
+ "variantes": {
+  "T1": {
+   "nombre": "Tabla común con pesos, en todas las líneas",
+   "q": 0.2,
+   "distancia": 6.648279285668591,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.07847701892152369,
+     "sd_calibracion": 0.01961622955826064,
+     "intervalo_por_texto": [
+      0.0392445598050024,
+      0.11770947803804496
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -0.7900181111686008,
+     "sd_calibracion": 0.9288497714044407,
+     "intervalo_por_texto": [
+      -2.647717653977482,
+      1.0676814316402807
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.09800975436708524,
+     "sd_calibracion": 0.02315507810869624,
+     "intervalo_por_texto": [
+      0.051699598149692765,
+      0.1443199105844777
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": -0.014688959887768499,
+     "sd_calibracion": 0.011261048752700481,
+     "intervalo_por_texto": [
+      -0.03721105739316946,
+      0.007833137617632463
+     ]
+    }
+   }
+  },
+  "T2": {
+   "nombre": "Tabla común, un sucesor, en todas las líneas",
+   "q": 0.2,
+   "distancia": 6.493557198912041,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.10510187051081499,
+     "sd_calibracion": 0.02131719179365495,
+     "intervalo_por_texto": [
+      0.06246748692350509,
+      0.14773625409812488
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -0.5424053377732492,
+     "sd_calibracion": 1.4768744124005297,
+     "intervalo_por_texto": [
+      -3.4961541625743084,
+      2.4113434870278105
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.12495456077473122,
+     "sd_calibracion": 0.023918529316627343,
+     "intervalo_por_texto": [
+      0.07711750214147653,
+      0.1727916194079859
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": -0.007307576448713861,
+     "sd_calibracion": 0.008481065596719406,
+     "intervalo_por_texto": [
+      -0.024269707642152673,
+      0.009654554744724951
+     ]
+    }
+   }
+  }
+ },
+ "predicciones": [
+  "P1: en los textos nuevos, al menos el 80 % de las ejecuciones cae en el intervalo por texto de la calibración (media ± 2 sd) en enlace, misma inicial y enlace sin parejas iguales.",
+  "P2: las medias de los textos nuevos caen en el rango del Voynich: enlace 0,085-0,143; misma inicial de -13,6 a -5,7; enlace sin parejas iguales 0,095-0,113 (la prueba 51 no lo logró en este último).",
+  "P3: a dos líneas, media entre -0,02 y 0,02 bits.",
+  "P4: las preferencias de parejas (textos nuevos juntos) correlacionan con las de los escribas 2 y 3 con r > 0 y z > 2 en los tres grupos.",
+  "P5: se mantienen al menos 8 de los 12 rasgos de la prueba 36 de media."
+ ]
+}

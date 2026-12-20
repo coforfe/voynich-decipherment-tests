@@ -1,0 +1,19 @@
+variante,prediccion,medida,valor,cumple
+T1,P1,iniciales_bits,95 % dentro de [0.039; 0.118],True
+T1,P2,iniciales_bits,media 0.072; Voynich 0.085 a 0.143,False
+T1,P1,misma_inicial_dif,75 % dentro de [-2.648; 1.068],False
+T1,P2,misma_inicial_dif,media -0.814; Voynich -13.6 a -5.7,False
+T1,P1,sin_iguales_bits,100 % dentro de [0.052; 0.144],True
+T1,P2,sin_iguales_bits,media 0.089; Voynich 0.095 a 0.113,False
+T1,P3,iniciales_a2_bits,media -0.007,True
+T1,P4,r con escribas 2 y 3,0.27 (z 1.6); 0.42 (z 2.5); 0.45 (z 1.9),False
+T1,P5,rasgos dentro,media 8.1,True
+T2,P1,iniciales_bits,90 % dentro de [0.062; 0.148],True
+T2,P2,iniciales_bits,media 0.089; Voynich 0.085 a 0.143,True
+T2,P1,misma_inicial_dif,80 % dentro de [-3.496; 2.411],True
+T2,P2,misma_inicial_dif,media -1.714; Voynich -13.6 a -5.7,False
+T2,P1,sin_iguales_bits,95 % dentro de [0.077; 0.173],True
+T2,P2,sin_iguales_bits,media 0.106; Voynich 0.095 a 0.113,True
+T2,P3,iniciales_a2_bits,media -0.009,True
+T2,P4,r con escribas 2 y 3,0.21 (z 1.4); 0.43 (z 2.6); 0.44 (z 2.0),False
+T2,P5,rasgos dentro,media 8.1,True

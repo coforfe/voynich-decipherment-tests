@@ -18,6 +18,7 @@ para ver qué z da el azar con muestras de ese tamaño.
 Uso:  python3 -I analisis/prueba_iniciales_secciones.py <carpeta_proyecto>
 """
 import collections
+import os
 import csv
 import math
 import random
@@ -38,22 +39,60 @@ SECCION = {"H": "herbario", "P": "farmacia", "S": "estrellas", "B": "balneológi
            "A": "astronómica", "Z": "zodiaco"}
 
 
+class Par(tuple):
+    """(página, inicial de arriba, inicial de abajo), con los índices de las dos líneas en .ia y .ib."""
+
+
 def parejas(items, k=1):
     seg = set(pl.seguidas(items))
     idx = [i for i in range(len(items) - k) if all(j in seg for j in range(i, i + k))]
-    return [(items[i][0][0], items[i][1][0][0], items[i + k][1][0][0]) for i in idx]
+    out = []
+    for i in idx:
+        p = Par((items[i][0][0], items[i][1][0][0], items[i + k][1][0][0]))
+        p.ia, p.ib = i, i + k
+        out.append(p)
+    return out
+
+
+# True reproduce exactamente el barajado de las pruebas 47-51 y 55 (con la variable de entorno
+# VOYNICH_BARAJADO_ANTERIOR=1, o desde la auditoría de la prueba 59)
+PERMITIR_AUTOPAREJA = os.environ.get("VOYNICH_BARAJADO_ANTERIOR") == "1"
+
+
+def barajar_abajo(claves, ids_a, ids_b, valores, rs, intentos=200):
+    """Reparte los valores de abajo entre las parejas de cada caja (página) al azar, SIN dar nunca a una pareja la línea
+    de arriba como línea de abajo (corrección del 2026-12-20, prueba 59: el barajado anterior emparejaba a veces una línea
+    consigo misma, lo que inflaba el % esperado de «misma inicial»). Muestreo por rechazo, uniforme entre los repartos
+    válidos; si una caja no lo permite tras los intentos, se acepta el último."""
+    cajas = collections.defaultdict(list)
+    for t, k in enumerate(claves):
+        cajas[k].append(t)
+    out = [None] * len(claves)
+    for k, pos in cajas.items():
+        orig = [(ids_b[t], valores[t]) for t in pos]
+        if PERMITIR_AUTOPAREJA:      # el barajado anterior: una permutación y se reparte desde el final
+            perm = rs.sample(orig, len(orig))
+            for j, t in enumerate(pos):
+                out[t] = perm[-1 - j][1]
+            continue
+        for _ in range(intentos):
+            perm = rs.sample(orig, len(orig))
+            if all(ids_a[t] is None or perm[j][0] != ids_a[t] for j, t in enumerate(pos)):
+                break
+        for j, t in enumerate(pos):
+            out[t] = perm[j][1]
+    return out
 
 
 def medir(par, rs):
     real = pe.info_mutua([(a, b) for _, a, b in par])
     misma = 100 * sum(a == b for _, a, b in par) / len(par)
-    cajas = collections.defaultdict(list)
-    for pg, _, b in par:
-        cajas[pg].append(b)
+    claves = [p[0] for p in par]
+    ids_a, ids_b = [getattr(p, "ia", None) for p in par], [getattr(p, "ib", None) for p in par]
+    valores = [p[2] for p in par]
     bases, mismas, cuenta_b = [], [], collections.Counter()
     for _ in range(VECES):
-        copia = {k: rs.sample(v, len(v)) for k, v in cajas.items()}
-        bar = [(a, copia[pg].pop()) for pg, a, _ in par]
+        bar = list(zip((p[1] for p in par), barajar_abajo(claves, ids_a, ids_b, valores, rs)))
         bases.append(pe.info_mutua(bar))
         mismas.append(100 * sum(a == b for a, b in bar) / len(bar))
         cuenta_b.update(bar)

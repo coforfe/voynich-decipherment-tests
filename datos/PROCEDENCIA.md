@@ -247,3 +247,22 @@ responde de ello. En los vídeos se citan como «Beinecke MS 408, Yale Universit
 Las pruebas 50 (`analisis/prueba_alternancia_iniciales.py`) y 51 (`analisis/prueba_sustitutos_comunes.py`; esta además
 el occitano, el catalán de Muntaner, los Nibelungos y el veneciano de las pruebas anteriores) usan la transliteración ZL3b, los textos de César y Dante de la
 prueba 17 y los parámetros de `resultados/prueba_busqueda_comprobacion.csv`; no descargan nada.
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 52 a 59)
+
+Las pruebas 52 a 54 (`analisis/prueba_iniciales_robustez.py`) usan la transliteración ZL3b y, en la 52, las de
+Takahashi (IT2a) y Glen Claston (GC2a) ya descargadas para la prueba 21 (`datos/raw/alternativas/`), además de los textos en líneas
+de las lenguas de la prueba 39. La prueba 55 (`analisis/prueba_tabla_todas_lineas.py`) usa César y Dante para calibrar y
+Boccaccio, Curial e Güelfa, Justinger y Chiampel, ya en el proyecto, para comprobar; su predicción quedó registrada en
+`resultados/prueba_tabla_todas_prediccion.json`. Las pruebas 56 a 58 (`analisis/prueba_margen_vertical.py`) usan ZL3b,
+sus campos de página, párrafo y cuadernillo, y las lenguas en líneas. La prueba 59
+(`analisis/prueba_barajado_sin_autopareja.py`) vuelve a medir el Voynich, las lenguas y los modelos de las pruebas 50,
+51 y 55. Ninguna descarga nada.
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 60 y 61)
+
+La prueba 60 (`analisis/prueba_reglas_combinadas.py`) usa ZL3b, las tablas registradas en
+`resultados/prueba_sustitutos_prediccion.json`, César y Dante para calibrar y Ackermann, el milanés antiguo, el hebreo
+de Albo y el árabe de Ibn al-Baytar, ya en el proyecto, para comprobar; su predicción quedó registrada en
+`resultados/prueba_reglas_combinadas_prediccion.json`. La prueba 61 (`analisis/prueba_origen_tabla.py`) usa solo ZL3b.
+Ninguna descarga nada.

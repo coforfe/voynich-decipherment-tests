@@ -1,0 +1,235 @@
+{
+ "fecha": "2026-12-20T20:44:19+01:00",
+ "script_sha256": "b3f862384ce315bfa8c1a3ad4813e4d8483b296a354a5de0fc48cfd984f43c48",
+ "barajado": "corregido (prueba 59)",
+ "objetivo_voynich": {
+  "iniciales_bits": {
+   "min": 0.09468471334756884,
+   "max": 0.16953334559866257,
+   "media": 0.128664414359034
+  },
+  "misma_inicial_dif": {
+   "min": -8.10369609856263,
+   "max": -3.4916985951468718,
+   "media": -6.564910814017957
+  },
+  "sin_iguales_bits": {
+   "min": 0.09471296338106383,
+   "max": 0.11439939130672827,
+   "media": 0.10158144642311767
+  },
+  "iniciales_a2_bits": {
+   "min": 0.006771284526049248,
+   "max": 0.0358058374527189,
+   "media": 0.020707701326282493
+  }
+ },
+ "escalas_distancia": {
+  "iniciales_bits": 0.03,
+  "misma_inicial_dif": 2.5,
+  "sin_iguales_bits": 0.015
+ },
+ "tabla_unica_escriba_1": {
+  "k": {
+   "d": 1.0
+  },
+  "y": {
+   "o": 1.0
+  },
+  "p": {
+   "d": 1.0
+  },
+  "o": {
+   "q": 1.0
+  },
+  "s": {
+   "q": 1.0
+  },
+  "d": {
+   "q": 1.0
+  },
+  "q": {
+   "c": 1.0
+  },
+  "c": {
+   "o": 1.0
+  },
+  "t": {
+   "y": 1.0
+  },
+  "f": {
+   "o": 1.0
+  }
+ },
+ "tabla_pesos_escriba_1": {
+  "k": {
+   "o": 0.94,
+   "d": 12.06,
+   "y": 4.82
+  },
+  "o": {
+   "t": 5.38,
+   "q": 26.99
+  },
+  "d": {
+   "s": 4.87,
+   "q": 9.25,
+   "t": 3.5,
+   "r": 0.74,
+   "l": 1.18,
+   "a": 0.65,
+   "f": 0.68
+  },
+  "q": {
+   "s": 1.57,
+   "y": 2.11,
+   "c": 13.57,
+   "l": 1.07,
+   "a": 0.76
+  },
+  "y": {
+   "d": 3.95,
+   "o": 15.29,
+   "k": 2.9,
+   "c": 2.11
+  },
+  "s": {
+   "o": 2.0,
+   "y": 1.77,
+   "q": 11.1,
+   "t": 3.43
+  },
+  "p": {
+   "o": 2.06,
+   "d": 6.34,
+   "k": 0.79
+  },
+  "t": {
+   "d": 1.69,
+   "y": 6.88,
+   "o": 4.7,
+   "c": 1.85
+  },
+  "c": {
+   "o": 5.91,
+   "d": 2.05,
+   "t": 1.15
+  },
+  "f": {
+   "o": 2.01,
+   "s": 0.87,
+   "d": 1.6
+  },
+  "l": {
+   "o": 1.3,
+   "s": 0.76
+  },
+  "a": {
+   "y": 0.57,
+   "t": 0.87
+  },
+  "r": {
+   "o": 0.61
+  }
+ },
+ "textos_calibracion": [
+  "Latín (César)",
+  "Italiano antiguo (Dante)"
+ ],
+ "textos_nuevos": [
+  "Alemán temprano (Ackermann)",
+  "Milanés antiguo",
+  "Hebreo (Albo)",
+  "Árabe (Ibn al-Baytar)"
+ ],
+ "variantes": {
+  "T1": {
+   "nombre": "Tabla común con pesos",
+   "q": 0.1,
+   "p": 0.75,
+   "distancia": 2.200503054688729,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.16677897488871093,
+     "sd_calibracion": 0.025145726504406295,
+     "intervalo_por_texto": [
+      0.11648752187989835,
+      0.2170704278975235
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -8.478151797407968,
+     "sd_calibracion": 0.9541442363643372,
+     "intervalo_por_texto": [
+      -10.386440270136642,
+      -6.569863324679293
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.10197588023699278,
+     "sd_calibracion": 0.022657251186712232,
+     "intervalo_por_texto": [
+      0.05666137786356831,
+      0.14729038261041724
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": 0.006219803496328238,
+     "sd_calibracion": 0.0054577570903564885,
+     "intervalo_por_texto": [
+      -0.004695710684384739,
+      0.017135317677041215
+     ]
+    }
+   }
+  },
+  "T2": {
+   "nombre": "Tabla común, un sucesor",
+   "q": 0.1,
+   "p": 0.5,
+   "distancia": 2.219499317525605,
+   "prediccion": {
+    "iniciales_bits": {
+     "media_calibracion": 0.13662781012647524,
+     "sd_calibracion": 0.011542135639076712,
+     "intervalo_por_texto": [
+      0.11354353884832181,
+      0.15971208140462867
+     ]
+    },
+    "misma_inicial_dif": {
+     "media_calibracion": -3.924897964433706,
+     "sd_calibracion": 1.7537184671075785,
+     "intervalo_por_texto": [
+      -7.432334898648863,
+      -0.41746103021854886
+     ]
+    },
+    "sin_iguales_bits": {
+     "media_calibracion": 0.11683350811821704,
+     "sd_calibracion": 0.016960970368380845,
+     "intervalo_por_texto": [
+      0.08291156738145534,
+      0.1507554488549787
+     ]
+    },
+    "iniciales_a2_bits": {
+     "media_calibracion": 0.0055516546017181385,
+     "sd_calibracion": 0.008846161392522508,
+     "intervalo_por_texto": [
+      -0.012140668183326877,
+      0.023243977386763155
+     ]
+    }
+   }
+  }
+ },
+ "predicciones": [
+  "P1: en los textos nuevos, al menos el 80 % de las ejecuciones cae en el intervalo por texto de la calibración (media ± 2 sd) en enlace, misma inicial y enlace sin parejas iguales.",
+  "P2: las medias de los textos nuevos caen en el rango de los tres tramos del Voynich (barajado corregido) en las tres medidas a la vez.",
+  "P3: a dos líneas, media entre -0,02 y 0,04 bits.",
+  "P4: las preferencias de parejas (textos nuevos juntos) correlacionan con las de los escribas 2 y 3 con r > 0 y z > 2 en los tres grupos.",
+  "P5: se mantienen al menos 8 de los 12 rasgos de la prueba 36 de media.",
+  "Control: con la tabla de sucesores al azar (TA, mismos q y p que T2), las correlaciones de P4 no pasan de |z| 2."
+ ]
+}

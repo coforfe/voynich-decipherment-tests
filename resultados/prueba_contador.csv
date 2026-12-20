@@ -1,0 +1,39 @@
+grupo,variable,lineas,bits,z,nulo,bits_sobre_markov,z_sobre_markov
+Currier A,lugar en el párrafo (2.ª a 6.ª o más),1323,0.04911691817077842,10.378094088627453,barajado dentro de la página,0.015545121726226116,2.633382014152701
+Currier A,lugar en la página (1.ª a 12.ª o más),1323,0.017613068693860735,2.5983005470704708,barajado dentro de la página,0.007623492134821622,1.0834337895828028
+Currier A,paridad del número de línea en la página,1323,-0.0004376703336843634,-0.15674076026947148,barajado dentro de la página,-0.0010789153041415181,-0.3618716256441525
+Currier A,paridad del número de línea en el párrafo,1323,0.010067652857004509,3.7821012783276653,barajado dentro de la página,0.002143072262177014,0.4038784476959503
+Currier A,posición del folio en el libro (deciles),1323,0.06002222655501145,7.739934796607631,barajado dentro de escriba y sección,,
+Currier A,cuadernillo ($Q),1323,0.06526063993504427,8.737795515234097,barajado dentro de escriba y sección,,
+Currier B,lugar en el párrafo (2.ª a 6.ª o más),1989,0.03208348744014093,5.826939022510186,barajado dentro de la página,0.0064051398468069065,1.1315207625577384
+Currier B,lugar en la página (1.ª a 12.ª o más),1989,0.0038695895925131146,0.6102219193333684,barajado dentro de la página,0.010453221805164621,2.098352606691537
+Currier B,paridad del número de línea en la página,1989,0.003830031349469104,2.2462162659216456,barajado dentro de la página,0.003011169163531363,1.3898325910953377
+Currier B,paridad del número de línea en el párrafo,1989,0.012829697459689277,6.960055098125434,barajado dentro de la página,0.0007730965893553779,0.17185243797392669
+Currier B,posición del folio en el libro (deciles),1989,0.027218346498627338,5.012762585111836,barajado dentro de escriba y sección,,
+Currier B,cuadernillo ($Q),1989,0.014459261235646587,3.782037946391011,barajado dentro de escriba y sección,,
+Latín (César),posición en el texto (deciles),2128,0.004178065963710176,0.6519096208539417,barajado en todo el texto,,
+Español (Quijote),posición en el texto (deciles),2153,0.0038700347316143885,0.6040876031032967,barajado en todo el texto,,
+Italiano (Manzoni),posición en el texto (deciles),2140,0.0035558610464353907,0.5185716547393543,barajado en todo el texto,,
+Alemán (Fontane),posición en el texto (deciles),2137,0.0024181717677145415,0.35823780766709656,barajado en todo el texto,,
+Inglés (Austen),posición en el texto (deciles),2137,0.00476339632231193,0.7381019795169005,barajado en todo el texto,,
+Alemán temprano (Ackermann),posición en el texto (deciles),0,0,nan,barajado en todo el texto,,
+Alemán medio (Nibelungos),posición en el texto (deciles),2125,0.009850280490723479,1.5312646538754298,barajado en todo el texto,,
+Occitano (trovadores),posición en el texto (deciles),2135,0.01202616628908909,1.806023664088895,barajado en todo el texto,,
+Italiano antiguo (Dante),posición en el texto (deciles),2135,0.0025633443754023016,0.47445777036423514,barajado en todo el texto,,
+Italiano antiguo (Boccaccio),posición en el texto (deciles),2133,0.0021749695617858666,0.3519870157433079,barajado en todo el texto,,
+Hebreo (Albo),posición en el texto (deciles),2138,0.003807477689499031,0.6648956251544537,barajado en todo el texto,,
+Hebreo (Nissim de Gerona),posición en el texto (deciles),2132,0.01890108586743637,2.69914937615069,barajado en todo el texto,,
+Árabe (Ibn Battuta),posición en el texto (deciles),2127,0.027205512156156172,3.5696467769926032,barajado en todo el texto,,
+Árabe (Ibn al-Baytar),posición en el texto (deciles),2134,-0.0057803003668639025,-0.7951348625689714,barajado en todo el texto,,
+Catalán (Muntaner),posición en el texto (deciles),2151,0.0031248337108626817,0.44490122454805126,barajado en todo el texto,,
+Catalán (Curial e Güelfa),posición en el texto (deciles),2120,0.016994064005772302,2.7009401806278923,barajado en todo el texto,,
+Veneciano antiguo,posición en el texto (deciles),2143,0.011104329795802392,1.6084459907950404,barajado en todo el texto,,
+Milanés antiguo,posición en el texto (deciles),0,0,nan,barajado en todo el texto,,
+Piamontés antiguo,posición en el texto (deciles),0,0,nan,barajado en todo el texto,,
+Alemánico (Justinger),posición en el texto (deciles),2140,0.01309500625364153,1.9684851140734978,barajado en todo el texto,,
+Romanche (Chiampel),posición en el texto (deciles),2106,0.01651282669119035,2.3049227092175206,barajado en todo el texto,,
+Turco anatolio (Dede Korkut),posición en el texto (deciles),2119,0.040680493444220076,6.508660082045559,barajado en todo el texto,,
+Turco anatolio en verso,posición en el texto (deciles),0,0,nan,barajado en todo el texto,,
+Persa (Saadi),posición en el texto (deciles),2128,0.011388241782228373,1.5036843638676054,barajado en todo el texto,,
+Persa (Hafez),posición en el texto (deciles),2153,0.006865300637495561,1.004005432841226,barajado en todo el texto,,
+Chagatai (Sayf Sarayi),posición en el texto (deciles),2153,0.01866777976996291,2.805949164464029,barajado en todo el texto,,

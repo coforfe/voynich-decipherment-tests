@@ -1,0 +1,301 @@
+fuente,tipo,rasgo,parejas,bits,z,misma_pct,misma_esperada_pct
+Voynich A,Voynich,inicial → inicial,1299,0.16303259626679378,20.988564390632327,6.0046189376443415,14.270977675134718
+Voynich A,Voynich,"primera palabra → inicial, más allá de su inicial",1299,-0.010940133060156176,-0.8426474355760709,0.15396458814472672,0.12933025404157045
+Voynich A,Voynich,"inicial → segunda letra, más allá de la inicial",1299,4.59494200499011e-05,0.004429147111842363,11.316397228637413,11.132409545804466
+Voynich A,Voynich,"inicial → resto de la primera palabra, más allá de la inicial",1299,0.011353332566223617,0.7728738294388521,0.23094688221709006,0.2879137798306389
+Voynich A,Voynich,última letra → inicial,1299,-0.006024219995013763,-0.7342290355164308,7.159353348729792,7.628175519630485
+Voynich A,Voynich,última letra → última letra,1299,-0.0008037972648111957,-0.0857922442651779,22.863741339491916,22.168591224018474
+Voynich A,Voynich,dos últimas letras → dos últimas letras,1299,-5.6200632425618124e-06,-0.00026814204278022703,9.545804464973056,9.32409545804465
+Voynich A,Voynich,longitud → inicial,1299,0.006510383954657511,1.2893731378746687,0.0,0.0
+Voynich A,Voynich,inicial → longitud,1299,0.03191753038824319,6.4069068115473256,0.0,0.0
+Voynich A,Voynich,"inicial → longitud, más allá de la longitud de la línea de arriba",1299,0.026447384511159917,5.543174727083266,0.0,0.0
+Voynich A,Voynich,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",1299,0.00263377431007146,0.525451146668129,0.0,0.0
+Voynich A,Voynich,longitud → longitud,1299,0.16953867849396034,13.649952768798917,55.27328714395689,45.35411855273287
+Voynich B,Voynich,inicial → inicial,1980,0.08706280515903987,12.659896154523718,9.848484848484848,15.744444444444444
+Voynich B,Voynich,"primera palabra → inicial, más allá de su inicial",1980,-0.013681099532607766,-1.1409625495263713,0.20202020202020202,0.28585858585858587
+Voynich B,Voynich,"inicial → segunda letra, más allá de la inicial",1980,0.019155666539601005,3.020432473012971,6.666666666666667,6.922727272727273
+Voynich B,Voynich,"inicial → resto de la primera palabra, más allá de la inicial",1980,0.028884764752372893,2.380007838789524,0.10101010101010101,0.06616161616161616
+Voynich B,Voynich,última letra → inicial,1980,-0.0031699493934936665,-0.6152674663035784,9.141414141414142,8.04949494949495
+Voynich B,Voynich,última letra → última letra,1980,0.01534969704703467,3.1855328312954656,26.767676767676768,26.006060606060608
+Voynich B,Voynich,dos últimas letras → dos últimas letras,1980,-0.008330432977759483,-0.5390858566378651,11.06060606060606,10.232323232323232
+Voynich B,Voynich,longitud → inicial,1980,0.0020732447845049143,0.44271015701605715,0.0,0.0
+Voynich B,Voynich,inicial → longitud,1980,0.044270603464866054,9.207301073606118,0.0,0.0
+Voynich B,Voynich,"inicial → longitud, más allá de la longitud de la línea de arriba",1980,0.04079129032939899,10.022814098958193,0.0,0.0
+Voynich B,Voynich,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",1980,0.01667613440263923,3.298226680071436,0.0,0.0
+Voynich B,Voynich,longitud → longitud,1980,0.15344480420875461,19.953216992578753,49.24242424242424,41.56515151515151
+Voynich estrellas (texto corrido),Voynich,inicial → inicial,872,0.07499357612408938,6.982556923313335,10.894495412844037,14.254587155963304
+Voynich estrellas (texto corrido),Voynich,"primera palabra → inicial, más allá de su inicial",872,-0.00030896829522086833,-0.02011145674011402,0.22935779816513763,0.2947247706422018
+Voynich estrellas (texto corrido),Voynich,"inicial → segunda letra, más allá de la inicial",872,0.037960410586965115,2.685149832196356,5.963302752293578,6.123853211009174
+Voynich estrellas (texto corrido),Voynich,"inicial → resto de la primera palabra, más allá de la inicial",872,0.02636628867253199,1.4042807310374905,0.11467889908256881,0.11467889908256881
+Voynich estrellas (texto corrido),Voynich,última letra → inicial,872,0.0043245775073344345,0.38934357027599353,9.747706422018348,8.745412844036696
+Voynich estrellas (texto corrido),Voynich,última letra → última letra,872,0.014621065477236447,1.6012791104020447,22.821100917431192,22.06995412844037
+Voynich estrellas (texto corrido),Voynich,dos últimas letras → dos últimas letras,872,0.011614172522813382,0.4119225812934427,10.435779816513762,9.270642201834862
+Voynich estrellas (texto corrido),Voynich,longitud → inicial,872,0.004761551224694578,0.7694407900356756,0.0,0.0
+Voynich estrellas (texto corrido),Voynich,inicial → longitud,872,0.03814877810346485,5.177713017020294,0.0,0.0
+Voynich estrellas (texto corrido),Voynich,"inicial → longitud, más allá de la longitud de la línea de arriba",872,0.04022481166043093,5.924538513847603,0.0,0.0
+Voynich estrellas (texto corrido),Voynich,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",872,0.018945560293454233,2.4554818143964328,0.0,0.0
+Voynich estrellas (texto corrido),Voynich,longitud → longitud,872,-0.0006557962907790503,-0.12445188599934479,41.39908256880734,38.99197247706422
+Latín (César),Lengua real,inicial → inicial,2040,-0.0019864632571445773,-0.20277606384796587,4.950980392156863,6.573529411764706
+Latín (César),Lengua real,"primera palabra → inicial, más allá de su inicial",2040,0.0021711725614963484,0.23755053180544553,0.14705882352941177,0.1450980392156863
+Latín (César),Lengua real,"inicial → segunda letra, más allá de la inicial",2040,-0.004266817603218731,-0.6172199082706586,5.53921568627451,5.6
+Latín (César),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2040,-0.008455293886709292,-0.9495566762742879,0.7843137254901961,0.8196078431372549
+Latín (César),Lengua real,última letra → inicial,2040,0.02050405389012183,2.6486577523762223,6.029411764705882,6.26078431372549
+Latín (César),Lengua real,última letra → última letra,2040,0.019008521532606598,2.3790980698957327,12.990196078431373,13.191176470588236
+Latín (César),Lengua real,dos últimas letras → dos últimas letras,2040,0.005526723694940783,0.3738052767360042,4.117647058823529,3.5127450980392156
+Latín (César),Lengua real,longitud → inicial,2040,-0.0006523415535323179,-0.185299880085019,0.0,0.0
+Latín (César),Lengua real,inicial → longitud,2040,-0.003565465100662732,-0.9528577977373577,0.0,0.0
+Latín (César),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2040,-0.0037451646015894645,-0.978796256363696,0.0,0.0
+Latín (César),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2040,-0.002962101137025556,-0.7547378333749025,0.0,0.0
+Latín (César),Lengua real,longitud → longitud,2040,0.0021214544122494894,1.3033456237998569,30.49019607843137,31.88137254901961
+Español (Quijote),Lengua real,inicial → inicial,2037,-0.005316557322828791,-0.5986498520535212,7.02012763868434,6.970054000981836
+Español (Quijote),Lengua real,"primera palabra → inicial, más allá de su inicial",2037,0.000752305863799041,0.07053708888542744,0.6872852233676976,0.6833578792341679
+Español (Quijote),Lengua real,"inicial → segunda letra, más allá de la inicial",2037,-0.01222985124566911,-1.557722403987696,4.614629356897398,4.4604810996563575
+Español (Quijote),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2037,0.0010233849037593057,0.0989146609910912,1.5709376534118802,1.2881688757977419
+Español (Quijote),Lengua real,última letra → inicial,2037,0.061246705634747656,8.901664836540453,4.418262150220913,5.872361315660285
+Español (Quijote),Lengua real,última letra → última letra,2037,-0.0029203142939974863,-0.5045739968980294,15.856651939126166,15.462935689739814
+Español (Quijote),Lengua real,dos últimas letras → dos últimas letras,2037,-0.022905810675111882,-1.7013116879384045,3.4364261168384878,3.026018654884634
+Español (Quijote),Lengua real,longitud → inicial,2037,-0.00397660089112464,-0.8710542441835395,0.0,0.0
+Español (Quijote),Lengua real,inicial → longitud,2037,-0.002231229268854558,-0.4975760432545091,0.0,0.0
+Español (Quijote),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2037,-0.0012047363610928723,-0.29401688536043785,0.0,0.0
+Español (Quijote),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2037,-0.0009624410871719689,-0.22685708352279818,0.0,0.0
+Español (Quijote),Lengua real,longitud → longitud,2037,-0.0010978063056005117,-0.890419025284598,31.860579283259696,32.83456062837506
+Italiano (Manzoni),Lengua real,inicial → inicial,2031,-0.017285883075903438,-2.022937938569883,6.794682422451994,7.255539143279173
+Italiano (Manzoni),Lengua real,"primera palabra → inicial, más allá de su inicial",2031,-0.001350145946834136,-0.15923899863452645,0.6893156080748399,0.7090103397341211
+Italiano (Manzoni),Lengua real,"inicial → segunda letra, más allá de la inicial",2031,0.009260054839397347,1.3600675004572533,3.8897095027080257,3.911373707533235
+Italiano (Manzoni),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2031,0.010260097857356154,1.114076562459221,0.8862629246676514,0.7159034958148696
+Italiano (Manzoni),Lengua real,última letra → inicial,2031,0.05754288381916477,7.73231587169611,4.431314623338257,5.644510093549975
+Italiano (Manzoni),Lengua real,última letra → última letra,2031,0.004260867357622641,0.673899716840828,16.74052191038897,17.32742491383555
+Italiano (Manzoni),Lengua real,dos últimas letras → dos últimas letras,2031,0.01344587563011923,0.8158766126189818,2.2156573116691285,2.1614967996061054
+Italiano (Manzoni),Lengua real,longitud → inicial,2031,0.00010861983663612573,0.02499068078552654,0.0,0.0
+Italiano (Manzoni),Lengua real,inicial → longitud,2031,-0.005192959625854823,-1.4816248141772612,0.0,0.0
+Italiano (Manzoni),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2031,-0.0042064419974087025,-1.0231538588461395,0.0,0.0
+Italiano (Manzoni),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2031,-0.004973200812529711,-1.485336577547803,0.0,0.0
+Italiano (Manzoni),Lengua real,longitud → longitud,2031,-0.0014081641602755476,-0.9767572841936596,33.874938453963566,33.6602658788774
+Alemán (Fontane),Lengua real,inicial → inicial,2050,0.02049029043836023,1.9693528751657274,7.463414634146342,6.773658536585366
+Alemán (Fontane),Lengua real,"primera palabra → inicial, más allá de su inicial",2050,0.0006591836198550638,0.06802762760939729,0.04878048780487805,0.0624390243902439
+Alemán (Fontane),Lengua real,"inicial → segunda letra, más allá de la inicial",2050,0.0009456805410482938,0.13500976110658908,6.2439024390243905,5.951219512195122
+Alemán (Fontane),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2050,0.004217337044404967,0.35042315097355975,0.6829268292682927,0.6195121951219512
+Alemán (Fontane),Lengua real,última letra → inicial,2050,0.057850402405966755,7.157340034698577,4.097560975609756,5.385365853658537
+Alemán (Fontane),Lengua real,última letra → última letra,2050,-0.0034225861586784923,-0.48606195873643077,11.463414634146341,11.269268292682927
+Alemán (Fontane),Lengua real,dos últimas letras → dos últimas letras,2050,-0.0014849599337019015,-0.08327805204292368,4.341463414634147,4.147317073170732
+Alemán (Fontane),Lengua real,longitud → inicial,2050,0.00012966938433980196,0.03252900760096032,0.0,0.0
+Alemán (Fontane),Lengua real,inicial → longitud,2050,-6.286930705614799e-05,-0.01428636181360165,0.0,0.0
+Alemán (Fontane),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2050,-8.019396078282753e-06,-0.0018947393061697255,0.0,0.0
+Alemán (Fontane),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2050,0.0015383551822108835,0.3909488438628584,0.0,0.0
+Alemán (Fontane),Lengua real,longitud → longitud,2050,0.0020857236134931238,1.3651383010552571,33.26829268292683,33.00585365853659
+Inglés (Austen),Lengua real,inicial → inicial,2061,0.03322111077885548,3.338360959625172,7.423580786026201,6.8976225133430376
+Inglés (Austen),Lengua real,"primera palabra → inicial, más allá de su inicial",2061,-0.008703179652978399,-1.0470000628966336,0.485201358563804,0.5793304221251819
+Inglés (Austen),Lengua real,"inicial → segunda letra, más allá de la inicial",2061,0.0025705915508488775,0.34937083891939985,5.094614264919942,5.3207180980106745
+Inglés (Austen),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2061,0.0024521329316984364,0.20550125226881397,0.9218825812712276,1.047064531780689
+Inglés (Austen),Lengua real,última letra → inicial,2061,0.06582433954603029,6.286132614716615,4.124211547792334,4.666666666666667
+Inglés (Austen),Lengua real,última letra → última letra,2061,0.0011568691557971439,0.11706998081504114,9.8981077147016,9.368267831149927
+Inglés (Austen),Lengua real,dos últimas letras → dos últimas letras,2061,-0.012665651532832722,-0.8743917605756166,2.4745269286754,2.2367782629791364
+Inglés (Austen),Lengua real,longitud → inicial,2061,0.011601367782667012,2.761654237176027,0.0,0.0
+Inglés (Austen),Lengua real,inicial → longitud,2061,0.006363624950674024,1.6757006215522692,0.0,0.0
+Inglés (Austen),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2061,0.0056066369798346526,1.220061777547644,0.0,0.0
+Inglés (Austen),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2061,0.006114742976118474,1.4475034322371243,0.0,0.0
+Inglés (Austen),Lengua real,longitud → longitud,2061,-0.00019969402796739992,-0.10863935974473275,34.10965550703542,32.19796215429403
+Alemán medio (Nibelungos),Lengua real,inicial → inicial,2044,0.007974467968131171,0.8854581681162822,8.610567514677104,8.692759295499021
+Alemán medio (Nibelungos),Lengua real,"primera palabra → inicial, más allá de su inicial",2044,-0.002923657388592016,-0.27581850798440705,0.0,0.03816046966731898
+Alemán medio (Nibelungos),Lengua real,"inicial → segunda letra, más allá de la inicial",2044,-0.007417227841392204,-1.0194817408163832,4.403131115459883,4.154598825831703
+Alemán medio (Nibelungos),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2044,0.0046773007101958974,0.3808356116486136,0.9295499021526419,0.7935420743639922
+Alemán medio (Nibelungos),Lengua real,última letra → inicial,2044,0.07327986123504601,9.630905314532285,3.7181996086105675,4.1682974559686885
+Alemán medio (Nibelungos),Lengua real,última letra → última letra,2044,0.0036524493243363654,0.5193639393354745,15.900195694716242,14.161448140900196
+Alemán medio (Nibelungos),Lengua real,dos últimas letras → dos últimas letras,2044,0.02404781179881388,1.418518219471854,6.604696673189824,5.075342465753424
+Alemán medio (Nibelungos),Lengua real,longitud → inicial,2044,0.005782761757008963,1.4998967510291135,0.0,0.0
+Alemán medio (Nibelungos),Lengua real,inicial → longitud,2044,0.0036502370985202655,1.020846585772945,0.0,0.0
+Alemán medio (Nibelungos),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2044,0.003579349724307186,0.9276517388268575,0.0,0.0
+Alemán medio (Nibelungos),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2044,0.003987987069108023,0.9968383490941763,0.0,0.0
+Alemán medio (Nibelungos),Lengua real,longitud → longitud,2044,-0.002177624419463258,-1.4592620215381755,32.4853228962818,32.75831702544031
+Occitano (trovadores),Lengua real,inicial → inicial,2050,-0.0008995151634722531,-0.09740280553241869,8.097560975609756,7.699512195121951
+Occitano (trovadores),Lengua real,"primera palabra → inicial, más allá de su inicial",2050,0.011163345221797627,0.955762931731257,1.170731707317073,1.3639024390243903
+Occitano (trovadores),Lengua real,"inicial → segunda letra, más allá de la inicial",2050,0.00535756874884899,0.7340657517675567,5.560975609756097,5.311219512195122
+Occitano (trovadores),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2050,0.006863280727301246,0.7556443236284187,1.5121951219512195,1.426341463414634
+Occitano (trovadores),Lengua real,última letra → inicial,2050,0.1085785515437444,12.128554531298686,3.3658536585365852,5.8497560975609755
+Occitano (trovadores),Lengua real,última letra → última letra,2050,-0.005405915779209056,-0.6404566256778276,10.78048780487805,10.541463414634146
+Occitano (trovadores),Lengua real,dos últimas letras → dos últimas letras,2050,-0.016259477799795086,-1.1519864596829141,3.1219512195121952,2.5053658536585366
+Occitano (trovadores),Lengua real,longitud → inicial,2050,-0.0033533984787549355,-0.8864760444440928,0.0,0.0
+Occitano (trovadores),Lengua real,inicial → longitud,2050,-0.0013819832605163722,-0.3548818827727467,0.0,0.0
+Occitano (trovadores),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2050,-0.0007851891146866338,-0.2514772557074392,0.0,0.0
+Occitano (trovadores),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2050,-0.0021226100878049374,-0.6111682766843485,0.0,0.0
+Occitano (trovadores),Lengua real,longitud → longitud,2050,-0.0011519159326351088,-0.892443798534248,31.658536585365855,31.742439024390244
+Italiano antiguo (Dante),Lengua real,inicial → inicial,2047,0.006705707595866889,0.6515041082788913,6.790425012212995,6.722032242305813
+Italiano antiguo (Dante),Lengua real,"primera palabra → inicial, más allá de su inicial",2047,0.026582697172019554,2.30044480948296,0.6839276990718124,0.9047386419149975
+Italiano antiguo (Dante),Lengua real,"inicial → segunda letra, más allá de la inicial",2047,0.01612675408185174,2.5158585627928503,4.054714215925745,3.6961406936980947
+Italiano antiguo (Dante),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2047,0.015754592547055468,1.932334581014496,1.2212994626282365,0.9213483146067416
+Italiano antiguo (Dante),Lengua real,última letra → inicial,2047,0.10126920825949684,14.300087958314522,2.3937469467513433,5.176355642403517
+Italiano antiguo (Dante),Lengua real,última letra → última letra,2047,0.0019592439921725102,0.344156432565667,17.87982413287738,16.84807034684905
+Italiano antiguo (Dante),Lengua real,dos últimas letras → dos últimas letras,2047,-0.020139909595399796,-1.146938988161041,2.149487054225696,2.085979482169028
+Italiano antiguo (Dante),Lengua real,longitud → inicial,2047,-0.004831278749226325,-1.3230306433299441,0.0,0.0
+Italiano antiguo (Dante),Lengua real,inicial → longitud,2047,0.0037951173395655464,0.9923252735594471,0.0,0.0
+Italiano antiguo (Dante),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2047,0.0022830896646056434,0.6261469960758533,0.0,0.0
+Italiano antiguo (Dante),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2047,0.002372176537710883,0.5690391092927176,0.0,0.0
+Italiano antiguo (Dante),Lengua real,longitud → longitud,2047,0.003085564208902128,1.8119988221442527,31.021006350757204,32.93111871030777
+Italiano antiguo (Boccaccio),Lengua real,inicial → inicial,2049,0.002587092643154737,0.2551897741935618,6.734992679355783,7.358711566617862
+Italiano antiguo (Boccaccio),Lengua real,"primera palabra → inicial, más allá de su inicial",2049,-0.0010694404058844142,-0.10596333818911081,0.7808687164470474,0.8150317227916056
+Italiano antiguo (Boccaccio),Lengua real,"inicial → segunda letra, más allá de la inicial",2049,-0.01669879193784389,-3.1057658864370867,4.1483650561249386,4.363103953147877
+Italiano antiguo (Boccaccio),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2049,-0.0016366089244561621,-0.16328526872626478,1.268911664226452,1.0561249389946314
+Italiano antiguo (Boccaccio),Lengua real,última letra → inicial,2049,0.06448121345471029,9.982089915562671,4.1483650561249386,6.380673499267935
+Italiano antiguo (Boccaccio),Lengua real,última letra → última letra,2049,0.004748259564235191,1.1743747181722863,21.2298682284041,19.836993655441677
+Italiano antiguo (Boccaccio),Lengua real,dos últimas letras → dos últimas letras,2049,-0.01517883328275449,-0.964095259524496,2.6354319180087846,2.6315275744265496
+Italiano antiguo (Boccaccio),Lengua real,longitud → inicial,2049,0.005908491093984225,1.8663190675598413,0.0,0.0
+Italiano antiguo (Boccaccio),Lengua real,inicial → longitud,2049,-0.002737757394494056,-0.7404578102064275,0.0,0.0
+Italiano antiguo (Boccaccio),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2049,-0.000582426467403141,-0.14630483742905964,0.0,0.0
+Italiano antiguo (Boccaccio),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2049,-0.002726525411562687,-0.7034327713034974,0.0,0.0
+Italiano antiguo (Boccaccio),Lengua real,longitud → longitud,2049,0.0006965164103134094,0.4408763758907786,32.650073206442165,32.232308443143
+Hebreo (Albo),Lengua real,inicial → inicial,2033,0.0013712745018532035,0.1640688618224611,8.804722085587802,10.017707820954255
+Hebreo (Albo),Lengua real,"primera palabra → inicial, más allá de su inicial",2033,-0.004119720021622086,-0.37862167602936353,0.04918839153959666,0.12395474667978357
+Hebreo (Albo),Lengua real,"inicial → segunda letra, más allá de la inicial",2033,0.010445620496517427,1.0174833059962223,7.083128381701918,6.668962124938514
+Hebreo (Albo),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2033,-0.0024789756955976294,-0.21721037425883846,1.4756517461878997,1.204131824889326
+Hebreo (Albo),Lengua real,última letra → inicial,2033,0.07987245087021524,8.650783245148526,6.542056074766355,7.135268076733891
+Hebreo (Albo),Lengua real,última letra → última letra,2033,-0.003338537533407515,-0.40649018068529946,10.280373831775702,9.844564682734875
+Hebreo (Albo),Lengua real,dos últimas letras → dos últimas letras,2033,-0.0024941307921793054,-0.170910283010529,2.557796360059026,2.115100836202656
+Hebreo (Albo),Lengua real,longitud → inicial,2033,0.0073246692403285615,1.9004879743851717,0.0,0.0
+Hebreo (Albo),Lengua real,inicial → longitud,2033,0.002354556424540258,0.5571183462206558,0.0,0.0
+Hebreo (Albo),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2033,0.0032975722764062715,0.6786984539004316,0.0,0.0
+Hebreo (Albo),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2033,0.004212374060288404,0.9385712284943795,0.0,0.0
+Hebreo (Albo),Lengua real,longitud → longitud,2033,-0.0003244078167824421,-0.2493371982709599,32.51352680767339,31.732415150024593
+Hebreo (Nissim de Gerona),Lengua real,inicial → inicial,2050,-0.004262082311127208,-0.43025231547576537,8.146341463414634,7.882926829268293
+Hebreo (Nissim de Gerona),Lengua real,"primera palabra → inicial, más allá de su inicial",2050,0.002268871216409618,0.26102594385702993,0.04878048780487805,0.00975609756097561
+Hebreo (Nissim de Gerona),Lengua real,"inicial → segunda letra, más allá de la inicial",2050,-0.007559528220352385,-1.0015136850106072,6.2926829268292686,6.5668292682926825
+Hebreo (Nissim de Gerona),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2050,-0.0064001682286884964,-0.6504008589869041,1.0731707317073171,1.0585365853658537
+Hebreo (Nissim de Gerona),Lengua real,última letra → inicial,2050,0.053397561015944534,5.248843167114515,6.682926829268292,7.082926829268293
+Hebreo (Nissim de Gerona),Lengua real,última letra → última letra,2050,0.010762735342873503,1.0762429653405738,10.195121951219512,9.465365853658536
+Hebreo (Nissim de Gerona),Lengua real,dos últimas letras → dos últimas letras,2050,-0.015636793437285412,-1.1723300874229232,2.5853658536585367,1.7453658536585366
+Hebreo (Nissim de Gerona),Lengua real,longitud → inicial,2050,0.004243687466226293,1.1264232035860322,0.0,0.0
+Hebreo (Nissim de Gerona),Lengua real,inicial → longitud,2050,0.0014389483383744975,0.32364670473137347,0.0,0.0
+Hebreo (Nissim de Gerona),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2050,0.0012211154766196934,0.2730243422824237,0.0,0.0
+Hebreo (Nissim de Gerona),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2050,0.0009942321826682567,0.22959012743328744,0.0,0.0
+Hebreo (Nissim de Gerona),Lengua real,longitud → longitud,2050,-0.0009518125856108847,-0.709497355588314,32.63414634146341,32.72487804878049
+Árabe (Ibn Battuta),Lengua real,inicial → inicial,2060,0.015547533892132204,2.1134535710171183,15.679611650485437,13.595145631067961
+Árabe (Ibn Battuta),Lengua real,"primera palabra → inicial, más allá de su inicial",2060,0.008650970721878704,0.7296926045526739,0.0,0.0
+Árabe (Ibn Battuta),Lengua real,"inicial → segunda letra, más allá de la inicial",2060,0.01255414537026378,1.4970716619461575,5.970873786407767,6.204854368932039
+Árabe (Ibn Battuta),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2060,0.016003376672766745,1.574861434428711,0.7281553398058253,0.6456310679611651
+Árabe (Ibn Battuta),Lengua real,última letra → inicial,2060,0.023197763019590895,2.803505274649899,6.310679611650485,7.500970873786407
+Árabe (Ibn Battuta),Lengua real,última letra → última letra,2060,0.005284609600349294,0.6038230706517018,10.436893203883495,10.939805825242718
+Árabe (Ibn Battuta),Lengua real,dos últimas letras → dos últimas letras,2060,0.0017304101588355714,0.14299386981700093,2.087378640776699,1.8796116504854368
+Árabe (Ibn Battuta),Lengua real,longitud → inicial,2060,-0.00212792612414852,-0.5299294901345791,0.0,0.0
+Árabe (Ibn Battuta),Lengua real,inicial → longitud,2060,0.0009147940329983124,0.21684288275860936,0.0,0.0
+Árabe (Ibn Battuta),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2060,0.0008665342357940774,0.2472114818899683,0.0,0.0
+Árabe (Ibn Battuta),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2060,0.001079951802729559,0.22292211869592218,0.0,0.0
+Árabe (Ibn Battuta),Lengua real,longitud → longitud,2060,-0.0009615892190243218,-0.7443596173375114,34.56310679611651,33.81553398058252
+Árabe (Ibn al-Baytar),Lengua real,inicial → inicial,2058,0.007595491060832349,0.8545514283762871,14.382896015549077,14.271137026239067
+Árabe (Ibn al-Baytar),Lengua real,"primera palabra → inicial, más allá de su inicial",2058,-0.0172612564399639,-1.9861856900394628,0.0,0.0
+Árabe (Ibn al-Baytar),Lengua real,"inicial → segunda letra, más allá de la inicial",2058,7.762615912199067e-05,0.010432231966171062,7.6773566569484935,7.585034013605442
+Árabe (Ibn al-Baytar),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2058,-0.0005972787282568781,-0.047933031669134755,0.4859086491739553,0.6112730806608357
+Árabe (Ibn al-Baytar),Lengua real,última letra → inicial,2058,0.08552259569186368,8.46910987500668,6.899902818270165,7.7444120505345
+Árabe (Ibn al-Baytar),Lengua real,última letra → última letra,2058,0.003908713065983838,0.48280143630716943,10.592808551992226,10.378036929057338
+Árabe (Ibn al-Baytar),Lengua real,dos últimas letras → dos últimas letras,2058,-0.025157033638105286,-1.6541022809549177,1.8950437317784257,1.4761904761904763
+Árabe (Ibn al-Baytar),Lengua real,longitud → inicial,2058,-0.004356793032372304,-0.9436965964214363,0.0,0.0
+Árabe (Ibn al-Baytar),Lengua real,inicial → longitud,2058,0.00415797965873288,0.9390951409995218,0.0,0.0
+Árabe (Ibn al-Baytar),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2058,0.004119175139320957,1.0487484252064472,0.0,0.0
+Árabe (Ibn al-Baytar),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2058,0.003836862341540511,0.7914477671874888,0.0,0.0
+Árabe (Ibn al-Baytar),Lengua real,longitud → longitud,2058,-0.0007507379186802664,-0.48152368724279077,32.31292517006803,32.93488824101069
+Catalán (Muntaner),Lengua real,inicial → inicial,2045,0.018452797756413147,1.7950109626152377,8.166259168704157,8.094865525672372
+Catalán (Muntaner),Lengua real,"primera palabra → inicial, más allá de su inicial",2045,0.013818737752868904,1.3148276849334035,1.271393643031785,1.180440097799511
+Catalán (Muntaner),Lengua real,"inicial → segunda letra, más allá de la inicial",2045,0.007126314274510465,1.2165172559696327,5.330073349633252,5.271393643031785
+Catalán (Muntaner),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2045,0.0007939546963768862,0.07856226577172011,1.17359413202934,1.1530562347188265
+Catalán (Muntaner),Lengua real,última letra → inicial,2045,0.1022699236472915,10.467422090390471,5.28117359413203,6.649388753056234
+Catalán (Muntaner),Lengua real,última letra → última letra,2045,0.014163391017370935,2.658112533762494,12.95843520782396,13.483618581907091
+Catalán (Muntaner),Lengua real,dos últimas letras → dos últimas letras,2045,0.04454678487948738,2.943668471025801,3.12958435207824,3.01320293398533
+Catalán (Muntaner),Lengua real,longitud → inicial,2045,-0.002000958434474325,-0.513873517346186,0.0,0.0
+Catalán (Muntaner),Lengua real,inicial → longitud,2045,-0.003515929468367797,-0.8265890856511047,0.0,0.0
+Catalán (Muntaner),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2045,-0.0034500116991697596,-0.7050411204585767,0.0,0.0
+Catalán (Muntaner),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2045,-0.0031948756813445986,-0.7575162281354892,0.0,0.0
+Catalán (Muntaner),Lengua real,longitud → longitud,2045,0.0006454149572941385,0.4282657719183883,32.51833740831296,32.78239608801956
+Catalán (Curial e Güelfa),Lengua real,inicial → inicial,2041,0.006343657206346109,0.6756205992225124,6.908378245957864,7.486526212640863
+Catalán (Curial e Güelfa),Lengua real,"primera palabra → inicial, más allá de su inicial",2041,0.005826228224987684,0.5340604823456436,0.8329250367466928,0.7966682998530132
+Catalán (Curial e Güelfa),Lengua real,"inicial → segunda letra, más allá de la inicial",2041,-0.005463636439532418,-0.8972532755671335,5.585497305242528,5.559039686428221
+Catalán (Curial e Güelfa),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2041,0.015117033235992228,1.6091721433161932,1.6168544830965212,1.4130328270455659
+Catalán (Curial e Güelfa),Lengua real,última letra → inicial,2041,0.031055922279692047,4.3434716266072995,5.340519353258207,7.069083782459579
+Catalán (Curial e Güelfa),Lengua real,última letra → última letra,2041,0.005166180537316836,0.725796195522951,12.983831455169035,13.312101910828025
+Catalán (Curial e Güelfa),Lengua real,dos últimas letras → dos últimas letras,2041,-0.014441574646836708,-0.9956026712582284,2.5477707006369426,2.5703086722195003
+Catalán (Curial e Güelfa),Lengua real,longitud → inicial,2041,0.0006492467465112686,0.16441945763111632,0.0,0.0
+Catalán (Curial e Güelfa),Lengua real,inicial → longitud,2041,0.00013428541599188812,0.037722257264804965,0.0,0.0
+Catalán (Curial e Güelfa),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2041,4.917062560618607e-05,0.012675147004279677,0.0,0.0
+Catalán (Curial e Güelfa),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2041,-0.0002760665354478477,-0.08501015306743608,0.0,0.0
+Catalán (Curial e Güelfa),Lengua real,longitud → longitud,2041,0.00036622606314686305,0.1889440610497787,34.49289563939246,33.795198432141106
+Veneciano antiguo,Lengua real,inicial → inicial,2039,-0.0025910467438571283,-0.2844375412268302,8.77881314369789,8.294261893084846
+Veneciano antiguo,Lengua real,"primera palabra → inicial, más allá de su inicial",2039,-0.005135004828194845,-0.48965504333120535,1.177047572339382,1.158410985777342
+Veneciano antiguo,Lengua real,"inicial → segunda letra, más allá de la inicial",2039,0.005708179450327727,0.8927472863253764,5.492888670917116,5.453653751839137
+Veneciano antiguo,Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2039,0.009714573581190322,0.9703035635664575,1.9127023050514957,1.8783717508582638
+Veneciano antiguo,Lengua real,última letra → inicial,2039,0.12394918622746336,19.15529121467322,5.443845022069642,7.1809710642471805
+Veneciano antiguo,Lengua real,última letra → última letra,2039,-0.0023166567867146243,-0.37800683841491367,20.84355076017656,20.923982344286415
+Veneciano antiguo,Lengua real,dos últimas letras → dos últimas letras,2039,0.01809599052021693,1.0748454300418635,3.9725355566454144,3.0358018636586563
+Veneciano antiguo,Lengua real,longitud → inicial,2039,0.0020341536294932114,0.5258026526878877,0.0,0.0
+Veneciano antiguo,Lengua real,inicial → longitud,2039,-0.005573067047145091,-1.397078771260875,0.0,0.0
+Veneciano antiguo,Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2039,-0.00550784813264479,-1.4518151814555023,0.0,0.0
+Veneciano antiguo,Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2039,-0.005202476936879627,-1.2503564628117767,0.0,0.0
+Veneciano antiguo,Lengua real,longitud → longitud,2039,-0.0019413863537839685,-1.3774009807031733,31.878371750858264,31.50465914664051
+Alemánico (Justinger),Lengua real,inicial → inicial,2055,-0.003202280979718558,-0.3111933232219812,8.27250608272506,7.6311435523114355
+Alemánico (Justinger),Lengua real,"primera palabra → inicial, más allá de su inicial",2055,-0.007423883865162129,-0.6930714346868649,0.0,0.0
+Alemánico (Justinger),Lengua real,"inicial → segunda letra, más allá de la inicial",2055,-0.005523782842056235,-0.7808084825873,4.2822384428223845,4.100243309002433
+Alemánico (Justinger),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2055,0.0009625544398206287,0.09854070765688204,0.5352798053527981,0.4175182481751825
+Alemánico (Justinger),Lengua real,última letra → inicial,2055,0.05825597091180415,8.069537425395179,3.6982968369829683,4.232603406326034
+Alemánico (Justinger),Lengua real,última letra → última letra,2055,-0.0038111243291555214,-0.4603686375219379,14.257907542579076,13.385888077858882
+Alemánico (Justinger),Lengua real,dos últimas letras → dos últimas letras,2055,0.013356147523317041,0.7565231757788609,5.790754257907542,4.996593673965937
+Alemánico (Justinger),Lengua real,longitud → inicial,2055,0.00040344624295888393,0.10382371266510633,0.0,0.0
+Alemánico (Justinger),Lengua real,inicial → longitud,2055,-0.005813415781906205,-1.424518102563303,0.0,0.0
+Alemánico (Justinger),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2055,-0.006165356963729055,-1.4668675873396457,0.0,0.0
+Alemánico (Justinger),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2055,-0.0059188226989352125,-1.3952427729116494,0.0,0.0
+Alemánico (Justinger),Lengua real,longitud → longitud,2055,-0.0006204442043286273,-0.46400743161231356,32.11678832116788,31.869586374695864
+Romanche (Chiampel),Lengua real,inicial → inicial,2049,0.005646666119500071,0.638022619579963,7.125427037579307,6.981942410932162
+Romanche (Chiampel),Lengua real,"primera palabra → inicial, más allá de su inicial",2049,0.020131257236354116,2.283658597051067,0.29282576866764276,0.45290385553928747
+Romanche (Chiampel),Lengua real,"inicial → segunda letra, más allá de la inicial",2049,0.004281113971644351,0.4846475460574179,5.31966813079551,5.571498291849683
+Romanche (Chiampel),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2049,0.017922304779350196,2.0412876899115453,0.8784773060029283,0.8775012201073694
+Romanche (Chiampel),Lengua real,última letra → inicial,2049,0.059282964193970944,6.361705204375486,4.636408003904344,6.26256710590532
+Romanche (Chiampel),Lengua real,última letra → última letra,2049,-0.012552783254052652,-1.2828025171442226,12.005856515373353,10.997559785261103
+Romanche (Chiampel),Lengua real,dos últimas letras → dos últimas letras,2049,0.005073648690165022,0.29436192181315085,3.074670571010249,2.3133235724743777
+Romanche (Chiampel),Lengua real,longitud → inicial,2049,-0.0026580456814135726,-0.685770331589161,0.0,0.0
+Romanche (Chiampel),Lengua real,inicial → longitud,2049,-0.003693984468415401,-1.0225809766339475,0.0,0.0
+Romanche (Chiampel),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2049,-0.004020761958939308,-0.9522021343571316,0.0,0.0
+Romanche (Chiampel),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2049,-0.0029995870085295535,-0.93310283055051,0.0,0.0
+Romanche (Chiampel),Lengua real,longitud → longitud,2049,0.00023889247626479246,0.16333403514409398,32.25963884821864,32.89214250854075
+Turco anatolio (Dede Korkut),Lengua real,inicial → inicial,2026,0.008466764884715205,0.9460056605258286,10.01974333662389,8.753208292201382
+Turco anatolio (Dede Korkut),Lengua real,"primera palabra → inicial, más allá de su inicial",2026,0.0028353177840210186,0.27851097244661904,0.0,0.0
+Turco anatolio (Dede Korkut),Lengua real,"inicial → segunda letra, más allá de la inicial",2026,-0.007744800184210393,-1.3061828883253421,5.429417571569595,5.266535044422508
+Turco anatolio (Dede Korkut),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2026,0.008655873259852953,0.8837864943463142,0.24679170779861798,0.22606120434353405
+Turco anatolio (Dede Korkut),Lengua real,última letra → inicial,2026,0.0736565074290389,8.004503764691036,2.566633761105627,3.3089832181638696
+Turco anatolio (Dede Korkut),Lengua real,última letra → última letra,2026,0.0035786021154495806,0.37537515259707055,11.895360315893386,10.744323790720632
+Turco anatolio (Dede Korkut),Lengua real,dos últimas letras → dos últimas letras,2026,0.002332237031852369,0.1542789227727499,4.54096742349457,3.186574531095755
+Turco anatolio (Dede Korkut),Lengua real,longitud → inicial,2026,0.005907542382254091,1.5232571455572121,0.0,0.0
+Turco anatolio (Dede Korkut),Lengua real,inicial → longitud,2026,-0.007845744698646125,-1.6169199402908596,0.0,0.0
+Turco anatolio (Dede Korkut),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2026,-0.009050715121155812,-2.1623411955676346,0.0,0.0
+Turco anatolio (Dede Korkut),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2026,-0.008037275359079044,-1.9819939184204816,0.0,0.0
+Turco anatolio (Dede Korkut),Lengua real,longitud → longitud,2026,-0.0029085648081328894,-2.009715233168964,32.23099703849951,32.56663376110563
+Persa (Saadi),Lengua real,inicial → inicial,2012,0.005478184013580689,0.6078987636838288,10.139165009940358,8.251491053677933
+Persa (Saadi),Lengua real,"primera palabra → inicial, más allá de su inicial",2012,-0.0022876659732049553,-0.24768231751859435,0.7455268389662028,0.7435387673956263
+Persa (Saadi),Lengua real,"inicial → segunda letra, más allá de la inicial",2012,-0.007692753184969148,-0.9455920465353436,5.616302186878728,5.6232604373757455
+Persa (Saadi),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2012,-0.019693030352641028,-1.6257891170655885,1.4413518886679921,1.4493041749502982
+Persa (Saadi),Lengua real,última letra → inicial,2012,0.05840735521699758,7.961705809239301,3.280318091451292,4.792246520874752
+Persa (Saadi),Lengua real,última letra → última letra,2012,0.01570202213391797,1.8859221438935545,8.846918489065606,8.785288270377734
+Persa (Saadi),Lengua real,dos últimas letras → dos últimas letras,2012,-0.009457845260812281,-0.5731219499348985,2.0874751491053676,1.8986083499005963
+Persa (Saadi),Lengua real,longitud → inicial,2012,-0.001448791746559576,-0.3362367139957991,0.0,0.0
+Persa (Saadi),Lengua real,inicial → longitud,2012,-0.0019567866644684996,-0.40244314966018846,0.0,0.0
+Persa (Saadi),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2012,-0.003187022963855188,-0.6394898189166125,0.0,0.0
+Persa (Saadi),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2012,-0.003711384340373783,-0.9143786860743806,0.0,0.0
+Persa (Saadi),Lengua real,longitud → longitud,2012,-0.001189796370509135,-0.7391939869473011,32.80318091451292,32.859840954274354
+Persa (Hafez),Lengua real,inicial → inicial,2034,-0.007445648121699233,-0.697786790830566,6.932153392330384,7.465093411996067
+Persa (Hafez),Lengua real,"primera palabra → inicial, más allá de su inicial",2034,-0.005447714173343776,-0.5931256318047973,0.049164208456243856,0.1071779744346116
+Persa (Hafez),Lengua real,"inicial → segunda letra, más allá de la inicial",2034,0.005338385945887869,0.6464524293490956,6.047197640117994,5.999016715830875
+Persa (Hafez),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2034,0.002733756830631151,0.3033901210856181,1.8190757128810227,1.8269419862340217
+Persa (Hafez),Lengua real,última letra → inicial,2034,0.03895277255281049,5.314608976297182,3.4414945919370696,4.83874139626352
+Persa (Hafez),Lengua real,última letra → última letra,2034,-0.0030240259640887945,-0.35102429034905,9.390363815142576,9.357915437561456
+Persa (Hafez),Lengua real,dos últimas letras → dos últimas letras,2034,-0.004896291290646282,-0.2823534572099907,2.753195673549656,2.775811209439528
+Persa (Hafez),Lengua real,longitud → inicial,2034,0.00044949747382393504,0.10097572238625849,0.0,0.0
+Persa (Hafez),Lengua real,inicial → longitud,2034,-0.002510033953372827,-0.7673999816938508,0.0,0.0
+Persa (Hafez),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2034,-0.0018374553871637299,-0.4028158691594791,0.0,0.0
+Persa (Hafez),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2034,-0.0016605991407553644,-0.4048173997293124,0.0,0.0
+Persa (Hafez),Lengua real,longitud → longitud,2034,-4.816722022035367e-05,-0.03200094681485617,34.46411012782694,34.590953785644054
+Chagatai (Sayf Sarayi),Lengua real,inicial → inicial,2042,-0.00295688589316645,-0.24225426661418767,7.835455435847209,6.529872673849168
+Chagatai (Sayf Sarayi),Lengua real,"primera palabra → inicial, más allá de su inicial",2042,-0.017268825208172522,-2.4029023497177855,0.0,0.02056807051909892
+Chagatai (Sayf Sarayi),Lengua real,"inicial → segunda letra, más allá de la inicial",2042,-0.017990217128158154,-2.4254706230387306,4.6523016650342806,4.767874632713027
+Chagatai (Sayf Sarayi),Lengua real,"inicial → resto de la primera palabra, más allá de la inicial",2042,0.0015933002241395045,0.19210439368506546,0.24485798237022527,0.15572967678746327
+Chagatai (Sayf Sarayi),Lengua real,última letra → inicial,2042,0.03294925555859041,3.391365965426978,3.7708129285014693,4.503428011753183
+Chagatai (Sayf Sarayi),Lengua real,última letra → última letra,2042,-0.005341662670125591,-0.5657061064620005,11.655239960822723,9.541625857002938
+Chagatai (Sayf Sarayi),Lengua real,dos últimas letras → dos últimas letras,2042,0.016883772180645185,0.9484538488332864,3.085210577864838,2.3016650342801177
+Chagatai (Sayf Sarayi),Lengua real,longitud → inicial,2042,-0.004621552018420096,-1.083350347537466,0.0,0.0
+Chagatai (Sayf Sarayi),Lengua real,inicial → longitud,2042,0.009060381482542717,2.131927279325829,0.0,0.0
+Chagatai (Sayf Sarayi),Lengua real,"inicial → longitud, más allá de la longitud de la línea de arriba",2042,0.00916935174261151,2.3989171909081453,0.0,0.0
+Chagatai (Sayf Sarayi),Lengua real,"inicial → longitud, más allá de la de arriba y de si es la última del párrafo",2042,0.008925730633353973,2.310550885455399,0.0,0.0
+Chagatai (Sayf Sarayi),Lengua real,longitud → longitud,2042,-0.00022016605688539997,-0.15510380774341714,32.95788442703232,33.05386875612145

@@ -108,13 +108,10 @@ def enlace_sin_iguales(items, rs, veces=100):
     Si la alternancia lo explicara todo, sería ≈ 0."""
     par = pis.parejas(items)
     real = pe.info_mutua([(a, b) for _, a, b in par if a != b])
-    cajas = collections.defaultdict(list)
-    for pg, _, b in par:
-        cajas[pg].append(b)
+    claves, ids_a, ids_b, valores = [p[0] for p in par], [p.ia for p in par], [p.ib for p in par], [p[2] for p in par]
     bases = []
     for _ in range(veces):
-        copia = {k: rs.sample(v, len(v)) for k, v in cajas.items()}
-        bar = [(a, copia[pg].pop()) for pg, a, _ in par]
+        bar = list(zip((p[1] for p in par), pis.barajar_abajo(claves, ids_a, ids_b, valores, rs)))
         bases.append(pe.info_mutua([(a, b) for a, b in bar if a != b]))
     return real - statistics.mean(bases), (real - statistics.mean(bases)) / statistics.stdev(bases)
 

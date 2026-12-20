@@ -1,0 +1,9 @@
+barajado,grupo,n,enlace_bits_media,enlace_bits_voynich,enlace_bits_en_rango,misma_dif_media,misma_dif_voynich,misma_dif_en_rango,sin_iguales_bits_media,sin_iguales_bits_voynich,sin_iguales_bits_en_rango
+anterior (con autoparejas),Lengua real,22,-0.01574554484357395,0.083 a 0.142,False,-3.392261544369542,-13.9 a -5.8,False,-0.0015487346422307722,0.092 a 0.112,False
+anterior (con autoparejas),Modelo E7b,10,0.19937322481798594,0.083 a 0.142,False,-10.995040642877479,-13.9 a -5.8,True,0.15546258070705138,0.092 a 0.112,False
+anterior (con autoparejas),Modelo C2,10,0.10857954634924284,0.083 a 0.142,True,-11.449296481237967,-13.9 a -5.8,True,0.05778244551241027,0.092 a 0.112,False
+anterior (con autoparejas),Modelo T2,10,0.10055862270550525,0.083 a 0.142,True,-1.3235921165566125,-13.9 a -5.8,False,0.11581794276915769,0.092 a 0.112,False
+corregido (sin autoparejas),Lengua real,22,0.003618640376867358,0.096 a 0.168,False,0.27217221205105996,-8.1 a -3.3,False,0.004999488589022916,0.094 a 0.114,False
+corregido (sin autoparejas),Modelo E7b,10,0.20866942734616448,0.096 a 0.168,False,-7.445901499388785,-8.1 a -3.3,True,0.15902859591910914,0.094 a 0.114,False
+corregido (sin autoparejas),Modelo C2,10,0.11664091731664855,0.096 a 0.168,True,-7.991633860810397,-8.1 a -3.3,True,0.06166083436777107,0.094 a 0.114,False
+corregido (sin autoparejas),Modelo T2,10,0.11189218790470298,0.096 a 0.168,True,2.001422131811333,-8.1 a -3.3,False,0.11935509781389644,0.094 a 0.114,False

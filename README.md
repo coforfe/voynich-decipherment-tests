@@ -1,10 +1,10 @@
-# Voynich Manuscript: 51 reproducible decipherment tests
+# Voynich Manuscript: 61 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
 ## Executive summary
 
-*Last updated: 20 December 2026, after test 51. This summary is revised as the analysis progresses.*
+*Last updated: 20 December 2026, after test 61. This summary is revised as the analysis progresses.*
 
 - **No language underneath.** 25 texts in languages of the manuscript's time and region show no sign of a match. Simple
   substitution and verbose ciphers fail as well.
@@ -14,14 +14,19 @@
   - Each line works as a unit.
   - Near-identical words repeat far more often than in any language.
 - **New finding: line initials are linked.** The first glyph of each line depends on that of the line before: repeats
-  are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this.
-- **It is a shared rule.** All five scribes follow the same preferences, in both Currier dialects (A and B). A table
-  taken from one scribe predicted two others, in a check registered in advance.
+  are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
+  transliterations and against controls for position, length and layout.
+- **It is a rule of the margin, shared by all.** It lies only in the line's first glyph: there is no grid, no rhyme
+  and no hidden counter. Its table of preferences is not the grammar inside the lines, and all five scribes share it,
+  in both Currier dialects (A and B). A table taken from one scribe predicted two others, in checks registered in
+  advance.
 - **Best model so far.** A systematic scribe who enciphers with a key that restarts on every line and pads by copying
-  words reproduces 9 of 12 features on new texts. It does not yet reproduce the initials rule in full.
+  words reproduces 9 of 12 features on new texts. If, at the start of each line, it also picks the initial with the
+  common table, it reaches the link and the avoidance of the Voynich on new texts, though the registered prediction is
+  not fully met.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 51 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 61 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -52,18 +57,22 @@ when it was downloaded and its SHA-256.
    - Word order carries only 0.06–0.14 bits, against 0.09–0.54 in languages.
    - Almost all of that order is in the letters that touch between neighbouring words.
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
-4. **New finding: line initials are linked** (tests 39, 47, 50 and 51).
-   - The first glyph of a line depends on that of the previous line, at 0.09–0.16 bits.
+4. **New finding: line initials are linked** (tests 39 and 47–61).
+   - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
    - Lines avoid repeating the previous initial: in herbal A, 5.7% of consecutive lines start the same way, against
-     20.3% expected by chance.
+     14.1% expected by chance (figure corrected in test 59).
+   - It holds with the Takahashi and Claston transliterations and against controls for place, length and layout
+     (tests 52–53). It lies in the first glyph only: there is no grid, no rhyme and no counter (tests 54, 56–58).
    - Three of the scribes identified by Lisa Fagin Davis (2020) do it, in four sections. None of the 25 languages does.
    - The preferred pairs of initials (o → q, d → q, q → c, …) are shared by every scribe and by Currier A and B:
      - the mean correlation is 0.44 (z 6.6);
-     - a table taken only from scribe 1 predicts the preferences of scribes 2 and 3, in a check registered beforehand.
+     - a table taken only from scribe 1 predicts the preferences of scribes 2 and 3, in a check registered beforehand;
+     - that table is not the grammar inside the lines (r ≤ 0.21), so it is a rule of the margin itself (test 61).
 5. **The closest model is a systematic scribe.**
    - The scribe enciphers with a key that restarts on every line and pads with copied words.
    - Tuned on two texts, it reproduces 9 of 12 features on new texts.
-   - It does not reproduce the full strength of the initials rule.
+   - With a rule that picks the line initial from the common table (tests 55 and 60), it reaches the Voynich's link and
+     avoidance on new texts; the registered prediction is not fully met.
 6. **Ink.**
    - At 500 px there is no signal at line starts.
    - At 2000 px there is a weak, non-significant hint of a pen refill when a new line starts.
@@ -78,7 +87,7 @@ when it was downloaded and its SHA-256.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 51 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 61 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -87,7 +96,7 @@ when it was downloaded and its SHA-256.
 While the repository is private, download the HTML files and open them in a browser. GitHub only shows HTML files as
 source code.
 
-## The 51 tests
+## The 61 tests
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -135,10 +144,20 @@ source code.
 | 49 | Ink word by word (2000 px) | Weak hint of a refill at the line start |
 | 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
 | 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
+| 52 | The initials link in other transliterations | It holds in all three |
+| 53 | Is it explained by the line's place or by the layout? | No: it survives every control |
+| 54 | Which part of the line carries the link? | The first glyph, and nothing else |
+| 55 | The common table on every line (registered prediction) | Gives the strength, loses the avoidance |
+| 56 | Is the text written on a grid? | No: only the first word |
+| 57 | Sequences of initials repeated down the margin? | Nothing beyond the pairs |
+| 58 | Does the initial carry a hidden counter? | No: an echo of the pairs and drift |
+| 59 | Correction of the initials shuffle | The figures change; the conclusions hold |
+| 60 | Both initial rules together (registered prediction) | The closest so far, but the prediction is not fully met |
+| 61 | Where does the table of initials come from? | A table of its own, for the margin |
 
 ![What remains](docs/img/remains.jpg)
 
-*The slides come from the narrated summary video of the 51 tests.*
+*The slides come from the narrated summary video of the first 51 tests (the video is updated every 20 tests).*
 
 ## Repository layout
 
@@ -181,8 +200,12 @@ reports with:
 python3 -I analisis/generar_informes.py .
 ```
 
-Test 51 registered its prediction before the check. The prediction is in `resultados/prueba_sustitutos_prediccion.json`,
-and a copy of the script at that moment is kept, with the same SHA-256.
+Tests 51, 55 and 60 registered their predictions before the check, in `resultados/prueba_sustitutos_prediccion.json`,
+`resultados/prueba_tabla_todas_prediccion.json` and `resultados/prueba_reglas_combinadas_prediccion.json`. A copy of each
+script at that moment is kept, with the same SHA-256.
+
+Test 59 corrected the shuffle used to measure the initials link (it could pair a line with itself). Tests 47–51 and 55
+were published with the earlier shuffle; to rerun them exactly, set `VOYNICH_BARAJADO_ANTERIOR=1`.
 
 ## Limits
 

@@ -1,0 +1,11 @@
+grupo,tabla,preferidos
+Currier A,inicial de palabra → inicial de la siguiente (misma línea),"c→d, d→c, f→s, k→s, o→l, p→s, q→c, s→q, t→s, y→k"
+Currier A,inicial de la 1.ª palabra → inicial de la 2.ª (misma línea),"c→d, d→c, f→s, k→s, o→a, p→s, q→c, s→t, t→s, y→t"
+Currier A,última letra de palabra → primera de la siguiente (misma línea),"d→a, k→c, o→r, p→c, s→a, t→c, y→q"
+Currier A,letra → letra siguiente dentro de la palabra,"c→h, d→a, f→c, k→c, o→l, p→c, q→o, s→h, t→c, y→k"
+Currier A,iniciales de líneas seguidas,"c→o, d→t, f→o, k→d, o→q, p→d, q→c, s→q, t→o, y→o"
+Currier B,inicial de palabra → inicial de la siguiente (misma línea),"a→o, c→l, d→s, f→d, k→d, l→r, o→a, p→s, q→c, s→q, t→s, y→c"
+Currier B,inicial de la 1.ª palabra → inicial de la 2.ª (misma línea),"c→l, d→c, f→o, k→s, l→q, o→l, p→o, q→c, s→a, t→y, y→r"
+Currier B,última letra de palabra → primera de la siguiente (misma línea),"a→l, d→y, f→o, k→c, l→k, o→l, p→c, s→a, t→s, y→q"
+Currier B,letra → letra siguiente dentro de la palabra,"a→i, c→h, d→y, f→c, k→a, l→k, o→k, p→c, q→o, s→h, t→a, y→t"
+Currier B,iniciales de líneas seguidas,"a→d, c→t, d→q, f→d, k→o, l→t, o→q, p→o, q→c, s→p, t→p, y→d"
