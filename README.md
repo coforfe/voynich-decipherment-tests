@@ -181,5 +181,9 @@ and a copy of the script at that moment is kept, with the same SHA-256.
 
 The analyses were written and run with the help of Claude (Anthropic) as a coding assistant.
 
-**Licence:** not chosen yet, so all rights are reserved for now. A licence will be added before the repository is
-made public.
+## Licence
+
+- **Code** (`analisis/`): [MIT](LICENSE).
+- **Reports, text, figures and results:** [CC BY 4.0](LICENSE-CC-BY-4.0.md).
+- **Not covered:** the images of the manuscript, which belong to Yale University Library, and third-party texts, which
+  keep their own licences.
