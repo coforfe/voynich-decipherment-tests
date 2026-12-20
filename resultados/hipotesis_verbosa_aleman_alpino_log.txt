@@ -1,0 +1,35 @@
+[     1s] aleman_alpino Control: texto real cifrado    bpe= 0 unid= 20 u/pal=10.77 dicc=  0.5%  exactas=0.0
+[     3s] aleman_alpino Control: texto real cifrado    bpe=20 unid= 40 u/pal=7.52 dicc=  9.6%  exactas=3.075
+[     6s] aleman_alpino Control: texto real cifrado    bpe=40 unid= 60 u/pal=5.63 dicc= 49.1%  exactas=55.00833333333333
+[    10s] aleman_alpino Control: texto real cifrado    bpe=60 unid= 80 u/pal=4.57 dicc= 72.0%  exactas=71.375
+[    15s] aleman_alpino Control: texto real cifrado    bpe=80 unid=100 u/pal=4.16 dicc= 55.5%  exactas=44.125
+[    15s] aleman_alpino Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 18.7%  exactas=None
+[    17s] aleman_alpino Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 31.1%  exactas=None
+[    19s] aleman_alpino Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 29.1%  exactas=None
+[    21s] aleman_alpino Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 36.5%  exactas=None
+[    24s] aleman_alpino Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 34.4%  exactas=None
+[    25s] aleman_alpino Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 18.0%  exactas=None
+[    26s] aleman_alpino Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 29.4%  exactas=None
+[    28s] aleman_alpino Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 33.3%  exactas=None
+[    30s] aleman_alpino Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 32.8%  exactas=None
+[    33s] aleman_alpino Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 36.6%  exactas=None
+[    33s] aleman_alpino Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 22.9%  exactas=None
+[    35s] aleman_alpino Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 32.7%  exactas=None
+[    36s] aleman_alpino Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 31.6%  exactas=None
+[    39s] aleman_alpino Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 30.0%  exactas=None
+[    42s] aleman_alpino Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 34.4%  exactas=None
+[    42s] aleman_alpino Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 18.4%  exactas=None
+[    43s] aleman_alpino Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 31.2%  exactas=None
+[    45s] aleman_alpino Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 29.5%  exactas=None
+[    48s] aleman_alpino Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 31.0%  exactas=None
+[    52s] aleman_alpino Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 38.8%  exactas=None
+[    52s] aleman_alpino Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 24.3%  exactas=None
+[    53s] aleman_alpino Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 31.6%  exactas=None
+[    55s] aleman_alpino Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 34.7%  exactas=None
+[    57s] aleman_alpino Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 36.5%  exactas=None
+[    60s] aleman_alpino Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 37.6%  exactas=None
+[    61s] aleman_alpino Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 18.4%  exactas=None
+[    62s] aleman_alpino Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 32.5%  exactas=None
+[    63s] aleman_alpino Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 36.2%  exactas=None
+[    65s] aleman_alpino Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 39.8%  exactas=None
+[    68s] aleman_alpino Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 40.2%  exactas=None

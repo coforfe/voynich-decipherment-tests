@@ -1,0 +1,10 @@
+contraste,parejas,rho_spearman,nulo_medio,nulo_p95,p_unilateral,replicas_detectadas_p05
+Todas las parejas,7021,0.06467760909990959,0.00038122142858584265,0.01878212620376567,0.0004997501249375312,
+Todas; nulo dentro de la lengua,7021,0.06467760909990959,0.04019474107855247,0.05602058498224034,0.009995002498750625,
+"Misma lengua, distinto cuadernillo; nulo dentro de la lengua",3866,0.027585927120120778,0.017288120774436803,0.04269660675061998,0.2518740629685157,
+"Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba",3866,0.027585927120120778,0.019123577658691417,0.04515117087638365,0.3028485757121439,
+Comprobación: parecido del dibujo dentro del cuadernillo menos fuera,810,0.029630600405809223,9.920025228219629e-05,0.012546269326918824,0.0004997501249375312,
+Comprobación: parecido del texto dentro del cuadernillo menos fuera,810,0.008996375179832625,-1.4278416869703895e-06,0.001475653383120798,0.0004997501249375312,
+"Control positivo: 2 % de palabras ligadas al dibujo (5 réplicas; misma lengua, distinto cuadernillo)",3866,0.05737228330591578,nan,nan,nan,5
+"Control positivo: 5 % de palabras ligadas al dibujo (5 réplicas; misma lengua, distinto cuadernillo)",3866,0.10812917055409543,nan,nan,nan,5
+"Control positivo: 10 % de palabras ligadas al dibujo (5 réplicas; misma lengua, distinto cuadernillo)",3866,0.16589205691344405,nan,nan,nan,5

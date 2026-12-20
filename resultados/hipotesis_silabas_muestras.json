@@ -1,0 +1,25 @@
+{
+ "semilla": 20261212,
+ "N": 10000,
+ "N_solver": 20000,
+ "muestras": {
+  "latín silabeo": "ga-llia est om-nis di-vi-sa in par-tes tres qua-rum u-nam in-co-lunt bel-ga-e a-liam aq-ui-ta-ni ter-tiam qui ip-so-rum lin-gua cel-ta-e nos-tra ga-lli ap-pe-llan-tur hi om-nes lin-gua ins-ti-tu-tis",
+  "latín código silábico": "qolkeedy kshed qokedam chckhd shekal okchey sheos alor sheey oteos tchor tsheokeedy qop ory sheoky cheodar o ofchedy daldeam qosheckhey lkchey okaiin okey oteochey chshd",
+  "latín código silábico parecido": "kar aain chedain qltain ychedy cham qokchdy alam aiin qakair aedar ald chees chteedy deckhy pchain oaiin qckhol shcthhy opar kor shor qaor qkeeedy cholkaiin",
+  "latín | Control sin homófonos | descifrado": "··seresieve·in··ditociperequae·tempo·diri·mine·dum··orum··in··etarasseanieta····co·····minonposse",
+  "latín | Control: texto real con código silábico | descifrado": "····inseco·re·con···ue·celo··ueseetcontede·miliamereturquae·ueeanilegatumquorum···rifa·dum·adato·sidesmit·",
+  "latín | Voynich B | descifrado": "causaeproxire·consueturosac··adposseinri·ue·····co·cose··se·businlocotis····cociin··se·esedisse·cumhisco·tu",
+  "español silabeo": "en un lu-gar de la man-cha de cu-yo nom-bre no quie-ro a-cor-dar-me no ha mu-cho tiem-po que vi-via un hi-dal-go de los de lan-za en",
+  "español código silábico": "shed shefchdy shedshey todar qokar sheo ycheain saraiin qokedy qokeal lcheam shlches pchedain aiir loees chodar lchey sheeoly qokeain shdar yteey lal ofy chodain kchedykary",
+  "español código silábico parecido": "taiin dldy cphdy chekar shor ar okshy qokshey shor dakam chkdy lksham sheos shol shodol qatal chkeedy olkl dary yeol dol oty qorain oaiin cheeey",
+  "español | Control sin homófonos | descifrado": "des·y·deldea·peray·lasiseyla·teenquetoha·a·nocolabraanonotedela·loquesadade·meradenolabraasinoseeslaenpa·tese",
+  "español | Control: texto real con código silábico | descifrado": "doelqueaysinquedeempey·elrecasadela·naesconlodeelrequemedesu·cosa·de·defuegoasuraycon·queaquelosqueesmesenoqueade·nofue",
+  "español | Voynich B | descifrado": "hombreyotroconellosquelevantarde··va·sedelaveza·coelmateate·en···quedotote·los·esesteadolay·aco·del·amossuerteapie",
+  "italiano silabeo": "quel ra-mo del la-go di co-mo che vol-ge a mez-zo-gior-no tra due ca-te-ne non in-te-rrot-te di mon-ti tut-te a se-ni e a gol-fi a se-con-da",
+  "italiano código silábico": "dychedy om chekeedy qodeedy teol cheekain checkhy shal oldar olkeey alched chcfhy qotaiin yfoldy lcheam octhdy qotol okeor tarol chepy shy qokor olam otody chor",
+  "italiano código silábico parecido": "dtoir atar olkar otchs yteey dkal dkeedy shteey olkeedy qakain olol olkam as olsheey chtchdy ckheey akaiin yees chdam lsheor chs shkey dety dlshdy qal",
+  "italiano | Control sin homófonos | descifrado": "ne··di··daa·vadoeesi·to··te··gioviche··tati·si··cosechefarea·ade···tochea·gli··conlaco·telazioni·",
+  "italiano | Control: texto real con código silábico | descifrado": "tadi··tatosiferilato·tire·chelamastivatoredi·cide·chealle··toe·tema·e··tee··daungrandeci·tosabenesi·ionon·",
+  "italiano | Voynich B | descifrado": "cristoripremuto·bonicomanda···menopieceva··ein·reeretein·te·lediquerete··giagiaredidice·teleletemente·dafareecon"
+ }
+}

@@ -1,0 +1,35 @@
+[     1s] occitano_medieval Control: texto real cifrado    bpe= 0 unid= 20 u/pal=8.82 dicc=  0.8%  exactas=0.0
+[     5s] occitano_medieval Control: texto real cifrado    bpe=20 unid= 40 u/pal=6.12 dicc=  7.8%  exactas=19.558333333333334
+[    10s] occitano_medieval Control: texto real cifrado    bpe=40 unid= 60 u/pal=4.53 dicc= 30.3%  exactas=45.90833333333333
+[    18s] occitano_medieval Control: texto real cifrado    bpe=60 unid= 78 u/pal=3.74 dicc= 66.2%  exactas=81.5
+[    26s] occitano_medieval Control: texto real cifrado    bpe=80 unid= 97 u/pal=3.56 dicc= 61.4%  exactas=70.19166666666666
+[    27s] occitano_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  6.2%  exactas=None
+[    29s] occitano_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 25.4%  exactas=None
+[    32s] occitano_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 29.0%  exactas=None
+[    37s] occitano_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 30.3%  exactas=None
+[    44s] occitano_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 29.7%  exactas=None
+[    45s] occitano_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 10.0%  exactas=None
+[    48s] occitano_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 28.0%  exactas=None
+[    52s] occitano_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 32.6%  exactas=None
+[    59s] occitano_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 31.2%  exactas=None
+[    65s] occitano_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 31.0%  exactas=None
+[    67s] occitano_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  5.7%  exactas=None
+[    70s] occitano_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 25.7%  exactas=None
+[    74s] occitano_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 30.9%  exactas=None
+[    79s] occitano_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 30.0%  exactas=None
+[    86s] occitano_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 32.3%  exactas=None
+[    87s] occitano_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 11.6%  exactas=None
+[    89s] occitano_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 25.0%  exactas=None
+[    93s] occitano_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 28.7%  exactas=None
+[    97s] occitano_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 32.5%  exactas=None
+[   103s] occitano_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 26.3%  exactas=None
+[   104s] occitano_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc=  9.8%  exactas=None
+[   107s] occitano_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 29.0%  exactas=None
+[   112s] occitano_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 32.9%  exactas=None
+[   117s] occitano_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 31.1%  exactas=None
+[   122s] occitano_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 31.6%  exactas=None
+[   123s] occitano_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 13.3%  exactas=None
+[   125s] occitano_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 29.4%  exactas=None
+[   127s] occitano_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 33.4%  exactas=None
+[   131s] occitano_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 30.1%  exactas=None
+[   134s] occitano_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 36.7%  exactas=None

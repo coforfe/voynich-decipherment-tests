@@ -1,0 +1,381 @@
+{
+ "_referencia": {
+  "pct_pares_turcos_texto_sin_cifrar": 48.86
+ },
+ "20261210 | Control: texto real cifrado": {
+  "inicio_descifrado": "in lananrena mit vil piersonen graf georist in grreeat graf thoman in crawat graf stohans in crawat mit vil piersone graf ludwig in otingen graf ludwien sin sun mit vil piersonen graf wilhelm und graf otto in erlamutz mit vil",
+  "pares_turcos_mas_frecuentes": [
+   "daz man (28)",
+   "daz die (24)",
+   "ure und (21)",
+   "mit vil (18)",
+   "und als (18)",
+   "und die (16)",
+   "die walliser (16)",
+   "daz der (16)",
+   "man zalte (15)",
+   "und mit (14)",
+   "mit den (13)",
+   "als man (13)",
+   "man zalt (11)",
+   "und der (11)",
+   "der sach (10)"
+  ]
+ },
+ "20261210 | Voynich A": {
+  "inicio_descifrado": "erne ir n ren s sn iere n er st ern en r n er den gn rer in in er enle ie r in ge ienn ire an en en en ern enen iln u en r er er",
+  "pares_turcos_mas_frecuentes": [
+   "ein ber (1)",
+   "des den (1)",
+   "den den (1)",
+   "iren eren (1)",
+   "eren den (1)"
+  ]
+ },
+ "20261210 | Voynich B": {
+  "inicio_descifrado": "edin este gn iese nen nen n diei dern en rene irern n ir n dern ee in so ern ein in en e n s e n e a die ir a ir der e en e rn en",
+  "pares_turcos_mas_frecuentes": [
+   "den den (2)",
+   "der der (1)",
+   "ere den (1)",
+   "die den (1)",
+   "ere der (1)",
+   "der ein (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 1": {
+  "inicio_descifrado": "ns en nern n ndr re n ge isn dt at er leer ier e u dree s dr n dent en a es en t er n in n er a o en i in r in ern a",
+  "pares_turcos_mas_frecuentes": [
+   "ere den (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 2": {
+  "inicio_descifrado": "eden irn r ire din s se dr u nde in t e e en arn in u bo so en s n do gr an s eden in ir in u s erie eee ris e ze in ee",
+  "pares_turcos_mas_frecuentes": [
+   "den den (1)",
+   "der der (1)",
+   "inen den (1)",
+   "ere den (1)",
+   "erst der (1)",
+   "gen den (1)",
+   "bern gen (1)",
+   "die rede (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 3": {
+  "inicio_descifrado": "a edn en in eis s ir nie de u ee eet t r ir ent bo int in in o ere u s er at eoe t en do blle u ir in nere n gt en in es",
+  "pares_turcos_mas_frecuentes": [
+   "inen den (1)",
+   "den iren (1)",
+   "den die (1)",
+   "ere den (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 4": {
+  "inicio_descifrado": "edee ir u edr n arre is se rnn s in t sn st e de e as u s ir en rr s e en u en irr nrnn rrien n zirn debe an u u u ge n",
+  "pares_turcos_mas_frecuentes": [
+   "ere den (1)",
+   "den den (1)",
+   "welt ere (1)",
+   "der ein (1)",
+   "der der (1)",
+   "den een (1)",
+   "eren ein (1)",
+   "gelt ein (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 1": {
+  "inicio_descifrado": "ie ze de re re rin is s u gte e re de ie e de re ien e bre de e ut ee in e is m t e te it de re s s dee in n eit",
+  "pares_turcos_mas_frecuentes": [
+   "die die (1)",
+   "die ere (1)",
+   "zit die (1)",
+   "nit des (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 2": {
+  "inicio_descifrado": "n ine in rr a de u e de en e en se sn a u ie ede dren t sse de die n a in u e u n dio e irsi ade en de de in gee ge",
+  "pares_turcos_mas_frecuentes": [
+   "ere der (3)",
+   "ere den (2)",
+   "die den (1)",
+   "nit der (1)",
+   "der ein (1)",
+   "inen der (1)",
+   "den den (1)",
+   "den der (1)",
+   "den een (1)",
+   "der den (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 3": {
+  "inicio_descifrado": "de en er in n ir eie a de a dne ee e e erst inir o libern aen in s en io re u u eree nen is in en e in in s u e e gn s",
+  "pares_turcos_mas_frecuentes": [
+   "den den (3)",
+   "den der (2)",
+   "die den (1)",
+   "bern den (1)",
+   "ere den (1)",
+   "den inen (1)",
+   "der ein (1)",
+   "der ist (1)",
+   "denn ein (1)",
+   "des die (1)",
+   "den een (1)",
+   "gen den (1)",
+   "den iren (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 4": {
+  "inicio_descifrado": "u em i a de a e ir u eeere in u eit s in a in es s ir in do ern u er der en es u en is ges den u ir n iedi e er t",
+  "pares_turcos_mas_frecuentes": [
+   "den den (1)",
+   "den der (1)",
+   "der den (1)",
+   "dir der (1)"
+  ]
+ },
+ "20261216 | Control: texto real cifrado": {
+  "inicio_descifrado": "in lananhda mit vil teersonen graf georiege in gravat graf thoman in crawat graf egeohans in crawat mit vil tersonen graf ludwig in otingen graf ludwig sinn sun mit vil teersonen graf wilherlm und graf otrae in erlamutz mit vil",
+  "pares_turcos_mas_frecuentes": [
+   "daz die (26)",
+   "ure und (24)",
+   "mit vil (20)",
+   "daz sin (17)",
+   "und als (17)",
+   "und den (16)",
+   "mit den (16)",
+   "daz der (15)",
+   "die walliser (15)",
+   "und die (14)",
+   "und mit (13)",
+   "die sach (13)",
+   "der sach (13)",
+   "daz man (13)",
+   "mit dem (12)"
+  ]
+ },
+ "20261216 | Voynich A": {
+  "inicio_descifrado": "erne ir n ren s sn iere n en st enn en n n er den gn rer in in er enre ie n in ge ienn ire an en en en ern eren iln u en n er er",
+  "pares_turcos_mas_frecuentes": [
+   "ein ber (1)",
+   "des den (1)",
+   "den der (1)",
+   "ere nit (1)",
+   "iren eren (1)",
+   "eren den (1)"
+  ]
+ },
+ "20261216 | Voynich B": {
+  "inicio_descifrado": "edin este gn iele nen nen n diei dern en rene irern n ir n dern ee in lo ern ein in en e n s e n e u die ir u ir der o en e rn en",
+  "pares_turcos_mas_frecuentes": [
+   "den den (2)",
+   "der der (1)",
+   "ere den (1)",
+   "die den (1)",
+   "ere der (1)",
+   "der ein (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 1": {
+  "inicio_descifrado": "ain r in e in den n as in a en ds im erin iere in e u arn u en irn net an in is es s dn e ens gn en u u ns n nee sar nn",
+  "pares_turcos_mas_frecuentes": [
+   "den een (1)",
+   "der ein (1)",
+   "ere den (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 2": {
+  "inicio_descifrado": "nt ben en o in in br in in in er en a a een n a ir en en t kln in in e o n ee n s irre ir e ie eers a ren a a gen",
+  "pares_turcos_mas_frecuentes": [
+   "die ere (1)",
+   "dem rin (1)",
+   "ere den (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 3": {
+  "inicio_descifrado": "en se a eu e in esn in ir s iu sen gen in er nen ire u en s es r ein n ien gu s en u o t an en s nen eno in s s r",
+  "pares_turcos_mas_frecuentes": [
+   "eren ein (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 4": {
+  "inicio_descifrado": "n enit w e es em im es gn a in iez su ent e s er r dr n en in ie es in er der en er en edr eie an den at s in de es a",
+  "pares_turcos_mas_frecuentes": [
+   "ere den (3)",
+   "den rin (1)",
+   "den iren (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 1": {
+  "inicio_descifrado": "e n im in este t edio ren edr i a e w de u in en ier de s den dt ire en in u u do in en a dern die en es rn u ire aen ede",
+  "pares_turcos_mas_frecuentes": [
+   "den een (3)",
+   "den den (2)",
+   "ere den (2)",
+   "der der (1)",
+   "gern die (1)",
+   "der den (1)",
+   "bern den (1)",
+   "die ere (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 2": {
+  "inicio_descifrado": "e e e er an ir n den eee u an t n u u de g u r a n ine en dien e edeim in e n es n erer ee ee nen ner s en een w",
+  "pares_turcos_mas_frecuentes": [
+   "bern den (2)",
+   "den der (1)",
+   "der den (1)",
+   "gen den (1)",
+   "ere der (1)",
+   "die den (1)",
+   "eren den (1)",
+   "den den (1)",
+   "gern dem (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 3": {
+  "inicio_descifrado": "ere n de t r s e ido s in n ir as en dre din s iin nes er enen ede u e s u i en este ide ire in e ie in ee u a ir o",
+  "pares_turcos_mas_frecuentes": [
+   "den den (4)",
+   "gen den (1)",
+   "der den (1)",
+   "den een (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 4": {
+  "inicio_descifrado": "u nw erhe in ier ee o en en s t n t en e s zn gen a e e rr in de es in de s o e s in er en s es er in an dn",
+  "pares_turcos_mas_frecuentes": [
+   "den den (4)",
+   "der den (2)",
+   "ere den (1)",
+   "die ere (1)",
+   "ere der (1)",
+   "der eren (1)",
+   "die den (1)"
+  ]
+ },
+ "20261217 | Control: texto real cifrado": {
+  "inicio_descifrado": "in lananrra mrren vil erersonen graf georivor in gravat graf thoman von crawat graf voerhans in crawat mit vil erersone graf ludwig von otingen grnrn ludwig sin sun mit vil erersonen graf wilhelm und graf otto in erlamutz mit vil",
+  "pares_turcos_mas_frecuentes": [
+   "von bern (53)",
+   "die von (47)",
+   "daz man (28)",
+   "ure und (26)",
+   "daz die (24)",
+   "von raron (20)",
+   "der von (20)",
+   "die walliser (20)",
+   "und von (18)",
+   "und als (18)",
+   "daz der (16)",
+   "mit vil (15)",
+   "und die (15)",
+   "als man (13)",
+   "der hertzog (12)"
+  ]
+ },
+ "20261217 | Voynich A": {
+  "inicio_descifrado": "erne ar e rer s mn iere n en st enn ee n n er der ge rer ie ie ere enile ien n ar ge ieen ire ar en en en ere enen ile u er n ere er",
+  "pares_turcos_mas_frecuentes": [
+   "sin ere (3)",
+   "ere den (2)",
+   "ist der (1)",
+   "den den (1)",
+   "den eren (1)"
+  ]
+ },
+ "20261217 | Voynich B": {
+  "inicio_descifrado": "eein derie gn deede enet net n eded eeit et lerrn irrin t nen t erit se dn ern rit sdn in st e n en e n e u ede nen u nen ein o dem e nt en",
+  "pares_turcos_mas_frecuentes": [
+   "den een (2)",
+   "sin ere (1)",
+   "eren den (1)",
+   "eren ein (1)",
+   "sin sin (1)",
+   "sin ein (1)",
+   "gen den (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 1": {
+  "inicio_descifrado": "ee ine de m he ze ie ze re ze do de re ge ree e re die de de ie are ine re t n e ge e a diit he g rn rnia ge ete s s bre",
+  "pares_turcos_mas_frecuentes": [
+   "die die (7)",
+   "die ere (4)",
+   "alle die (2)",
+   "rin dee (2)",
+   "den die (1)",
+   "die gen (1)",
+   "die alle (1)",
+   "hie die (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 2": {
+  "inicio_descifrado": "en se a eu e en isn in in s iu ser ben in en nin ire u en s es r ean n een gu s in u o m an in s nen eno in s s n",
+  "pares_turcos_mas_frecuentes": [
+   "den een (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 3": {
+  "inicio_descifrado": "n endt be e es ere ire ez ge en in dedr su ent e de er s dr e en in ien es in en dern en er en edr eden an din at s in eo es a",
+  "pares_turcos_mas_frecuentes": [
+   "gen den (1)",
+   "den der (1)",
+   "der ein (1)",
+   "sin der (1)",
+   "den een (1)",
+   "den den (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 4": {
+  "inicio_descifrado": "ei ein s nenn n e ie en se nu u r ae r at n r t ire u iein in na en e in r en in s irr u en u a re en t ells es",
+  "pares_turcos_mas_frecuentes": [
+   "ere nit (1)",
+   "eren den (1)",
+   "des den (1)",
+   "ere den (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 1": {
+  "inicio_descifrado": "e e e er an ir n den eee u an w s u u de g u r a s ine en dien e edein in e n et s erer ee ee nen ner t en oes a",
+  "pares_turcos_mas_frecuentes": [
+   "der den (2)",
+   "den een (1)",
+   "den der (1)",
+   "den rin (1)",
+   "ere der (1)",
+   "die den (1)",
+   "eren den (1)",
+   "den den (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 2": {
+  "inicio_descifrado": "rin e in o e e e din e de t de se te iie ide e dde ele re nere sie a n e u d te nern din den de e en ze sn a s ze n",
+  "pares_turcos_mas_frecuentes": [
+   "ere nit (1)",
+   "die hie (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 3": {
+  "inicio_descifrado": "u nt erhe in ier ee o en en n t n w en e s zn gen a e e rr in de en in de s o e n in er en n en er in an dn",
+  "pares_turcos_mas_frecuentes": [
+   "den den (4)",
+   "der den (2)",
+   "ere den (1)",
+   "die ere (1)",
+   "ere der (1)",
+   "den een (1)",
+   "der eren (1)",
+   "gen dem (1)",
+   "die den (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 4": {
+  "inicio_descifrado": "ie e ie ere n u in s liie u se t gde e ne nan e le re e s de a a ze e ize re neine s ie rie e u re de ie ee u re",
+  "pares_turcos_mas_frecuentes": [
+   "sin die (1)",
+   "die ere (1)",
+   "dis die (1)"
+  ]
+ }
+}

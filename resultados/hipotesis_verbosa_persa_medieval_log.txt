@@ -1,0 +1,35 @@
+[     1s] persa_medieval Control: texto real cifrado    bpe= 0 unid= 20 u/pal=8.35 dicc=  2.2%  exactas=1.9083333333333334
+[     2s] persa_medieval Control: texto real cifrado    bpe=20 unid= 40 u/pal=5.98 dicc= 11.3%  exactas=2.825
+[     6s] persa_medieval Control: texto real cifrado    bpe=40 unid= 60 u/pal=4.32 dicc= 40.5%  exactas=57.541666666666664
+[    10s] persa_medieval Control: texto real cifrado    bpe=60 unid= 80 u/pal=3.61 dicc= 72.0%  exactas=82.66666666666667
+[    15s] persa_medieval Control: texto real cifrado    bpe=80 unid= 97 u/pal=3.40 dicc= 67.6%  exactas=71.85
+[    15s] persa_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 27.2%  exactas=None
+[    16s] persa_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 38.5%  exactas=None
+[    18s] persa_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 35.9%  exactas=None
+[    20s] persa_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 39.5%  exactas=None
+[    24s] persa_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 41.9%  exactas=None
+[    24s] persa_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 16.5%  exactas=None
+[    25s] persa_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 36.7%  exactas=None
+[    27s] persa_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 35.7%  exactas=None
+[    29s] persa_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 38.2%  exactas=None
+[    33s] persa_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 39.6%  exactas=None
+[    33s] persa_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 23.3%  exactas=None
+[    34s] persa_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 37.4%  exactas=None
+[    36s] persa_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 33.0%  exactas=None
+[    38s] persa_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 38.2%  exactas=None
+[    41s] persa_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 37.6%  exactas=None
+[    42s] persa_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 23.4%  exactas=None
+[    43s] persa_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 36.6%  exactas=None
+[    45s] persa_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 35.5%  exactas=None
+[    47s] persa_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 40.4%  exactas=None
+[    50s] persa_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 36.1%  exactas=None
+[    51s] persa_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 23.5%  exactas=None
+[    52s] persa_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 43.5%  exactas=None
+[    54s] persa_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 47.8%  exactas=None
+[    56s] persa_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 46.9%  exactas=None
+[    59s] persa_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 45.6%  exactas=None
+[    59s] persa_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 20.8%  exactas=None
+[    60s] persa_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 43.5%  exactas=None
+[    62s] persa_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 41.7%  exactas=None
+[    64s] persa_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 44.2%  exactas=None
+[    67s] persa_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 39.2%  exactas=None

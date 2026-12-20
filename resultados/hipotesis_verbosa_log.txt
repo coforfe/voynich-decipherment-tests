@@ -1,0 +1,140 @@
+[     1s] latín    Control: texto real cifrado    bpe= 0 unid= 19 u/pal=12.60 dicc=  0.0%  exactas=0.36666666666666664
+[     3s] latín    Control: texto real cifrado    bpe=20 unid= 39 u/pal=8.67 dicc=  0.5%  exactas=0.175
+[     7s] latín    Control: texto real cifrado    bpe=40 unid= 58 u/pal=6.27 dicc= 29.2%  exactas=50.8
+[    12s] latín    Control: texto real cifrado    bpe=60 unid= 77 u/pal=5.29 dicc= 38.8%  exactas=73.875
+[    18s] latín    Control: texto real cifrado    bpe=80 unid= 97 u/pal=5.01 dicc= 34.6%  exactas=58.59166666666667
+[    18s] latín    Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  3.5%  exactas=None
+[    19s] latín    Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc=  8.6%  exactas=None
+[    21s] latín    Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc=  8.8%  exactas=None
+[    24s] latín    Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc=  6.0%  exactas=None
+[    26s] latín    Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc=  5.2%  exactas=None
+[    27s] latín    Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc=  3.4%  exactas=None
+[    28s] latín    Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc=  7.7%  exactas=None
+[    30s] latín    Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc=  8.5%  exactas=None
+[    32s] latín    Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc=  9.4%  exactas=None
+[    35s] latín    Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc=  5.8%  exactas=None
+[    35s] latín    Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  1.2%  exactas=None
+[    36s] latín    Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc=  8.5%  exactas=None
+[    38s] latín    Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc=  7.0%  exactas=None
+[    40s] latín    Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc=  7.0%  exactas=None
+[    43s] latín    Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc=  8.4%  exactas=None
+[    44s] latín    Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc=  2.2%  exactas=None
+[    45s] latín    Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc=  4.5%  exactas=None
+[    47s] latín    Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc=  9.1%  exactas=None
+[    49s] latín    Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc=  6.5%  exactas=None
+[    53s] latín    Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc=  8.5%  exactas=None
+[    53s] latín    Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc=  0.5%  exactas=None
+[    54s] latín    Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc=  8.9%  exactas=None
+[    56s] latín    Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc=  5.3%  exactas=None
+[    58s] latín    Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 10.8%  exactas=None
+[    61s] latín    Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc=  8.3%  exactas=None
+[    61s] latín    Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc=  5.8%  exactas=None
+[    62s] latín    Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc=  9.8%  exactas=None
+[    64s] latín    Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc=  9.7%  exactas=None
+[    66s] latín    Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc=  6.6%  exactas=None
+[    69s] latín    Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 10.2%  exactas=None
+[    69s] español  Control: texto real cifrado    bpe= 0 unid= 20 u/pal=10.38 dicc=  6.9%  exactas=0.0
+[    71s] español  Control: texto real cifrado    bpe=20 unid= 39 u/pal=7.13 dicc=  4.5%  exactas=4.675
+[    74s] español  Control: texto real cifrado    bpe=40 unid= 58 u/pal=5.29 dicc= 34.7%  exactas=40.75
+[    78s] español  Control: texto real cifrado    bpe=60 unid= 75 u/pal=4.36 dicc= 74.2%  exactas=81.90833333333333
+[    83s] español  Control: texto real cifrado    bpe=80 unid= 95 u/pal=4.10 dicc= 66.0%  exactas=67.9
+[    83s] español  Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  6.1%  exactas=None
+[    84s] español  Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 15.7%  exactas=None
+[    86s] español  Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 14.2%  exactas=None
+[    89s] español  Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 15.9%  exactas=None
+[    92s] español  Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 15.9%  exactas=None
+[    92s] español  Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc=  9.8%  exactas=None
+[    93s] español  Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 12.2%  exactas=None
+[    95s] español  Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 12.3%  exactas=None
+[    97s] español  Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 12.5%  exactas=None
+[   100s] español  Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 19.7%  exactas=None
+[   101s] español  Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  9.6%  exactas=None
+[   102s] español  Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 10.7%  exactas=None
+[   104s] español  Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc=  9.8%  exactas=None
+[   106s] español  Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 13.6%  exactas=None
+[   109s] español  Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 15.7%  exactas=None
+[   109s] español  Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 10.6%  exactas=None
+[   111s] español  Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 13.9%  exactas=None
+[   113s] español  Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 10.2%  exactas=None
+[   115s] español  Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 16.7%  exactas=None
+[   118s] español  Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 19.5%  exactas=None
+[   118s] español  Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 14.4%  exactas=None
+[   119s] español  Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 13.1%  exactas=None
+[   121s] español  Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 18.6%  exactas=None
+[   124s] español  Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 11.6%  exactas=None
+[   127s] español  Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 10.3%  exactas=None
+[   127s] español  Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 11.8%  exactas=None
+[   128s] español  Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 19.5%  exactas=None
+[   130s] español  Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 16.0%  exactas=None
+[   132s] español  Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 16.8%  exactas=None
+[   134s] español  Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 10.4%  exactas=None
+[   135s] italiano Control: texto real cifrado    bpe= 0 unid= 19 u/pal=10.28 dicc=  0.9%  exactas=0.0
+[   137s] italiano Control: texto real cifrado    bpe=20 unid= 39 u/pal=7.17 dicc=  3.2%  exactas=8.583333333333334
+[   140s] italiano Control: texto real cifrado    bpe=40 unid= 57 u/pal=5.20 dicc= 42.8%  exactas=57.44166666666667
+[   145s] italiano Control: texto real cifrado    bpe=60 unid= 73 u/pal=4.53 dicc= 73.0%  exactas=77.08333333333333
+[   150s] italiano Control: texto real cifrado    bpe=80 unid= 92 u/pal=4.31 dicc= 59.5%  exactas=64.15833333333333
+[   151s] italiano Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  3.3%  exactas=None
+[   152s] italiano Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 11.7%  exactas=None
+[   154s] italiano Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 15.8%  exactas=None
+[   157s] italiano Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 13.1%  exactas=None
+[   160s] italiano Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 15.7%  exactas=None
+[   161s] italiano Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc=  8.1%  exactas=None
+[   162s] italiano Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 11.5%  exactas=None
+[   164s] italiano Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 16.1%  exactas=None
+[   167s] italiano Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 15.5%  exactas=None
+[   170s] italiano Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 16.4%  exactas=None
+[   170s] italiano Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  8.6%  exactas=None
+[   172s] italiano Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 16.7%  exactas=None
+[   173s] italiano Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 14.7%  exactas=None
+[   176s] italiano Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 16.8%  exactas=None
+[   179s] italiano Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 17.8%  exactas=None
+[   180s] italiano Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc=  9.0%  exactas=None
+[   181s] italiano Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 13.3%  exactas=None
+[   183s] italiano Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 14.8%  exactas=None
+[   186s] italiano Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 12.7%  exactas=None
+[   189s] italiano Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 17.3%  exactas=None
+[   189s] italiano Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 12.1%  exactas=None
+[   191s] italiano Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 19.8%  exactas=None
+[   192s] italiano Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 12.8%  exactas=None
+[   195s] italiano Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 21.3%  exactas=None
+[   198s] italiano Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 16.5%  exactas=None
+[   199s] italiano Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 10.3%  exactas=None
+[   200s] italiano Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 21.7%  exactas=None
+[   202s] italiano Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 15.5%  exactas=None
+[   204s] italiano Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 23.5%  exactas=None
+[   207s] italiano Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 22.6%  exactas=None
+[   208s] alemán   Control: texto real cifrado    bpe= 0 unid= 20 u/pal=11.84 dicc=  0.3%  exactas=0.0
+[   210s] alemán   Control: texto real cifrado    bpe=20 unid= 39 u/pal=8.36 dicc=  2.2%  exactas=2.066666666666667
+[   214s] alemán   Control: texto real cifrado    bpe=40 unid= 59 u/pal=6.21 dicc= 35.3%  exactas=38.94166666666667
+[   218s] alemán   Control: texto real cifrado    bpe=60 unid= 77 u/pal=5.00 dicc= 65.8%  exactas=71.075
+[   224s] alemán   Control: texto real cifrado    bpe=80 unid= 96 u/pal=4.67 dicc= 56.8%  exactas=52.71666666666667
+[   224s] alemán   Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  6.2%  exactas=None
+[   226s] alemán   Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 16.6%  exactas=None
+[   228s] alemán   Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 13.0%  exactas=None
+[   230s] alemán   Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 14.0%  exactas=None
+[   234s] alemán   Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 15.2%  exactas=None
+[   234s] alemán   Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc=  3.9%  exactas=None
+[   235s] alemán   Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 12.2%  exactas=None
+[   237s] alemán   Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 13.0%  exactas=None
+[   240s] alemán   Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 12.7%  exactas=None
+[   243s] alemán   Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 15.9%  exactas=None
+[   244s] alemán   Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  5.0%  exactas=None
+[   245s] alemán   Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 15.9%  exactas=None
+[   247s] alemán   Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 15.5%  exactas=None
+[   249s] alemán   Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 12.4%  exactas=None
+[   252s] alemán   Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 12.5%  exactas=None
+[   253s] alemán   Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc=  5.7%  exactas=None
+[   254s] alemán   Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 19.5%  exactas=None
+[   256s] alemán   Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 11.6%  exactas=None
+[   259s] alemán   Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 12.2%  exactas=None
+[   261s] alemán   Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 14.5%  exactas=None
+[   262s] alemán   Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 11.4%  exactas=None
+[   263s] alemán   Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 13.0%  exactas=None
+[   265s] alemán   Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 14.3%  exactas=None
+[   268s] alemán   Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 16.6%  exactas=None
+[   270s] alemán   Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 13.5%  exactas=None
+[   271s] alemán   Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc=  8.9%  exactas=None
+[   272s] alemán   Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 18.1%  exactas=None
+[   274s] alemán   Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 13.7%  exactas=None
+[   276s] alemán   Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 14.0%  exactas=None
+[   278s] alemán   Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 15.5%  exactas=None

@@ -1,0 +1,186 @@
+{
+ "semilla": 20261213,
+ "N": 10000,
+ "ventana": 300,
+ "p_ini": 0.5,
+ "parametros": {
+  "p_nueva": 0.45,
+  "p_exacta": 0.85,
+  "p_local": 0.3,
+  "p_linea": 0.0
+ },
+ "calibracion_mejores": [
+  [
+   0.667,
+   0.45,
+   0.85,
+   0.3,
+   0.0,
+   2839,
+   5.16,
+   10.6,
+   46.4
+  ],
+  [
+   0.787,
+   0.3,
+   0.55,
+   0.3,
+   0.0,
+   3208,
+   5.2,
+   9.4,
+   48.4
+  ],
+  [
+   0.856,
+   0.0,
+   0.4,
+   0.3,
+   0.0,
+   2287,
+   5.65,
+   11.9,
+   34.0
+  ],
+  [
+   0.859,
+   0.45,
+   0.7,
+   0.3,
+   0.0,
+   3227,
+   5.16,
+   8.5,
+   49.7
+  ],
+  [
+   0.863,
+   0.2,
+   0.55,
+   0.3,
+   0.0,
+   3202,
+   5.43,
+   9.5,
+   45.4
+  ],
+  [
+   0.905,
+   0.3,
+   0.7,
+   0.3,
+   0.0,
+   2839,
+   5.25,
+   12.5,
+   44.6
+  ],
+  [
+   1.0,
+   0.45,
+   0.55,
+   0.3,
+   0.05,
+   3539,
+   5.07,
+   7.9,
+   52.3
+  ],
+  [
+   1.003,
+   0.3,
+   0.4,
+   0.3,
+   0.05,
+   3661,
+   5.2,
+   8.8,
+   51.2
+  ],
+  [
+   1.015,
+   0.45,
+   0.55,
+   0.5,
+   0.0,
+   3571,
+   5.14,
+   11.8,
+   52.4
+  ],
+  [
+   1.031,
+   0.2,
+   0.4,
+   0.3,
+   0.05,
+   3576,
+   5.32,
+   11.0,
+   48.4
+  ]
+ ],
+ "muestras": {
+  "Voynich B (real)": [
+   "pcheeody qop chedal checfhy chefchol or cheef alaiin opal sheo otar",
+   "olkeedam ches chol keeol checkhy okeol okal oky cheokar okor ary",
+   "ykaiin chee ksheey ychekeeor cheor o r checthy okechoked lchey okam",
+   "ytecheol sheoeky okeos aiin aikhedy chkaiin chetchey ctheey okear"
+  ],
+  "Voynich A (real)": [
+   "qotaiin cthey y chor chy ydy chaiin",
+   "chtod dy cphy dals chokaiin d",
+   "otochor al shodaiin chol dan ytchaiin dan",
+   "saiin dain d dkol sor ytoldy dchol dchy cthy"
+  ],
+  "G3 Autocopia (prueba 3) #1": [
+   "y yypshey dchs dy ykecthey qteedy oeedy chlam",
+   "am yypshey yypchey ycheedy aectham ykecthey yty odeody chlam ol chlom yypshey",
+   "aeckhal y yypchey qecthar yeckhal ytecths chedy adeody shephy dsheey",
+   "dshdy lam yyfchey ypshedy dchar chypchey shol checthey adeeody"
+  ],
+  "G4 Autocopia mejorada #1": [
+   "cheedyedy slkeey shlar yaiin oey yrdy yaiin okedoin charaiin eeodam sedy okar dkey qorleey",
+   "cheedyedy kair chkaiin dk araiin ofshod yrdy yaiin oy araiin",
+   "dyeedy qokededy chkaiin steedy chyedy okeey odaiir chkeedy cheedys eek qoaiinam olkedy olkeeor",
+   "dyeedy qokedol ycheeokeo oolt ocfhdy darain chedy kol dlshdy okol"
+  ],
+  "G3 Autocopia (prueba 3) #2": [
+   "sheckhy ykecths ykecthey ykecthey tecths qapchod qais chefhos ypshedy ykecthey",
+   "qoiam qtecths shpshad ykecthey qoephdy opshol chefhos ypshedy tecthey shy ykecthey",
+   "qoidy tecthey ykecths ykecthey qoin ial chiey ykecthey odeoedy din qoiol",
+   "qoy ykecthey eckhedy qkecths qoin ykecthey chiey shpchod shypchy ykecthey"
+  ],
+  "G4 Autocopia mejorada #2": [
+   "chain lodeedy oal qor ody dedyol",
+   "chain chain eey chaiin ady t qordy chporor keeechy opchedy okee",
+   "shephdy chkeey okedy shky shpsh chain qordy ley oleal kedor",
+   "kar qoeckhaiin shky eedy checth chsheey oal shl dty"
+  ],
+  "G3 Autocopia (prueba 3) #3": [
+   "checthedy aadeoam ytal ytal dleedy ykal yadeos as yleeedy",
+   "eecthdy shlaiin ytal chleedy qoaiin dshar ledy yleeedy shlar yledy",
+   "eecthdy dy tecthy ytal chal lol leeedy ochey dcheey leeedy",
+   "deedy tecths ykam ytal ytaiiin shlaiin lol aadeoam dlaiin dy"
+  ],
+  "G4 Autocopia mejorada #3": [
+   "or raledy cht opcheoepchedy choldy o oshar qoy chkshey ol",
+   "ar choldy dlsheoedy shealaiin choldy shedyedy qoy dtolsheam drdy ok okchaiin odaiir yeeosey chteoam",
+   "ar adaiir qokain sk qolal ockh oley oshedy dchey qefcheey ok",
+   "yal otol ot slteeey chlain ockh olsheedy shpchol qooiiy chkm"
+  ],
+  "Latín (César)": [
+   "civitates suscipit in eo itinere persuadet castico catamantaloedis filio sequano cuius pater regnum",
+   "in sequanis multos annos obtinuerat et a",
+   "senatu populi romani amicus appellatus erat ut",
+   "regnum in civitate sua occuparet quod pater ante habuerit itemque"
+  ],
+  "Español (Quijote)": [
+   "quejo de la vuestra fermosura y tambien cuando leia los altos cielos que",
+   "de vuestra divinidad divinamente con las estrellas os fortifican y os hacen",
+   "merecedora del merecimiento que merece la vuestra grandeza",
+   "con estas razones perdia"
+  ]
+ }
+}

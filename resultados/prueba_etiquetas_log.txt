@@ -1,0 +1,11 @@
+A {'grupo': 'Todas las secciones', 'paginas': 35, 'etiquetas': 517, 'distancia_max': 0, 'pct_en_su_pagina': 7.93, 'pct_en_otra_pagina_media': 5.701, 'pct_en_otra_pagina_p95': 6.963, 'p_valor': 0.002}
+A {'grupo': 'Todas las secciones', 'paginas': 35, 'etiquetas': 517, 'distancia_max': 1, 'pct_en_su_pagina': 29.981, 'pct_en_otra_pagina_media': 25.026, 'pct_en_otra_pagina_p95': 28.24, 'p_valor': 0.003}
+A {'grupo': 'cosmológico', 'paginas': 4, 'etiquetas': 118, 'distancia_max': 0, 'pct_en_su_pagina': 5.932, 'pct_en_otra_pagina_media': 0.571, 'pct_en_otra_pagina_p95': 0.847, 'p_valor': 0.0}
+A {'grupo': 'cosmológico', 'paginas': 4, 'etiquetas': 118, 'distancia_max': 1, 'pct_en_su_pagina': 25.424, 'pct_en_otra_pagina_media': 12.78, 'pct_en_otra_pagina_p95': 19.492, 'p_valor': 0.0}
+A {'grupo': 'balneológico', 'paginas': 10, 'etiquetas': 100, 'distancia_max': 0, 'pct_en_su_pagina': 19.0, 'pct_en_otra_pagina_media': 16.509, 'pct_en_otra_pagina_p95': 21.0, 'p_valor': 0.224}
+A {'grupo': 'balneológico', 'paginas': 10, 'etiquetas': 100, 'distancia_max': 1, 'pct_en_su_pagina': 51.0, 'pct_en_otra_pagina_media': 49.908, 'pct_en_otra_pagina_p95': 54.0, 'p_valor': 0.422}
+A {'grupo': 'farmacéutico', 'paginas': 15, 'etiquetas': 210, 'distancia_max': 0, 'pct_en_su_pagina': 5.714, 'pct_en_otra_pagina_media': 4.717, 'pct_en_otra_pagina_p95': 6.667, 'p_valor': 0.251}
+A {'grupo': 'farmacéutico', 'paginas': 15, 'etiquetas': 210, 'distancia_max': 1, 'pct_en_su_pagina': 25.238, 'pct_en_otra_pagina_media': 21.794, 'pct_en_otra_pagina_p95': 26.19, 'p_valor': 0.105}
+B {'paginas': 12, 'etiquetas': 340, 'dist_misma_pagina': 0.323, 'dist_otra_pagina_media': 0.405, 'dist_otra_pagina_p5': 0.38, 'p_valor': 0.005, 'dist_texto_misma_pagina_media': 0.33, 'dist_latin_palabras_distintas_media': 0.548, 'pct_repetidas_en_otra_pagina': 28.529, 'pct_empiezan_o_gallow': 52.941, 'pct_empiezan_o_gallow_texto': 12.259}
+C {'paginas_herbario': 128, 'pct_unica_primera_de_pagina': 55.47, 'pct_unica_primera_de_parrafo': 25.0, 'pct_unica_resto_palabras': 13.83, 'pct_primera_empieza_gallow': 87.5, 'pct_resto_empieza_gallow': 13.62, 'pct_sin_gallow_existe_primera': 63.39, 'pct_sin_gallow_existe_control': 83.78, 'pct_unica_control_con_gallow': 17.64}
+etiquetas que existen en el texto del libro: 50.6 %

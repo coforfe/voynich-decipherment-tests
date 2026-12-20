@@ -1,0 +1,2950 @@
+"""Genera los informes HTML (español e inglés) a partir de resultados/.
+
+Todas las cifras se leen de los archivos de resultados: tras cada prueba nueva basta con
+volver a ejecutar este script. Las figuras se incrustan en el HTML (un solo archivo).
+
+Uso:  python3 -I analisis/generar_informes.py <carpeta_proyecto>
+Salida: informes/informe_voynich_es.html, informes/informe_voynich_en.html
+"""
+import base64
+from PIL import Image
+import collections
+import csv
+import html
+import io
+import json
+import re
+import statistics
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+ROOT = Path(sys.argv[1]).resolve()
+RES = ROOT / "resultados"
+OUT = ROOT / "informes"
+OUT.mkdir(exist_ok=True)
+FECHA = "2026-12-20"
+
+# ---------------------------------------------------------------------------
+# Datos
+# ---------------------------------------------------------------------------
+R0 = json.loads((RES / "resumen.json").read_text())
+EST = list(csv.DictReader((RES / "estadisticas_comparadas.csv").open()))
+POS = {r["glifo"]: r for r in csv.DictReader((RES / "posicion_glifos.csv").open())}
+SER = json.loads((RES / "series_figuras.json").read_text())
+V2 = list(csv.DictReader((RES / "hipotesis_verbosa_resumen.csv").open()))
+V2_FULL = list(csv.DictReader((RES / "hipotesis_verbosa.csv").open()))
+V2_IT = list(csv.DictReader((RES / "hipotesis_verbosa_italiano.csv").open()))
+V2_EJ = json.loads((RES / "hipotesis_verbosa_ejemplos.json").read_text())["ejemplos"]
+V3 = list(csv.DictReader((RES / "hipotesis_sin_significado.csv").open()))
+V3_M = json.loads((RES / "hipotesis_sin_significado_muestras.json").read_text())
+V4H = list(csv.DictReader((RES / "hipotesis_silabas_huella.csv").open()))
+V4D = list(csv.DictReader((RES / "hipotesis_silabas_descifrado.csv").open()))
+V4M = json.loads((RES / "hipotesis_silabas_muestras.json").read_text())["muestras"]
+V5 = list(csv.DictReader((RES / "hipotesis_autocopia.csv").open()))
+V5S = list(csv.DictReader((RES / "hipotesis_autocopia_sensibilidad.csv").open()))
+V5F = list(csv.DictReader((RES / "hipotesis_autocopia_frontera.csv").open()))
+V5M = json.loads((RES / "hipotesis_autocopia_muestras.json").read_text())
+V6A = list(csv.DictReader((RES / "prueba_etiquetas_A.csv").open()))
+V6 = json.loads((RES / "prueba_etiquetas.json").read_text())
+V7 = list(csv.DictReader((RES / "prueba_alternativas.csv").open()))
+V7M = json.loads((RES / "prueba_alternativas_muestras.json").read_text())
+
+
+def mejor_verbosa(fichero):
+    """Mejor segmentación BPE por texto (misma regla que resumen_verbosa.py)."""
+    mej = {}
+    for f in csv.DictReader(fichero.open()):
+        v = float(f["pct_palabras_en_diccionario"])
+        if v > mej.get(f["texto"], (-1, None))[0]:
+            mej[f["texto"]] = (v, f)
+    nulos = [v for k, (v, _) in mej.items() if k.startswith("Control nulo")]
+    c = mej["Control: texto real cifrado"]
+    return {"control": c[0], "exactas": float(c[1]["pct_palabras_exactas"]), "techo": float(c[1]["techo_texto_sin_cifrar"]),
+            "nulo_min": min(nulos), "nulo_max": max(nulos), "A": mej["Voynich A"][0], "B": mej["Voynich B"][0]}
+
+
+V8 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_alemán_medieval.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_alemán_medieval_semilla*.csv"))]
+V9 = {lg: [("20261210", mejor_verbosa(RES / f"hipotesis_verbosa_{lg}.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob(f"hipotesis_verbosa_{lg}_semilla*.csv"))]
+      for lg in ("occitano_medieval", "italiano_medieval")}
+V10 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_hebreo_medieval.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_hebreo_medieval_semilla*.csv"))]
+V10P = list(csv.DictReader((RES / "prueba_hebreo_prefijos.csv").open()))
+V11 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_arabe_medieval.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_arabe_medieval_semilla*.csv"))]
+V11N = list(csv.DictReader((RES / "prueba_verbosa_nulo_autocopia.csv").open()))
+V12 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_catalan_medieval.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_catalan_medieval_semilla*.csv"))]
+V13 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_norte_italia_medieval.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_norte_italia_medieval_semilla*.csv"))]
+V14 = {lg: [("20261210", mejor_verbosa(RES / f"hipotesis_verbosa_{lg}.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob(f"hipotesis_verbosa_{lg}_semilla*.csv"))]
+       for lg in ("aleman_alpino", "romanche_alpino")}
+V15 = [("20261210", mejor_verbosa(RES / "hipotesis_verbosa_turco_anatolio.csv"))] + [
+    (f.stem.split("semilla")[-1], mejor_verbosa(f)) for f in sorted(RES.glob("hipotesis_verbosa_turco_anatolio_semilla*.csv"))]
+# inversa de preparar_arabe_medieval.py (las letras unidas se muestran con su forma oclusiva)
+ARA = {"a": "ا", "u": "و", "i": "ي", "o": "ع", "e": "ه", "b": "ب", "t": "ت", "j": "ج", "h": "ح", "w": "خ", "d": "د",
+       "r": "ر", "z": "ز", "s": "س", "c": "ش", "y": "ص", "p": "ض", "g": "ط", "v": "غ", "f": "ف", "q": "ق", "k": "ك",
+       "l": "ل", "m": "م", "n": "ن"}
+
+
+def a_arabe(texto):
+    return " ".join("".join(ARA.get(c, c) for c in w) for w in texto.split())
+HEB = {"a": "א", "b": "ב", "g": "ג", "d": "ד", "h": "ה", "w": "ו", "z": "ז", "j": "ח", "f": "ט", "y": "י", "k": "כ",
+       "l": "ל", "m": "מ", "n": "נ", "s": "ס", "o": "ע", "p": "פ", "c": "צ", "q": "ק", "r": "ר", "v": "ש", "t": "ת"}
+FINAL = {"כ": "ך", "מ": "ם", "נ": "ן", "פ": "ף", "צ": "ץ"}
+
+
+def a_hebreo(texto):
+    """Deshace la transliteración de preparar_hebreo_medieval.py (con formas finales)."""
+    out = []
+    for w in texto.split():
+        h = "".join(HEB.get(c, c) for c in w)
+        out.append(h[:-1] + FINAL.get(h[-1], h[-1]) if h else h)
+    return " ".join(out)
+
+NOMBRES_EN = {
+    "Voynich (EVA)": "Voynich (EVA)", "Voynich (glifos)": "Voynich (glyphs)",
+    "Latín (César)": "Latin (Caesar)", "Latín (Descartes)": "Latin (Descartes)",
+    "Español (Quijote)": "Spanish (Don Quixote)", "Inglés (Austen)": "English (Austen)",
+    "Italiano (Manzoni)": "Italian (Manzoni)", "Alemán (Fontane)": "German (Fontane)",
+    "Voynich B (real)": "Voynich B (real)", "Voynich A (real)": "Voynich A (real)",
+    "Latín de Markov (galimatías)": "Markov Latin (gibberish)",
+    "G1 Markov de letras": "G1 Letter Markov", "G2 Tablas y rejilla": "G2 Tables and grille",
+    "G3 Autocopia": "G3 Self-citation",
+    "latín": "Latin", "español": "Spanish", "italiano": "Italian", "alemán": "German",
+    "Alemán temprano (Ackermann, h. 1400)": "Early New High German (Ackermann, c. 1400)",
+    "Alemán medio (Nibelungos, h. 1200)": "Middle High German (Nibelungenlied, c. 1200)",
+    "alemán_medieval": "Medieval German",
+    "Occitano (trovadores, h. 1100-1290)": "Occitan (troubadours, c. 1100-1290)",
+    "Italiano antiguo (Dante, h. 1310)": "Old Italian (Dante, c. 1310)",
+    "Italiano antiguo (Boccaccio, h. 1360)": "Old Italian (Boccaccio, c. 1360)",
+    "occitano_medieval": "Old Occitan", "italiano_medieval": "14th-century Italian",
+    "Hebreo (Albo, 1425)": "Hebrew (Albo, 1425)", "Hebreo (Nissim de Gerona, s. XIV)": "Hebrew (Nissim of Gerona, 14th c.)",
+    "Árabe (Ibn Battuta, 1355)": "Arabic (Ibn Battuta, 1355)", "Árabe (Ibn al-Baytar, h. 1240)": "Arabic (Ibn al-Baytar, c. 1240)",
+    "arabe_medieval": "Medieval Arabic",
+    "Catalán (Muntaner, h. 1325)": "Catalan (Muntaner, c. 1325)", "Catalán (Curial e Güelfa, h. 1440)": "Catalan (Curial e Güelfa, c. 1440)",
+    "catalan_medieval": "Medieval Catalan",
+    "Veneciano antiguo (Trattati, h. 1300)": "Old Venetian (Trattati, c. 1300)",
+    "Milanés antiguo (Bonvesin, h. 1280)": "Old Milanese (Bonvesin, c. 1280)",
+    "norte_italia_medieval": "Medieval northern Italian",
+    "Piamontés antiguo (Sermoni subalpini, h. 1200)": "Old Piedmontese (Sermoni subalpini, c. 1200)",
+    "Alemánico (Justinger, h. 1420)": "Alemannic (Justinger, c. 1420)",
+    "Romanche (Chiampel, 1562)": "Romansh (Chiampel, 1562)",
+    "aleman_alpino": "Alemannic (Bern)", "romanche_alpino": "Romansh (Engadine)",
+    "Turco anatolio (Dede Korkut, s. XV)": "Old Anatolian Turkish (Dede Korkut, 15th c.)",
+    "Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "Old Anatolian Turkish verse (Ahmedî and S. Çelebi, 1390-1409)",
+    "turco_anatolio": "Old Anatolian Turkish",
+    "Persa (Saadi, Golestán, 1258)": "Persian (Saadi, Gulistan, 1258)",
+    "Persa (Hafez, Diván, h. 1340-1390)": "Persian (Hafez, Divan, c. 1340-1390)",
+    "Chagatai (Sayf Sarayi, 1391)": "Chagatai (Sayf Sarayi, 1391)",
+    "persa_medieval": "Medieval Persian", "chagatai": "Chagatai",
+}
+CUANTOS = {"es": {5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve", 10: "diez", 11: "once", 12: "doce", 13: "trece", 14: "catorce", 15: "quince", 16: "dieciséis", 17: "diecisiete", 18: "dieciocho", 19: "diecinueve", 20: "veinte", 21: "veintiún", 22: "veintidós", 23: "veintitrés", 24: "veinticuatro", 25: "veinticinco", 26: "veintiséis"},
+           "en": {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty", 21: "twenty-one", 22: "twenty-two", 23: "twenty-three", 24: "twenty-four", 25: "twenty-five", 26: "twenty-six"}}
+
+
+def nombre(x, L):
+    return x if L == "es" else NOMBRES_EN.get(x, x)
+
+
+def num(x, L, d=1):
+    s = f"{float(x) + 0.0:,.{d}f}"
+    if s.startswith("-") and float(s.replace(",", "")) == 0:
+        s = s[1:]                      # sin «−0,00»
+    s = s.replace("-", "−")
+    return s.replace(",", "§").replace(".", ",").replace("§", ".") if L == "es" else s
+
+
+def rango(vals, L, d=1, suf=""):
+    a, b = min(vals), max(vals)
+    fa, fb = num(a, L, d).replace("-", "−"), num(b, L, d).replace("-", "−")
+    if abs(a - b) < 10 ** -d:
+        return f"{fa}{suf}"
+    if a < 0:   # con negativos el guion se confunde con el signo
+        return f"de {fa} a {fb}{suf}" if L == "es" else f"{fa} to {fb}{suf}"
+    return f"{fa}–{fb}{suf}"
+
+
+# ---------------------------------------------------------------------------
+# Figuras (paleta categórica por defecto de la skill dataviz, en orden fijo)
+# ---------------------------------------------------------------------------
+PAL = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.edgecolor": "#666666", "axes.labelcolor": "#191919",
+                     "xtick.color": "#666666", "ytick.color": "#666666"})
+
+
+def png(fig):
+    buf = io.BytesIO()
+    fig.tight_layout()
+    fig.savefig(buf, format="png", dpi=150)
+    plt.close(fig)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def fig_zipf(L):
+    fig, ax = plt.subplots(figsize=(7, 4), dpi=150)
+    for (k, v), c in zip(SER["series"].items(), PAL):
+        ax.loglog(range(1, len(v["zipf"]) + 1), v["zipf"], color=c, lw=2, label=nombre(k, L))
+    ax.set_xlabel("Rango de la palabra" if L == "es" else "Word rank")
+    ax.set_ylabel("Frecuencia" if L == "es" else "Frequency")
+    ax.grid(color="#e6e6e6", lw=0.6)
+    ax.legend(frameon=False)
+    return png(fig)
+
+
+def fig_longitud(L):
+    fig, ax = plt.subplots(figsize=(7, 4), dpi=150)
+    for (k, v), c in zip(SER["series"].items(), PAL):
+        ax.plot(range(1, 16), v["longitud"], color=c, lw=2, marker="o", ms=4, label=nombre(k, L))
+    ax.set_xlabel("Letras por palabra" if L == "es" else "Letters per word")
+    ax.set_ylabel("% de palabras" if L == "es" else "% of words")
+    ax.grid(color="#e6e6e6", lw=0.6)
+    ax.legend(frameon=False)
+    return png(fig)
+
+
+def grupo3(r):
+    if r["tipo"] == "Voynich":
+        return 0
+    if r["tipo"] == "Lengua real":
+        return 1
+    return 2
+
+
+def fig_prueba3(L):
+    etiquetas = {"es": ["Voynich (real)", "Lenguas reales", "Galimatías (generadores y control)"],
+                 "en": ["Voynich (real)", "Real languages", "Gibberish (generators and control)"]}[L]
+    fig, ax = plt.subplots(figsize=(7, 4.4), dpi=150)
+    for g in (2, 1, 0):
+        pts = [r for r in V3 if grupo3(r) == g]
+        ax.scatter([float(r["vecinos_razon"]) for r in pts], [float(r["orden_en_linea_bits"]) for r in pts],
+                   s=70 if g == 0 else 46, color=PAL[g], edgecolor="white", linewidth=1.5,
+                   label=etiquetas[g], zorder=3)
+    for r in V3:   # etiquetas directas sólo donde ayudan a leer
+        x, y = float(r["vecinos_razon"]), float(r["orden_en_linea_bits"])
+        t = r["texto"]
+        if grupo3(r) == 0:
+            ax.annotate(t.replace(" (real)", ""), (x, y), xytext=(8, -3), textcoords="offset points",
+                        fontsize=9, color="#191919")
+        elif t.endswith("#1") and t.startswith("G3"):
+            ax.annotate(nombre("G3 Autocopia", L), (x, y), xytext=(8, -3), textcoords="offset points",
+                        fontsize=9, color="#666666")
+        elif grupo3(r) == 1 and not t.startswith(("Piamontés", "Alemánico", "Romanche", "Persa", "Chagatai")):   # pruebas 14 y 22: sin etiqueta
+            abajo = "Dante" in t      # evita que choque con «Occitano»
+            izq = t.startswith("Inglés")      # evita que choque con «Veneciano antiguo»
+            ax.annotate(nombre(t, L).split(" (")[0], (x, y), xytext=(-8, -3) if izq else (8, -10) if abajo else (8, -3),
+                        ha="right" if izq else "left", textcoords="offset points", fontsize=8, color="#666666")
+    ax.axhline(0, color="#cccccc", lw=1, zorder=1)
+    ax.axvline(1, color="#cccccc", lw=1, zorder=1)
+    ax.set_xlabel("Palabras parecidas cerca (razón frente a barajado)" if L == "es"
+                  else "Similar words nearby (ratio to shuffled)")
+    ax.set_ylabel("Información del orden dentro de la línea (bits)" if L == "es"
+                  else "Information in word order within the line (bits)")
+    ax.grid(color="#eeeeee", lw=0.6)
+    hs, ls = ax.get_legend_handles_labels()
+    ax.legend(hs[::-1], ls[::-1], frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)   # Voynich primero
+    return png(fig)
+
+
+def fig_prueba5(L):
+    etiquetas = {"es": ["Voynich (real)", "Lenguas reales", "Autocopia mejorada (frontera)"],
+                 "en": ["Voynich (real)", "Real languages", "Improved self-citation (frontier)"]}[L]
+    fig, ax = plt.subplots(figsize=(7, 4.4), dpi=150)
+    fx = [float(r["pct_hapax"]) for r in V5F]
+    fy = [float(r["vecinos_razon"]) for r in V5F]
+    ax.scatter(fx, fy, s=46, color=PAL[2], edgecolor="white", linewidth=1.5, label=etiquetas[2], zorder=3)
+    for r in V5F:
+        if r["replica"] == "1" and r["p_nueva"] in ("0.0", "0.3", "0.6", "0.9"):
+            ax.annotate(f"{round(float(r['p_nueva']) * 100)} %" + (" nuevas" if L == "es" else " new"),
+                        (float(r["pct_hapax"]), float(r["vecinos_razon"])), xytext=(6, 5),
+                        textcoords="offset points", fontsize=8, color="#666666")
+    leng = [r for r in V3 if r["tipo"] == "Lengua real"]
+    ax.scatter([float(r["pct_hapax"]) for r in leng], [float(r["vecinos_razon"]) for r in leng], s=46,
+               color=PAL[1], edgecolor="white", linewidth=1.5, label=etiquetas[1], zorder=3)
+    voy = [r for r in V5 if r["tipo"] == "Voynich"]
+    ax.scatter([float(r["pct_hapax"]) for r in voy], [float(r["vecinos_razon"]) for r in voy], s=70,
+               color=PAL[0], edgecolor="white", linewidth=1.5, label=etiquetas[0], zorder=4)
+    for r in voy:
+        ax.annotate(r["texto"].replace(" (real)", ""), (float(r["pct_hapax"]), float(r["vecinos_razon"])),
+                    xytext=(-62, 6), textcoords="offset points", fontsize=9, color="#191919")
+    for r in leng:
+        if r["texto"].startswith(("Hebreo", "Árabe")):
+            izq = float(r["pct_hapax"]) < 65     # no chocar con la etiqueta del Voynich B
+            et_l = r["texto"].split(" (")[0]
+            ax.annotate(et_l if L == "es" else {"Hebreo": "Hebrew", "Árabe": "Arabic"}[et_l], (float(r["pct_hapax"]), float(r["vecinos_razon"])),
+                        xytext=(-6, -12) if izq else (6, -12), ha="right" if izq else "left",
+                        textcoords="offset points", fontsize=8, color="#666666")
+    ax.axhline(1, color="#cccccc", lw=1, zorder=1)
+    ax.set_xlabel("% de palabras que aparecen una sola vez" if L == "es" else "% of words occurring only once")
+    ax.set_ylabel("Palabras parecidas cerca (razón)" if L == "es" else "Similar words nearby (ratio)")
+    ax.grid(color="#eeeeee", lw=0.6)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
+    return png(fig)
+
+
+def fig_prueba7(L):
+    et = {"es": ["Voynich (pseudolíneas)", "Nomenclátor con nulas (más nulas →)", "Lenguas sin cifrar"],
+          "en": ["Voynich (pseudo-lines)", "Nomenclator with nulls (more nulls →)", "Unenciphered languages"]}[L]
+    fig, ax = plt.subplots(figsize=(7, 4.4), dpi=150)
+    primero = True
+    for lengua, c in V7M["calibracion_nulas"].items():
+        xs = [f["vecinos"] for f in c["frontera"]]
+        ys = [f["orden_en_linea"] for f in c["frontera"]]
+        ax.plot(xs, ys, color=PAL[2], lw=1, alpha=0.6, zorder=2)
+        ax.scatter(xs, ys, s=30, color=PAL[2], edgecolor="white", linewidth=1, zorder=3,
+                   label=et[1] if primero else None)
+        primero = False
+    orig = [r for r in V7 if r["texto"] == "Texto original"]
+    ax.scatter([float(r["vecinos_razon"]) for r in orig], [float(r["orden_en_linea_bits"]) for r in orig], s=46,
+               color=PAL[1], edgecolor="white", linewidth=1.5, label=et[2], zorder=3)
+    voy = [r for r in V7 if r["texto"].startswith("Voynich") and "pseudo" in r["texto"]]
+    ax.scatter([float(r["vecinos_razon"]) for r in voy], [float(r["orden_en_linea_bits"]) for r in voy], s=70,
+               color=PAL[0], edgecolor="white", linewidth=1.5, label=et[0], zorder=4)
+    for r in voy:
+        ax.annotate(r["texto"].split(" (")[0], (float(r["vecinos_razon"]), float(r["orden_en_linea_bits"])),
+                    xytext=(6, -12), textcoords="offset points", fontsize=9, color="#191919")
+    ax.axhline(0, color="#cccccc", lw=1, zorder=1)
+    ax.set_xlabel("Palabras parecidas cerca (razón)" if L == "es" else "Similar words nearby (ratio)")
+    ax.set_ylabel("Orden en la línea (bits)" if L == "es" else "Within-line order (bits)")
+    ax.grid(color="#eeeeee", lw=0.6)
+    ax.legend(frameon=False, loc="upper right")
+    return png(fig)
+
+
+# ---------------------------------------------------------------------------
+# Cifras derivadas
+# ---------------------------------------------------------------------------
+est = {r["corpus"]: r for r in EST}
+exp1 = {e["lengua"]: e for e in R0["experimentos"]}
+v2 = {r["lengua"]: r for r in V2}
+
+
+def v2_tipos():
+    d = collections.defaultdict(list)
+    for r in V2_IT:
+        m = int(r["uniones_bpe"])
+        t = "nulo" if r["texto"].startswith("Control nulo") else r["texto"]
+        # control: segmentaciones en que el método funciona (60-80); Voynich y nulo: 20-80
+        if (t == "Control: texto real cifrado" and m >= 60) or (t != "Control: texto real cifrado" and m >= 20):
+            d["voynich" if t.startswith("Voynich") else t].append(float(r["pct_tipos_en_diccionario"]))
+    return d
+
+
+TIPOS = v2_tipos()
+U_PAL = [float(r["unidades_por_palabra"]) for r in V2_FULL
+         if r["texto"].startswith("Voynich") and int(r["uniones_bpe"]) in (40, 60)]
+L_PAL = sorted({round(float(r["letras_por_palabra_lengua"]), 2) for r in V2_FULL})
+
+
+def v3_filas():
+    """Fila por texto; los generadores con tres réplicas se agrupan como rango."""
+    grupos = collections.OrderedDict()
+    for r in V3:
+        clave = r["texto"].split(" #")[0]
+        grupos.setdefault(clave, []).append(r)
+    return grupos
+
+
+V3G = v3_filas()
+v3 = {k: v for k, v in V3G.items()}
+COLS3 = ["h2", "pct_hapax", "repes_por_mil", "vecinos_razon", "orden_en_linea_bits", "temas_bits"]
+lenguas3 = [k for k, v in v3.items() if v[0]["tipo"] == "Lengua real"]
+ordL_leng = [float(v[0]["orden_en_linea_bits"]) for k, v in v3.items() if k in lenguas3]
+ordL_voy = [float(v[0]["orden_en_linea_bits"]) for k, v in v3.items() if v[0]["tipo"] == "Voynich"]
+ordL_gen = [float(r["orden_en_linea_bits"]) for k, v in v3.items() if v[0]["tipo"] in ("Generador", "Control falso") for r in v]
+vec_voy = [float(v[0]["vecinos_razon"]) for k, v in v3.items() if v[0]["tipo"] == "Voynich"]
+vec_leng = [float(v[0]["vecinos_razon"]) for k, v in v3.items() if k in lenguas3 and not k.startswith(("Hebreo", "Árabe"))]
+vec_heb = [float(v[0]["vecinos_razon"]) for k, v in v3.items() if k.startswith(("Hebreo", "Árabe"))]
+vec_g3 = [float(r["vecinos_razon"]) for r in v3["G3 Autocopia"]]
+hap_voy = [float(v[0]["pct_hapax"]) for k, v in v3.items() if v[0]["tipo"] == "Voynich"]
+hap_g3 = [float(r["pct_hapax"]) for r in v3["G3 Autocopia"]]
+tem_voy = [float(v[0]["temas_bits"]) for k, v in v3.items() if v[0]["tipo"] == "Voynich"]
+tem_leng = [float(v[0]["temas_bits"]) for k, v in v3.items() if k in lenguas3]
+tem_g3 = [float(r["temas_bits"]) for r in v3["G3 Autocopia"]]
+tem_g12 = [float(r["temas_bits"]) for k in ("G1 Markov de letras", "G2 Tablas y rejilla") for r in v3[k]]
+ord_voy = [float(v[0]["orden_bits"]) for k, v in v3.items() if v[0]["tipo"] == "Voynich"]
+AUTO = V3_M["autocopia"]
+def _v5(prefijo, col):
+    return [float(r[col]) for r in V5 if r["texto"].startswith(prefijo)]
+
+
+hap5_g3, hap5_g4, hap5_voy = _v5("G3", "pct_hapax"), _v5("G4", "pct_hapax"), _v5("Voynich", "pct_hapax")
+vec5_g4, vec5_voy = _v5("G4", "vecinos_razon"), _v5("Voynich", "vecinos_razon")
+lin5_g, lin5_voy = _v5("G", "efecto_linea"), _v5("Voynich", "efecto_linea")
+lin5_leng = [float(r["efecto_linea"]) for r in V5 if r["tipo"] == "Lengua real"]
+tem5_g4, tem5_voy = _v5("G4", "temas_bits"), _v5("Voynich", "temas_bits")
+fr_max_hap = max(float(r["pct_hapax"]) for r in V5F)
+fr_vec_en_max = [float(r["vecinos_razon"]) for r in V5F if r["p_nueva"] == "0.9"]
+def np_(x, L):
+    x = float(x)
+    return ("< 0,001" if L == "es" else "< 0.001") if x < 0.001 else num(x, L, 3)
+
+
+def v7(prefijo, col):
+    """Valores (sin NaN) de las filas de la prueba 7 cuyo texto empieza por `prefijo`."""
+    out = [float(r[col]) for r in V7 if r["texto"].startswith(prefijo)]
+    return [x for x in out if x == x]
+
+
+def v6a(grupo, d, col):
+    return float([r for r in V6A if r["grupo"] == grupo and r["distancia_max"] == str(d)][0][col])
+
+
+_codigos4 = ("Código silábico con homófonos", "Código silábico, homófonos parecidos")
+rep_voy4 = [float(x["repes_por_mil"]) for x in V4H if x["texto"].startswith("Voynich")]
+rep_cod4 = [float(x["repes_por_mil"]) for x in V4H if x["texto"] in _codigos4]
+voc_sil4 = [float(x["vocab"]) for x in V4H if x["texto"] == "Sílabas sin cifrar"]
+voc_voyB4 = float([x for x in V4H if x["texto"] == "Voynich B (real)"][0]["vocab"])
+ord_pal4 = [float(x["orden_en_linea_bits"]) for x in V4H if x["texto"] == "Código de palabras con homófonos"]
+ord_voy4 = [float(x["orden_en_linea_bits"]) for x in V4H if x["texto"].startswith("Voynich")]
+
+
+# ---------------------------------------------------------------------------
+# HTML
+# ---------------------------------------------------------------------------
+CSS = """
+:root{--ink:#191919;--muted:#666;--line:#e3e3e3;--accent:#257de0;--box:#f3f7fd;--warn:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:920px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:1.9rem;margin:0 0 4px}
+h2{font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.meta a{color:var(--accent)}
+.resumen{background:var(--box);border-left:4px solid var(--accent);padding:14px 18px;margin:14px 0;border-radius:4px}
+.resumen p{margin:.35em 0}
+.veredicto{display:inline-block;font-weight:600;font-size:.85rem;padding:2px 10px;border-radius:12px;margin-bottom:6px}
+.no{background:#fde8e8;color:#9b1c1c}.parcial{background:#fef3c7;color:#8a5a00}.dato{background:#e1effe;color:#1e429f}
+.nota{background:var(--warn);padding:10px 14px;border-radius:4px;font-size:.92rem}
+table{border-collapse:collapse;margin:12px auto;font-size:.9rem;width:auto}
+th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:center;vertical-align:middle}
+td{white-space:nowrap}td:first-child{white-space:normal}
+th{background:#fafafa;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tr.voy td{background:#f3f7fd;font-weight:600}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:4px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem}
+pre{background:#f6f6f6;padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap}
+ul{padding-left:1.3em}li{margin:.2em 0}
+nav ol{columns:2;font-size:.92rem;margin:6px 0 0}
+details{margin:10px 0}summary{cursor:pointer;color:var(--accent)}
+"""
+
+
+def tabla(cab, filas, clases=None):
+    h = "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in cab) + "</tr></thead><tbody>"
+    for i, f in enumerate(filas):
+        cl = f' class="{clases[i]}"' if clases and clases[i] else ""
+        h += f"<tr{cl}>" + "".join(f"<td>{c}</td>" for c in f) + "</tr>"
+    return h + "</tbody></table>"
+
+
+def esc(s):
+    return html.escape(str(s))
+
+
+# ---------------------------------------------------------------------------
+# Pruebas 17-24 (2026-12-20)
+# ---------------------------------------------------------------------------
+def _csv(nombre):
+    return list(csv.DictReader((RES / nombre).open(encoding="utf-8")))
+
+
+PERM23 = 2000
+P17F = _csv("prueba_escribas.csv")
+P18 = _csv("prueba_copiadora_linea.csv")
+P19 = _csv("prueba_clave_apartada.csv")
+P20 = {lg: _csv(f"prueba_voynich_barajado_{lg}.csv") for lg in ("arabe_medieval", "aleman_alpino", "catalan_medieval")}
+P20REF = {lg: json.loads((RES / f"prueba_voynich_barajado_{lg}_ejemplos.json").read_text())["_referencia"]
+          for lg in P20}
+P21F = _csv("prueba_transliteraciones.csv")
+P22 = _csv("prueba_diccionario_estricto_persa_medieval-chagatai.csv")
+P23 = _csv("prueba_dibujos.csv")
+P24 = _csv("prueba_generador_bouchard.csv")
+P24R = _csv("prueba_pares_repetidos.csv")
+SEM = ["20261210", "20261216", "20261217"]
+
+
+def f17(W, col, cond):
+    return [float(r[col]) for r in P17F if r["W"] == str(W) and r.get(col) not in (None, "") and cond(r)]
+
+
+ES_VOY = lambda g: (lambda r: r["grupo"] == g)                        # noqa: E731
+ES_LENG = lambda r: r["tipo"] == "Lengua real"                         # noqa: E731
+ES_G4 = lambda r: r["tipo"] == "Sin significado"                       # noqa: E731
+ES_PERSA = lambda r: r["grupo"].startswith(("Persa", "Chagatai"))      # noqa: E731
+oc_A, oc_B = f17(10000, "orden_controlado_bits", ES_VOY("Voynich A")), f17(10000, "orden_controlado_bits", ES_VOY("Voynich B"))
+oc_voy = oc_A + oc_B
+oc_leng = f17(10000, "orden_controlado_bits", ES_LENG)
+oc_g4 = f17(10000, "orden_controlado_bits", ES_G4)
+ct_voy = f17(10000, "contacto_bits", ES_VOY("Voynich A")) + f17(10000, "contacto_bits", ES_VOY("Voynich B"))
+ct_leng = f17(10000, "contacto_bits", ES_LENG)
+o3_voy17 = f17(10000, "orden_en_linea_bits", ES_VOY("Voynich A")) + f17(10000, "orden_en_linea_bits", ES_VOY("Voynich B"))
+oi_voy17 = f17(10000, "orden_interior_bits", ES_VOY("Voynich A")) + f17(10000, "orden_interior_bits", ES_VOY("Voynich B"))
+_r_leng = [float(r["orden_controlado_bits"]) / float(r["contacto_bits"]) for r in P17F
+           if r["W"] == "10000" and ES_LENG(r) and float(r["contacto_bits"]) > 0]
+_r_voy = [float(r["orden_controlado_bits"]) / float(r["contacto_bits"]) for r in P17F
+          if r["W"] == "10000" and r["grupo"] in ("Voynich A", "Voynich B")]
+lin_voy17 = f17(10000, "efecto_linea", lambda r: r["grupo"] in ("Voynich A", "Voynich B"))
+lin_leng17 = f17(10000, "efecto_linea", ES_LENG)
+
+
+def _sin_num(t):
+    return t.rsplit(" #", 1)[0]
+
+
+def p24(nombre_, col):
+    return [float(r[col]) for r in P24 if _sin_num(r["texto"]) == nombre_]
+
+
+def p18(nombre_, col):
+    return [float(r[col]) for r in P18 if _sin_num(r["texto"]) == nombre_]
+
+
+def _g19(t):
+    return ("Control" if t.startswith("Control") else "Voynich falso" if t.startswith("Voynich falso")
+            else "Autocopia G4" if t.startswith("Autocopia") else t)
+
+
+def p19(lengua, grupo, col):
+    """Media por semilla (sobre réplicas) de una columna; devuelve la lista de las tres semillas."""
+    out = []
+    for s in SEM:
+        v = [float(r[col]) for r in P19 if r["lengua"] == lengua and r["semilla"] == s and _g19(r["texto"]) == grupo]
+        out.append(sum(v) / len(v))
+    return out
+
+
+def p20(lg, prefijo, col="pct", dic="todas", exacto=True):
+    return [float(r[col]) for r in P20[lg] if r["diccionario"] == dic
+            and ((r["texto"] == prefijo) if exacto else r["texto"].startswith(prefijo))]
+
+
+P20_DIF = {"encima": [], "debajo": [], "media": [], "amplitud": []}
+
+
+def p20_dentro(lg):
+    dentro = n_ = 0
+    for s in SEM:
+        for x in "AB":
+            filas = [r for r in P20[lg] if r["semilla"] == s and r["diccionario"] == "todas"]
+            real = [float(r["pct"]) for r in filas if r["texto"] == f"Voynich {x}"][0]
+            bar = [float(r["pct"]) for r in filas if r["texto"].startswith(f"Voynich {x} barajado")]
+            n_ += 1
+            dentro += min(bar) - 0.05 <= real <= max(bar) + 0.05
+            if real > max(bar) + 0.05:
+                P20_DIF["encima"].append(real - max(bar))
+            elif real < min(bar) - 0.05:
+                P20_DIF["debajo"].append(min(bar) - real)
+            P20_DIF["media"].append(real - sum(bar) / len(bar))
+            P20_DIF["amplitud"].append(max(bar) - min(bar))
+    return dentro, n_
+
+
+def p22(lengua, prefijo, col):
+    return [float(r[col]) for r in P22 if r["lengua"] == lengua and r["texto"].startswith(prefijo)]
+
+
+def p23(prefijo):
+    return [r for r in P23 if r["contraste"].startswith(prefijo)][0]
+
+
+def p21(transl, grupo, col):
+    return [float(r[col]) for r in P21F if r["transliteracion"] == transl and r["grupo"] == grupo]
+
+
+def p21g(transl, col):
+    return [float(r[col]) for r in P21F if r["transliteracion"] == transl]
+
+
+V3P = {r["texto"]: r for r in V3 if r["texto"].startswith(("Persa", "Chagatai"))}
+
+
+MODELOS = {"turco_anatolio": ("Turco anatolio", "Old Anatolian Turkish"), "aleman_alpino": ("Alemánico", "Alemannic"),
+           "arabe_medieval": ("Árabe medieval", "Medieval Arabic"), "catalan_medieval": ("Catalán medieval", "Medieval Catalan"),
+           "persa_medieval": ("Persa medieval", "Medieval Persian"), "chagatai": ("Chagatai", "Chagatai")}
+
+
+def secciones_17_24(L, t, n):
+    es = L == "es"
+    mod = lambda lg: MODELOS[lg][0 if es else 1]      # noqa: E731
+    pc = " %" if es else "%"
+    h = []
+    R = lambda v, d=2: rango(v, L, d)            # noqa: E731
+
+    # ------------------------------------------------------------- prueba 17
+    def fila17(nom, W, cond, cls=""):
+        return ([nom] + [R(f17(W, c, cond), 3) for c in ("orden_en_linea_bits", "orden_controlado_bits",
+                                                         "orden_controlado_sin_parecidas_bits", "contacto_bits")]
+                + [R(f17(W, "efecto_linea", cond), 2)], cls)
+    F17 = [fila17("Voynich A", 10000, ES_VOY("Voynich A"), "voy"), fila17(t("Voynich B (2 ventanas)", "Voynich B (2 windows)"), 10000, ES_VOY("Voynich B"), "voy"),
+           fila17(t(f"Lenguas reales ({len(oc_leng)} textos)", f"Real languages ({len(oc_leng)} texts)"), 10000, ES_LENG),
+           fila17(t("Autocopia G4 (3 réplicas)", "Self-citation G4 (3 replicates)"), 10000, ES_G4)]
+    for e in ("1", "2", "3"):
+        F17.append(fila17(t(f"Escriba {e} (2.500 palabras)", f"Scribe {e} (2,500 words)"), 2500, ES_VOY(f"Escriba {e}"), "voy"))
+    F17.append(fila17(t("Lenguas reales (2.500 palabras)", "Real languages (2,500 words)"), 2500, ES_LENG))
+    F17.append(fila17(t("Autocopia G4 (2.500 palabras)", "Self-citation G4 (2,500 words)"), 2500, ES_G4))
+    t17 = tabla([t("Texto (10.000 palabras salvo indicación)", "Text (10,000 words unless stated)"), t("Orden de la prueba 3 (bits)", "Test 3 order (bits)"),
+                 t("Orden controlado (bits)", "Controlled order (bits)"), t("Sin parejas parecidas (bits)", "Without similar pairs (bits)"),
+                 t("Letras de contacto (bits)", "Contact letters (bits)"), t("Efecto de línea", "Line effect")],
+                [f[0] for f in F17], [f[1] for f in F17])
+    esc_oc = [x for e in "123" for x in f17(2500, "orden_controlado_bits", ES_VOY(f"Escriba {e}"))]
+    h.append(f"""<h2 id="p17">{t("Prueba 17: el orden de las palabras, por escriba y sección", "Test 17: word order by scribe and section")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Orden débil, no nulo", "Weak order, not zero")}</span>
+<p>{t(f"La prueba 3 concluyó que el orden de las palabras del Voynich no lleva información. Al repetirla por escriba, la medida salía negativa, algo imposible en una dependencia real: era un artefacto de la última palabra de cada línea, que en el Voynich es muy distinta de las demás. Con una medida corregida (sin la primera ni la última palabra de la línea, y comparando solo con palabras de la misma página y la misma posición), el Voynich sí tiene algo de orden: {R(oc_voy, 3)} bits. Es poco: queda en el extremo bajo de las lenguas reales ({R(oc_leng, 2)}) y muy por encima de la autocopia sin significado ({R(oc_g4, 3)}). Los cinco escribas comparten el mismo perfil.",
+      f"Test 3 concluded that Voynich word order carries no information. Repeated by scribe, the measure came out negative, which is impossible for a real dependence: it was an artefact of the last word of each line, which in the Voynich is very different from the others. With a corrected measure (leaving out the first and last word of the line, and comparing only with words from the same page and the same position), the Voynich does have some order: {R(oc_voy, 3)} bits. It is little: it sits at the low end of real languages ({R(oc_leng, 2)}) and well above meaningless self-citation ({R(oc_g4, 3)}). The five scribes share the same profile.")}</p>
+<p>{t(f"Lo raro es dónde está esa dependencia: en la última letra de una palabra y la primera de la siguiente ({R(ct_voy, 2)} bits, más que en cualquier lengua: {R(ct_leng, 2)}). En las lenguas, el orden de las palabras pesa {R(_r_leng, 1)} veces lo que las letras de contacto; en el Voynich, {R(_r_voy, 1)} veces.",
+      f"What is odd is where that dependence lies: in the last letter of a word and the first of the next ({R(ct_voy, 2)} bits, more than in any language: {R(ct_leng, 2)}). In the languages, word order weighs {R(_r_leng, 1)} times as much as the contact letters; in the Voynich, {R(_r_voy, 1)} times.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Palabras de párrafo de la transliteración ZL, agrupadas por lengua de Currier (ventanas de 10.000 palabras), por escriba (Davis), por escriba y sección y por cuadernillo (2.500 y 500 palabras). <em>Orden controlado</em>: información mutua entre palabras vecinas del interior de la línea menos la que queda al intercambiar palabras solo entre líneas de la misma página, en la misma posición y con el mismo papel en el párrafo. <em>Sin parejas parecidas</em>: lo mismo sin repeticiones ni parejas que difieren en una letra. <em>Letras de contacto</em>: la misma medida sobre la pareja (última letra, primera letra de la siguiente). Los textos reales y la autocopia se cortan en páginas artificiales de 25 líneas. Semilla 20261220.",
+      "Paragraph words from the ZL transliteration, grouped by Currier language (10,000-word windows), by scribe (Davis), by scribe and section and by quire (2,500 and 500 words). <em>Controlled order</em>: mutual information between neighbouring words inside the line minus what remains after swapping words only between lines of the same page, at the same position and with the same role in the paragraph. <em>Without similar pairs</em>: the same without repeats or pairs differing by one letter. <em>Contact letters</em>: the same measure on the pair (last letter, first letter of the next word). Real texts and self-citation are cut into artificial 25-line pages. Seed 20261220.")}</p>
+{t17}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t(f"Con 2.500 palabras la medida es ruidosa (escribas: {R(esc_oc, 3)} bits). Al añadir el persa y el chagatai (prueba 22), las filas de la autocopia cambiaron ligeramente, porque comparten el generador aleatorio del barajado; las conclusiones no cambian.",
+      f"With 2,500 words the measure is noisy (scribes: {R(esc_oc, 3)} bits). When Persian and Chagatai were added (test 22), the self-citation rows changed slightly, because they share the shuffling random generator; the conclusions do not change.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 18
+    V18 = [("Voynich B", "Voynich B", "voy"), ("Voynich A", "Voynich A", "voy"), ("G4 (prueba 5)", t("G4 (prueba 5)", "G4 (test 5)"), ""),
+           ("G4 + encaje K=2", t("G4 + encaje, K = 2", "G4 + fit, K = 2"), ""), ("G4 + encaje K=4", t("G4 + encaje, K = 4", "G4 + fit, K = 4"), ""),
+           ("G4 + encaje K=6", t("G4 + encaje, K = 6", "G4 + fit, K = 6"), ""), ("G4 + encaje K=8", t("G4 + encaje, K = 8", "G4 + fit, K = 8"), ""),
+           ("G4 + encaje K=4 + núcleo", t("G4 + encaje, K = 4, con núcleo", "G4 + fit, K = 4, with core"), "")]
+    t18 = tabla([t("Texto", "Text"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)", t("Efecto de inicio de línea", "Line-start effect"),
+                 t("Efecto de final de línea", "Line-end effect"), t("Orden controlado (bits)", "Controlled order (bits)"), t("Letras de contacto (bits)", "Contact letters (bits)")],
+                [[nom, R(p18(k, "repes_por_mil"), 1), R(p18(k, "h2"), 2), R(p18(k, "efecto_linea"), 2), R(p18(k, "efecto_final"), 2),
+                  R(p18(k, "orden_controlado_bits"), 3), R(p18(k, "contacto_bits"), 3)] for k, nom, _ in V18], [c for _, _, c in V18])
+    h.append(f"""<h2 id="p18">{t("Prueba 18: una copiadora con reglas de línea", "Test 18: a copier with line rules")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Reproduce la línea, no el orden", "Reproduces the line, not the order")}</span>
+<p>{t(f"La autocopia de la prueba 5 (G4) no tiene efecto de línea ni letras de contacto. Se le añadió una regla sin significado que un copista podría seguir: para cada hueco escribe K candidatas y se queda con la que mejor «encaja» por su primera letra (al principio de línea o tras la última letra de la palabra anterior) y por la última (al final de la línea). Con K = 4-6, la copiadora ya tiene el efecto de inicio de línea del Voynich B ({R(p18('G4 + encaje K=6', 'efecto_linea'), 2)} frente a {R(p18('Voynich B', 'efecto_linea'), 2)}) y parte de las letras de contacto, pero su orden de palabras sigue en {R(p18('G4 + encaje K=4', 'orden_controlado_bits') + p18('G4 + encaje K=6', 'orden_controlado_bits'), 3)} bits. Solo con K = 8 alcanza el orden, porque degenera: repite palabras {R(p18('G4 + encaje K=8', 'repes_por_mil'), 0)} veces por mil.",
+      f"The self-citation of test 5 (G4) has no line effect and no contact letters. A meaningless rule a copyist could follow was added: for each slot it writes K candidates and keeps the one that «fits» best by its first letter (at line start or after the previous word's last letter) and by its last letter (at line end). With K = 4-6 the copier already has Voynich B's line-start effect ({R(p18('G4 + encaje K=6', 'efecto_linea'), 2)} versus {R(p18('Voynich B', 'efecto_linea'), 2)}) and part of the contact letters, but its word order stays at {R(p18('G4 + encaje K=4', 'orden_controlado_bits') + p18('G4 + encaje K=6', 'orden_controlado_bits'), 3)} bits. Only with K = 8 does it reach the order, because it degenerates: it repeats words {R(p18('G4 + encaje K=8', 'repes_por_mil'), 0)} times per 1,000.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Tablas de primera letra, última letra, inicio y final de línea y enlace (última → primera) sacadas de Voynich B. Peso de cada candidata: razón de probabilidades de su primera letra en su sitio frente a la general (y de la última, al final de línea). Parámetros de G4 sin tocar; K = 1, 2, 4, 6 y 8 (exploración declarada) y una variante con un «núcleo» de 40 palabras favoritas (idea de Alex Bouchard). Tres réplicas de 10.000 palabras; semilla 20261221.",
+      "First-letter, last-letter, line-start, line-end and link (last → first) tables taken from Voynich B. Weight of each candidate: ratio of its first letter's probability in its slot to the overall one (and of its last letter, at line end). G4 parameters untouched; K = 1, 2, 4, 6 and 8 (declared exploration) and a variant with a «core» of 40 favourite words (Alex Bouchard's idea). Three 10,000-word replicates; seed 20261221.")}</p>
+{t18}""")
+
+    # ------------------------------------------------------------- prueba 19
+    def c19(lengua, grupo, col):
+        return R(p19(lengua, grupo, col), 1)
+    G19 = [("Control", t("Control: texto real cifrado", "Control: enciphered real text"), ""), ("Voynich A", "Voynich A", "voy"),
+           ("Voynich B", "Voynich B", "voy"), ("Voynich falso", t("Voynich falso (Markov, 2)", "Fake Voynich (Markov, 2)"), ""),
+           ("Autocopia G4", t("Autocopia G4 (2)", "Self-citation G4 (2)"), "")]
+    filas19, cl19 = [], []
+    for lg in ("turco_anatolio", "aleman_alpino"):
+        for k, nom, c in G19:
+            filas19.append([mod(lg), nom, c19(lg, k, "ent_todas"), c19(lg, k, "apa_todas"), c19(lg, k, "apa_estricto"), c19(lg, k, "apa_todas_5mas")])
+            cl19.append(c)
+    t19 = tabla([t("Modelo", "Model"), t("Texto", "Text"), t("Aciertos, mitad de ajuste (%)", "Hits, fitting half (%)"),
+                 t("Aciertos, mitad apartada (%)", "Hits, held-out half (%)"), t("Apartada, diccionario estricto (%)", "Held-out, strict dictionary (%)"),
+                 t("Apartada, 5 o más letras (%)", "Held-out, 5+ letters (%)")], filas19, cl19)
+    h.append(f"""<h2 id="p19">{t("Prueba 19: la clave en páginas apartadas", "Test 19: the key on held-out pages")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios", "No sign")}</span>
+<p>{t(f"Una clave verdadera debería servir igual en páginas que no se usaron para encontrarla. Se ajustó la clave con la mitad de cada texto y se aplicó a la otra mitad. En el control cifrado, la clave se mantiene ({c19('turco_anatolio', 'Control', 'ent_todas')} % de aciertos al ajustar y {c19('turco_anatolio', 'Control', 'apa_todas')} % en la mitad apartada con el turco). En el Voynich también se mantiene ({c19('turco_anatolio', 'Voynich B', 'apa_todas')} % el B), pero igual que en los textos sin significado: el Voynich falso y la autocopia aciertan casi lo mismo en la mitad apartada, y nadie salvo el control acierta palabras de cinco o más letras. Mantenerse no distingue aquí un cifrado de un texto sin mensaje, porque el método acierta sobre todo cadenas cortas que existen en cualquier mitad.",
+      f"A true key should work equally well on pages not used to find it. The key was fitted on half of each text and applied to the other half. In the enciphered control the key holds ({c19('turco_anatolio', 'Control', 'ent_todas')}% hits when fitting and {c19('turco_anatolio', 'Control', 'apa_todas')}% on the held-out half with Turkish). In the Voynich it also holds ({c19('turco_anatolio', 'Voynich B', 'apa_todas')}% for B), but just as in the meaningless texts: the fake Voynich and self-citation score almost the same on the held-out half, and nothing except the control hits words of five or more letters. Holding up does not separate a cipher from a message-less text here, because the method mostly hits short strings that exist in any half.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Cada texto se parte en bloques alternos de 400 palabras: los pares sirven para ajustar (segmentación BPE y clave, con el método de la prueba 2) y los impares quedan apartados. El número de uniones se elige solo con la mitad de ajuste. Las unidades que no aparecieron al ajustar se descifran como «?». Modelos de turco anatolio (prueba 15) y alemánico (prueba 14); tres semillas; medias por semilla de las réplicas.",
+      "Each text is split into alternating 400-word blocks: even blocks are used for fitting (BPE segmentation and key, with the test 2 method) and odd blocks are held out. The number of merges is chosen on the fitting half only. Units unseen while fitting decode as «?». Old Anatolian Turkish (test 15) and Alemannic (test 14) models; three seeds; per-seed means over replicates.")}</p>
+{t19}""")
+
+    # ------------------------------------------------------------- prueba 20
+    filas20, cl20, dentro_tot, n_tot = [], [], 0, 0
+    for v in P20_DIF.values():
+        v.clear()
+    for lg in P20:
+        d_, n_ = p20_dentro(lg)
+        dentro_tot += d_
+        n_tot += n_
+        for pref, nom, c, ex in (("Control: texto real cifrado", t("Control cifrado", "Enciphered control"), "", True), ("Voynich A", "Voynich A", "voy", True),
+                                 ("Voynich A barajado", t("Voynich A barajado (4)", "Voynich A shuffled (4)"), "", False), ("Voynich B", "Voynich B", "voy", True),
+                                 ("Voynich B barajado", t("Voynich B barajado (4)", "Voynich B shuffled (4)"), "", False)):
+            filas20.append([mod(lg), nom, R(p20(lg, pref, exacto=ex), 1), R(p20(lg, pref, dic="estricto", exacto=ex), 1),
+                            R(p20(lg, pref, "pct_pares_turcos", exacto=ex), 1)])
+            cl20.append(c)
+    pares_ctl_eu = [x for lg in ("aleman_alpino", "catalan_medieval") for x in p20(lg, "Control: texto real cifrado", "pct_pares_turcos")]
+    pares_voy_eu = [x for lg in ("aleman_alpino", "catalan_medieval") for x in p20(lg, "Voynich", "pct_pares_turcos", exacto=False)]
+    t20 = tabla([t("Modelo", "Model"), t("Texto", "Text"), t("Aciertos (%)", "Hits (%)"), t("Diccionario estricto (%)", "Strict dictionary (%)"),
+                 t("Pares seguidos que existen en la lengua (%)", "Consecutive pairs found in the language (%)")], filas20, cl20)
+    h.append(f"""<h2 id="p20">{t("Prueba 20: el Voynich barajado con otras lenguas", "Test 20: the shuffled Voynich with other languages")}</h2>
+<div class="resumen"><span class="veredicto no">{t("El orden no aporta nada", "Order adds nothing")}</span>
+<p>{t(f"La prueba 16 se repitió con los modelos de árabe, alemánico y catalán. El resultado es el mismo que con el turco: en {dentro_tot} de {n_tot} comparaciones el Voynich real queda dentro del rango de sus cuatro versiones barajadas; queda por encima en {len(P20_DIF['encima'])}, por {R(P20_DIF['encima'], 1)} puntos, y por debajo en {len(P20_DIF['debajo'])}, por {R(P20_DIF['debajo'], 1)}. De media, el real acierta {n(sum(P20_DIF['media']) / len(P20_DIF['media']), 1)} puntos más que sus barajados, menos de lo que difieren entre sí las réplicas barajadas (hasta {n(max(P20_DIF['amplitud']), 1)} puntos). Tampoco hay frases: con el alemánico y el catalán, el control cifrado forma pares de palabras seguidas que existen en la lengua en un {R(pares_ctl_eu, 1)} % de los casos, y el Voynich, real o barajado, en un {R(pares_voy_eu, 1)} %. Con el árabe esta medida no distingue nada: el propio texto árabe sin cifrar solo llega al {n(P20REF['arabe_medieval']['pct_pares_turcos_texto_sin_cifrar'], 1)} %.",
+      f"Test 16 was repeated with the Arabic, Alemannic and Catalan models. The result is the same as with Turkish: in {dentro_tot} of {n_tot} comparisons the real Voynich falls within the range of its four shuffled versions; it is above in {len(P20_DIF['encima'])}, by {R(P20_DIF['encima'], 1)} points, and below in {len(P20_DIF['debajo'])}, by {R(P20_DIF['debajo'], 1)}. On average the real one scores {n(sum(P20_DIF['media']) / len(P20_DIF['media']), 1)} points more than its shuffles, less than the shuffled replicates differ from one another (up to {n(max(P20_DIF['amplitud']), 1)} points). Nor are there sentences: with Alemannic and Catalan, the enciphered control forms consecutive word pairs found in the language in {R(pares_ctl_eu, 1)}% of cases, and the Voynich, real or shuffled, in {R(pares_voy_eu, 1)}%. With Arabic this measure separates nothing: the plain Arabic text itself only reaches {n(P20REF['arabe_medieval']['pct_pares_turcos_texto_sin_cifrar'], 1)}%.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Mismo script que la prueba 16 (<code>prueba_voynich_barajado.py</code>), con la lengua como parámetro; tres semillas, cuatro barajados del A y del B por semilla. Rangos de las tres semillas. La columna de pares conserva el nombre «pct_pares_turcos» en el CSV, pero mide la lengua del modelo.",
+      "Same script as test 16 (<code>prueba_voynich_barajado.py</code>), with the language as a parameter; three seeds, four shuffles of A and B per seed. Ranges over the three seeds. The pair column keeps the name «pct_pares_turcos» in the CSV, but measures the model's language.")}</p>
+{t20}""")
+
+    # ------------------------------------------------------------- prueba 21
+    TR = [("ZL (EVA)", "ZL (EVA)"), ("Takahashi IT2a (EVA)", "Takahashi (EVA)"), ("Claston GC2a (v101)", "Claston (v101)")]
+    filas21, cl21 = [], []
+    for k, nom in TR:
+        for g in ("Voynich A", "Voynich B"):
+            filas21.append([nom, g[-1], R(p21(k, g, "h2"), 2), R(p21(k, g, "repes_por_mil"), 1), R(p21(k, g, "vecinos_razon"), 2),
+                            R(p21(k, g, "orden_en_linea_bits"), 3), R(p21(k, g, "orden_controlado_bits"), 3), R(p21(k, g, "contacto_bits"), 3), R(p21(k, g, "efecto_linea"), 2)])
+            cl21.append("voy" if k.startswith("ZL") else "")
+    t21 = tabla([t("Transliteración", "Transliteration"), t("Lengua de Currier", "Currier language"), "h2 (bits)", t("Repeticiones por mil", "Repeats per 1,000"),
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Orden (prueba 3)", "Test 3 order"), t("Orden controlado", "Controlled order"),
+                 t("Letras de contacto", "Contact letters"), t("Efecto de línea", "Line effect")], filas21, cl21)
+    h2_v101 = p21g("Claston GC2a (v101)", "h2")
+    h.append(f"""<h2 id="p21">{t("Prueba 21: otras transliteraciones", "Test 21: other transliterations")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("La huella se mantiene", "The fingerprint holds")}</span>
+<p>{t(f"Todas las pruebas usan la transliteración ZL. Se repitieron las medidas principales con otras dos hechas por otras personas: la de Takahashi (también en EVA) y la de Glen Claston en su alfabeto v101, que distingue muchos más signos y escribe con uno solo grupos que en EVA son varias letras. La huella no depende de la transliteración: en las tres hay muchas repeticiones seguidas, palabras parecidas agrupadas, un orden de la prueba 3 cercano a cero, un orden controlado débil, letras de contacto fuertes y un efecto de línea marcado. Con v101 (unos {n(max(p21g('Claston GC2a (v101)', 'signos_distintos')), 0)} signos distintos por ventana, frente a {n(max(p21g('ZL (EVA)', 'signos_distintos')), 0)} en EVA) la entropía h2 sube ({R(h2_v101, 2)} bits), como cabe esperar con más signos, pero sigue muy por debajo de las lenguas (3,0-3,6).",
+      f"All tests use the ZL transliteration. The main measures were repeated with two others made by other people: Takahashi's (also in EVA) and Glen Claston's in his v101 alphabet, which distinguishes many more signs and writes as a single sign groups that are several letters in EVA. The fingerprint does not depend on the transliteration: all three have many immediate repeats, clustered similar words, a test 3 order near zero, a weak controlled order, strong contact letters and a marked line effect. With v101 (about {n(max(p21g('Claston GC2a (v101)', 'signos_distintos')), 0)} distinct signs per window, versus {n(max(p21g('ZL (EVA)', 'signos_distintos')), 0)} in EVA) the h2 entropy rises ({R(h2_v101, 2)} bits), as expected with more signs, but stays far below the languages (3.0-3.6).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Archivos IVTFF de voynich.nu (IT2a y GC2a, versión 2a de 2023 modificada en 2025), con los mismos atributos de página que ZL. Palabras de párrafo; se descartan las que tienen lecturas ilegibles; en v101 se distinguen mayúsculas y minúsculas y los signos raros cuentan como signos propios. Medidas de las pruebas 3 y 17 en ventanas de 10.000 palabras por lengua de Currier; semilla 20261222.",
+      "IVTFF files from voynich.nu (IT2a and GC2a, version 2a of 2023 modified in 2025), with the same page attributes as ZL. Paragraph words; words with illegible readings are dropped; in v101 upper and lower case are distinct and rare signs count as signs of their own. Measures from tests 3 and 17 on 10,000-word windows per Currier language; seed 20261222.")}</p>
+{t21}""")
+
+    # ------------------------------------------------------------- prueba 22
+    filas22a = []
+    for k in V3P:
+        r = V3P[k]
+        g = "Persa (Saadi)" if "Saadi" in k else "Persa (Hafez)" if "Hafez" in k else "Chagatai (Sayf Sarayi)"
+        filas22a.append([t(g, g.replace("Persa", "Persian")), n(float(r["h2"]), 2), n(float(r["repes_por_mil"]), 1), n(float(r["vecinos_razon"]), 2),
+                         n(float(r["orden_en_linea_bits"]), 2), R(f17(10000, "orden_controlado_bits", ES_VOY(g)), 3),
+                         R(f17(10000, "contacto_bits", ES_VOY(g)), 3), R(f17(10000, "efecto_linea", ES_VOY(g)), 2)])
+    filas22a.append([t("Voynich (A y B)", "Voynich (A and B)"), R(v7("Voynich", "h2"), 2), R(v7("Voynich", "repes_por_mil"), 1), R(vec_voy, 2),
+                     R(ordL_voy, 3), R(oc_voy, 3), R(ct_voy, 3), R(lin_voy17, 2)])
+    t22a = tabla([t("Texto", "Text"), "h2 (bits)", t("Repeticiones por mil", "Repeats per 1,000"), t("Palabras parecidas cerca", "Similar words nearby"),
+                  t("Orden de la prueba 3", "Test 3 order"), t("Orden controlado", "Controlled order"), t("Letras de contacto", "Contact letters"),
+                  t("Efecto de línea", "Line effect")], filas22a, [""] * (len(filas22a) - 1) + ["voy"])
+    filas22, cl22 = [], []
+    for lg in ("persa_medieval", "chagatai"):
+        for pref, nom, c in (("Control", t("Control: texto real cifrado", "Control: enciphered real text"), ""), ("Voynich A", "Voynich A", "voy"),
+                             ("Voynich B", "Voynich B", "voy"), ("Voynich falso", t("Voynich falso (4)", "Fake Voynich (4)"), ""),
+                             ("Autocopia", t("Autocopia G4 (4)", "Self-citation G4 (4)"), "")):
+            filas22.append([mod(lg), nom, R(p22(lg, pref, "pct_dicc_todas"), 1), R(p22(lg, pref, "pct_dicc_estricto"), 1)])
+            cl22.append(c)
+    t22 = tabla([t("Modelo", "Model"), t("Texto", "Text"), t("Aciertos (%)", "Hits (%)"), t("Diccionario estricto (%)", "Strict dictionary (%)")], filas22, cl22)
+    oc_persa = f17(10000, "orden_controlado_bits", lambda r: r["grupo"].startswith("Persa"))
+    h.append(f"""<h2 id="p22">{t("Prueba 22: persa y chagatai", "Test 22: Persian and Chagatai")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios", "No sign")}</span>
+<p>{t(f"Se añadieron el persa (el <em>Golestán</em> de Saadi, 1258, y el <em>Diván</em> de Hafez, hacia 1340-1390) y el chagatai, el turco literario de Asia central (el <em>Gulistan bit-Turki</em> de Sayf Sarayi, 1391). El persa, escrito sin vocales como el árabe, es la lengua con menos orden controlado de todas ({R(oc_persa, 3)} bits) y en eso se solapa con el Voynich ({R(oc_voy, 3)}). Pero en lo demás es una lengua: entropía alta, pocas repeticiones, sin agrupación de palabras parecidas y letras de contacto débiles. En el descifrado, el Voynich acierta con el persa lo mismo que la autocopia sin significado o menos; con el chagatai, algo más que los textos sin significado, como con otras lenguas, pero lejos del control.",
+      f"Persian (Saadi's <em>Gulistan</em>, 1258, and Hafez's <em>Divan</em>, c. 1340-1390) and Chagatai, the literary Turkic of Central Asia (Sayf Sarayi's <em>Gulistan bit-Turki</em>, 1391), were added. Persian, written without vowels like Arabic, is the language with the least controlled order of all ({R(oc_persa, 3)} bits), and there it overlaps the Voynich ({R(oc_voy, 3)}). But otherwise it is a language: high entropy, few repeats, no clustering of similar words and weak contact letters. In the decipherment, the Voynich scores with Persian the same as meaningless self-citation or less; with Chagatai, slightly more than the meaningless texts, as with other languages, but far from the control.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Textos de Wikisource en persa (ed. de Forughi y de Qazvini y Ghani) y de Internet Archive (ed. de Davron, en cirílico uzbeko, OCR). El persa se translitera letra a letra con el esquema del árabe; las letras propias del persa se escriben como en los manuscritos que no las distinguían (<bdi>پ</bdi>→b, <bdi>چ</bdi>→j, <bdi>ژ</bdi>→z, <bdi>گ</bdi>→k). El chagatai, con el alfabeto latino uzbeko. Huella de las pruebas 3 y 17 y descifrado verboso con diccionario de siempre y estricto (tres semillas; cuatro Voynich falsos y cuatro autocopias por semilla). Los gazales de Atayî (s. XV) se descargaron, pero su texto da solo 1.469 palabras y no se usan.",
+      "Texts from Persian Wikisource (Forughi's and Qazvini and Ghani's editions) and Internet Archive (Davron's edition, in Uzbek Cyrillic, OCR). Persian is transliterated letter by letter with the Arabic scheme; letters specific to Persian are written as in manuscripts that did not distinguish them (<bdi>پ</bdi>→b, <bdi>چ</bdi>→j, <bdi>ژ</bdi>→z, <bdi>گ</bdi>→k). Chagatai, with the Uzbek Latin alphabet. Fingerprint from tests 3 and 17 and verbose decipherment with the usual and strict dictionaries (three seeds; four fake Voynichs and four self-citations per seed). Atayî's ghazals (15th c.) were downloaded, but their text yields only 1,469 words and is not used.")}</p>
+<h3>{t("Huella", "Fingerprint")}</h3>
+{t22a}
+<h3>{t("Descifrado", "Decipherment")}</h3>
+{t22}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La edición de Sayf Sarayi está abreviada y adapta la ortografía al uzbeko moderno, y el texto es de OCR. El persa se escribe sin vocales cortas, como el árabe; eso reduce el número de palabras distintas y su orden medido.",
+      "Sayf Sarayi's edition is abridged and adapts the spelling to modern Uzbek, and the text is OCR. Persian is written without short vowels, like Arabic; that reduces the number of distinct words and their measured order.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 23
+    ctl = p23("Misma lengua, distinto cuadernillo; nulo dentro de la lengua")
+
+    def pv(x):
+        x = float(x)
+        return ("&lt; " + n(0.001, 3)) if x < 0.001 else n(x, 3)
+    C23 = [("Todas las parejas", t("Todas las parejas", "All pairs")),
+           ("Todas; nulo dentro de la lengua", t("Todas; nulo dentro de la lengua de Currier", "All; null within Currier language")),
+           ("Misma lengua, distinto cuadernillo; nulo dentro de la lengua", t("Misma lengua, distinto cuadernillo; nulo dentro de la lengua", "Same language, different quire; null within language")),
+           ("Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba", t("Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba", "Same language, different quire; null within language and scribe"))]
+    t23 = tabla([t("Contraste", "Contrast"), t("Parejas de páginas", "Page pairs"), "rho", t("Nulo: media", "Null: mean"), t("Nulo: percentil 95", "Null: 95th percentile"), "p"],
+                [[nom, n(float(p23(k)["parejas"]), 0), n(float(p23(k)["rho_spearman"]), 3), n(float(p23(k)["nulo_medio"]), 3),
+                  n(float(p23(k)["nulo_p95"]), 3), pv(p23(k)["p_unilateral"])] for k, nom in C23])
+    pos = [p23(f"Control positivo: {x} %") for x in (2, 5, 10)]
+    comp_d, comp_t = p23("Comprobación: parecido del dibujo"), p23("Comprobación: parecido del texto")
+    h.append(f"""<h2 id="p23">{t("Prueba 23: los dibujos del herbario y su texto", "Test 23: the herbal drawings and their text")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin relación detectable", "No detectable link")}</span>
+<p>{t(f"Si el texto de cada página describe su planta, las páginas con plantas parecidas deberían compartir más vocabulario. Con las imágenes de la Beinecke se midió el parecido de los dibujos (colores y dónde está la pintura en la página) y el del vocabulario en 119 páginas del herbario. Hay una correlación pequeña ({n(float(p23('Todas las parejas')['rho_spearman']), 3)}), pero se explica por el contexto de producción: las páginas del mismo cuadernillo se parecen en el dibujo y en el texto. Comparando solo páginas de la misma lengua de Currier y distinto cuadernillo, la correlación ({n(float(ctl['rho_spearman']), 3)}) no supera a la del azar (p = {n(float(ctl['p_unilateral']), 2)}). El contraste sí habría visto un vínculo pequeño: si solo el 2 % de las palabras de cada página dependiera de su dibujo, lo detecta en {pos[0]['replicas_detectadas_p05']} de 5 réplicas.",
+      f"If each page's text describes its plant, pages with similar plants should share more vocabulary. Using the Beinecke images, the similarity of the drawings (colours and where the paint lies on the page) and of the vocabulary was measured on 119 herbal pages. There is a small correlation ({n(float(p23('Todas las parejas')['rho_spearman']), 3)}), but it is explained by the production context: pages from the same quire are alike in both drawing and text. Comparing only pages of the same Currier language and different quires, the correlation ({n(float(ctl['rho_spearman']), 3)}) does not exceed chance (p = {n(float(ctl['p_unilateral']), 2)}). The contrast would have seen a small link: if only 2% of each page's words depended on its drawing, it detects it in {pos[0]['replicas_detectadas_p05']} of 5 replicates.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"Imágenes IIIF de Yale (Beinecke MS 408) a 500 px; 120 páginas del herbario con imagen propia (faltan los desplegables del f90 y f95 y el f94v), 119 con al menos 20 palabras. Pintura: píxeles lejos del tono del pergamino de su página o mucho más saturados, sin la tinta oscura (comprobado a ojo). Rasgos: histograma de tono, fracción pintada y mapas de 6 × 6 del verde y del resto de colores; parecido = correlación de los rasgos tipificados. Texto: tf-idf de las palabras de la página (ZL); parecido = coseno. Correlación de Spearman entre las dos matrices de parecido, con {PERM23} permutaciones de las imágenes (dentro de la lengua o de lengua y escriba). Comprobación: el parecido de los dibujos es mayor dentro del mismo cuadernillo (p {'= ' if float(comp_d['p_unilateral']) >= 0.001 else ''}{pv(comp_d['p_unilateral'])}), igual que el del texto (p {'= ' if float(comp_t['p_unilateral']) >= 0.001 else ''}{pv(comp_t['p_unilateral'])}). Control positivo: 12 grupos de dibujos (k-medias) con cinco «palabras de planta» propias que sustituyen al 2, 5 o 10 % de las palabras; rho medio {n(float(pos[0]['rho_spearman']), 3)}, {n(float(pos[1]['rho_spearman']), 3)} y {n(float(pos[2]['rho_spearman']), 3)}.",
+      f"Yale IIIF images (Beinecke MS 408) at 500 px; 120 herbal pages with their own image (the f90 and f95 foldouts and f94v are missing), 119 with at least 20 words. Paint: pixels far from the page's vellum hue or much more saturated, excluding dark ink (checked by eye). Features: hue histogram, painted fraction and 6 × 6 maps of green and of other colours; similarity = correlation of the standardised features. Text: tf-idf of the page's words (ZL); similarity = cosine. Spearman correlation between the two similarity matrices, with {PERM23} permutations of the images (within language, or language and scribe). Check: drawing similarity is higher within the same quire (p {'= ' if float(comp_d['p_unilateral']) >= 0.001 else ''}{pv(comp_d['p_unilateral'])}), as is text similarity (p {'= ' if float(comp_t['p_unilateral']) >= 0.001 else ''}{pv(comp_t['p_unilateral'])}). Positive control: 12 drawing groups (k-means) with five «plant words» of their own replacing 2, 5 or 10% of the words; mean rho {n(float(pos[0]['rho_spearman']), 3)}, {n(float(pos[1]['rho_spearman']), 3)} and {n(float(pos[2]['rho_spearman']), 3)}.")}</p>
+{t23}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los rasgos de imagen son toscos (color y forma general, no el tipo de hoja, flor o raíz), y el control positivo supone que el texto depende de esos mismos rasgos. Un vínculo con detalles que estos rasgos no ven queda sin comprobar.",
+      "The image features are crude (colour and overall shape, not the type of leaf, flower or root), and the positive control assumes the text depends on those same features. A link with details these features do not capture remains untested.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 24
+    V24 = [("Voynich B", "Voynich B", "voy"), ("G4", t("Autocopia G4 (prueba 5)", "Self-citation G4 (test 5)"), ""),
+           ("Bouchard (seis gestos)", t("Tipo Bouchard: seis gestos", "Bouchard-style: six gestures"), ""),
+           ("Bouchard v3 (cadena)", t("Tipo Bouchard: v3 (cadena de letras)", "Bouchard-style: v3 (letter chain)"), ""),
+           ("Seis gestos, vecina 0,8 %", t("Seis gestos, vecina 0,8 %", "Six gestures, neighbour 0.8%"), ""),
+           ("Seis gestos, vecina 0,8 %, sin seguir copiando", t("Seis gestos, vecina 0,8 %, sin copiar tramos", "Six gestures, neighbour 0.8%, no runs"), "")]
+    t24 = tabla([t("Texto", "Text"), t("Repeticiones por mil", "Repeats per 1,000"), t("Palabras parecidas cerca", "Similar words nearby"),
+                 t("Inicio de línea", "Line start"), t("Final de línea", "Line end"), t("Orden controlado", "Controlled order"), t("Sin parejas parecidas", "Without similar pairs"),
+                 t("Letras de contacto", "Contact letters"), t("Parejas repetidas en la página (%)", "Pairs repeated on the page (%)")],
+                [[nom, R(p24(k, "repes_por_mil"), 1), R(p24(k, "vecinos_razon"), 2), R(p24(k, "efecto_linea"), 2),
+                  R(p24(k, "efecto_final"), 2), R(p24(k, "orden_controlado_bits"), 3), R(p24(k, "orden_controlado_sin_parecidas_bits"), 3), R(p24(k, "contacto_bits"), 3),
+                  R(p24(k, "pares_repetidos_pagina_pct"), 1)] for k, nom, _ in V24], [c for _, _, c in V24])
+    B6 = "Bouchard (seis gestos)"
+    pr_A = [float(r["pares_repetidos_pagina_pct"]) for r in P24R if r["texto"] == "Voynich A"]
+    pr_leng = [float(r["pares_repetidos_pagina_pct"]) for r in P24R if r["tipo"] == "Lengua real"]
+    h.append(f"""<h2 id="p24">{t("Prueba 24: un generador al estilo de Bouchard", "Test 24: a Bouchard-style generator")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Imita el orden, pero deja huella", "Mimics the order, but leaves a trace")}</span>
+<p>{t(f"Alex Bouchard describe un copista sin mensaje con seis gestos: copiar una palabra de la página o de una reserva, retocarla un poco, a veces seguir copiando la palabra siguiente, concordar el principio con el final de la anterior, cortar alguna palabra y marcar el principio y el final de la línea. Reimplementado aquí desde su descripción, es el primer generador sin significado que alcanza el orden controlado del Voynich ({R(p24(B6, 'orden_controlado_bits'), 3)} bits frente a {R(p24('Voynich B', 'orden_controlado_bits'), 3)} del Voynich B), también sin parejas parecidas, y tiene efecto de línea. El orden sale de copiar tramos de dos o tres palabras seguidas: sin ese gesto cae a {R(p24('Seis gestos, vecina 0,8 %, sin seguir copiando', 'orden_controlado_bits'), 3)}. Pero copiar tramos deja huella: repite en la misma página el {R(p24(B6, 'pares_repetidos_pagina_pct'), 1)} % de sus parejas de palabras, frente al {R(p24('Voynich B', 'pares_repetidos_pagina_pct'), 1)} % del Voynich B y el {R(pr_A, 1)} % del A. En las lenguas reales es del {R(pr_leng, 1)} %: el Voynich repite pocas parejas, como las que menos repiten (el latín de César o el persa), y copiar tramos no lo reproduce. Además, repite palabras seguidas y agrupa palabras parecidas mucho más que el Voynich ({R(p24(B6, 'repes_por_mil'), 0)} frente a {R(p24('Voynich B', 'repes_por_mil'), 0)} por mil). Su vocabulario es parecido al del Voynich B ({R(p24(B6, 'vocab'), 0)} palabras distintas en 10.000, frente a {R(p24('Voynich B', 'vocab'), 0)}), pero sus letras son menos previsibles (h2 = {R(p24(B6, 'h2'), 2)} bits, frente a {R(p24('Voynich B', 'h2'), 2)}).",
+      f"Alex Bouchard describes a message-less copyist with six gestures: copy a word from the page or from a reserve, retouch it slightly, sometimes keep copying the following word, match the start to the end of the previous word, split some words and mark the start and end of the line. Reimplemented here from his description, it is the first meaningless generator to reach the Voynich's controlled order ({R(p24(B6, 'orden_controlado_bits'), 3)} bits versus {R(p24('Voynich B', 'orden_controlado_bits'), 3)} for Voynich B), also without similar pairs, and it has a line effect. The order comes from copying runs of two or three consecutive words: without that gesture it drops to {R(p24('Seis gestos, vecina 0,8 %, sin seguir copiando', 'orden_controlado_bits'), 3)}. But copying runs leaves a trace: it repeats on the same page {R(p24(B6, 'pares_repetidos_pagina_pct'), 1)}% of its word pairs, versus {R(p24('Voynich B', 'pares_repetidos_pagina_pct'), 1)}% in Voynich B and {R(pr_A, 1)}% in A. In real languages it is {R(pr_leng, 1)}%: the Voynich repeats few pairs, like the languages that repeat least (Caesar's Latin or Persian), and copying runs does not reproduce this. It also repeats words immediately and clusters similar words far more than the Voynich ({R(p24(B6, 'repes_por_mil'), 0)} versus {R(p24('Voynich B', 'repes_por_mil'), 0)} per 1,000). Its vocabulary is similar to Voynich B's ({R(p24(B6, 'vocab'), 0)} distinct words in 10,000, versus {R(p24('Voynich B', 'vocab'), 0)}), but its letters are less predictable (h2 = {R(p24(B6, 'h2'), 2)} bits, versus {R(p24('Voynich B', 'h2'), 2)}).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("El repositorio de Bouchard no declara licencia, así que no se usó su código: el generador se reimplementó desde su informe, con decisiones propias donde la descripción no basta (equivalencia NO VERIFICADA). Reserva: las 200 palabras más frecuentes de Voynich B; 40 retoques de EVA; misma maqueta que Voynich B (páginas, líneas y palabras por línea), así que el orden controlado usa páginas reales. Dos exploraciones declaradas: bajar la variante de la vecina del 4,5 % al 0,8 % y quitar además la copia de tramos. Tres réplicas, dos ventanas de 10.000 palabras cada una; semilla 20261224. <em>Parejas repetidas en la página</em>: % de parejas de palabras vecinas (distintas) que ya habían salido en la misma página; para el Voynich A y las lenguas, en las mismas ventanas que la prueba 17 (<code>prueba_pares_repetidos.py</code>).",
+      "Bouchard's repository declares no licence, so his code was not used: the generator was reimplemented from his report, with our own decisions where the description is not enough (equivalence NOT VERIFIED). Reserve: Voynich B's 200 most frequent words; 40 EVA retouches; same layout as Voynich B (pages, lines and words per line), so controlled order uses real pages. Two declared explorations: lowering the neighbour-variant gesture from 4.5% to 0.8%, and also removing run copying. Three replicates, two 10,000-word windows each; seed 20261224. <em>Pairs repeated on the page</em>: % of (distinct) neighbouring word pairs that had already appeared on the same page; for Voynich A and the languages, on the same windows as test 17 (<code>prueba_pares_repetidos.py</code>).")}</p>
+{t24}""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+# ---------------------------------------------------------------------------
+# Pruebas 25-30 (2026-12-20)
+# ---------------------------------------------------------------------------
+P25 = _csv("prueba_espacios_falsos.csv")
+P26 = _csv("prueba_generador_combinado.csv")
+P27 = _csv("prueba_lineas.csv")
+P28 = _csv("prueba_naibbe.csv")
+P29 = _csv("prueba_latin_abreviado.csv")
+P30 = _csv("prueba_zodiaco.csv")
+P30J = json.loads((RES / "prueba_zodiaco_etiquetas.json").read_text(encoding="utf-8"))
+P31 = _csv("prueba_clave_por_linea.csv")
+P32 = _csv("prueba_autoclave_autocopia.csv")
+
+
+def col(filas, cond, c):
+    return [float(r[c]) for r in filas if cond(r) and r.get(c) not in (None, "")]
+
+
+def empieza(p):
+    return lambda r: r["texto"].startswith(p)          # noqa: E731
+
+
+def es_voy(x):
+    return lambda r: r["texto"].startswith(f"Voynich {x}")   # noqa: E731
+
+
+def secciones_25_30(L, t, n):
+    es = L == "es"
+    R = lambda v, d=2: rango(v, L, d)            # noqa: E731
+    h = []
+
+    # ------------------------------------------------------------- prueba 25
+    def v25(var, c):
+        return col(P25, lambda r: r["variante"] == var and not r["texto"].startswith("Voynich"), c)
+    voy25 = lambda c: col(P25, lambda r: r["texto"].startswith("Voynich"), c)   # noqa: E731
+    VAR25 = [("Original", t("Texto original", "Original text")), ("E1 Espacios al azar", t("E1: espacios al azar", "E1: random spaces")),
+             ("E2 Mitad de espacios", t("E2: la mitad de los espacios", "E2: half of the spaces")),
+             ("E3 Grupos de sílabas", t("E3: grupos de sílabas", "E3: syllable groups"))]
+    COLS = [("h2", 2), ("repes_por_mil", 1), ("vecinos_razon", 2), ("efecto_linea", 2), ("orden_controlado_bits", 3), ("contacto_bits", 3)]
+    filas = [[t("Voynich (A y B)", "Voynich (A and B)")] + [R(voy25(c), d) for c, d in COLS]]
+    filas += [[nom] + [R(v25(k, c), d) for c, d in COLS] for k, nom in VAR25]
+    t25 = tabla([t("Texto (9 lenguas)", "Text (9 languages)"), "h2 (bits)", t("Repeticiones por mil", "Repeats per 1,000"),
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Efecto de línea", "Line effect"),
+                 t("Orden controlado", "Controlled order"), t("Letras de contacto", "Contact letters")], filas, ["voy", "", "", "", ""])
+    h.append(f"""<h2 id="p25">{t("Prueba 25: ¿espacios falsos?", "Test 25: false spaces?")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Explica las letras de contacto, no la forma", "Explains the contact letters, not the shape")}</span>
+<p>{t(f"Si los espacios del Voynich no separaran palabras, sino que cortaran por dentro unidades más largas, la dependencia entre las letras de una misma palabra quedaría a los dos lados del espacio: habría mucha dependencia en las letras de contacto y poco orden entre «palabras», justo lo que se ve en el Voynich. Al cambiar de sitio los espacios de nueve lenguas reales ocurre eso: con los espacios al azar, las letras de contacto suben a {R(v25('E1 Espacios al azar', 'contacto_bits'), 2)} bits y el orden cae a {R(v25('E1 Espacios al azar', 'orden_controlado_bits'), 3)}; quitando solo la mitad de los espacios, quedan los dos ({R(v25('E2 Mitad de espacios', 'orden_controlado_bits'), 2)} y {R(v25('E2 Mitad de espacios', 'contacto_bits'), 2)}). Una mezcla de espacios verdaderos y falsos podría dar el perfil del Voynich ({R(voy25('orden_controlado_bits'), 3)} y {R(voy25('contacto_bits'), 2)}). Pero ningún cambio de espacios baja la entropía (sigue en {R(v25('E1 Espacios al azar', 'h2') + v25('E2 Mitad de espacios', 'h2'), 2)} bits, frente a {R(voy25('h2'), 2)}), ni crea repeticiones seguidas o palabras parecidas agrupadas, ni efecto de línea.",
+      f"If the Voynich spaces did not separate words but cut longer units internally, the dependence between letters of the same word would fall on both sides of the space: much dependence in the contact letters and little order between «words», exactly what the Voynich shows. Moving the spaces of nine real languages does just that: with random spaces, contact letters rise to {R(v25('E1 Espacios al azar', 'contacto_bits'), 2)} bits and order drops to {R(v25('E1 Espacios al azar', 'orden_controlado_bits'), 3)}; removing only half the spaces, both remain ({R(v25('E2 Mitad de espacios', 'orden_controlado_bits'), 2)} and {R(v25('E2 Mitad de espacios', 'contacto_bits'), 2)}). A mix of true and false spaces could give the Voynich profile ({R(voy25('orden_controlado_bits'), 3)} and {R(voy25('contacto_bits'), 2)}). But no change of spacing lowers the entropy (it stays at {R(v25('E1 Espacios al azar', 'h2') + v25('E2 Mitad de espacios', 'h2'), 2)} bits, versus {R(voy25('h2'), 2)}), or creates immediate repeats, clustered similar words or a line effect.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Latín (César), español (Quijote), italiano antiguo (Dante), alemán medio (Nibelungos), catalán (Muntaner), hebreo (Albo), árabe (Ibn Battuta), turco (Dede Korkut) y persa (Saadi). E1: se quitan todos los espacios y se vuelven a poner con las longitudes de palabra de Voynich B (la transformación T3 de la prueba 7). E2: cada espacio se quita con probabilidad 0,5 y se corta al azar dentro de las palabras hasta tener tantas como el original. E3: sílabas aproximadas (consonantes y núcleo vocálico) agrupadas de una a tres, sin mirar los espacios. Medidas de la prueba 17 en 10.000 palabras con líneas como las de Voynich B y páginas de 25 líneas; semilla 20261225.",
+      "Latin (Caesar), Spanish (Quixote), Old Italian (Dante), Middle High German (Nibelungs), Catalan (Muntaner), Hebrew (Albo), Arabic (Ibn Battuta), Turkish (Dede Korkut) and Persian (Saadi). E1: all spaces removed and reinserted with Voynich B word lengths (transformation T3 of test 7). E2: each space removed with probability 0.5 and random cuts made inside words until there are as many as in the original. E3: approximate syllables (consonants and vowel nucleus) grouped one to three, ignoring spaces. Test 17 measures on 10,000 words with lines like Voynich B's and 25-line pages; seed 20261225.")}</p>
+{t25}""")
+
+    # ------------------------------------------------------------- prueba 26
+    def v26(nom, c):
+        return col(P26, lambda r: r["texto"].rsplit(" #", 1)[0] == nom, c)
+    VAR26 = [("Voynich B", "Voynich B", "voy"), ("Voynich A", "Voynich A", "voy"),
+             ("G4 + encaje K=4 (prueba 18)", t("G4 + encaje (prueba 18)", "G4 + fit (test 18)"), ""),
+             ("Combinado: seguir 0,17, copia exacta", t("Seguir 0,17, copia exacta", "Follow 0.17, exact copy"), ""),
+             ("Combinado: seguir 0,30, copia exacta", t("Seguir 0,30, copia exacta", "Follow 0.30, exact copy"), ""),
+             ("Combinado: seguir 0,30, retocada la mitad", t("Seguir 0,30, retocada la mitad", "Follow 0.30, half retouched"), ""),
+             ("Combinado: seguir 0,45, retocada el 75 %", t("Seguir 0,45, retocada el 75 %", "Follow 0.45, 75% retouched"), ""),
+             ("Combinado: seguir 0,17, retocada la mitad", t("Seguir 0,17, retocada la mitad", "Follow 0.17, half retouched"), ""),
+             ("Combinado: seguir 0,30, retocada el 75 %", t("Seguir 0,30, retocada el 75 %", "Follow 0.30, 75% retouched"), ""),
+             ("Combinado: seguir 0,17, siempre retocada", t("Seguir 0,17, siempre retocada", "Follow 0.17, always retouched"), ""),
+             ("Combinado: seguir 0,30, siempre retocada", t("Seguir 0,30, siempre retocada", "Follow 0.30, always retouched"), "")]
+    C26 = [("repes_por_mil", 1), ("h2", 2), ("efecto_linea", 2), ("orden_controlado_bits", 3), ("contacto_bits", 3), ("pares_repetidos_pagina_pct", 1)]
+    t26 = tabla([t("Texto (3 réplicas)", "Text (3 replicates)"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)", t("Efecto de línea", "Line effect"),
+                 t("Orden controlado", "Controlled order"), t("Letras de contacto", "Contact letters"), t("Parejas repetidas en la página (%)", "Pairs repeated on the page (%)")],
+                [[nom] + [R(v26(k, c), d) for c, d in C26] for k, nom, _ in VAR26], [c for _, _, c in VAR26])
+    alto = [(float(r["orden_controlado_bits"]), float(r["pares_repetidos_pagina_pct"])) for r in P26
+            if r["tipo"] == "Generador combinado" and float(r["orden_controlado_bits"]) >= 0.095 and float(r["repes_por_mil"]) < 40]
+    pr_min = min(p for _, p in alto)
+    h.append(f"""<h2 id="p26">{t("Prueba 26: un generador combinado", "Test 26: a combined generator")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("No hay un punto que encaje", "No setting fits")}</span>
+<p>{t(f"Se juntaron en un solo copista la autocopia G4, la regla de encaje de la prueba 18 (que da el efecto de línea) y el gesto de Bouchard de seguir copiando la palabra que venía después (que da el orden), retocando a veces la palabra seguida para no repetir la pareja exacta. El resultado es un compromiso que no se puede evitar: copiar tramos exactos da orden ({R(v26('Combinado: seguir 0,30, copia exacta', 'orden_controlado_bits'), 2)} bits) pero repite en la página el {R(v26('Combinado: seguir 0,30, copia exacta', 'pares_repetidos_pagina_pct'), 1)} % de las parejas; retocar siempre la palabra seguida deja las parejas como en el Voynich, pero el orden desaparece ({R(v26('Combinado: seguir 0,30, siempre retocada', 'orden_controlado_bits'), 3)}). Con orden como el del Voynich B (0,10 bits o más) el generador repite al menos el {n(pr_min, 1)} % de las parejas, frente al {R(v26('Voynich B', 'pares_repetidos_pagina_pct'), 1)} % del Voynich B. Además, ninguna variante baja la entropía de {R(v26('Combinado: seguir 0,30, retocada la mitad', 'h2'), 2)} bits ni alcanza las letras de contacto del Voynich B.",
+      f"Self-citation G4, the fit rule of test 18 (which gives the line effect) and Bouchard's gesture of continuing to copy the following word (which gives the order) were put into a single copyist, sometimes retouching the followed word so as not to repeat the exact pair. The result is an unavoidable trade-off: copying exact runs gives order ({R(v26('Combinado: seguir 0,30, copia exacta', 'orden_controlado_bits'), 2)} bits) but repeats {R(v26('Combinado: seguir 0,30, copia exacta', 'pares_repetidos_pagina_pct'), 1)}% of pairs on the page; always retouching the followed word leaves the pairs as in the Voynich, but the order disappears ({R(v26('Combinado: seguir 0,30, siempre retocada', 'orden_controlado_bits'), 3)}). With order like Voynich B's (0.10 bits or more), the generator repeats at least {n(pr_min, 1)}% of pairs, versus {R(v26('Voynich B', 'pares_repetidos_pagina_pct'), 1)}% in Voynich B. Moreover, no variant lowers the entropy from {R(v26('Combinado: seguir 0,30, retocada la mitad', 'h2'), 2)} bits or reaches Voynich B's contact letters.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("G4 con encaje K = 4 (prueba 18) y, con probabilidad «seguir», la palabra que seguía a la fuente de la anterior; esa palabra se retoca con la probabilidad indicada. Exploración declarada, no ajuste: seguir 0,17 (el valor de Bouchard), 0,30 y 0,45; retoque 0, 0,5, 0,75 y 1. Tres réplicas de 10.000 palabras con páginas de 25 líneas; semilla 20261226. Una réplica de G4 + encaje degeneró en repeticiones (96 por mil), como ya ocurría en la prueba 18; las variantes con 40 o más repeticiones por mil no cuentan para el mínimo de parejas repetidas.",
+      "G4 with fit K = 4 (test 18) and, with probability «follow», the word that followed the source of the previous one; that word is retouched with the stated probability. Declared exploration, not fitting: follow 0.17 (Bouchard's value), 0.30 and 0.45; retouch 0, 0.5, 0.75 and 1. Three 10,000-word replicates with 25-line pages; seed 20261226. One G4 + fit replicate degenerated into repeats (96 per 1,000), as already happened in test 18; variants with 40 or more repeats per 1,000 are not counted for the minimum of repeated pairs.")}</p>
+{t26}""")
+
+    # ------------------------------------------------------------- prueba 27
+    def g27(cond):
+        return lambda c, d=3: R(col(P27, cond, c), d)    # noqa: E731
+    G27 = [(t("Voynich A", "Voynich A"), es_voy("A"), "voy"), (t("Voynich B", "Voynich B"), es_voy("B"), "voy"),
+           (t(f"Lenguas reales ({len(col(P27, lambda r: r['tipo'] == 'Lengua real', 'h2'))})", f"Real languages ({len(col(P27, lambda r: r['tipo'] == 'Lengua real', 'h2'))})"), lambda r: r["tipo"] == "Lengua real", ""),
+           (t("Autocopia G4", "Self-citation G4"), empieza("G4 (prueba 5)"), ""), (t("G4 + encaje (prueba 18)", "G4 + fit (test 18)"), empieza("G4 + encaje"), ""),
+           (t("Seis gestos (prueba 24)", "Six gestures (test 24)"), empieza("Seis gestos"), "")]
+    t27 = tabla([t("Texto", "Text"), t("Contacto dentro de la línea", "Contact within the line"), t("Primera pareja de la línea", "First pair of the line"),
+                 t("Última pareja de la línea", "Last pair of the line"), t("Cruce de línea, letras", "Line crossing, letters"),
+                 t("Cruce de línea, palabras", "Line crossing, words"), t("Parecido de líneas vecinas (razón)", "Similarity of neighbouring lines (ratio)")],
+                [[nom, g27(c)("contacto_bits"), g27(c)("primera_pareja_letras_bits"), g27(c)("ultima_pareja_letras_bits"), g27(c)("cruce_letras_bits"),
+                  g27(c)("cruce_palabras_bits"), g27(c)("parecido_vecinas_razon", 2)] for nom, c, _ in G27], [x for _, _, x in G27])
+    lg27 = [r for r in P27 if r["tipo"] == "Lengua real"]
+    cruza = sum(float(r["cruce_letras_bits"]) >= 0.02 or float(r["cruce_palabras_bits"]) >= 0.02 for r in lg27)
+    voyc = col(P27, lambda r: r["tipo"] == "Voynich", "cruce_letras_bits") + col(P27, lambda r: r["tipo"] == "Voynich", "cruce_palabras_bits")
+    voyx = col(P27, lambda r: r["tipo"] == "Voynich", "primera_pareja_letras_bits") + col(P27, lambda r: r["tipo"] == "Voynich", "ultima_pareja_letras_bits")
+    h.append(f"""<h2 id="p27">{t("Prueba 27: la línea como unidad", "Test 27: the line as a unit")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Cada línea es una unidad", "Each line is a unit")}</span>
+<p>{t(f"Dentro de la línea, el Voynich tiene la dependencia entre palabras vecinas más fuerte de todos los textos medidos (las letras de contacto), también en la primera y en la última pareja de la línea ({R(voyx, 2)} bits). Pero entre la última palabra de una línea y la primera de la siguiente no hay ninguna ({R(voyc, 3)} bits, en letras y en palabras). En las lenguas, el texto sigue de una línea a otra y la dependencia cruza el salto: en las {len(lg27)} medidas, en letras o en palabras (al menos 0,02 bits en {cruza}); solo en el árabe de Ibn Battuta no cruza en letras, y en el persa apenas cruza en palabras, pero son lenguas con poca dependencia también dentro de la línea. El Voynich se escribió como si cada línea fuera una unidad cerrada: la regla que enlaza una palabra con la siguiente se aplica dentro de la línea y se reinicia en la siguiente. En vocabulario, en cambio, las líneas vecinas se parecen como en las lenguas, no como en la autocopia G4, que copia demasiado de la línea de arriba.",
+      f"Within the line, the Voynich has the strongest dependence between neighbouring words of all texts measured (the contact letters), also in the first and last pair of the line ({R(voyx, 2)} bits). But between the last word of one line and the first of the next there is none ({R(voyc, 3)} bits, for letters and words). In the languages, text runs on from one line to the next and the dependence crosses the break: in all {len(lg27)} measured, in letters or in words (at least 0.02 bits in {cruza}); only in Ibn Battuta's Arabic does it not cross in letters, and in Persian it barely crosses in words, but these languages have little dependence within the line too. The Voynich was written as if each line were a closed unit: the rule linking one word to the next applies within the line and restarts on the next. In vocabulary, by contrast, neighbouring lines are as alike as in the languages, not as in self-citation G4, which copies too much from the line above.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Solo parejas de líneas seguidas de la misma página y del mismo párrafo. Cruce: información mutua entre la última palabra (o su última letra) de una línea y la primera palabra (o su primera letra) de la siguiente, menos la media de 20 barajados de las primeras palabras entre las líneas de la misma página; todas son principios de línea, así que el efecto de línea queda descontado. Control: las letras de contacto de la primera y de la última pareja de palabras de cada línea, con el mismo barajado. Parecido de líneas vecinas: Jaccard de los vocabularios de dos líneas seguidas dividido por el de dos líneas de la misma página no vecinas. En las lenguas las líneas son cortes de un texto continuo; el latín medieval con sus líneas reales está en la prueba 29. 10.000 palabras; semilla 20261227.",
+      "Only pairs of consecutive lines on the same page and in the same paragraph. Crossing: mutual information between the last word (or its last letter) of a line and the first word (or its first letter) of the next, minus the mean of 20 shuffles of the first words among lines of the same page; all are line starts, so the line effect is accounted for. Control: the contact letters of the first and last word pairs of each line, with the same shuffle. Similarity of neighbouring lines: Jaccard of the vocabularies of two consecutive lines divided by that of two non-neighbouring lines of the same page. In the languages the lines are cuts of a continuous text; medieval Latin with its real lines is in test 29. 10,000 words; seed 20261227.")}</p>
+{t27}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La regla de encaje de la prueba 18 y el generador de seis gestos también tienen un cruce nulo, porque eligen la primera letra de la línea sin mirar la anterior: este rasgo no distingue un texto sin significado de un cifrado que trate cada línea por separado.",
+      "The fit rule of test 18 and the six-gesture generator also have zero crossing, because they choose the line's first letter without looking at the previous line: this feature does not distinguish a meaningless text from a cipher that treats each line separately.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 28
+    G28 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Cifrados del autor (4)", "Author's ciphertexts (4)"), lambda r: r["tipo"] == "Naibbe del autor", ""),
+           (t("Latín (César, Plinio)", "Latin (Caesar, Pliny)"), lambda r: r["texto"].startswith("Naibbe · Latín"), ""),
+           (t("Italiano (Dante, Boccaccio)", "Italian (Dante, Boccaccio)"), lambda r: r["texto"].startswith("Naibbe · Italiano"), ""),
+           (t("Reespaciado (−3 % de espacios)", "Respaced (−3% spaces)"), empieza("Naibbe reespaciado"), "")]
+    C28 = [("vocab", 0), ("h2", 2), ("repes_por_mil", 1), ("vecinos_razon", 2), ("efecto_linea", 2), ("orden_controlado_bits", 3),
+           ("contacto_bits", 3)]
+    t28 = tabla([t("Texto (Naibbe salvo el Voynich)", "Text (Naibbe except the Voynich)"), t("Vocabulario", "Vocabulary"), "h2", t("Repeticiones por mil", "Repeats per 1,000"),
+                 t("Palabras parecidas", "Similar words"), t("Efecto de línea", "Line effect"), t("Orden controlado", "Controlled order"),
+                 t("Contacto", "Contact")],
+                [[nom] + [R(col(P28, c, k), d) for k, d in C28] for nom, c, _ in G28], [x for _, _, x in G28])
+    nb = lambda c: col(P28, lambda r: r["tipo"] != "Voynich", c)    # noqa: E731
+    vy = lambda c: col(P28, lambda r: r["tipo"] == "Voynich", c)    # noqa: E731
+    h.append(f"""<h2 id="p28">{t("Prueba 28: el cifrado Naibbe", "Test 28: the Naibbe cipher")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Reproduce la forma, no la secuencia", "Reproduces the shape, not the sequence")}</span>
+<p>{t(f"Michael Greshko publicó en 2025 un cifrado verboso que se puede hacer a mano con dados y naipes y que convierte latín o italiano en un texto parecido al Voynich. Con sus tablas, cada letra o pareja de letras del texto llano se convierte en una «palabra» del cifrado. Es el cifrado propuesto que más se acerca a la forma de las palabras: vocabulario, longitud media ({R(nb('long_media'), 1)} signos, frente a {R(vy('long_media'), 1)}) y entropía como las del Voynich (h2 = {R(nb('h2'), 2)} bits, frente a {R(vy('h2'), 2)}). Pero no reproduce nada de la secuencia: repite poco las palabras ({R(nb('repes_por_mil'), 1)} por mil, frente a {R(vy('repes_por_mil'), 1)}), no agrupa palabras parecidas, no tiene efecto de línea ni letras de contacto ({R(nb('contacto_bits'), 3)} bits, frente a {R(vy('contacto_bits'), 2)}) y su orden es menor ({R(nb('orden_controlado_bits'), 3)} bits, frente a {R(vy('orden_controlado_bits'), 2)}) y desaparece sin las parejas parecidas ({R(nb('orden_controlado_sin_parecidas_bits'), 3)}). El propio autor advierte que su cifrado no es, casi con seguridad, el que se usó en el manuscrito.",
+      f"Michael Greshko published in 2025 a verbose cipher that can be done by hand with dice and playing cards and turns Latin or Italian into a Voynich-like text. With its tables, each letter or letter pair of the plaintext becomes one «word» of the ciphertext. It is the proposed cipher that comes closest to the shape of the words: vocabulary, mean length ({R(nb('long_media'), 1)} signs, versus {R(vy('long_media'), 1)}) and entropy like the Voynich's (h2 = {R(nb('h2'), 2)} bits, versus {R(vy('h2'), 2)}). But it reproduces nothing of the sequence: it repeats words little ({R(nb('repes_por_mil'), 1)} per 1,000, versus {R(vy('repes_por_mil'), 1)}), does not cluster similar words, has no line effect or contact letters ({R(nb('contacto_bits'), 3)} bits, versus {R(vy('contacto_bits'), 2)}), and its order is lower ({R(nb('orden_controlado_bits'), 3)} bits, versus {R(vy('orden_controlado_bits'), 2)}) and vanishes without similar pairs ({R(nb('orden_controlado_sin_parecidas_bits'), 3)}). The author himself warns that his cipher is almost certainly not the one used in the manuscript.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("El texto (sin espacios, con j→i, k→c, w→uu) se corta en letras sueltas (probabilidad 17/36) y parejas; para cada letra se roba un naipe de una baraja de 52 que elige una de seis tablas (20, 8, 8, 8, 4 y 4 cartas); una pareja se escribe con el prefijo de la primera letra y el sufijo de la segunda. Reimplementado desde el código del autor (repositorio <code>greshko/naibbe-cipher</code>, licencia MIT modificada) con sus tablas sin cambios. Como comprobación se miden cuatro de sus propios cifrados: dan las mismas cifras que la reimplementación. César, Plinio (libro 16 de la <em>Historia natural</em>, el texto de entrada del autor), Dante y Boccaccio, tres réplicas cada uno; líneas como las de Voynich B y páginas de 25 líneas, porque el cifrado no tiene mecanismo de línea. 10.000 palabras; semilla 20261228.",
+      "The text (without spaces, with j→i, k→c, w→uu) is cut into single letters (probability 17/36) and pairs; for each letter a card is drawn from a 52-card deck that picks one of six tables (20, 8, 8, 8, 4 and 4 cards); a pair is written with the first letter's prefix and the second's suffix. Reimplemented from the author's code (repository <code>greshko/naibbe-cipher</code>, modified MIT licence) with his tables unchanged. As a check, four of his own ciphertexts are measured: they give the same figures as the reimplementation. Caesar, Pliny (book 16 of the <em>Natural History</em>, the author's input text), Dante and Boccaccio, three replicates each; lines like Voynich B's and 25-line pages, because the cipher has no line mechanism. 10,000 words; seed 20261228.")}</p>
+{t28}
+<p class="nota"><strong>{t("Fuente.", "Source.")}</strong> {t("Greshko, M. A. (2025). The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. <em>Cryptologia</em>. https://doi.org/10.1080/01611194.2025.2566408. El artículo no se pudo leer (la editorial bloquea el acceso automático); el procedimiento se toma de su código publicado.",
+      "Greshko, M. A. (2025). The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. <em>Cryptologia</em>. https://doi.org/10.1080/01611194.2025.2566408. The article itself could not be read (the publisher blocks automated access); the procedure is taken from its published code.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 29
+    G29 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Latín abreviado, líneas reales (5)", "Abbreviated Latin, real lines (5)"), empieza("CREMMA, líneas reales"), ""),
+           (t("Mismas palabras, líneas recortadas", "Same words, re-cut lines"), empieza("CREMMA, líneas recortadas"), ""),
+           (t("Solo médicos, líneas reales", "Medical only, real lines"), empieza("CREMMA médicos"), ""),
+           (t("César, edición moderna", "Caesar, modern edition"), empieza("Latín (César)"), "")]
+    C29 = [("signos_distintos", 0), ("h2", 2), ("repes_por_mil", 1), ("efecto_linea", 2), ("efecto_final", 2),
+           ("contacto_bits", 2), ("cruce_letras_bits", 3)]
+    t29 = tabla([t("Texto", "Text"), t("Signos", "Signs"), "h2", t("Repeticiones por mil", "Repeats per 1,000"),
+                 t("Inicio de línea", "Line start"), t("Final de línea", "Line end"), t("Contacto", "Contact"),
+                 t("Cruce de línea", "Line crossing")],
+                [[nom] + [R(col(P29, c, k), d) for k, d in C29] for nom, c, _ in G29], [x for _, _, x in G29])
+    cr = lambda c, p="CREMMA, líneas reales": col(P29, empieza(p), c)     # noqa: E731
+    h.append(f"""<h2 id="p29">{t("Prueba 29: latín medieval con sus abreviaturas", "Test 29: medieval Latin with its abbreviations")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios, pero explica parte del efecto de línea", "No sign, but explains part of the line effect")}</span>
+<p>{t(f"Todos los textos reales usados hasta aquí eran ediciones modernas, con las abreviaturas desarrolladas y las líneas cortadas por nosotros. Aquí se miden 18 manuscritos latinos de los siglos XII a XVI transcritos signo a signo, con sus abreviaturas y sus líneas originales. Abreviar no acerca el latín al Voynich: con tantos signos distintos ({R(cr('signos_distintos'), 0)}) la entropía sube ({R(cr('h2'), 2)} bits, frente a {R(col(P29, empieza('Latín (César)'), 'h2'), 2)} en una edición moderna y {R(col(P29, lambda r: r['tipo'] == 'Voynich', 'h2'), 2)} en el Voynich), y casi no hay repeticiones ni palabras parecidas agrupadas. Pero las líneas reales sí tienen efecto de línea ({R(cr('efecto_linea'), 2)} al principio, frente a {R(cr('efecto_linea', 'CREMMA, líneas recortadas'), 2)} con las mismas palabras en líneas recortadas): parte del efecto de línea del Voynich ({R(col(P29, lambda r: r['tipo'] == 'Voynich', 'efecto_linea'), 2)}) es normal en un manuscrito de la época. Lo que no es normal es que la dependencia no cruce el salto de línea: en el latín medieval sí lo cruza ({R(cr('cruce_letras_bits'), 2)} bits), como el texto que sigue en la línea siguiente.",
+      f"All real texts used so far were modern editions, with abbreviations expanded and lines cut by us. Here 18 Latin manuscripts of the 12th to 16th centuries, transcribed sign by sign with their abbreviations and original lines, are measured. Abbreviating does not bring Latin closer to the Voynich: with so many distinct signs ({R(cr('signos_distintos'), 0)}) the entropy rises ({R(cr('h2'), 2)} bits, versus {R(col(P29, empieza('Latín (César)'), 'h2'), 2)} in a modern edition and {R(col(P29, lambda r: r['tipo'] == 'Voynich', 'h2'), 2)} in the Voynich), and there are almost no repeats or clustered similar words. But real lines do have a line effect ({R(cr('efecto_linea'), 2)} at the start, versus {R(cr('efecto_linea', 'CREMMA, líneas recortadas'), 2)} with the same words in re-cut lines): part of the Voynich's line effect ({R(col(P29, lambda r: r['tipo'] == 'Voynich', 'efecto_linea'), 2)}) is normal in a manuscript of the period. What is not normal is that the dependence does not cross the line break: in medieval Latin it does ({R(cr('cruce_letras_bits'), 2)} bits), like text running on to the next line.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("CREMMA Medii Aevi (HTR-United, CC BY 4.0): 121 páginas de 18 manuscritos (médicos, escolásticos, literarios, gramaticales y eclesiásticos), transcripción grafemática en ALTO XML. Solo las líneas normales del texto principal; un signo es una letra con sus marcas (por ejemplo, e con tilde); se quitan la puntuación, las cifras y las marcas de párrafo (que señalan el principio de párrafo); la inicial separada del verso se une a su palabra. Páginas y líneas reales. Ventanas de 10.000 palabras (las páginas de cada ventana son de varios manuscritos) y, aparte, los cinco manuscritos médicos; semilla 20261229.",
+      "CREMMA Medii Aevi (HTR-United, CC BY 4.0): 121 pages from 18 manuscripts (medical, scholastic, literary, grammatical and ecclesiastical), graphematic transcription in ALTO XML. Only ordinary lines of the main text; a sign is a letter with its marks (e.g. e with tilde); punctuation, numerals and paragraph marks (which signal a paragraph start) are removed; the separated verse initial is joined to its word. Real pages and lines. 10,000-word windows (the pages in each window come from several manuscripts) and, separately, the five medical manuscripts; seed 20261229.")}</p>
+{t29}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Son 18 manuscritos de contenido y época distintos, con pocas páginas cada uno; las ventanas mezclan copistas. El efecto de línea del latín incluye palabras partidas al final de la línea, que la transcripción no siempre marca.",
+      "These are 18 manuscripts of different content and date, with few pages each; windows mix scribes. The Latin line effect includes words split at the end of the line, which the transcription does not always mark.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 30
+    fig = P30J["figuras_por_signo"]
+    b30 = [r for r in P30 if r["medida"].startswith("B.")][0]
+    c30 = [r for r in P30 if r["medida"].startswith("C.")][0]
+    pos30 = [r for r in P30 if r["medida"].startswith("Control")]
+    SIG_EN = {"Piscis": "Pisces", "Aries": "Aries", "Tauro": "Taurus", "Géminis": "Gemini", "Cáncer": "Cancer", "Leo": "Leo", "Virgo": "Virgo",
+              "Libra": "Libra", "Escorpio": "Scorpio", "Sagitario": "Sagittarius"}
+    t30a = tabla([t("Signo", "Sign")] + [k if es else SIG_EN[k] for k in fig], [[t("Figuras con etiqueta", "Labelled figures")] + [str(v) for v in fig.values()]])
+    filas30 = [[t("B. Etiquetas con una igual o casi igual en otro mes (%)", "B. Labels with an identical or near-identical one in another month (%)"),
+                n(float(b30["real"]), 1), n(float(b30["nulo_medio"]), 1), n(float(b30["nulo_extremo"]), 1), n(float(b30["p"]), 2), ""],
+               [t("C. Desfase de posición entre parejas parecidas", "C. Position offset between similar pairs"),
+                n(float(c30["real"]), 3), n(float(c30["nulo_medio"]), 3), n(float(c30["nulo_extremo"]), 3), n(float(c30["p"]), 2), ""]]
+    for r in pos30:
+        pct = r["medida"].split("el ")[1].split(" %")[0]
+        filas30.append([t(f"Control: calendario en el {pct} % de los días", f"Control: calendar on {pct}% of days"),
+                        n(float(r["real"]), 3), n(float(r["nulo_medio"]), 3), n(float(r["nulo_extremo"]), 3),
+                        ("&lt; " + n(0.01, 2)) if float(r["p"]) < 0.01 else n(float(r["p"]), 2), f"{r['detectado_p05']} / 5"])
+    t30 = tabla([t("Medida", "Measure"), t("Real", "Real"), t("Nulo: media", "Null: mean"), t("Nulo: extremo", "Null: tail"), "p",
+                 t("Detectado", "Detected")], filas30)
+    h.append(f"""<h2 id="p30">{t("Prueba 30: ¿son las etiquetas del zodíaco un calendario?", "Test 30: are the zodiac labels a calendar?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("No es un calendario numerado", "Not a numbered calendar")}</span>
+<p>{t(f"Cada signo del zodíaco está rodeado de figuras con etiqueta: {R(list(fig.values()), 0)} por signo en los diez que se conservan, lo que encaja con los días de un mes. Si las etiquetas fueran números o nombres fijos de los días, la misma etiqueta volvería cada mes en la misma posición. No es así: las etiquetas se repiten entre meses menos que palabras sacadas al azar del texto de los anillos ({n(float(b30['real']), 0)} % frente a {n(float(b30['nulo_medio']), 0)} %), y las que se parecen no ocupan la misma posición (desfase {n(float(c30['real']), 2)}, igual que al barajarlas: {n(float(c30['nulo_medio']), 2)}; p = {n(float(c30['p']), 2)}). La prueba sí habría visto un calendario aunque solo una cuarta parte de los días llevara la misma etiqueta cada mes.",
+      f"Each zodiac sign is surrounded by labelled figures: {R(list(fig.values()), 0)} per sign in the ten that survive, which fits the days of a month. If the labels were numbers or fixed names of the days, the same label would come back each month in the same position. It does not: labels repeat across months less than words drawn at random from the ring text ({n(float(b30['real']), 0)}% versus {n(float(b30['nulo_medio']), 0)}%), and those that are alike do not occupy the same position (offset {n(float(c30['real']), 2)}, the same as when shuffled: {n(float(c30['nulo_medio']), 2)}; p = {n(float(c30['p']), 2)}). The test would have seen a calendar even if only a quarter of the days carried the same label each month.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Etiquetas de figuras (locus Lz de la transliteración ZL) de f70v1 a f73v; Aries y Tauro ocupan dos páginas cada uno. B: % de etiquetas con otra igual o a un signo de distancia en otro mes, frente a 200 juegos de etiquetas falsas de la misma longitud sacadas del texto de los anillos de esas páginas. C: para cada pareja parecida de meses distintos, diferencia de posición relativa en el mes (orden de la transliteración, de 0 a 1), frente a 500 barajados del orden dentro de cada mes. Control positivo: el día k de cada mes lleva la misma palabra base, retocada la mitad de las veces, en el 100, 50 o 25 % de los días; cinco réplicas. Semilla 20261230.",
+      "Figure labels (locus Lz in the ZL transliteration) from f70v1 to f73v; Aries and Taurus span two pages each. B: share of labels with another identical or one sign away in another month, versus 200 sets of fake labels of the same length drawn from the ring text of those pages. C: for each similar pair from different months, difference in relative position within the month (transliteration order, 0 to 1), versus 500 shuffles of the order within each month. Positive control: day k of each month carries the same base word, retouched half the time, on 100, 50 or 25% of days; five replicates. Seed 20261230.")}</p>
+{t30a}
+{t30}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La prueba solo descarta días numerados o con un nombre fijo por posición. Un calendario de santos, en el que cada día del año tiene un nombre distinto, no repetiría etiquetas entre meses y no se distinguiría así. El orden de la transliteración (de fuera adentro, desde las 9 en sentido horario) puede no ser el orden de los días.",
+      "The test only rules out days that are numbered or carry a fixed name by position. A calendar of saints, in which each day of the year has a different name, would not repeat labels across months and could not be told apart this way. The transliteration order (outside in, clockwise from 9 o'clock) may not be the order of the days.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 31
+    def v31(var, c):
+        return col(P31, lambda r: r["variante"] == var, c)
+    G31 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Texto llano (César, Dante)", "Plaintext (Caesar, Dante)"), lambda r: r["variante"] == "C0", ""),
+           (t("C1: alfabeto por posición", "C1: alphabet by position"), lambda r: r["variante"] == "C1", ""),
+           (t("C2: autoclave, palabra a palabra", "C2: autokey, word by word"), lambda r: r["variante"] == "C2", ""),
+           (t("N0: Naibbe con naipes", "N0: Naibbe with cards"), lambda r: r["variante"] == "N0", ""),
+           (t("N1: Naibbe con autoclave", "N1: Naibbe with autokey"), lambda r: r["variante"] == "N1", ""),
+           (t("N2: Naibbe, clave por posición", "N2: Naibbe, key by position"), lambda r: r["variante"] == "N2", ""),
+           (t("N3: autoclave al principio de la palabra", "N3: autokey at the word start"), lambda r: r["variante"] == "N3", "")]
+    C31a = [("vocab", 0), ("h2", 2), ("repes_por_mil", 1), ("vecinos_razon", 2), ("orden_controlado_bits", 2), ("contacto_bits", 2)]
+    C31b = [("efecto_linea", 2), ("efecto_final", 2), ("primera_pareja_letras_bits", 2), ("ultima_pareja_letras_bits", 2),
+            ("cruce_letras_bits", 3), ("cruce_palabras_bits", 3)]
+    t31a = tabla([t("Texto (3 réplicas)", "Text (3 replicates)"), t("Vocabulario", "Vocabulary"), "h2", t("Repeticiones por mil", "Repeats per 1,000"),
+                  t("Palabras parecidas", "Similar words"), t("Orden controlado", "Controlled order"), t("Contacto", "Contact")],
+                 [[nom] + [R(col(P31, c, k), d) for k, d in C31a] for nom, c, _ in G31], [x for _, _, x in G31])
+    t31b = tabla([t("Texto (3 réplicas)", "Text (3 replicates)"), t("Inicio de línea", "Line start"), t("Final de línea", "Line end"),
+                  t("Primera pareja", "First pair"), t("Última pareja", "Last pair"), t("Cruce, letras", "Crossing, letters"),
+                  t("Cruce, palabras", "Crossing, words")],
+                 [[nom] + [R(col(P31, c, k), d) for k, d in C31b] for nom, c, _ in G31], [x for _, _, x in G31])
+    n3 = lambda c, d=2: R(v31("N3", c), d)            # noqa: E731
+    vy31 = lambda c, d=2: R(col(P31, lambda r: r["tipo"] == "Voynich", c), d)   # noqa: E731
+    h.append(f"""<h2 id="p31">{t("Prueba 31: un cifrado que reinicia la clave en cada línea", "Test 31: a cipher that restarts its key on each line")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Explica la línea como unidad, no el resto", "Explains the line as a unit, not the rest")}</span>
+<p>{t(f"La prueba 27 dejó una pista: la dependencia entre palabras vecinas se corta en cada salto de línea. Un cifrado lo produciría si cada palabra se cifrara según la anterior (autoclave) y la clave volviera al principio en cada línea. Se probaron cuatro cifrados así sobre César y Dante. El que más se acerca (N3, una variante de N1 añadida después) es el Naibbe de Greshko con una autoclave: la tabla con la que empieza cada palabra la decide el último signo de la palabra anterior, y cada línea empieza con la misma tabla. Es el primer cifrado probado que reúne a la vez la forma de las palabras (vocabulario {n3('vocab', 0)}, h2 = {n3('h2')} bits), letras de contacto fuertes dentro de la línea ({n3('contacto_bits')} bits, frente a {vy31('contacto_bits')}) y casi ninguna dependencia en el salto de línea ({n3('cruce_letras_bits', 3)} bits en letras). Pero no reproduce el resto: repite poco las palabras ({n3('repes_por_mil', 1)} por mil, frente a {vy31('repes_por_mil', 1)}), no agrupa palabras parecidas, no marca el final de la línea ({n3('efecto_final')}, frente a {vy31('efecto_final')}) y tiene demasiado orden entre palabras ({n3('orden_controlado_bits')} bits, frente a {vy31('orden_controlado_bits')}). Además, como el texto llano sigue de una línea a la siguiente, algo cruza todavía el salto en palabras completas ({n3('cruce_palabras_bits', 3)} bits, frente a {vy31('cruce_palabras_bits', 3)}).",
+      f"Test 27 left a clue: the dependence between neighbouring words is cut at each line break. A cipher would produce this if each word were enciphered according to the previous one (autokey) and the key went back to the start on each line. Four such ciphers were tested on Caesar and Dante. The closest one (N3, a variant of N1 added afterwards) is Greshko's Naibbe with an autokey: the table each word starts with is chosen by the last sign of the previous word, and every line starts with the same table. It is the first cipher tested that brings together the shape of the words (vocabulary {n3('vocab', 0)}, h2 = {n3('h2')} bits), strong contact letters within the line ({n3('contacto_bits')} bits, versus {vy31('contacto_bits')}) and almost no dependence across the line break ({n3('cruce_letras_bits', 3)} bits in letters). But it does not reproduce the rest: it repeats words little ({n3('repes_por_mil', 1)} per 1,000, versus {vy31('repes_por_mil', 1)}), does not cluster similar words, does not mark the line end ({n3('efecto_final')}, versus {vy31('efecto_final')}) and has too much order between words ({n3('orden_controlado_bits')} bits, versus {vy31('orden_controlado_bits')}). Moreover, since the plaintext runs on from one line to the next, something still crosses the break in whole words ({n3('cruce_palabras_bits', 3)} bits, versus {vy31('cruce_palabras_bits', 3)}).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Todos reinician la clave al empezar cada línea. C1: cada palabra del texto se escribe con uno de tres alfabetos de sustitución según su lugar en la línea (clave progresiva). C2: el alfabeto lo decide la última letra de la palabra cifrada anterior (autoclave); la primera palabra de la línea usa siempre el primero. N1: el Naibbe de la prueba 28, pero la tabla de cada trozo la decide el último signo de la palabra cifrada anterior (cada signo se asigna una vez a una tabla, con los pesos de la baraja: es la clave), y la tabla alfa al empezar la línea. N2: la tabla la decide el lugar de la palabra en la línea, con una clave de seis tablas. N3: como N1 para el principio de la palabra (letra suelta o prefijo), con el final (sufijo) sacado de un naipe; se añadió después de ver N1, que tenía poco vocabulario, y es una exploración declarada, no un ajuste. N0, el Naibbe original con naipes, sirve de referencia. En C1 y C2 las líneas se cortan como las de Voynich B en palabras del texto; en N0-N3, en palabras cifradas, al escribir. El texto llano sigue de una línea a la siguiente. Tres réplicas (claves y cortes distintos); 10.000 palabras con páginas de 25 líneas; semilla 20261231.",
+      "All restart the key at the start of each line. C1: each word of the text is written with one of three substitution alphabets according to its place in the line (progressive key). C2: the alphabet is chosen by the last letter of the previous enciphered word (autokey); the first word of the line always uses the first one. N1: the Naibbe of test 28, but the table for each chunk is chosen by the last sign of the previous enciphered word (each sign is assigned once to a table, with the deck's weights: that is the key), and the alpha table at the start of the line. N2: the table is chosen by the word's place in the line, with a six-table key. N3: like N1 for the start of the word (single letter or prefix), with the end (suffix) drawn from a card; it was added after seeing N1, which had little vocabulary, and is a declared exploration, not a fit. N0, the original Naibbe with cards, serves as reference. In C1 and C2 lines are cut like Voynich B's in plaintext words; in N0-N3, in cipher words, while writing. The plaintext runs on from one line to the next. Three replicates (different keys and cuts); 10,000 words with 25-line pages; seed 20261231.")}</p>
+<h3>{t("La forma y la secuencia", "Shape and sequence")}</h3>
+{t31a}
+<h3>{t("La línea", "The line")}</h3>
+{t31b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las claves que cambian con la posición o con lo ya cifrado están documentadas después de la fecha del pergamino (1404-1438): el disco de Alberti es de 1467, la tabla progresiva de Tritemio de 1508 y la autoclave de Cardano de 1550 (fechas de referencia general, no comprobadas en esta sesión). Los naipes sí circulaban en Europa desde finales del siglo XIV. Las tablas son las de Greshko; la regla de autoclave y el reparto de signos entre tablas son nuestros, y otra regla podría dar otras cifras.",
+      "Keys that change with position or with what has already been enciphered are documented after the vellum's date (1404-1438): Alberti's disk dates from 1467, Trithemius's progressive table from 1508 and Cardano's autokey from 1550 (general reference dates, not checked in this session). Playing cards did circulate in Europe from the late 14th century. The tables are Greshko's; the autokey rule and the assignment of signs to tables are ours, and another rule could give other figures.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 32
+    G32 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Autocopia G4, sin cifrado", "Self-citation G4, no cipher"), lambda r: r["variante"] == "G4", "")]
+    for p in ("0.00", "0.25", "0.40", "0.55"):
+        nom = t(f"Nulas: {int(round(float(p) * 100))} %", f"Nulls: {int(round(float(p) * 100))}%") + (t(" (N3)", " (N3)") if p == "0.00" else "")
+        G32.append((nom, (lambda q: lambda r: r["variante"] == f"p_copia {q}")(p), ""))
+    C32a = [("vocab", 0), ("h2", 2), ("repes_por_mil", 1), ("vecinos_razon", 2), ("pares_repetidos_pagina_pct", 1)]
+    C32b = [("orden_controlado_bits", 2), ("contacto_bits", 2), ("efecto_linea", 2), ("efecto_final", 2), ("cruce_letras_bits", 3),
+            ("cruce_palabras_bits", 3)]
+    t32a = tabla([t("Texto (César y Dante, 3 réplicas)", "Text (Caesar and Dante, 3 replicates)"), t("Vocabulario", "Vocabulary"), "h2",
+                  t("Repeticiones por mil", "Repeats per 1,000"), t("Palabras parecidas", "Similar words"),
+                  t("Parejas repetidas (%)", "Repeated pairs (%)")],
+                 [[nom] + [R(col(P32, c, k), d) for k, d in C32a] for nom, c, _ in G32], [x for _, _, x in G32])
+    t32b = tabla([t("Texto", "Text"), t("Orden controlado", "Controlled order"), t("Contacto", "Contact"), t("Inicio de línea", "Line start"),
+                  t("Final de línea", "Line end"), t("Cruce, letras", "Crossing, letters"), t("Cruce, palabras", "Crossing, words")],
+                 [[nom] + [R(col(P32, c, k), d) for k, d in C32b] for nom, c, _ in G32], [x for _, _, x in G32])
+    q = lambda p, c, d=2: R(col(P32, lambda r: r["variante"] == f"p_copia {p}", c), d)    # noqa: E731
+    vy32 = lambda c, d=2: R(col(P32, lambda r: r["tipo"] == "Voynich", c), d)              # noqa: E731
+    h.append(f"""<h2 id="p32">{t("Prueba 32: autoclave por línea con autocopia", "Test 32: line autokey with self-citation")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Se acerca más, pero las nulas diluyen las letras de contacto", "Comes closer, but the nulls dilute the contact letters")}</span>
+<p>{t(f"El cifrado de la prueba 31 (N3) y la autocopia fallan en rasgos opuestos: el primero no repite palabras y tiene demasiado orden; la segunda repite, pero no tiene orden, letras de contacto ni efecto de línea. Aquí se juntan como lo haría un escriba que intercala nulas (palabras sin valor, un recurso de los cifrados de la época) copiadas de lo que ya tiene escrito con las reglas de la autocopia. Con un 40 % de nulas, la entropía ({q('0.40', 'h2')} bits), las repeticiones ({q('0.40', 'repes_por_mil', 1)} por mil), el orden entre palabras ({q('0.40', 'orden_controlado_bits')} bits), las parejas repetidas ({q('0.40', 'pares_repetidos_pagina_pct', 1)} %) y el corte de las letras en el salto de línea caen a la vez cerca de los del Voynich, algo que no lograba ningún sistema anterior. Pero las nulas diluyen igual las letras de contacto que el orden: bajan a {q('0.40', 'contacto_bits')} bits (Voynich B, 0,22-0,25), mientras que en el Voynich valen entre 1,5 y 2,5 veces el orden. Además, las palabras parecidas no se agrupan ({q('0.40', 'vecinos_razon')}, frente a {vy32('vecinos_razon')}) el final de línea sigue sin marcarse ({q('0.40', 'efecto_final')}, frente a {vy32('efecto_final')}) y algo del texto llano todavía cruza el salto en palabras completas ({q('0.40', 'cruce_palabras_bits', 3)} bits, frente a {vy32('cruce_palabras_bits', 3)}).",
+      f"The cipher of test 31 (N3) and self-citation fail on opposite features: the former does not repeat words and has too much order; the latter repeats, but has no order, contact letters or line effect. Here they are combined as a scribe would who inserts nulls (meaningless words, a device of the ciphers of the period) copied from what is already written, with the self-citation rules. With 40% nulls, entropy ({q('0.40', 'h2')} bits), repeats ({q('0.40', 'repes_por_mil', 1)} per 1,000), order between words ({q('0.40', 'orden_controlado_bits')} bits), repeated pairs ({q('0.40', 'pares_repetidos_pagina_pct', 1)}%) and the cut of the letters at the line break all fall near the Voynich's at once, which no earlier system achieved. But the nulls dilute the contact letters as much as the order: they drop to {q('0.40', 'contacto_bits')} bits (Voynich B, 0.22-0.25), whereas in the Voynich they are 1.5 to 2.5 times the order. Moreover, similar words do not cluster ({q('0.40', 'vecinos_razon')}, versus {vy32('vecinos_razon')}) the line end is still unmarked ({q('0.40', 'efecto_final')}, versus {vy32('efecto_final')}) and some plaintext still crosses the break in whole words ({q('0.40', 'cruce_palabras_bits', 3)} bits, versus {vy32('cruce_palabras_bits', 3)}).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("El escriba cifra con N3 (prueba 31). Antes de cada palabra, con probabilidad «nulas», escribe en su lugar una nula copiada con las reglas de G4 (prueba 5): al principio de la línea, la primera palabra de la línea anterior la mitad de las veces; si no, una palabra de la línea de arriba cerca de la misma posición (30 %) o una de las 300 últimas; el 15 % de las veces, retocada. La autoclave sigue con lo escrito, nulas incluidas, y vuelve a la tabla alfa al empezar la línea. En G4 la probabilidad de copiar es 0,55; se prueban 0, 0,25, 0,40 y 0,55 (exploración declarada, no ajuste). César y Dante, tres réplicas; 10.000 palabras con páginas de 25 líneas; semilla 20261232.",
+      "The scribe enciphers with N3 (test 31). Before each word, with probability «nulls», the scribe writes instead a null copied with the G4 rules (test 5): at the start of the line, the first word of the previous line half the time; otherwise, a word of the line above near the same position (30%) or one of the last 300; 15% of the time, retouched. The autokey runs on over what is written, nulls included, and returns to the alpha table at the start of the line. In G4 the copy probability is 0.55; 0, 0.25, 0.40 and 0.55 are tested (declared exploration, not fitting). Caesar and Dante, three replicates; 10,000 words with 25-line pages; seed 20261232.")}</p>
+<h3>{t("La forma y las repeticiones", "Shape and repeats")}</h3>
+{t32a}
+<h3>{t("El orden y la línea", "Order and the line")}</h3>
+{t32b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Para descifrar, el lector tendría que reconocer las nulas, y aquí nada las distingue de las palabras cifradas. Las nulas copiadas no siguen la autoclave: por eso no aportan letras de contacto. Una regla que las hiciera encajar con la palabra anterior (como en la prueba 18) podría subirlas, pero sería ya un ajuste a las cifras del Voynich.",
+      "To decipher, the reader would have to recognise the nulls, and here nothing distinguishes them from the cipher words. The copied nulls do not follow the autokey: that is why they add no contact letters. A rule making them fit the previous word (as in test 18) could raise them, but that would already be fitting to the Voynich figures.")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P33 = _csv("prueba_entradas_cortas.csv")
+P34 = _csv("prueba_mecanismos_escriba.csv")
+P35 = _csv("prueba_galimatias_humano.csv")
+P36B = _csv("prueba_tablero_bandas.csv")
+P36S = _csv("prueba_tablero_sistemas.csv")
+P36C = _csv("prueba_busqueda_comprobacion.csv")
+P36R = _csv("prueba_busqueda_sorteos.csv")
+P37 = _csv("prueba_dos_claves.csv")
+P38 = _csv("prueba_linea_por_palabra.csv")
+P39 = _csv("prueba_acrostico.csv")
+P40 = _csv("prueba_registros.csv")
+P41 = _csv("prueba_nomenclator.csv")
+P42 = _csv("prueba_numeros.csv")
+P43 = _csv("prueba_tinta.csv")
+
+
+def secciones_33_43(L, t, n):
+    es = L == "es"
+    R = lambda v, d=2: rango(v, L, d) if v else "—"      # noqa: E731
+    h = []
+    var = lambda P, v: (lambda r: r.get("variante") == v)  # noqa: E731
+    voy = lambda P, c: col(P, lambda r: r["tipo"] == "Voynich", c)  # noqa: E731
+    RASGO = {"vocab": t("Vocabulario", "Vocabulary"), "long_media": t("Longitud media", "Mean length"), "h2": "h2",
+             "repes_por_mil": t("Repeticiones por mil", "Repeats per 1,000"),
+             "vecinos_razon": t("Palabras parecidas cerca", "Similar words nearby"),
+             "efecto_linea": t("Inicio de línea", "Line start"), "efecto_final": t("Final de línea", "Line end"),
+             "orden_controlado_bits": t("Orden controlado", "Controlled order"), "contacto_bits": t("Contacto", "Contact"),
+             "pares_repetidos_pagina_pct": t("Parejas repetidas (%)", "Repeated pairs (%)"),
+             "cruce_letras_bits": t("Cruce, letras", "Crossing, letters"),
+             "cruce_palabras_bits": t("Cruce, palabras", "Crossing, words"),
+             "palabras_por_linea": t("Palabras por línea", "Words per line")}
+    DEC = {"vocab": 0, "long_media": 2, "h2": 2, "repes_por_mil": 1, "vecinos_razon": 2, "efecto_linea": 2,
+           "efecto_final": 2, "orden_controlado_bits": 2, "contacto_bits": 2, "pares_repetidos_pagina_pct": 1,
+           "cruce_letras_bits": 3, "cruce_palabras_bits": 3, "palabras_por_linea": 1}
+
+    def tabla_rasgos(P, grupos, cols, cab0):
+        return tabla([cab0] + [RASGO[c] for c in cols],
+                     [[nom] + [R(col(P, cond, c), DEC[c]) for c in cols] for nom, cond, _ in grupos],
+                     [x for _, _, x in grupos])
+
+    def gvoy(extra=True):
+        return [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy")] if extra else []
+
+    # ------------------------------------------------------------- prueba 33
+    G33 = gvoy() + [(nom, var(P33, v), "") for v, nom in (
+        ("V0", t("V0: texto seguido", "V0: running text")), ("V1", t("V1: corte entre palabras", "V1: cut between words")),
+        ("V2", t("V2: segmento en línea nueva", "V2: segment on a new line")),
+        ("V3", t("V3: un segmento por línea", "V3: one segment per line")),
+        ("V4", t("V4: un segmento por línea, barajados", "V4: one segment per line, shuffled")),
+        ("V5", t("V5: segmentos cortos, en orden", "V5: short segments, in order")),
+        ("V6", t("V6: segmentos cortos, barajados", "V6: short segments, shuffled")),
+        ("V7", t("V7: como V6, sin nulas", "V7: like V6, without nulls")))]
+    t33 = tabla_rasgos(P33, G33, ["palabras_por_linea", "efecto_linea", "efecto_final", "contacto_bits", "orden_controlado_bits",
+                                  "cruce_palabras_bits"], t("Texto (5 réplicas)", "Text (5 replicates)"))
+    v33 = lambda v, c, d=2: R(col(P33, var(P33, v), c), d)   # noqa: E731
+    h.append(f"""<h2 id="p33">{t("Prueba 33: texto llano de entradas cortas", "Test 33: plaintext of short entries")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("El cruce entre líneas desaparece; el resto no cambia", "The crossing between lines disappears; the rest does not change")}</span>
+<p>{t(f"En las pruebas 31 y 32 algo del texto llano cruzaba todavía el salto de línea. Si el texto llano fuera una lista de entradas cortas e independientes (recetas, nombres de plantas, partes de un recetario), cada una en su línea, ese cruce desaparecería. Con los recetarios latinos de CREMMA cortados por los puntos del copista y cifrados con el sistema de la prueba 32, el cruce en palabras completas baja con los segmentos barajados ({v33('V4', 'cruce_palabras_bits', 3)} bits) y desaparece del todo sin nulas ({v33('V7', 'cruce_palabras_bits', 3)}; Voynich, {R(voy(P33, 'cruce_palabras_bits'), 3)}): parte del cruce venía de las nulas copiadas de la línea de arriba. Un segmento por línea sube algo el efecto de inicio de línea ({v33('V4', 'efecto_linea')}, frente a {v33('V0', 'efecto_linea')} con el texto seguido), pero no lo lleva al del Voynich ({R(voy(P33, 'efecto_linea'))}), y el final de línea sigue sin marcarse (como mucho {R([max(col(P33, lambda r: r['tipo'] != 'Voynich', 'efecto_final'))])}, frente a {R(voy(P33, 'efecto_final'))}). Los segmentos medios dan líneas de {v33('V3', 'palabras_por_linea', 0)} palabras: para tener líneas del tamaño de las del Voynich hacen falta entradas de dos o tres palabras.",
+      f"In tests 31 and 32 some of the plaintext still crossed the line break. If the plaintext were a list of short, independent entries (recipes, plant names, parts of a receptarium), each on its own line, that crossing would disappear. With the Latin receptaria of CREMMA cut at the copyist's points and enciphered with the system of test 32, the crossing in whole words drops with the shuffled segments ({v33('V4', 'cruce_palabras_bits', 3)} bits) and vanishes altogether without nulls ({v33('V7', 'cruce_palabras_bits', 3)}; Voynich, {R(voy(P33, 'cruce_palabras_bits'), 3)}): part of the crossing came from the nulls copied from the line above. One segment per line raises the line-start effect somewhat ({v33('V4', 'efecto_linea')}, versus {v33('V0', 'efecto_linea')} with running text), but not to the Voynich's ({R(voy(P33, 'efecto_linea'))}), and the line end is still unmarked (at most {R([max(col(P33, lambda r: r['tipo'] != 'Voynich', 'efecto_final'))])}, versus {R(voy(P33, 'efecto_final'))}). Average segments give lines of {v33('V3', 'palabras_por_linea', 0)} words: lines the size of the Voynich's need entries of two or three words.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Texto llano: los cinco manuscritos médicos de CREMMA (prueba 29) con sus abreviaturas, sin las marcas y con los signos especiales escritos con letras (⁊ et, ꝑ per, ꝓ pro, ꝯ con, ꝰ us, ꝵ rum...). Los puntos del copista (. : ¶) lo cortan en 3.061 segmentos de unas cuatro palabras (mediana). Cifrado: N3 + 40 % de nulas copiadas (prueba 32), con ocho maneras de cortar las líneas; V5-V7 usan solo los 1.185 segmentos de 12 letras o menos. V7 no lleva nulas y, para llegar a 6.000 palabras, repite dos veces los segmentos barajados. Ventanas de 6.000 palabras (los segmentos cortos no dan para 10.000), también en el Voynich; cinco réplicas; semilla 20261233.",
+      "Plaintext: the five CREMMA medical manuscripts (test 29) with their abbreviations, without the marks and with the special signs written as letters (⁊ et, ꝑ per, ꝓ pro, ꝯ con, ꝰ us, ꝵ rum...). The copyist's points (. : ¶) cut it into 3,061 segments of about four words (median). Cipher: N3 + 40% copied nulls (test 32), with eight ways of cutting the lines; V5-V7 use only the 1,185 segments of 12 letters or fewer. V7 has no nulls and, to reach 6,000 words, repeats the shuffled segments twice. Windows of 6,000 words (the short segments are not enough for 10,000), also in the Voynich; five replicates; seed 20261233.")}</p>
+{t33}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Sin nulas, el cifrado vuelve a tener demasiado orden entre palabras y pocas repeticiones (prueba 31); V7 solo sirve para separar de dónde viene el cruce.",
+      "Without nulls, the cipher again has too much order between words and few repeats (test 31); V7 only serves to separate where the crossing comes from.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 34
+    G34 = gvoy() + [(nom, var(P34, v), "") for v, nom in (
+        ("base", t("Base: N3 + 40 % de nulas (prueba 32)", "Base: N3 + 40% nulls (test 32)")),
+        ("abreviar", t("Abreviar al final de línea", "Abbreviate at line end")),
+        ("encaje", t("Nulas que obedecen a la autoclave", "Nulls that obey the autokey")),
+        ("local", t("Copia de las 8 palabras anteriores", "Copy from the 8 previous words")),
+        ("todo", t("Los tres gestos", "All three gestures")))]
+    t34 = tabla_rasgos(P34, G34, ["vocab", "h2", "repes_por_mil", "vecinos_razon", "efecto_final", "contacto_bits",
+                                  "orden_controlado_bits"], t("Texto (César y Dante, 3 réplicas)", "Text (Caesar and Dante, 3 replicates)"))
+    v34 = lambda v, c, d=2: R(col(P34, var(P34, v), c), d)   # noqa: E731
+    h.append(f"""<h2 id="p34">{t("Prueba 34: tres gestos del escriba", "Test 34: three scribal gestures")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Cada gesto arregla su rasgo, pero se pasa", "Each gesture fixes its feature, but overshoots")}</span>
+<p>{t(f"Al sistema de la prueba 32 le faltaban tres cosas: el final de línea marcado, letras de contacto sin diluir y la agrupación de palabras parecidas. Se probó un gesto de escriba para cada una. Abreviar la última palabra de la línea (como hacían los copistas para no pasar del margen) marca el final de línea, pero demasiado ({v34('abreviar', 'efecto_final')}, frente a {R(voy(P34, 'efecto_final'))}). Que las nulas también obedezcan a la autoclave devuelve las letras de contacto ({v34('encaje', 'contacto_bits')} bits, frente a {v34('base', 'contacto_bits')} sin el gesto y {R(voy(P34, 'contacto_bits'))} en el Voynich). Copiar las nulas de las ocho palabras anteriores agrupa las palabras parecidas, pero también demasiado ({v34('local', 'vecinos_razon')}, frente a {R(voy(P34, 'vecinos_razon'))}), y dispara las repeticiones ({v34('local', 'repes_por_mil', 1)} por mil). Los tres gestos van en la buena dirección; las cantidades habría que ajustarlas (prueba 36).",
+      f"The system of test 32 lacked three things: a marked line end, undiluted contact letters and the clustering of similar words. One scribal gesture was tested for each. Abbreviating the last word of the line (as copyists did to stay within the margin) marks the line end, but too much ({v34('abreviar', 'efecto_final')}, versus {R(voy(P34, 'efecto_final'))}). Making the nulls obey the autokey too brings back the contact letters ({v34('encaje', 'contacto_bits')} bits, versus {v34('base', 'contacto_bits')} without the gesture and {R(voy(P34, 'contacto_bits'))} in the Voynich). Copying the nulls from the eight previous words clusters similar words, but also too much ({v34('local', 'vecinos_razon')}, versus {R(voy(P34, 'vecinos_razon'))}), and makes repeats soar ({v34('local', 'repes_por_mil', 1)} per 1,000). All three gestures go in the right direction; the amounts would need tuning (test 36).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Motor común de las pruebas 33-38 (escriba_cifrador.py). Abreviar: la mitad de las veces, la última palabra de la línea pierde su último signo y lleva una marca fija de la clave. Encaje: el escriba prueba hasta cuatro copias y se queda con la primera que empiece por un signo que la tabla vigente podría producir (la regla sale del cifrado, no del Voynich). Local: nulas copiadas de las 8 palabras anteriores, retocadas la mitad de las veces. César y Dante, tres réplicas; 10.000 palabras con páginas de 25 líneas; semilla 20261234.",
+      "Common engine of tests 33-38 (escriba_cifrador.py). Abbreviate: half the time, the last word of the line loses its last sign and carries a fixed mark from the key. Fit: the scribe tries up to four copies and keeps the first that starts with a sign the current table could produce (the rule comes from the cipher, not from the Voynich). Local: nulls copied from the 8 previous words, retouched half the time. Caesar and Dante, three replicates; 10,000 words with 25-line pages; seed 20261234.")}</p>
+{t34}""")
+
+    # ------------------------------------------------------------- prueba 35
+    def g35(tipo, texto, c):
+        return col(P35, lambda r: r["tipo"] == tipo and r["texto"] == texto, c)
+    G35 = gvoy() + [(t("Galimatías humano (38 textos juntos)", "Human gibberish (38 texts pooled)"),
+                     lambda r: r["tipo"] == "Galimatías humano", "")]
+    t35a = tabla_rasgos(P35, G35, ["vocab", "h2", "repes_por_mil", "vecinos_razon", "orden_controlado_bits", "contacto_bits",
+                                   "efecto_linea", "efecto_final"], t("Texto", "Text"))
+    gm = lambda c: R(g35("Galimatías humano, texto a texto", f"mediana {c}", c), 2)   # noqa: E731
+    t35b = tabla([t("Muestra", "Sample"), t("Trozos", "Chunks"), t("Inicio de línea (ajustado)", "Line start (adjusted)"),
+                  t("Final de línea (ajustado)", "Line end (adjusted)")],
+                 [[t("Voynich B, trozos de unas 270 palabras", "Voynich B, chunks of about 270 words"), "84",
+                   R(g35("Voynich, trozos", "Voynich B mediana efecto_linea_ajustado", "efecto_linea_ajustado")),
+                   R(g35("Voynich, trozos", "Voynich B mediana efecto_final_ajustado", "efecto_final_ajustado"))],
+                  [t("Voynich A, trozos de unas 270 palabras", "Voynich A, chunks of about 270 words"), "41",
+                   R(g35("Voynich, trozos", "Voynich A mediana efecto_linea_ajustado", "efecto_linea_ajustado")),
+                   R(g35("Voynich, trozos", "Voynich A mediana efecto_final_ajustado", "efecto_final_ajustado"))],
+                  [t("Galimatías humano, texto a texto", "Human gibberish, text by text"), "36",
+                   gm("efecto_linea_ajustado"), gm("efecto_final_ajustado")]], ["voy", "voy", ""])
+    h.append(f"""<h2 id="p35">{t("Prueba 35: galimatías escrito por personas", "Test 35: gibberish written by people")}</h2>
+<div class="resumen"><span class="veredicto no">{t("No tiene los rasgos de línea del Voynich", "Lacks the Voynich's line features")}</span>
+<p>{t(f"Gaskell y Bowern (2022) pidieron a voluntarios que escribieran a mano texto sin sentido y encontraron que se parece al Voynich en varias medidas. Con sus 38 transcripciones, el galimatías humano no tiene lo que distingue al Voynich: ni efecto de línea (tras descontar el azar de las muestras pequeñas, mediana {gm('efecto_linea_ajustado')} al principio y {gm('efecto_final_ajustado')} al final, frente a {R(g35('Voynich, trozos', 'Voynich B mediana efecto_linea_ajustado', 'efecto_linea_ajustado'))} y {R(g35('Voynich, trozos', 'Voynich B mediana efecto_final_ajustado', 'efecto_final_ajustado'))} en trozos del Voynich B del mismo tamaño), ni letras de contacto (mediana {gm('contacto_bits')} bits por texto), y su entropía es la de una lengua (h2 mediana {gm('h2')} bits por texto, frente a {R(voy(P35, 'h2'))}). Si el Voynich fuera galimatías, no sería uno espontáneo como estos: haría falta un procedimiento.",
+      f"Gaskell and Bowern (2022) asked volunteers to handwrite meaningless text and found that it resembles the Voynich in several measures. With their 38 transcriptions, human gibberish lacks what sets the Voynich apart: it has no line effect (after discounting the chance of small samples, median {gm('efecto_linea_ajustado')} at the start and {gm('efecto_final_ajustado')} at the end, versus {R(g35('Voynich, trozos', 'Voynich B mediana efecto_linea_ajustado', 'efecto_linea_ajustado'))} and {R(g35('Voynich, trozos', 'Voynich B mediana efecto_final_ajustado', 'efecto_final_ajustado'))} in Voynich B chunks of the same size), no contact letters (median {gm('contacto_bits')} bits per text), and its entropy is that of a language (median h2 {gm('h2')} bits per text, versus {R(voy(P35, 'h2'))}). If the Voynich were gibberish, it would not be a spontaneous one like these: it would need a procedure.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("38 textos de entre 79 y 640 palabras, con sus líneas; cada texto es una página, de modo que los barajados solo mezclan palabras de la misma persona. Juntos forman una ventana de unas 10.000 palabras que mezcla 38 manos (su vocabulario y su entropía no son los de una persona). Con 20-40 líneas por texto, el efecto de línea sale alto solo por azar; por eso, texto a texto, se da el exceso sobre el mismo cálculo con las palabras barajadas dentro de cada línea (media de 20 barajados), y el Voynich se mide igual en trozos de páginas seguidas del mismo tamaño.",
+      "38 texts of between 79 and 640 words, with their lines; each text is one page, so the shuffles only mix words from the same person. Pooled, they form a window of about 10,000 words mixing 38 hands (its vocabulary and entropy are not those of one person). With 20-40 lines per text, the line effect comes out high by chance alone; so, text by text, the excess over the same calculation with words shuffled within each line (mean of 20 shuffles) is given, and the Voynich is measured the same way in chunks of consecutive pages of the same size.")}</p>
+{t35a}
+{t35b}
+<p class="nota"><strong>{t("Fuente y límite.", "Source and caveat.")}</strong> {t("Gaskell, D. E. y Bowern, C. L. (2022). Gibberish after all? Voynichese is statistically similar to human-produced samples of meaningless text. <em>CEUR Workshop Proceedings</em>, International Conference on the Voynich Manuscript 2022, Universidad de Malta. Datos tomados del repositorio de Naibbe (licencia MIT modificada, que obliga a citar el artículo). Son voluntarios de hoy, con textos cortos; un escriba del siglo XV que llenara un libro entero podría haberse impuesto hábitos de línea que aquí no aparecen.",
+      "Gaskell, D. E. and Bowern, C. L. (2022). Gibberish after all? Voynichese is statistically similar to human-produced samples of meaningless text. <em>CEUR Workshop Proceedings</em>, International Conference on the Voynich Manuscript 2022, University of Malta. Data taken from the Naibbe repository (modified MIT licence, which requires citing the article). They are present-day volunteers, with short texts; a 15th-century scribe filling a whole book might have adopted line habits that do not show up here.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 36
+    NOMBRE_SIS = {"encaje": t("Gestos: encaje", "Gestures: fit"), "abreviar": t("Gestos: abreviar", "Gestures: abbreviate"),
+                  "base": t("N3 + 40 % de nulas", "N3 + 40% nulls"), "local": t("Gestos: copia local", "Gestures: local copy"),
+                  "todo": t("Gestos: los tres", "Gestures: all three"), "G4": t("Autocopia G4", "Self-citation G4"),
+                  "C0": t("Texto llano (César, Dante)", "Plaintext (Caesar, Dante)")}
+
+    def nom36(r):
+        s = r["sistema"]
+        if s.startswith("p_copia"):
+            return t(f"N3 + {int(round(float(s.split()[1]) * 100))} % de nulas", f"N3 + {int(round(float(s.split()[1]) * 100))}% nulls")
+        if s.startswith("Combinado"):
+            return t("Generador combinado: ", "Combined generator: ") + s.split(": ", 1)[1].replace("seguir", t("seguir", "follow")).replace(
+                "siempre retocada", t("siempre retocada", "always retouched")).replace("retocada la mitad", t("retocada la mitad", "half retouched")).replace(
+                "copia exacta", t("copia exacta", "exact copy")).replace("retocada el 75 %", t("retocada el 75 %", "75% retouched"))
+        return NOMBRE_SIS.get(s, s)
+    elegidos = [r for r in P36S][:8] + [r for r in P36S if r["sistema"] in ("N3", "Naibbe", "G4", "C0")]
+    t36s = tabla([t("Prueba", "Test"), t("Sistema", "System"), t("Réplicas", "Replicates"), t("Rasgos dentro (media)", "Features inside (mean)"),
+                  t("Máximo", "Maximum"), t("Siempre fuera", "Always outside")],
+                 [[r["prueba"], nom36(r), r["replicas"], f"{num(float(r['dentro_medio']), L, 1)} / {r['rasgos_medidos']}", r["dentro_max"],
+                   '<span style="white-space:normal">' + ", ".join(RASGO.get(x, x) for x in r["fuera"].split(",") if x) + "</span>"]
+                  for r in elegidos])
+    t36b = tabla([t("Rasgo", "Feature"), t("Límite inferior", "Lower limit"), t("Mediana", "Median"), t("Límite superior", "Upper limit")],
+                 [[RASGO[r["rasgo"]], num(float(r["inferior"]), L, DEC[r["rasgo"]] + 1), num(float(r["mediana"]), L, DEC[r["rasgo"]] + 1),
+                   num(float(r["superior"]), L, DEC[r["rasgo"]] + 1)] for r in P36B])
+    hold = [int(r["dentro"]) for r in P36C]
+    fuera = collections.Counter(x for r in P36C for x in r["fuera"].split(",") if x)
+    t36c = tabla([t("Rasgo", "Feature"), t("Fuera de la banda (de 30)", "Outside the band (of 30)")],
+                 [[RASGO[k], v] for k, v in fuera.most_common()])
+    srt = [int(r["dentro"]) for r in P36R if r["fase"] == "sorteo"]
+    afi = [int(r["dentro"]) for r in P36R if r["fase"] == "afinado"]
+    c0 = [r for r in P36S if r["sistema"] == "C0"][0]
+    h.append(f"""<h2 id="p36">{t("Prueba 36: tablero conjunto y búsqueda de parámetros", "Test 36: joint scoreboard and parameter search")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Ajustado, el escriba llega a 9 de 12 rasgos en textos nuevos", "Tuned, the scribe reaches 9 of 12 features on new texts")}</span>
+<p>{t(f"Hasta aquí cada sistema se comparaba rasgo a rasgo. El tablero cuenta, para doce rasgos a la vez, cuántos caen dentro de la banda del Voynich (de la ventana más baja a la más alta de A y B, más dos desviaciones típicas del ruido de muestreo). Ningún sistema medido antes pasa de {num(max(float(r['dentro_medio']) for r in P36S), L, 1)} de 12 de media; el mejor es el escriba con nulas que obedecen a la autoclave (prueba 34). Una búsqueda al azar de 400 combinaciones de los parámetros del escriba, sobre César, encuentra combinaciones con 12 de 12; vueltas a generar con otras semillas y con Dante (texto que la búsqueda no vio), las cinco mejores dan {num(statistics.mean(hold), L, 1)} de 12 de media (entre {min(hold)} y {max(hold)}). Lo que más falla en esa comprobación es el efecto de inicio de línea, la longitud de las palabras, la agrupación de palabras parecidas y la entropía. Las bandas son anchas: el texto llano sin cifrar ya cae dentro en {num(float(c0['dentro_medio']), L, 1)} de 12. Un escriba con nulas copiadas y una autoclave por línea puede acercarse mucho al Voynich con parámetros ajustados, pero ajustar ocho parámetros a doce rasgos no demuestra nada por sí solo.",
+      f"Until now each system was compared feature by feature. The scoreboard counts, for twelve features at once, how many fall inside the Voynich's band (from the lowest to the highest window of A and B, plus two standard deviations of sampling noise). No system measured earlier exceeds {num(max(float(r['dentro_medio']) for r in P36S), L, 1)} of 12 on average; the best is the scribe with nulls that obey the autokey (test 34). A random search over 400 combinations of the scribe's parameters, on Caesar, finds combinations with 12 of 12; regenerated with other seeds and with Dante (a text the search did not see), the top five give {num(statistics.mean(hold), L, 1)} of 12 on average (between {min(hold)} and {max(hold)}). What fails most in that check is the line-start effect, word length, the clustering of similar words and entropy. The bands are wide: unenciphered plaintext already falls inside on {num(float(c0['dentro_medio']), L, 1)} of 12. A scribe with copied nulls and a per-line autokey can come very close to the Voynich with tuned parameters, but fitting eight parameters to twelve features proves nothing by itself.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"Bandas: mínimo y máximo de las tres ventanas de 10.000 palabras (A, B #1, B #2), ampliados en dos desviaciones típicas medidas en 40 muestras de unas 10.000 palabras de Voynich B con páginas al azar. Tablero: sistemas de las pruebas 26, 28, 31, 32 y 34. Búsqueda: 300 sorteos de los parámetros del escriba (nulas, ventana de copia, copia local, primera palabra copiada, retoque, encaje, abreviatura final, letras sueltas; dentro en {num(statistics.mean(srt), L, 1)} de 12 de media) y 100 variaciones de las 10 mejores (media {num(statistics.mean(afi), L, 1)}); distancia: cuánto se sale cada rasgo, en anchos de banda. Comprobación: las cinco mejores, tres réplicas con César y tres con Dante, con semillas nuevas. Semilla 20261236.",
+      f"Bands: minimum and maximum of the three 10,000-word windows (A, B #1, B #2), widened by two standard deviations measured on 40 samples of about 10,000 words of Voynich B with random pages. Scoreboard: systems of tests 26, 28, 31, 32 and 34. Search: 300 draws of the scribe's parameters (nulls, copy window, local copy, first word copied, retouching, fit, final abbreviation, single letters; inside on {num(statistics.mean(srt), L, 1)} of 12 on average) and 100 variations of the top 10 (mean {num(statistics.mean(afi), L, 1)}); distance: how far each feature falls outside, in band widths. Check: the top five, three replicates with Caesar and three with Dante, with new seeds. Seed 20261236.")}</p>
+<h3>{t("Bandas del Voynich", "Voynich bands")}</h3>
+{t36b}
+<h3>{t("Tablero de los sistemas ya medidos (los ocho mejores y algunas referencias)", "Scoreboard of systems already measured (top eight and some references)")}</h3>
+{t36s}
+<h3>{t("Comprobación de las cinco mejores combinaciones: rasgos que quedan fuera", "Check of the five best combinations: features left outside")}</h3>
+{t36c}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las bandas se apoyan en solo tres ventanas reales, de dos secciones; una ventana de otra sección podría ensancharlas o estrecharlas. Una primera versión con bandas sacadas solo de muestras al azar de B daba bandas tan estrechas que el propio Voynich A quedaba fuera en 8 de 12 rasgos; se cambió antes de la búsqueda.",
+      "The bands rest on only three real windows, from two sections; a window from another section could widen or narrow them. A first version with bands drawn only from random samples of B gave bands so narrow that Voynich A itself fell outside on 8 of 12 features; it was changed before the search.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 37
+    SIT = [("Voynich A frente a B", t("Voynich A frente a B", "Voynich A versus B"), "voy"),
+           ("Voynich B frente a B", t("Voynich B frente a B (dos ventanas)", "Voynich B versus B (two windows)"), "voy"),
+           ("mismo texto, misma clave", t("Mismo texto, misma clave", "Same text, same key"), ""),
+           ("mismo texto, dos claves", t("Mismo texto, dos claves", "Same text, two keys"), ""),
+           ("dos lenguas, misma clave", t("Dos lenguas, misma clave", "Two languages, same key"), ""),
+           ("dos lenguas, dos claves", t("Dos lenguas, dos claves", "Two languages, two keys"), "")]
+    s37 = lambda s, c, d=3: R(col(P37, lambda r: r["situacion"] == s, c), d)   # noqa: E731
+    t37 = tabla([t("Comparación", "Comparison"), t("Palabras", "Words"), t("Parejas de signos", "Sign pairs"),
+                 t("Primer signo", "First sign"), t("Último signo", "Last sign")],
+                [[nom] + [s37(k, c) for c in ("palabras", "parejas_signos", "primer_signo", "ultimo_signo")] for k, nom, _ in SIT],
+                [x for _, _, x in SIT])
+    h.append(f"""<h2 id="p37">{t("Prueba 37: ¿A y B, el mismo cifrado con dos claves?", "Test 37: A and B, the same cipher with two keys?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("A y B difieren más que dos claves de este cifrado", "A and B differ more than two keys of this cipher")}</span>
+<p>{t(f"Las dos «lenguas» de Currier, A y B, podrían ser el mismo procedimiento con dos claves. Medida en palabras, la distancia entre A y B ({s37('Voynich A frente a B', 'palabras')} bits) es del tamaño de la que separa dos claves del cifrado de la prueba 32 ({s37('mismo texto, dos claves', 'palabras')}). Pero en las parejas de signos dentro de la palabra, A y B están a {s37('Voynich A frente a B', 'parejas_signos')} bits, de tres a cinco veces más que cualquier cambio de clave o de lengua del cifrado ({s37('dos lenguas, dos claves', 'parejas_signos')} como mucho). A y B no se distinguen solo en qué palabras usan, sino en cómo se escriben por dentro: una diferencia de ortografía que este cifrado no produce al cambiar de clave.",
+      f"Currier's two «languages», A and B, could be the same procedure with two keys. Measured in words, the distance between A and B ({s37('Voynich A frente a B', 'palabras')} bits) is the size of the one between two keys of the cipher of test 32 ({s37('mismo texto, dos claves', 'palabras')}). But in the sign pairs within the word, A and B are {s37('Voynich A frente a B', 'parejas_signos')} bits apart, three to five times more than any change of key or language in the cipher ({s37('dos lenguas, dos claves', 'parejas_signos')} at most). A and B differ not only in which words they use but in how the words are spelled inside: a difference of spelling that this cipher does not produce when the key changes.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Divergencia de Jensen-Shannon (bits) entre dos muestras de 10.000 palabras (9.000 en los cifrados), en cuatro distribuciones. Cifrado: N3 + 40 % de nulas (prueba 32); la clave es el reparto de signos entre tablas, la marca de abreviatura y los pesos de la baraja. Tres réplicas; semilla 20261237.",
+      "Jensen-Shannon divergence (bits) between two samples of 10,000 words (9,000 in the ciphers), on four distributions. Cipher: N3 + 40% nulls (test 32); the key is the assignment of signs to tables, the abbreviation mark and the deck's weights. Three replicates; seed 20261237.")}</p>
+{t37}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Aquí la clave no cambia las tablas de Greshko, solo cómo se eligen. Un cifrado cuya clave cambiara las propias tablas (otras sílabas para cada letra) sí podría cambiar las parejas de signos tanto como A y B.",
+      "Here the key does not change Greshko's tables, only how they are chosen. A cipher whose key changed the tables themselves (other syllables for each letter) could change sign pairs as much as A and B.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 38
+    G38 = gvoy() + [(nom, var(P38, v), "") for v, nom in (
+        ("P1", t("P1: una palabra por línea, 40 % de nulas", "P1: one word per line, 40% nulls")),
+        ("P1-60", t("P1-60: una palabra por línea, 60 % de nulas", "P1-60: one word per line, 60% nulls")),
+        ("P2", t("P2: dos palabras por línea, 40 % de nulas", "P2: two words per line, 40% nulls")),
+        ("P1-0", t("P1-0: una palabra por línea, sin nulas", "P1-0: one word per line, no nulls")))]
+    t38 = tabla_rasgos(P38, G38, ["palabras_por_linea", "repes_por_mil", "efecto_linea", "efecto_final", "orden_controlado_bits",
+                                  "contacto_bits", "cruce_palabras_bits"], t("Texto (César y Dante, 3 réplicas)", "Text (Caesar and Dante, 3 replicates)"))
+    v38 = lambda v, c, d=2: R(col(P38, var(P38, v), c), d)   # noqa: E731
+    h.append(f"""<h2 id="p38">{t("Prueba 38: una palabra del texto por línea", "Test 38: one plaintext word per line")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Líneas demasiado cortas o demasiadas nulas", "Lines too short or too many nulls")}</span>
+<p>{t(f"Si cada línea escondiera una sola palabra del texto llano, la línea sería una unidad por construcción. Con el escriba de la prueba 32, una palabra latina o italiana da líneas de {v38('P1', 'palabras_por_linea', 1)} palabras (Voynich, {R(voy(P38, 'palabras_por_linea'), 1)}); para alargarlas hacen falta más nulas, y entonces se repite demasiado ({v38('P1-60', 'repes_por_mil', 1)} por mil, frente a {R(voy(P38, 'repes_por_mil'), 1)}) y desaparecen las letras de contacto ({v38('P1-60', 'contacto_bits')}). En ningún caso el efecto de línea llega al del Voynich (inicio {v38('P2', 'efecto_linea')} con dos palabras por línea, frente a {R(voy(P38, 'efecto_linea'))}).",
+      f"If each line hid a single plaintext word, the line would be a unit by construction. With the scribe of test 32, one Latin or Italian word gives lines of {v38('P1', 'palabras_por_linea', 1)} words (Voynich, {R(voy(P38, 'palabras_por_linea'), 1)}); lengthening them takes more nulls, and then words repeat too much ({v38('P1-60', 'repes_por_mil', 1)} per 1,000, versus {R(voy(P38, 'repes_por_mil'), 1)}) and the contact letters vanish ({v38('P1-60', 'contacto_bits')}). In no case does the line effect reach the Voynich's (start {v38('P2', 'efecto_linea')} with two words per line, versus {R(voy(P38, 'efecto_linea'))}).")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Cada palabra (o pareja de palabras) del texto llano se cifra en su propia línea con N3 y nulas copiadas (prueba 32). César y Dante, tres réplicas; 10.000 palabras con páginas de 25 líneas; semilla 20261238.",
+      "Each plaintext word (or pair of words) is enciphered on its own line with N3 and copied nulls (test 32). Caesar and Dante, three replicates; 10,000 words with 25-line pages; seed 20261238.")}</p>
+{t38}""")
+
+    # ------------------------------------------------------------- prueba 39
+    G39 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Lenguas reales (25 textos, prueba 17)", "Real languages (25 texts, test 17)"), lambda r: r["tipo"] == "Lengua real", ""),
+           (t("Autocopia G4 (sin mensaje)", "Self-citation G4 (no message)"), lambda r: r["tipo"] == "Autocopia G4", ""),
+           (t("G4 + acróstico en las líneas", "G4 + acrostic in the lines"), empieza("G4 + acróstico de líneas"), ""),
+           (t("G4 + acróstico en las palabras", "G4 + acrostic in the words"), empieza("G4 + acróstico de palabras"), "")]
+    C39 = [("iniciales_linea_bits", t("Iniciales de líneas seguidas", "Initials of consecutive lines")),
+           ("iniciales_a_2_lineas_bits", t("A dos líneas", "Two lines apart")),
+           ("iniciales_a_3_lineas_bits", t("A tres líneas", "Three lines apart")),
+           ("iniciales_palabra_bits", t("Iniciales de palabras seguidas", "Initials of consecutive words"))]
+    t39 = tabla([t("Texto", "Text")] + [c for _, c in C39] + [t("Misma primera palabra, % (esperado)", "Same first word, % (expected)")],
+                [[nom] + [R(col(P39, cond, k), 3) for k, _ in C39]
+                 + [f"{R(col(P39, cond, 'misma_primera_palabra_pct'), 1)} ({R(col(P39, cond, 'misma_primera_palabra_barajado_pct'), 1)})"]
+                 for nom, cond, _ in G39], [x for _, _, x in G39])
+    c39 = lambda cond, k, d=2: R(col(P39, cond, k), d)   # noqa: E731
+    vy39 = lambda r: r["tipo"] == "Voynich"              # noqa: E731
+    h.append(f"""<h2 id="p39">{t("Prueba 39: ¿un acróstico?", "Test 39: an acrostic?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Hallazgo: la inicial de cada línea depende de la de la línea anterior", "Finding: each line's initial depends on the previous line's")}</span>
+<p>{t(f"Si el mensaje estuviera solo en la primera letra de cada línea, esas letras seguirían la dependencia de una lengua. En el Voynich, el primer signo de una línea sí dice algo del primer signo de la siguiente ({c39(vy39, 'iniciales_linea_bits')} bits por encima del azar), algo que no ocurre en ninguna de las 25 lenguas medidas ({c39(lambda r: r['tipo'] == 'Lengua real', 'iniciales_linea_bits', 3)}). Pero la dependencia desaparece a dos y tres líneas de distancia ({c39(vy39, 'iniciales_a_2_lineas_bits', 3)} y {c39(vy39, 'iniciales_a_3_lineas_bits', 3)}): es un enlace de cada línea con la anterior, no una deriva a lo largo de la página. Además, es de un tercio a un quinto de la que da un acróstico ({c39(empieza('G4 + acróstico de líneas'), 'iniciales_linea_bits')}). No es que las líneas empiecen con la misma palabra ({c39(vy39, 'misma_primera_palabra_pct', 1)} %, lo esperado), y la misma inicial seguida es menos frecuente de lo esperado: cada línea tiende a empezar con un signo distinto de la anterior y algunas parejas se repiten (q seguida de s, d seguida de q, o seguida de q). Parece más una regla de alternancia del escriba que un mensaje.",
+      f"If the message were only in the first letter of each line, those letters would follow the dependence of a language. In the Voynich, the first sign of a line does say something about the first sign of the next ({c39(vy39, 'iniciales_linea_bits')} bits above chance), which happens in none of the 25 languages measured ({c39(lambda r: r['tipo'] == 'Lengua real', 'iniciales_linea_bits', 3)}). But the dependence vanishes at two and three lines apart ({c39(vy39, 'iniciales_a_2_lineas_bits', 3)} and {c39(vy39, 'iniciales_a_3_lineas_bits', 3)}): it is a link between each line and the previous one, not a drift along the page. Moreover, it is a third to a fifth of what an acrostic gives ({c39(empieza('G4 + acróstico de líneas'), 'iniciales_linea_bits')}). It is not that lines start with the same word ({c39(vy39, 'misma_primera_palabra_pct', 1)}%, as expected), and the same initial in a row is rarer than expected: each line tends to start with a different sign from the previous one, and some pairs recur (q followed by s, d followed by q, o followed by q). It looks more like a scribal alternation rule than a message.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Información mutua entre el primer signo de una línea y el de la siguiente (misma página y párrafo), menos la media de 20 barajados de las líneas siguientes dentro de la página; también con un barajado que solo mezcla líneas con el mismo papel en el párrafo (da lo mismo), y a dos y a tres líneas. Entre los últimos signos de líneas seguidas no hay dependencia en el Voynich (de −0,04 a 0,005 bits). Iniciales de palabras: como el orden controlado, con el primer signo de cada palabra. Controles positivos: autocopia G4 con el texto de César, letra a letra, en el primer signo de cada línea o de cada palabra (una sustitución fija por las iniciales del Voynich). 10.000 palabras; semilla 20261239.",
+      "Mutual information between the first sign of a line and that of the next (same page and paragraph), minus the mean of 20 shuffles of the following lines within the page; also with a shuffle that only mixes lines with the same role in the paragraph (same result), and at two and three lines apart. Between the last signs of consecutive lines there is no dependence in the Voynich (−0.04 to 0.005 bits). Word initials: like the controlled order, with the first sign of each word. Positive controls: G4 self-citation with Caesar's text, letter by letter, in the first sign of each line or of each word (a fixed substitution by Voynich initials). 10,000 words; seed 20261239.")}</p>
+{t39}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La autocopia G4 da mucha más dependencia porque copia a menudo la primera palabra de la línea anterior; el Voynich no lo hace. La prueba no distingue un acróstico débil (solo en algunas líneas) de una regla de alternancia; las parejas de iniciales más frecuentes se dan como orientación, sin corrección por comparaciones múltiples.",
+      "G4 self-citation gives much more dependence because it often copies the first word of the previous line; the Voynich does not. The test cannot tell a weak acrostic (only in some lines) from an alternation rule; the most frequent initial pairs are given as a pointer, without correction for multiple comparisons.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 40
+    G40 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy"),
+           (t("Lenguas reales (25 textos)", "Real languages (25 texts)"), lambda r: r["tipo"] == "Lengua real", ""),
+           (t("Registros en claro", "Records in clear"), empieza("Registros en claro"), ""),
+           (t("Registros, sustitución palabra a palabra", "Records, word-by-word substitution"), empieza("Registros, sustitución"), ""),
+           (t("Registros cifrados con el escriba", "Records enciphered with the scribe"), empieza("Registros cifrados"), "")]
+    C40 = [("posicion_primer_signo_bits", t("Primer signo", "First sign")), ("posicion_ultimo_signo_bits", t("Último signo", "Last sign")),
+           ("posicion_palabra_bits", t("Palabra", "Word"))]
+    t40 = tabla([t("Texto (líneas de 7 palabras o más)", "Text (lines of 7 words or more)")] + [c for _, c in C40],
+                [[nom] + [R(col(P40, cond, k), 3) for k, _ in C40] for nom, cond, _ in G40], [x for _, _, x in G40])
+    c40 = lambda cond, k, d=3: R(col(P40, cond, k), d)   # noqa: E731
+    h.append(f"""<h2 id="p40">{t("Prueba 40: ¿cada línea, un registro de tabla?", "Test 40: each line a table record?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("No hay campos fijos visibles", "No visible fixed fields")}</span>
+<p>{t(f"Si cada línea fuera un registro con campos fijos (planta, cualidad, grado, virtud), las palabras de una misma posición se parecerían entre sí. En el Voynich, la posición de la palabra dentro de la línea dice algo de ella ({c40(es_voy('B'), 'posicion_palabra_bits')} bits en Voynich B), más que en las lenguas ({c40(lambda r: r['tipo'] == 'Lengua real', 'posicion_palabra_bits')}), pero cien veces menos que unos registros latinos en claro o con una sustitución palabra a palabra ({c40(empieza('Registros en claro'), 'posicion_palabra_bits', 2)}). Unas tablas así no están en el texto, salvo que el cifrado las borre: con el escriba de la prueba 32, las nulas ya las borran del todo ({c40(empieza('Registros cifrados'), 'posicion_palabra_bits')}), así que la prueba no puede descartar registros cifrados de esa manera.",
+      f"If each line were a record with fixed fields (plant, quality, degree, virtue), words in the same position would resemble each other. In the Voynich, a word's position within the line does say something about it ({c40(es_voy('B'), 'posicion_palabra_bits')} bits in Voynich B), more than in the languages ({c40(lambda r: r['tipo'] == 'Lengua real', 'posicion_palabra_bits')}), but a hundred times less than Latin records in clear or with a word-by-word substitution ({c40(empieza('Registros en claro'), 'posicion_palabra_bits', 2)}). Such tables are not in the text, unless the cipher erases them: with the scribe of test 32, the nulls already erase them completely ({c40(empieza('Registros cifrados'), 'posicion_palabra_bits')}), so the test cannot rule out records enciphered that way.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Información mutua entre la posición de la palabra (2.ª a 6.ª, sin la primera ni la última) y su primer signo, su último signo o la propia palabra (entre las 200 más frecuentes), menos la media de 20 barajados de las palabras interiores dentro de cada línea. Registros sintéticos de 9-11 palabras: «absinthium est calida in gradu secundo et valet contra dolorem capitis», con los campos sacados de listas fijas. 10.000 palabras; semilla 20261240.",
+      "Mutual information between the word's position (2nd to 6th, excluding the first and last) and its first sign, its last sign or the word itself (among the 200 most frequent), minus the mean of 20 shuffles of the interior words within each line. Synthetic records of 9-11 words: «absinthium est calida in gradu secundo et valet contra dolorem capitis», with the fields drawn from fixed lists. 10,000 words; seed 20261240.")}</p>
+{t40}""")
+
+    # ------------------------------------------------------------- prueba 41
+    G41 = gvoy() + [(nom, var(P41, v), "") for v, nom in (
+        ("K1", t("K1: un código por palabra", "K1: one code per word")),
+        ("K3", t("K3: hasta tres variantes por palabra", "K3: up to three variants per word")),
+        ("K3L", t("K3L: variantes elegidas para encajar", "K3L: variants chosen to fit")))]
+    t41 = tabla_rasgos(P41, G41, ["vocab", "h2", "repes_por_mil", "efecto_linea", "efecto_final", "orden_controlado_bits",
+                                  "contacto_bits", "cruce_palabras_bits"], t("Texto (César y Dante, 3 réplicas)", "Text (Caesar and Dante, 3 replicates)"))
+    v41 = lambda v, c, d=2: R(col(P41, var(P41, v), c), d)   # noqa: E731
+    h.append(f"""<h2 id="p41">{t("Prueba 41: nomenclátor con palabras de casillas", "Test 41: nomenclator with slot-built words")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Conserva la entropía y la secuencia de la lengua", "Keeps the language's entropy and sequence")}</span>
+<p>{t(f"Un nomenclátor cambia cada palabra del texto por un código. Con códigos construidos por casillas (como las palabras del Voynich) y homófonos, el texto conserva la entropía de la lengua (h2 = {v41('K3', 'h2')} bits, frente a {R(voy(P41, 'h2'))}), casi no repite palabras ({v41('K3', 'repes_por_mil', 1)} por mil, frente a {R(voy(P41, 'repes_por_mil'), 1)}), no tiene efecto de línea y el texto cruza las líneas. Elegir el homófono que encaja con la palabra siguiente crea letras de contacto ({v41('K3L', 'contacto_bits')} bits), pero no cambia nada más.",
+      f"A nomenclator replaces each word of the text by a code. With codes built from slots (like Voynich words) and homophones, the text keeps the language's entropy (h2 = {v41('K3', 'h2')} bits, versus {R(voy(P41, 'h2'))}), hardly repeats words ({v41('K3', 'repes_por_mil', 1)} per 1,000, versus {R(voy(P41, 'repes_por_mil'), 1)}), has no line effect, and the text runs across lines. Choosing the homophone that fits the next word creates contact letters ({v41('K3L', 'contacto_bits')} bits), but changes nothing else.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Cada palabra distinta recibe un código: inicio opcional + una a tres sílabas (consonante + vocal; menos cuanto más frecuente es la palabra) + final opcional, sin repetir raíces. K3: de una a tres variantes por palabra que solo cambian el final, elegidas al azar. K3L: entre las variantes, una cuyo final esté entre los tres que una tabla fija y arbitraria admite ante la inicial del código siguiente. Líneas como Voynich B; tres réplicas; semilla 20261241.",
+      "Each distinct word gets a code: optional onset + one to three syllables (consonant + vowel; fewer the more frequent the word) + optional ending, with no repeated roots. K3: one to three variants per word that differ only in the ending, chosen at random. K3L: among the variants, one whose ending is among the three that a fixed, arbitrary table allows before the initial of the next code. Lines like Voynich B; three replicates; seed 20261241.")}</p>
+{t41}""")
+
+    # ------------------------------------------------------------- prueba 42
+    G42 = gvoy() + [(nom, var(P42, v), "") for v, nom in (
+        ("R1", t("R1: efemérides en cifras romanas", "R1: ephemerides in Roman numerals")),
+        ("R2", t("R2: números alfabéticos de casillas", "R2: alphabetic slot numerals")),
+        ("R3", t("R3: romanas, día al final", "R3: Roman, day at the end")))]
+    t42 = tabla_rasgos(P42, G42, ["vocab", "long_media", "h2", "repes_por_mil", "efecto_linea", "efecto_final", "orden_controlado_bits",
+                                  "contacto_bits"], t("Texto (3 réplicas)", "Text (3 replicates)"))
+    v42 = lambda v, c, d=2: R(col(P42, var(P42, v), c), d)   # noqa: E731
+    h.append(f"""<h2 id="p42">{t("Prueba 42: ¿palabras que son números?", "Test 42: words that are numbers?")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Vocabulario diez veces menor", "Vocabulary ten times smaller")}</span>
+<p>{t(f"Las cifras romanas tienen casillas ordenadas, como las palabras del Voynich. Una tabla astronómica escrita con números aditivos tiene, en efecto, mucha repetición y un efecto de inicio de línea enorme si la primera columna es el día ({v42('R1', 'efecto_linea')}, frente a {R(voy(P42, 'efecto_linea'))}), pero solo usa unas {v42('R1', 'vocab', 0)} palabras distintas (Voynich, {R(voy(P42, 'vocab'), 0)}) y no tiene letras de contacto ({v42('R1', 'contacto_bits')}). El texto del Voynich no es una tabla numérica, aunque algunas páginas pudieran serlo.",
+      f"Roman numerals have ordered slots, like Voynich words. An astronomical table written with additive numerals does have plenty of repetition and a huge line-start effect if the first column is the day ({v42('R1', 'efecto_linea')}, versus {R(voy(P42, 'efecto_linea'))}), but it uses only about {v42('R1', 'vocab', 0)} distinct words (Voynich, {R(voy(P42, 'vocab'), 0)}) and has no contact letters ({v42('R1', 'contacto_bits')}). The Voynich text is not a numerical table, although some pages might be.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Tablas sintéticas de 1.000 días: el día del año y, para el Sol, la Luna, Mercurio, Venus y Marte, grados (0-29) y minutos (0-59), con su velocidad media diaria y una posición inicial al azar. R1: cifras romanas (el cero, «n»). R2: números alfabéticos con un signo para unidades, decenas y centenas, como el sistema griego o hebreo. R3: R1 con el día al final y las columnas en otro orden. Sin descargas; semilla 20261242.",
+      "Synthetic tables of 1,000 days: the day of the year and, for the Sun, Moon, Mercury, Venus and Mars, degrees (0-29) and minutes (0-59), with their mean daily motion and a random starting position. R1: Roman numerals (zero as «n»). R2: alphabetic numerals with one sign for units, tens and hundreds, like the Greek or Hebrew system. R3: R1 with the day at the end and the columns in another order. No downloads; seed 20261242.")}</p>
+{t42}""")
+
+    # ------------------------------------------------------------- prueba 43
+    def f43(lado, c):
+        return [float(r[c]) for r in P43 if r["lado"] == lado and r[c] not in ("", "nan")]
+    esc_, lomo_ = P43[-2], P43[-1]
+    ic = lambda r: (f"[{num(float(r['ic95_inferior']), L, 2)}; {num(float(r['ic95_superior']), L, 2)}]".replace("-", "−")
+                    if r["ic95_inferior"] not in ("", "nan") else "—")   # noqa: E731
+    NL = {"recto": t("Rectos (lomo a la izquierda)", "Rectos (spine on the left)"), "verso": t("Versos (lomo a la derecha)", "Versos (spine on the right)"),
+          "todas": t("Todas", "All"), "escritura (recto y verso)": t("Efecto de la escritura (media de rectos y versos)", "Writing effect (mean of rectos and versos)"),
+          "lomo (recto menos verso)": t("Efecto del lomo (rectos menos versos, entre dos)", "Spine effect (rectos minus versos, halved)")}
+    t43 = tabla([t("Líneas", "Lines"), t("Número", "Count"), t("Inicio menos final", "Start minus end"),
+                 t("Inicio más oscuro (%)", "Start darker (%)"), t("IC 95 %", "95% CI")],
+                [[NL[r["lado"]], r["lineas"], num(float(r["inicio_menos_final_media"]), L, 2).replace("-", "−"),
+                  num(float(r["pct_inicio_mas_oscuro"]), L, 1) if r["pct_inicio_mas_oscuro"] not in ("", "nan") else "—", ic(r)] for r in P43],
+                ["", "", "", "voy", ""])
+    h.append(f"""<h2 id="p43">{t("Prueba 43: la tinta al principio y al final de la línea", "Test 43: ink at the start and end of the line")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Sin señal a esta resolución", "No signal at this resolution")}</span>
+<p>{t(f"Si el escriba mojara la pluma al empezar cada línea, la línea sería también una unidad física del trabajo, y la tinta sería más oscura al principio. En las 120 fotos del herbario, el principio de la línea es algo más oscuro que el final en los rectos y algo más claro en los versos: eso es la sombra del lomo, que cae a la izquierda en los rectos y a la derecha en los versos ({num(float(lomo_['inicio_menos_final_media']), L, 1)} niveles de gris, IC 95 % {ic(lomo_)}). Quitada la sombra, la diferencia que se debe a la escritura es nula ({num(float(esc_['inicio_menos_final_media']), L, 1).replace('-', '−')} niveles, {ic(esc_)}). Como la prueba sí detecta un efecto del tamaño de la sombra, la pluma no se recargaba al empezar cada línea de una forma que se vea a 500 píxeles de ancho.",
+      f"If the scribe dipped the pen at the start of each line, the line would also be a physical unit of work, and the ink would be darker at the start. In the 120 photographs of the herbal, the start of the line is slightly darker than the end on rectos and slightly lighter on versos: that is the shadow of the spine, which falls on the left on rectos and on the right on versos ({num(float(lomo_['inicio_menos_final_media']), L, 1)} grey levels, 95% CI {ic(lomo_)}). With the shadow removed, the difference due to the writing is nil ({num(float(esc_['inicio_menos_final_media']), L, 1).replace('-', '−')} levels, {ic(esc_)}). Since the test does detect an effect the size of the shadow, the pen was not reloaded at the start of each line in a way visible at 500 pixels wide.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Imágenes de la prueba 23 (IIIF de la Beinecke, 500 px de ancho). Tinta: píxeles al menos 40 niveles más oscuros que el fondo y de color pardo (rojo &gt; verde ≥ azul), lo que deja fuera las hojas verdes, las flores azules y casi toda la pintura ocre. Líneas: filas con al menos 18 trazos separados, agrupadas, dentro de la página; extensión: el tramo de tinta seguida más largo. Oscuridad: fondo local menos gris medio de la tinta en el primer y el último 20 % de la línea. Intervalos por remuestreo de páginas (2.000 veces). Se guardan dos imágenes de comprobación (resultados/prueba_tinta_f10r.png y f20v.png): la detección encuentra casi todas las líneas de texto y algún falso positivo en el dibujo.",
+      "Images from test 23 (Beinecke IIIF, 500 px wide). Ink: pixels at least 40 levels darker than the background and brownish (red &gt; green ≥ blue), which leaves out green leaves, blue flowers and almost all ochre paint. Lines: rows with at least 18 separate strokes, grouped, inside the page; extent: the longest run of continuous ink. Darkness: local background minus mean grey of the ink in the first and last 20% of the line. Intervals by resampling pages (2,000 times). Two check images are saved (resultados/prueba_tinta_f10r.png and f20v.png): detection finds almost all text lines and the odd false positive in the drawing.")}</p>
+{t43}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("A 500 px cada línea ocupa unos 12 píxeles de alto y la compresión JPEG suaviza la tinta. Con las imágenes a resolución completa se podría mirar palabra a palabra dónde se recarga la pluma; no se han descargado.",
+      "At 500 px each line is about 12 pixels high and JPEG compression smooths the ink. With full-resolution images one could look word by word at where the pen is reloaded; they have not been downloaded.")}</p>""")
+
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P44 = _csv("prueba_lenguas_inventadas.csv")
+P44R = _csv("prueba_lenguas_inventadas_repeticion.csv")
+P46 = _csv("prueba_chino_tonos.csv")
+
+
+def secciones_44_46(L, t, n):
+    es = L == "es"
+    R = lambda v, d=2: rango(v, L, d) if v else "—"      # noqa: E731
+    h = []
+    C44 = [("long_media", t("Longitud media", "Mean length"), 2), ("h2", "h2", 2),
+           ("vecinos_pct", t("Con otra a una letra (%)", "With another one letter away (%)"), 1),
+           ("h_primera", t("Entropía de la primera letra", "First-letter entropy"), 2),
+           ("h_ultima", t("Entropía de la última letra", "Last-letter entropy"), 2),
+           ("finales_top5_pct", t("Cinco finales más comunes (%)", "Five commonest endings (%)"), 1)]
+
+    def g(p, cond, c):
+        return col(P44, lambda r: r["prueba"] == p and cond(r), c)
+
+    def tab44(p, nombre):
+        G = [(nombre, lambda r: r["tipo"] == "Lengua inventada", ""), ("Voynich B", lambda r: r["texto"] == "Voynich B", "voy"),
+             ("Voynich A", lambda r: r["texto"] == "Voynich A", "voy"),
+             (t("Lenguas reales (25 textos)", "Real languages (25 texts)"), lambda r: r["tipo"] == "Lengua real", "")]
+        return tabla([t("Muestra de palabras distintas", "Sample of distinct words")] + [c for _, c, _ in C44],
+                     [[nom] + [R(g(p, cond, k), d) for k, _, d in C44] for nom, cond, _ in G], [x for _, _, x in G])
+    nv = int(float([r for r in P44 if r["prueba"] == "44" and r["tipo"] == "Lengua inventada"][0]["palabras_distintas"]))
+    ni = int(float([r for r in P44 if r["prueba"] == "45" and r["tipo"] == "Lengua inventada"][0]["palabras_distintas"]))
+    rv = lambda cond: R([float(r["distintas_por_palabra"]) for r in P44R if cond(r)], 2)   # noqa: E731
+    inv = lambda p, c, d=2: R(g(p, lambda r: r["tipo"] == "Lengua inventada", c), d)        # noqa: E731
+    vy = lambda p, c, d=2: R(g(p, lambda r: r["tipo"] == "Voynich", c), d)                  # noqa: E731
+    lg = lambda p, c, d=2: R(g(p, lambda r: r["tipo"] == "Lengua real", c), d)               # noqa: E731
+    nvoc = int(float(P44R[0]["palabras"]))
+    t44r = tabla([t("Texto", "Text"), t("Palabras", "Words"), t("Palabras distintas por palabra", "Distinct words per word")],
+                 [[t("Voces del Ars notoria", "Voces of the Ars notoria"), nvoc, rv(lambda r: r["texto"] == "Voces del Ars notoria")],
+                  [t("Voynich A y B, trozos seguidos", "Voynich A and B, consecutive chunks"), nvoc, rv(lambda r: r["texto"].startswith("Voynich"))],
+                  [t("Lenguas reales, trozos seguidos", "Real languages, consecutive chunks"), nvoc,
+                   rv(lambda r: not r["texto"].startswith("Voynich") and r["texto"] != "Voces del Ars notoria")]], ["", "voy", ""])
+    h.append(f"""<h2 id="p44">{t("Prueba 44: las «voces mágicas» del Ars notoria", "Test 44: the «magical words» of the Ars notoria")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Parecen nombres de una lengua, no Voynich", "They look like names in a language, not Voynich")}</span>
+<p>{t(f"El <em>Ars notoria</em>, un libro de magia salomónica que circulaba desde el siglo XIII, intercala en sus oraciones largas series de nombres sin sentido («caldeos, griegos y hebreos», según el propio texto). Si el Voynich fuera un texto de ese tipo, sus palabras se parecerían a esas. No es así. Las {nvoc} <em>voces</em> sacadas de la traducción de Turner (1657) casi nunca se repiten ({rv(lambda r: r['texto'] == 'Voces del Ars notoria')} palabras distintas por palabra, frente a {rv(lambda r: r['texto'].startswith('Voynich'))} en el Voynich). Tienen la entropía de una lengua (h2 = {inv('44', 'h2')} bits; lenguas, {lg('44', 'h2')}; Voynich, {vy('44', 'h2')}) y pocas palabras a una letra de otra ({inv('44', 'vecinos_pct', 1)} %, frente a {vy('44', 'vecinos_pct', 1)} % en el Voynich). Son palabras inventadas con la forma de nombres hebreos o griegos, no el sistema de casillas del Voynich.",
+      f"The <em>Ars notoria</em>, a book of Solomonic magic that circulated from the 13th century, intersperses its prayers with long series of meaningless names («Chaldean, Greek and Hebrew», as the text itself says). If the Voynich were a text of that kind, its words would resemble these. They do not. The {nvoc} <em>voces</em> taken from Turner's translation (1657) almost never repeat ({rv(lambda r: r['texto'] == 'Voces del Ars notoria')} distinct words per word, versus {rv(lambda r: r['texto'].startswith('Voynich'))} in the Voynich). They have the entropy of a language (h2 = {inv('44', 'h2')} bits; languages, {lg('44', 'h2')}; Voynich, {vy('44', 'h2')}) and few words one letter from another ({inv('44', 'vecinos_pct', 1)}%, versus {vy('44', 'vecinos_pct', 1)}% in the Voynich). They are invented words shaped like Hebrew or Greek names, not the Voynich's slot system.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"OCR del Internet Archive de la edición de 1657. Voces: tramos de palabras seguidas que no están ni en el diccionario inglés del sistema (con terminaciones antiguas) ni en el vocabulario de César, de 6 o más palabras, o de 3 o más con al menos la mitad en mayúscula inicial: {nvoc} palabras, {nv} distintas. Comparación en el nivel del vocabulario: 50 muestras al azar de {nv} palabras distintas del Voynich y de cada lengua de la prueba 17; mismas grafías simplificadas (j → i, v → u, k → c, y → i). Repetición: trozos seguidos del mismo tamaño. Semilla 20261244.",
+      f"Internet Archive OCR of the 1657 edition. Voces: runs of consecutive words found neither in the system's English dictionary (with old endings) nor in Caesar's vocabulary, of 6 or more words, or of 3 or more with at least half capitalised: {nvoc} words, {nv} distinct. Vocabulary-level comparison: 50 random samples of {nv} distinct words from the Voynich and from each language of test 17; same simplified spellings (j → i, v → u, k → c, y → i). Repetition: consecutive chunks of the same size. Seed 20261244.")}</p>
+{tab44('44', t('Voces del Ars notoria', 'Voces of the Ars notoria'))}
+{t44r}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Es la traducción inglesa de 1657, no un manuscrito latino del siglo XV, y el OCR tiene errores que pueden colarse como «voces» o romper alguna repetida. Son pocas palabras: las cifras son orientativas.",
+      "It is the 1657 English translation, not a 15th-century Latin manuscript, and the OCR has errors that may slip in as «voces» or break a repeated one. There are few words: the figures are indicative.")}</p>""")
+
+    h.append(f"""<h2 id="p45">{t("Prueba 45: la Lingua ignota de Hildegarda", "Test 45: Hildegard's Lingua ignota")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Solo coincide en los finales", "Matches only in the endings")}</span>
+<p>{t(f"Hildegarda de Bingen inventó en el siglo XII una lengua de unas mil palabras con su glosa latina y alemana. Es la lengua inventada más antigua que se conserva de la Europa medieval. Sus palabras comparten un rasgo con el Voynich: los finales se repiten mucho (-iz, -nz, -ia): el {inv('45', 'finales_top5_pct', 1)} % de las palabras termina en uno de sus cinco finales más comunes, como el Voynich ({vy('45', 'finales_top5_pct', 1)} %) y más que cualquier lengua ({lg('45', 'finales_top5_pct', 1)} %). Pero por dentro son variadas: la entropía ({inv('45', 'h2')} bits) está cerca de la de las lenguas ({lg('45', 'h2')}) y lejos de la del Voynich ({vy('45', 'h2')}), y solo el {inv('45', 'vecinos_pct', 1)} % tiene otra palabra de la lista a una letra de distancia, frente al {vy('45', 'vecinos_pct', 1)} % en el Voynich. El Voynich no es una lengua de este tipo, hecha palabra a palabra con sufijos fijos: sus palabras salen de un sistema mucho más cerrado.",
+      f"In the 12th century Hildegard of Bingen invented a language of about a thousand words with Latin and German glosses. It is the oldest surviving invented language of medieval Europe. Its words share one feature with the Voynich: endings recur a lot (-iz, -nz, -ia): {inv('45', 'finales_top5_pct', 1)}% of the words end in one of its five commonest endings, like the Voynich ({vy('45', 'finales_top5_pct', 1)}%) and more than any language ({lg('45', 'finales_top5_pct', 1)}%). But inside they are varied: their entropy ({inv('45', 'h2')} bits) is close to that of the languages ({lg('45', 'h2')}) and far from the Voynich's ({vy('45', 'h2')}), and only {inv('45', 'vecinos_pct', 1)}% have another word of the list one letter away, versus {vy('45', 'vecinos_pct', 1)}% in the Voynich. The Voynich is not a language of this kind, made word by word with fixed suffixes: its words come from a much more closed system.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"OCR del Internet Archive de Steinmeyer y Sievers, <em>Die althochdeutschen Glossen</em>, vol. III (<em>Glossae Hildegardis</em>, del códice de Wiesbaden). Se toman las líneas con la forma «palabra [marcas] glosa latina ab...» y se corrigen dos errores frecuentes del OCR (cb → ch, ii → ü): {ni} palabras distintas, unas cuatro de cada cinco del glosario. Comparación como en la prueba 44, con muestras de {ni} palabras distintas. Semilla 20261244.",
+      f"Internet Archive OCR of Steinmeyer and Sievers, <em>Die althochdeutschen Glossen</em>, vol. III (<em>Glossae Hildegardis</em>, from the Wiesbaden codex). Lines of the form «word [marks] Latin gloss ab...» are taken and two frequent OCR errors are corrected (cb → ch, ii → ü): {ni} distinct words, about four in five of the glossary. Comparison as in test 44, with samples of {ni} distinct words. Seed 20261244.")}</p>
+{tab44('45', 'Lingua ignota')}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Es un glosario, no un texto: no se puede medir la secuencia, las repeticiones ni la línea. Hildegarda también usaba sus palabras dentro de textos latinos, pero sueltas.",
+      "It is a glossary, not a text: the sequence, repeats and lines cannot be measured. Hildegard also used her words inside Latin texts, but singly.")}</p>""")
+
+    G46 = [("Voynich B", es_voy("B"), "voy"), ("Voynich A", es_voy("A"), "voy")] + [(nom, (lambda v: lambda r: r["variante"] == v)(v), "") for v, nom in (
+        ("Z1", t("Z1: tono al final", "Z1: tone at the end")), ("Z2", t("Z2: sin tono", "Z2: no tone")),
+        ("Z3", t("Z3: tono al principio", "Z3: tone at the start")), ("Z4", t("Z4: tres signos por sílaba", "Z4: three signs per syllable")))]
+    C46 = [("vocab", t("Vocabulario", "Vocabulary"), 0), ("long_media", t("Longitud media", "Mean length"), 2), ("h2", "h2", 2),
+           ("repes_por_mil", t("Repeticiones por mil", "Repeats per 1,000"), 1), ("efecto_linea", t("Inicio de línea", "Line start"), 2),
+           ("orden_controlado_bits", t("Orden controlado", "Controlled order"), 2), ("contacto_bits", t("Contacto", "Contact"), 2),
+           ("pares_repetidos_pagina_pct", t("Parejas repetidas (%)", "Repeated pairs (%)"), 1), ("cruce_palabras_bits", t("Cruce, palabras", "Crossing, words"), 3)]
+    t46 = tabla([t("Texto", "Text")] + [c for _, c, _ in C46],
+                [[nom] + [R(col(P46, cond, k), d) for k, _, d in C46] for nom, cond, _ in G46], [x for _, _, x in G46])
+    z = lambda v, c, d=2: R(col(P46, lambda r: r["variante"] == v, c), d)        # noqa: E731
+    vy46 = lambda c, d=2: R(col(P46, lambda r: r["tipo"] == "Voynich", c), d)    # noqa: E731
+    h.append(f"""<h2 id="p46">{t("Prueba 46: chino clásico con tonos", "Test 46: Classical Chinese with tones")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Iguala la entropía y las repeticiones, pero no el resto", "Matches entropy and repeats, but not the rest")}</span>
+<p>{t(f"Una vieja propuesta dice que el Voynich sería una lengua monosilábica y tonal escrita con un alfabeto, con cada palabra una sílaba. Con las <em>Analectas</em> de Confucio en pinyin, una sílaba por palabra, dos rasgos coinciden de verdad: la entropía ({z('Z1', 'h2')} bits, frente a {vy46('h2')}) y las repeticiones seguidas ({z('Z1', 'repes_por_mil', 1)} por mil, frente a {vy46('repes_por_mil', 1)}). Pero solo hay {z('Z1', 'vocab', 0)} sílabas distintas, con tono incluido (Voynich, {vy46('vocab', 0)}), las palabras son más cortas, no hay efecto de línea y hay muchísimo orden entre palabras ({z('Z1', 'orden_controlado_bits')} bits, frente a {vy46('orden_controlado_bits')}): en chino las sílabas forman compuestos y frases hechas. De ahí salen las parejas repetidas en la página ({z('Z1', 'pares_repetidos_pagina_pct', 1)} %, frente a {vy46('pares_repetidos_pagina_pct', 1)} %) y el texto que cruza las líneas ({z('Z1', 'cruce_palabras_bits')} bits). Ninguna manera de escribir el tono lo cambia.",
+      f"An old proposal says the Voynich would be a monosyllabic, tonal language written with an alphabet, each word being one syllable. With Confucius's <em>Analects</em> in pinyin, one syllable per word, two features really do match: entropy ({z('Z1', 'h2')} bits, versus {vy46('h2')}) and consecutive repeats ({z('Z1', 'repes_por_mil', 1)} per 1,000, versus {vy46('repes_por_mil', 1)}). But there are only {z('Z1', 'vocab', 0)} distinct syllables, tone included (Voynich, {vy46('vocab', 0)}), the words are shorter, there is no line effect and there is a great deal of order between words ({z('Z1', 'orden_controlado_bits')} bits, versus {vy46('orden_controlado_bits')}): in Chinese, syllables form compounds and set phrases. Hence the repeated pairs on the page ({z('Z1', 'pares_repetidos_pagina_pct', 1)}%, versus {vy46('pares_repetidos_pagina_pct', 1)}%) and the text that crosses lines ({z('Z1', 'cruce_palabras_bits')} bits). No way of writing the tone changes this.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("<em>Lunyu</em> (論語) de Project Gutenberg, las primeras 10.000 sílabas, quitada la nota del transcriptor; pinyin con tono de pypinyin 0.56.0 (licencia MIT), frase a frase para resolver los caracteres con varias lecturas. Cuatro maneras de escribir la sílaba; líneas como Voynich B, páginas de 25 líneas, tres cortes de línea distintos. Semilla 20261246.",
+      "<em>Lunyu</em> (論語) from Project Gutenberg, the first 10,000 syllables, without the transcriber's note; pinyin with tone from pypinyin 0.56.0 (MIT licence), phrase by phrase to resolve characters with several readings. Four ways of writing the syllable; lines like Voynich B, 25-line pages, three different line cuts. Seed 20261246.")}</p>
+{t46}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("El pinyin es la pronunciación del mandarín actual, no la del chino del siglo XV; otra lengua tonal (o el chino de entonces, con más finales) daría más sílabas distintas, pero difícilmente las 2.300-3.000 del Voynich en 10.000 palabras, y el orden entre sílabas seguiría siendo el de una lengua.",
+      "Pinyin is the pronunciation of present-day Mandarin, not that of 15th-century Chinese; another tonal language (or the Chinese of the time, with more finals) would give more distinct syllables, but hardly the Voynich's 2,300-3,000 in 10,000 words, and the order between syllables would still be that of a language.")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P47 = _csv("prueba_iniciales_secciones.csv")
+P48A = _csv("prueba_escriba_secciones.csv")
+P48B = _csv("prueba_escriba_rasgos_nuevos.csv")
+P49 = _csv("prueba_tinta_palabras.csv")
+
+
+def _jpg(ruta, ancho=1100):
+    im = Image.open(ruta).convert("RGB")
+    if im.width > ancho:
+        im = im.resize((ancho, round(im.height * ancho / im.width)))
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=82)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def secciones_47_49(L, t, n):
+    es = L == "es"
+    R = lambda v, d=2: rango(v, L, d) if v else "—"      # noqa: E731
+    h = []
+    # ------------------------------------------------------------------ 47
+    SECN = {"herbario": ("herbario", "herbal"), "estrellas": ("estrellas", "stars"), "balneológica": ("balneológica", "balneological"),
+            "farmacia": ("farmacia", "pharmaceutical")}
+
+    def nom47(g):
+        e, s, c = g.split(", ")
+        s2 = SECN.get(s, (s, s))
+        return t(f"{e}, {s2[0]}, {c}", f"{e.replace('Escriba', 'Scribe')}, {s2[1]}, {c}")
+    V = [r for r in P47 if r["tipo"] == "Voynich"]
+    Lg = [r for r in P47 if r["tipo"] == "Lengua real"]
+
+    def par(s):
+        p, rest = s.split(" (", 1)
+        k, e = rest.rstrip(")").split(", esperado ")
+        return f"{p.replace('→', ' → ')} ({k}; {num(float(e), L, 1)})"
+    filas = [[nom47(r["grupo"]), r["parejas"], num(float(r["info_bits"]), L, 3), num(float(r["z"]), L, 1), num(float(r["a_2_bits"]), L, 3),
+              f"{num(float(r['misma_pct']), L, 1)} ({num(float(r['esperado_pct']), L, 1)})", par(r["pareja_1"])] for r in V]
+    filas.append([t("Lenguas reales (25), trozos de 250 y 700 parejas", "Real languages (25), chunks of 250 and 700 pairs"), "250-700",
+                  R(col(Lg, lambda r: True, "info_bits"), 3), R(col(Lg, lambda r: True, "z"), 1), "—",
+                  R([float(r["misma_pct"]) - float(r["esperado_pct"]) for r in Lg], 1) + t(" (diferencia)", " (difference)"), "—"])
+    t47 = tabla([t("Escriba, sección y lengua de Currier", "Scribe, section and Currier language"), t("Parejas de líneas", "Line pairs"),
+                 t("Enlace (bits)", "Link (bits)"), "z", t("A dos líneas (bits)", "Two lines apart (bits)"),
+                 t("Misma inicial, % (esperado)", "% same initial (expected)"), t("Pareja más por encima de lo esperado (veces; esperado)", "Pair most above expectation (times; expected)")],
+                filas, ["voy"] * len(V) + [""])
+    zl = col(Lg, lambda r: True, "z")
+    h.append(f"""<h2 id="p47">{t("Prueba 47: el enlace de las iniciales, por escriba y sección", "Test 47: the link between initials, by scribe and section")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Lo hacen tres escribas en cuatro secciones", "Three scribes do it, in four sections")}</span>
+<p>{t(f"La prueba 39 vio que la primera letra de cada línea depende de la de la línea anterior. Separando el texto por escriba y sección, el enlace aparece en el herbario y la farmacia del escriba 1, en las estrellas del escriba 3 y en la sección balneológica del escriba 2 (z de {num(min(float(r['z']) for r in V if float(r['z']) > 3), L, 1)} a {num(max(float(r['z']) for r in V), L, 1)}; en las lenguas, el azar da z de {num(min(zl), L, 1)} a {num(max(zl), L, 1)}). En todos los grupos hay menos líneas seguidas con la misma inicial de las esperadas, mucho menos que en las lenguas (por ejemplo, 5,7 % frente a 20,3 % en el herbario A), y el enlace no llega a dos líneas. Algunas parejas se repiten en varios escribas: o → q, q → c y d → q. No es una manía de una sola mano: es una regla compartida del sistema de escritura, ajena a cualquier lengua.",
+      f"Test 39 found that the first letter of each line depends on that of the previous line. Splitting the text by scribe and section, the link appears in scribe 1's herbal and pharmaceutical pages, scribe 3's stars and scribe 2's balneological section (z from {num(min(float(r['z']) for r in V if float(r['z']) > 3), L, 1)} to {num(max(float(r['z']) for r in V), L, 1)}; in the languages, chance gives z from {num(min(zl), L, 1)} to {num(max(zl), L, 1)}). In every group fewer consecutive lines share the same initial than expected, far fewer than in the languages (for example 5.7% versus 20.3% in herbal A), and the link does not reach two lines. Some pairs recur across scribes: o → q, q → c and d → q. It is not one hand's habit: it is a shared rule of the writing system, foreign to any language.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Grupos de ZL3b con el mismo escriba de Davis ($H), la misma sección por el dibujo ($I) y la misma lengua de Currier ($L), con 150 parejas de líneas seguidas de la misma página o más. Enlace: información mutua entre el primer signo de una línea y el de la siguiente, menos la media de 200 barajados de las líneas siguientes dentro de cada página; z en desviaciones típicas de ese barajado. Control: las 25 lenguas en trozos del mismo número de parejas. Semilla 20261247.",
+      "ZL3b groups with the same Davis scribe ($H), the same section by drawing ($I) and the same Currier language ($L), with 150 or more pairs of consecutive lines on the same page. Link: mutual information between the first sign of a line and that of the next, minus the mean of 200 shuffles of the following lines within each page; z in standard deviations of that shuffle. Control: the 25 languages in chunks with the same number of pairs. Seed 20261247.")}</p>
+{t47}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("El grupo herbario B del escriba 2 (211 parejas) no llega a ser significativo (z = 1,2): con tan pocas líneas no se puede saber si ese escriba lo hacía menos. Los grupos pequeños no permiten comparar escribas con precisión.",
+      "Scribe 2's herbal B group (211 pairs) does not reach significance (z = 1.2): with so few lines it cannot be told whether that scribe did it less. The small groups do not allow precise comparison between scribes.")}</p>""")
+
+    # ------------------------------------------------------------------ 48
+    SEC = [("Herbario A (escriba 1)", t("Herbario A (escriba 1)", "Herbal A (scribe 1)")), ("Estrellas B (escriba 3)", t("Estrellas B (escriba 3)", "Stars B (scribe 3)")),
+           ("Balneológica B (escriba 2)", t("Balneológica B (escriba 2)", "Balneological B (scribe 2)"))]
+
+    def dd(sec, tipo):
+        v = [int(r["dentro"]) for r in P48A if r["seccion"] == sec and r["tipo"] == tipo]
+        return f"{num(statistics.mean(v), L, 1)} ({rango(v, L, 0)})" if len(v) > 1 else str(v[0])
+    t48a = tabla([t("Sección (primeras 6.000 palabras)", "Section (first 6,000 words)"), t("Escribas ajustados (5 × César y Dante)", "Tuned scribes (5 × Caesar and Dante)"),
+                  t("Latín (César) sin cifrar", "Latin (Caesar), plain"), t("Las otras dos secciones", "The other two sections")],
+                 [[nom, dd(s, "Escriba ajustado"), dd(s, "Lengua real"), dd(s, "Otra sección del Voynich")] for s, nom in SEC])
+    C48 = [("iniciales_bits", t("Enlace de iniciales (bits)", "Initials link (bits)"), 3), ("iniciales_a2_bits", t("A dos líneas (bits)", "Two lines apart (bits)"), 3),
+           ("misma_inicial_dif", t("Misma inicial, puntos sobre lo esperado", "Same initial, points above expected"), 1),
+           ("orden_sin_parecidas_bits", t("Orden sin palabras parecidas (bits)", "Order without similar words (bits)"), 3),
+           ("primera_pareja_bits", t("Primera pareja de letras (bits)", "First letter pair (bits)"), 3), ("ultima_pareja_bits", t("Última pareja de letras (bits)", "Last letter pair (bits)"), 3)]
+    G48 = [("Voynich", t("Voynich (A #1, B #1, B #2)", "Voynich (A #1, B #1, B #2)"), "voy"), ("Escriba ajustado", t("Escribas ajustados (10)", "Tuned scribes (10)"), ""),
+           ("Lengua real", t("Lenguas reales (25)", "Real languages (25)"), "")]
+    t48b = tabla([t("Rasgo no usado en el ajuste", "Feature not used in tuning")] + [g for _, g, _ in G48],
+                 [[nom] + [R(col(P48B, lambda r, tp=tp: r["tipo"] == tp, k), d) for tp, _, _ in G48] for k, nom, d in C48])
+    me = lambda tp, k, d=1: R(col(P48B, lambda r: r["tipo"] == tp, k), d)   # noqa: E731
+    h.append(f"""<h2 id="p48">{t("Prueba 48: el escriba ajustado, frente a cada sección y con rasgos nuevos", "Test 48: the tuned scribe, against each section and with new features")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Pasa el examen de las secciones; falla el de las iniciales", "Passes the section exam; fails the initials one")}</span>
+<p>{t(f"Los cinco escribas que la prueba 36 ajustó con tres ventanas del Voynich se parecen a cada sección suelta (herbario A, estrellas B, balneológica B) casi tanto como las secciones reales se parecen entre sí, con bandas estrechas: en el herbario y las estrellas, más aún. El latín sin cifrar solo acierta 2 de 12 rasgos. Pero con rasgos que no se usaron para ajustarlo falla uno clave: también enlaza las iniciales de líneas seguidas, pero porque repite la misma inicial ({me('Escriba ajustado', 'misma_inicial_dif')} puntos por encima de lo esperado), justo al revés que el Voynich, que la evita ({me('Voynich', 'misma_inicial_dif')} puntos). Y sus palabras tienen la primera y la última pareja de letras menos ligadas que las del Voynich B.",
+      f"The five scribes that test 36 tuned with three Voynich windows resemble each single section (herbal A, stars B, balneological B) almost as much as the real sections resemble one another, with narrow bands; in the herbal and the stars, even more. Plain Latin matches only 2 of 12 features. But with features that were not used to tune it, it fails a key one: it also links the initials of consecutive lines, but because it repeats the same initial ({me('Escriba ajustado', 'misma_inicial_dif')} points above expectation), exactly the opposite of the Voynich, which avoids it ({me('Voynich', 'misma_inicial_dif')} points). And its words have their first and last letter pairs less bound together than Voynich B's.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("A: las tres secciones grandes, cada una de un solo escriba de Davis, con sus primeras 6.000 palabras; banda de cada sección = su valor ± 2 desviaciones típicas del ruido de muestreo (30 muestras de 6.000 palabras de páginas de B al azar). Se cuenta cuántos de los 12 rasgos de la prueba 36 caen en la banda: escribas ajustados (los 5 mejores de la prueba 36, cifrando César y Dante), César sin cifrar y las otras dos secciones reales. B: rasgos no usados en el ajuste, en ventanas de 10.000 palabras. Semilla 20261248.",
+      "A: the three large sections, each by a single Davis scribe, with their first 6,000 words; each section's band = its value ± 2 standard deviations of sampling noise (30 samples of 6,000 words from random B pages). It counts how many of test 36's 12 features fall in the band: tuned scribes (test 36's best 5, enciphering Caesar and Dante), plain Caesar and the other two real sections. B: features not used in tuning, in 10,000-word windows. Seed 20261248.")}</p>
+<p>{t("Rasgos dentro de la banda de cada sección, de 12 (media y rango):", "Features inside each section's band, out of 12 (mean and range):")}</p>
+{t48a}
+{t48b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las bandas de cada sección son estrechas (6.000 palabras, ruido estimado con páginas de B): ni las secciones reales caen en más de 5 de 12 bandas de otra sección. Los escribas ajustados cifran un solo texto con unos parámetros fijos; no se ha intentado ajustar uno por sección.",
+      "Each section's bands are narrow (6,000 words, noise estimated from B pages): not even the real sections fall in more than 5 of 12 bands of another section. The tuned scribes encipher a single text with fixed parameters; no attempt was made to tune one per section.")}</p>""")
+
+    # ------------------------------------------------------------------ 49
+    E = {r["grupo"]: r for r in P49}
+
+    def ic(c, d=1):
+        e, lo = E[f"escritura · {c}"], E[f"lomo · {c}"]
+        f = lambda r: f"{num(float(r['valor']), L, d)} [{num(float(r['ic95_inferior']), L, d)}; {num(float(r['ic95_superior']), L, d)}]"   # noqa: E731
+        return f(e), f(lo)
+    F49 = [("recargas_dentro_pct", t("Subidas bruscas entre palabras de la misma línea (%)", "Sudden rises between words of the same line (%)"), 1),
+           ("recargas_cambio_linea_pct", t("Subidas bruscas al cambiar de línea (%)", "Sudden rises at a line change (%)"), 1),
+           ("bajadas_dentro_pct", t("Bajadas bruscas entre palabras de la misma línea (%)", "Sudden drops between words of the same line (%)"), 1),
+           ("bajadas_cambio_linea_pct", t("Bajadas bruscas al cambiar de línea (%)", "Sudden drops at a line change (%)"), 1),
+           ("asimetria_exceso", t("Exceso de subidas sobre bajadas al cambiar de línea (puntos)", "Excess of rises over drops at a line change (points)"), 1),
+           ("corr_1", t("Correlación entre palabras seguidas", "Correlation between consecutive words"), 2),
+           ("corr_2", t("Correlación a dos palabras", "Correlation two words apart"), 2),
+           ("corr_salto", t("Correlación entre la última palabra y la primera de la línea siguiente", "Correlation between the last word and the first of the next line"), 2),
+           ("p1", t("Primera palabra frente a la media de su línea (niveles de gris)", "First word versus its line's mean (grey levels)"), 1),
+           ("u1", t("Última palabra frente a la media de su línea (niveles de gris)", "Last word versus its line's mean (grey levels)"), 1)]
+    t49 = tabla([t("Medida", "Measure"), t("Escritura (media de recto y verso) [IC 95 %]", "Writing (mean of recto and verso) [95% CI]"), t("Lomo (mitad de recto menos verso) [IC 95 %]", "Spine (half of recto minus verso) [95% CI]")],
+                [[f"<span style=\"white-space:normal\">{nom}</span>", *ic(k, d)] for k, nom, d in F49])
+    tod = E["todas"]
+    h.append(f"""<h2 id="p49">{t("Prueba 49: la tinta palabra a palabra, a 2000 px", "Test 49: the ink word by word, at 2000 px")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Indicio débil de recarga al empezar línea", "Weak hint of a refill at the line start")}</span>
+<p>{t(f"Con las imágenes a 2000 px se mide la tinta de {num(float(tod['palabras']), L, 0)} palabras en {int(float(tod['lineas']))} líneas del herbario. La tinta de una palabra se parece a la de la siguiente (correlación {ic('corr_1', 2)[0].split(' ')[0]}), algo menos a dos palabras y nada a tres: el estado de la pluma cambia cada pocas palabras. Al pasar de una línea a la siguiente hay unas cuatro veces más subidas bruscas de tinta que entre palabras de la misma línea. Pero también hay más bajadas bruscas, porque las dos palabras están lejos en la página; descontadas, el exceso de subidas ({ic('asimetria_exceso')[0]} puntos) es positivo, sobre todo en los rectos, pero su intervalo roza el cero. Es compatible con que el escriba mojara la pluma a menudo al empezar línea, no lo demuestra.",
+      f"With the images at 2000 px the ink of {num(float(tod['palabras']), L, 0)} words in {int(float(tod['lineas']))} herbal lines is measured. A word's ink resembles that of the next word (correlation {ic('corr_1', 2)[0].split(' ')[0]}), less two words away and not at all three away: the pen's state changes every few words. Going from one line to the next there are about four times more sudden rises in ink than between words of the same line. But there are also more sudden drops, because the two words are far apart on the page; after discounting them, the excess of rises ({ic('asimetria_exceso')[0]} points) is positive, mostly in rectos, but its interval touches zero. It is compatible with the scribe often dipping the pen at the start of a line; it does not prove it.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Las 120 páginas del herbario, descargadas de nuevo a 2000 px de ancho del IIIF de Yale (unos 50 px por línea). Líneas: las cajas de la prueba 43, pasadas a esta escala. Palabras: tramos de columnas con tinta separados por huecos de 14 px o más. Oscuridad de cada palabra: fondo local (píxeles sin tinta de las mismas columnas) menos la media de la tinta. Subida o bajada brusca: cambio mayor que 2 desviaciones típicas de los cambios entre palabras de la misma línea. Control del lomo como en la prueba 43 (recto frente a verso). Intervalos por remuestreo de páginas (2.000 veces). Semilla 20261249.",
+      "The 120 herbal pages, downloaded again at 2000 px wide from Yale's IIIF (about 50 px per line). Lines: test 43's boxes, scaled up. Words: runs of ink columns separated by gaps of 14 px or more. Darkness of each word: local background (ink-free pixels in the same columns) minus the mean of the ink. Sudden rise or drop: a change larger than 2 standard deviations of the changes between words of the same line. Spine control as in test 43 (recto versus verso). Intervals by resampling pages (2,000 times). Seed 20261249.")}</p>
+<figure><img src="{_jpg(RES / 'prueba_tinta_palabras_recorte.jpg')}" alt="{t('Folio 10r a 2000 px con las líneas detectadas (rojo) y las palabras (azul)', 'Folio 10r at 2000 px with the detected lines (red) and words (blue)')}" style="max-width:100%"><figcaption>{t("Folio 10r (Beinecke MS 408), detalle: líneas detectadas en rojo y palabras en azul. Alguna pareja de palabras muy juntas se toma como una sola.", "Folio 10r (Beinecke MS 408), detail: detected lines in red and words in blue. The odd pair of very close words is taken as one.")}</figcaption></figure>
+{t49}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La foto no mide la cantidad de tinta, sino lo oscura que se ve, y eso depende también del pergamino, del grosor del trazo y de la luz. La última palabra de la línea sale más clara que la media, pero puede deberse a que las palabras finales son distintas (más cortas, con trazos finos), no a la pluma.",
+      "The photo does not measure the amount of ink but how dark it looks, which also depends on the parchment, stroke width and lighting. The last word of the line comes out lighter than average, but that may be because final words are different (shorter, with thin strokes), not because of the pen.")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P50 = _csv("prueba_alternancia_iniciales.csv")
+
+
+def seccion_50(L, t, n):
+    es = L == "es"
+    R = lambda v, d=2: rango(v, L, d) if v else "—"      # noqa: E731
+    NOM = {"Voynich": t("Voynich (A #1, B #1, B #2)", "Voynich (A #1, B #1, B #2)"),
+           "E0": t("E0: escriba de la prueba 36", "E0: test 36 scribe"),
+           "E1": t("E1: sin copiar la primera palabra", "E1: no copying of the first word"),
+           "E2a": t("E2a: relleno si repetiría (p = 0,5)", "E2a: padding if it would repeat (p = 0.5)"),
+           "E2b": t("E2b: relleno si repetiría (siempre)", "E2b: padding if it would repeat (always)"),
+           "E2c": t("E2c: relleno si repetiría (p = 0,75)", "E2c: padding if it would repeat (p = 0.75)"),
+           "E3": t("E3: E1 + E2b", "E3: E1 + E2b"),
+           "E4": t("E4: clave encadenada entre inicios", "E4: key chained between line starts"),
+           "E5": t("E5: E4 sin copiar", "E5: E4 without copying"),
+           "E6": t("E6: E5 a medias + E2c", "E6: half E5 + E2c"),
+           "E7a": t("E7a: sustituto fijo de la inicial (siempre)", "E7a: fixed substitute for the initial (always)"),
+           "E7b": t("E7b: sustituto fijo de la inicial (p = 0,75)", "E7b: fixed substitute for the initial (p = 0.75)")}
+    orden = ["Voynich", "E0", "E1", "E2a", "E2c", "E2b", "E3", "E4", "E5", "E6", "E7a", "E7b"]
+
+    def g(v, c):
+        return col(P50, lambda r: r["variante"] == v, c)
+    filas = []
+    for v in orden:
+        zs = g(v, "sin_iguales_z")
+        dn = g(v, "dentro")
+        filas.append([f'<span style="white-space:normal">{NOM[v]}</span>', R(g(v, "iniciales_bits"), 3), num(statistics.mean(g(v, "iniciales_a2_bits")), L, 3),
+                      R(g(v, "misma_inicial_dif"), 1), f"{num(statistics.mean(g(v, 'sin_iguales_bits')), L, 3)} ({num(statistics.mean(zs), L, 1)})",
+                      f"{num(statistics.mean(dn), L, 1)} ({rango(dn, L, 0)})"])
+    tab = tabla([t("Variante (10 textos cada una)", "Variant (10 texts each)"), t("Enlace (bits)", "Link (bits)"), t("A dos líneas (media)", "Two lines apart (mean)"),
+                 t("Misma inicial, puntos sobre lo esperado", "Same initial, points above expected"),
+                 t("Enlace sin las parejas iguales, bits (z)", "Link without equal pairs, bits (z)"), t("Rasgos dentro, de 12", "Features inside, of 12")],
+                filas, ["voy"] + ["" if v not in ("E7b",) else "voy" for v in orden[1:]])
+    vy = lambda c, d=3: R(g("Voynich", c), d)      # noqa: E731
+    h = [f"""<h2 id="p50">{t("Prueba 50: el escriba con una regla de alternancia en la inicial", "Test 50: the scribe with an alternation rule for the initial")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Una regla sencilla da el signo; la fuerza, no del todo", "A simple rule gives the sign; the strength, not quite")}</span>
+<p>{t(f"El enlace de las iniciales del Voynich no es solo evitar repetir: quitando las parejas de líneas con la misma inicial siguen quedando {vy('sin_iguales_bits')} bits (z de {vy('sin_iguales_z', 1)}), es decir, hay preferencias de qué inicial sigue a cuál. Una regla que solo evita la repetición poniendo una palabra de relleno (E2, E3) da el signo correcto, pero deja ese resto en cero. Una clave encadenada entre inicios de línea (E4, E5) crea preferencias, pero demasiado fuertes y sin evitar la repetición. Lo que más se acerca es una costumbre de escriba muy simple (E7b): si la línea iba a empezar con la misma letra que la anterior, en tres de cada cuatro casos cambia esa letra por un sustituto fijo. Evita la repetición dentro del rango del Voynich, crea parejas preferidas, no llega a dos líneas y mantiene 9 de 12 rasgos; pero su enlace sale entre 1,5 y 2 veces más fuerte que en el manuscrito. Las variantes E6 y E7 se pensaron después de ver las anteriores, así que son una pista, no una predicción.",
+      f"The Voynich initials link is not only about avoiding repeats: after removing pairs of lines with the same initial, {vy('sin_iguales_bits')} bits remain (z of {vy('sin_iguales_z', 1)}), i.e. there are preferences for which initial follows which. A rule that only avoids repeats by inserting a padding word (E2, E3) gives the right sign but leaves that remainder at zero. A key chained between line starts (E4, E5) creates preferences, but too strong and without avoiding repeats. The closest is a very simple scribal habit (E7b): if the line was going to start with the same letter as the previous one, three times out of four the scribe swaps that letter for a fixed substitute. It avoids repeats within the Voynich's range, creates preferred pairs, does not reach two lines and keeps 9 of 12 features; but its link comes out 1.5 to 2 times stronger than in the manuscript. Variants E6 and E7 were devised after seeing the earlier ones, so they are a lead, not a prediction.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Los 5 escribas de la prueba 36, cifrando César y Dante (las mismas semillas de texto que la prueba 48), con cada regla añadida al empezar línea. Enlace, a dos líneas y misma inicial como en las pruebas 39 y 47 (100 barajados dentro de la página). Enlace sin parejas iguales: la misma información mutua, pero solo con las parejas de líneas de inicial distinta, en el real y en cada barajado; si la alternancia lo explicara todo, sería cero. Rasgos: los 12 de la prueba 36 dentro de sus bandas. Semilla 20261250.",
+      "Test 36's 5 scribes, enciphering Caesar and Dante (the same text seeds as test 48), with each rule added at the line start. Link, two lines apart and same initial as in tests 39 and 47 (100 shuffles within the page). Link without equal pairs: the same mutual information, but only with pairs of lines whose initials differ, in the real text and in each shuffle; if alternation explained everything, it would be zero. Features: test 36's 12, inside their bands. Seed 20261250.")}</p>
+{tab}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("En E7 cada escriba elige sus sustitutos al azar; en el Voynich algunas parejas (o → q, q → c, d → q) se repiten en escribas distintos, y eso no se ha probado. La probabilidad 0,75 no está ajustada con cuidado: con un ajuste fino se podría igualar la fuerza, pero sería un parámetro más.",
+      "In E7 each scribe picks its substitutes at random; in the Voynich some pairs (o → q, q → c, d → q) recur across different scribes, and that has not been tested. The 0.75 probability is not carefully tuned: fine tuning could match the strength, but it would be one more parameter.")}</p>"""]
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+P51A = _csv("prueba_sustitutos_compartir.csv")
+P51I = _csv("prueba_sustitutos_compartir_interiores.csv")
+P51C = _csv("prueba_sustitutos_correlaciones.csv")
+P51V = _csv("prueba_sustitutos_veredicto.csv")
+P51P = json.loads((RES / "prueba_sustitutos_prediccion.json").read_text(encoding="utf-8"))
+
+
+def seccion_51(L, t, n):
+    es = L == "es"
+    GR = {"Escriba 1, herbario, Currier A": t("E1 herbario A", "S1 herbal A"), "Escriba 1, farmacia, Currier A": t("E1 farmacia A", "S1 pharma A"),
+          "Escriba 3, estrellas, Currier B": t("E3 estrellas B", "S3 stars B"), "Escriba 2, balneológica, Currier B": t("E2 balneológica B", "S2 balneo B"),
+          "Escriba 2, herbario, Currier B": t("E2 herbario B", "S2 herbal B")}
+    REL = {"mismo escriba": t("mismo escriba", "same scribe"), "misma lengua de Currier": t("otro escriba, misma lengua", "other scribe, same language"),
+           "escriba y lengua distintos": t("otro escriba y otra lengua", "other scribe and language")}
+    ints = {(r["grupo_1"], r["grupo_2"]): r for r in P51I}
+    filas = []
+    for r in P51A:
+        ri = ints[(r["grupo_1"], r["grupo_2"])]
+        if r["relacion"] == "global":
+            filas.append([f"<strong>{t('Media de las 10 parejas', 'Mean of the 10 pairs')}</strong>", "", f"<strong>{num(r['r'], L, 2)} ({num(r['z'], L, 1)})</strong>",
+                          f"<strong>{num(ri['r'], L, 2)} ({num(ri['z'], L, 1)})</strong>", ""])
+        else:
+            filas.append([f"{GR[r['grupo_1']]} · {GR[r['grupo_2']]}", REL[r["relacion"]], f"{num(r['r'], L, 2)} ({num(r['z'], L, 1)})",
+                          f"{num(ri['r'], L, 2)} ({num(ri['z'], L, 1)})", f"{r['sucesor_igual']}/{r['iniciales_comparadas']} ({num(r['sucesor_igual_nulo'], L, 1)})"])
+    tab_a = tabla([t("Grupos", "Groups"), t("Relación", "Relation"), t("r (z), todas las parejas", "r (z), all pairs"),
+                   t("r (z), sin inicio ni fin de párrafo", "r (z), without paragraph start or end"), t("Mismo sucesor preferido (azar)", "Same preferred successor (chance)")],
+                  filas, [""] * (len(filas) - 1) + ["voy"])
+    V = {(r["variante"], r["prediccion"], r["medida"]): r for r in P51V}
+    MED = {"iniciales_bits": t("enlace", "link"), "misma_inicial_dif": t("misma inicial", "same initial"), "sin_iguales_bits": t("enlace sin parejas iguales", "link without equal pairs"),
+           "iniciales_a2_bits": t("a dos líneas", "two lines apart"), "r con escribas 2 y 3": t("r con escribas 2 y 3", "r with scribes 2 and 3"), "rasgos dentro": t("rasgos dentro", "features inside")}
+    TXT = {"P1": t("80 % de textos en el intervalo de calibración", "80% of texts within the calibration interval"),
+           "P2": t("Media en el rango del Voynich", "Mean within the Voynich range"), "P3": t("A dos líneas, entre −0,02 y 0,02", "Two lines apart, between −0.02 and 0.02"),
+           "P4": t("Preferencias de los escribas 2 y 3 (r > 0, z > 2)", "Preferences of scribes 2 and 3 (r > 0, z > 2)"), "P5": t("8 de 12 rasgos o más", "8 of 12 features or more")}
+
+    def celda(r):
+        v = r["valor"]
+        if es:
+            v = v.replace("media", "media").replace(" a ", " a ")
+            v = re.sub(r"(\d)\.(\d)", r"\1,\2", v).replace("; Voynich", "; Voynich").replace("-", "−")
+        else:
+            v = v.replace("media", "mean").replace(" a ", " to ").replace("dentro de", "within").replace(" %", "%").replace("-", "−")
+        return f"{'✔' if r['cumple'] == 'True' else '✘'} {v}"
+    filas_b, cl = [], []
+    for (cod, pr, med) in [k for k in V if k[0] == "C1"]:
+        filas_b.append([pr, f"{TXT[pr]}: {MED[med]}" if pr in ("P1", "P2") else TXT[pr], celda(V[("C1", pr, med)]), celda(V[("C2", pr, med)])])
+        cl.append("")
+    filas_b.append([t("P4, control", "P4, control"), t("E7b (sustitutos al azar): sin parecido (|z| < 2)", "E7b (random substitutes): no resemblance (|z| < 2)"),
+                    celda(V[("E7b", "P4 (control)", "r con escribas 2 y 3")]), ""])
+    cl.append("voy")
+    tab_b = tabla([t("Predicción", "Prediction"), t("Qué se predijo", "What was predicted"),
+                   t(f"C1: un sustituto (p = {num(P51P['variantes']['C1']['p_cambio'], L, 2)})", f"C1: one substitute (p = {num(P51P['variantes']['C1']['p_cambio'], L, 2)})"),
+                   t(f"C2: con pesos (p = {num(P51P['variantes']['C2']['p_cambio'], L, 2)})", f"C2: weighted (p = {num(P51P['variantes']['C2']['p_cambio'], L, 2)})")],
+                  [[f'<span style="white-space:normal">{c}</span>' if i in (1, 2, 3) else c for i, c in enumerate(f)] for f in filas_b], cl)
+    g = next(r for r in P51A if r["relacion"] == "global")
+    gi = next(r for r in P51I if r["relacion"] == "global")
+    fecha = P51P["fecha"][:16].replace("T", " ")
+    h = [f"""<h2 id="p51">{t("Prueba 51: ¿comparten los escribas los sustitutos de la inicial?", "Test 51: do the scribes share the substitutes of the initial?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Sí se comparten; la tabla común predice a otros escribas, pero no toda la fuerza", "Yes, they are shared; the common table predicts other scribes, but not all the strength")}</span>
+<p>{t(f"Las cinco manos prefieren las mismas parejas de iniciales: la correlación media entre grupos es {num(g['r'], L, 2)} (z {num(g['z'], L, 1)}; ningún barajado llega), y sigue siendo {num(gi['r'], L, 2)} (z {num(gi['z'], L, 1)}) sin las líneas de inicio y fin de párrafo. Pasa entre escribas distintos y entre Currier A y B casi igual que dentro de un mismo escriba. Con una tabla de sustitutos sacada solo del escriba 1, el escriba simulado reproduce las preferencias de los escribas 2 y 3 (r de 0,34 a 0,46), y con sustitutos al azar no (r de 0,06 a 0,09). La predicción se registró antes de la comprobación. La versión con pesos acierta el enlace y la misma inicial en textos nuevos, pero se queda en la mitad del enlace sin parejas iguales. Por eso las preferencias del Voynich no pueden venir solo de cambiar la letra cuando se repetiría: afectan a todas las líneas.",
+      f"The five hands prefer the same pairs of initials: the mean correlation between groups is {num(g['r'], L, 2)} (z {num(g['z'], L, 1)}; no shuffle reaches it), and it is still {num(gi['r'], L, 2)} (z {num(gi['z'], L, 1)}) without paragraph-start and paragraph-end lines. It holds between different scribes and between Currier A and B almost as much as within one scribe. With a substitute table taken only from scribe 1, the simulated scribe reproduces the preferences of scribes 2 and 3 (r from 0.34 to 0.46), and with random substitutes it does not (r from 0.06 to 0.09). The prediction was registered before the check. The weighted version gets the link and the same-initial rate right on new texts, but reaches only half the link without equal pairs. So the Voynich preferences cannot come only from swapping the letter when it would repeat: they affect every line.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"A: los cinco grupos de la prueba 47. Solo parejas de líneas seguidas con inicial distinta; el esperado (200 barajados dentro de la página) se reescala por fila para que la diagonal no cuente. Residuos estandarizados por pareja de iniciales, correlación entre grupos en las casillas con esperado ≥ 2, y z frente al mismo cálculo con un grupo barajado. B: tablas de sustitutos sacadas solo del escriba 1 (C1, el sucesor preferido; C2, todos los sucesores con exceso, con su peso). Se calibró la probabilidad del cambio con César y Dante y se escribió la predicción ({fecha}, con la huella del script). Después se comprobó con occitano, catalán, alemán medio y veneciano, con semillas nuevas. Semilla 20261251.",
+      f"A: test 47's five groups. Only pairs of consecutive lines with different initials; the expected count (200 shuffles within the page) is rescaled by row so the diagonal does not count. Standardised residuals per pair of initials, correlation between groups over cells with expected ≥ 2, and z against the same calculation with one group shuffled. B: substitute tables taken only from scribe 1 (C1, the preferred successor; C2, every successor in excess, with its weight). The swap probability was calibrated with Caesar and Dante and the prediction was written down ({fecha}, with the script's hash). Then it was checked with Occitan, Catalan, Middle High German and Venetian, with new seeds. Seed 20261251.")}</p>
+<p>{t("A. Parecido entre grupos en qué inicial sigue a cuál, sin contar la repetición:", "A. Resemblance between groups in which initial follows which, not counting repetition:")}</p>
+{tab_a}
+<p>{t("B. La predicción registrada, frente a los textos nuevos (5 escribas × 4 textos por variante):", "B. The registered prediction, against the new texts (5 scribes × 4 texts per variant):")}</p>
+{tab_b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Cada correlación entre dos grupos sale de 25 a 53 casillas y por separado es débil (z de 1,3 a 3,1); la fuerza está en que las diez son positivas. La calibración usó una rejilla gruesa (5 valores), y las dos tablas acabaron en 0,75. El rango del Voynich para el enlace sin parejas iguales sale de solo tres ventanas.",
+      "Each correlation between two groups comes from 25 to 53 cells and on its own is weak (z from 1.3 to 3.1); the strength lies in all ten being positive. Calibration used a coarse grid (5 values), and both tables ended at 0.75. The Voynich range for the link without equal pairs comes from only three windows.")}</p>"""]
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+def informe(L):
+    es = L == "es"
+    t = (lambda a, b: a if es else b)
+    n = lambda x, d=1: num(x, L, d)  # noqa: E731
+    otro = "informe_voynich_en.html" if es else "informe_voynich_es.html"
+
+    # ------------------------------------------------------------- cabecera
+    h = [f"""<!DOCTYPE html><html lang="{L}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t("Manuscrito Voynich: pruebas de desciframiento", "Voynich Manuscript: decipherment tests")}</title>
+<style>{CSS}</style></head><body><main>
+<h1>{t("Manuscrito Voynich: pruebas de desciframiento", "Voynich Manuscript: decipherment tests")}</h1>
+<div class="meta">{t("Informe vivo, actualizado con cada prueba", "Living report, updated after each test")} ·
+{t("Última actualización", "Last updated")}: {FECHA} · <a href="{otro}">{t("English version", "Versión en español")}</a></div>"""]
+
+    # ------------------------------------------------------------- resumen general
+    h.append(f"""<div class="resumen">
+<p><strong>{t("Resumen ejecutivo.", "Executive summary.")}</strong>
+{t("No se ha conseguido traducir el manuscrito. Tampoco existe ninguna traducción aceptada por los especialistas.",
+   "The manuscript has not been translated, and no translation is accepted by specialists either.")}
+{t("Se han probado cuatro hipótesis, cada una con controles que muestran qué puede detectar el método:",
+   "Four hypotheses have been tested, each with controls that show what the method can detect:")}</p>
+<ol>
+<li><strong>{t("Sustitución letra a letra de latín o español", "Letter-for-letter substitution of Latin or Spanish")}</strong>:
+<span class="veredicto no">{t("descartada", "rejected")}</span></li>
+<li><strong>{t("Cifrado verboso con homófonos", "Verbose cipher with homophones")}</strong>
+{t("(cada letra se escribe con un grupo de glifos; latín, español, italiano y alemán, y después alemán medieval, occitano, italiano antiguo, catalán, veneciano y milanés antiguos, piamontés antiguo, alemánico, romanche, hebreo, árabe, turco anatolio antiguo, persa y chagatai)",
+   "(each letter written as a group of glyphs; Latin, Spanish, Italian and German, later also medieval German, Old Occitan, Old Italian, Catalan, Old Venetian and Milanese, Old Piedmontese, Alemannic, Romansh, Hebrew, Arabic, Old Anatolian Turkish, Persian and Chagatai)")}:
+<span class="veredicto no">{t("descartada", "rejected")}</span></li>
+<li><strong>{t("Texto sin significado", "Meaningless text")}</strong>:
+<span class="veredicto parcial">{t("abierta: compatible, pero no demostrada", "open: compatible, but not proven")}</span>.
+{t(f"El orden de las palabras del Voynich lleva poca información. La prueba 3 lo daba por nulo, pero la prueba 17 mostró que esa medida la anulaba la última palabra de cada línea: corregida, da {rango(oc_voy, L, 3)} bits, en el extremo bajo de las lenguas reales ({rango(oc_leng, L, 2)}, el mínimo en persa) y muy por encima de la autocopia sin significado ({rango(oc_g4, L, 3)}). Esa dependencia está sobre todo en la última letra de una palabra y la primera de la siguiente, más que en ninguna lengua. Palabras casi iguales aparecen juntas más de lo esperado, como en un proceso de copia. Ningún copiador sin significado probado reproduce todo a la vez: el de la prueba 5 no tiene orden ni efecto de línea; con reglas de encaje (prueba 18) gana el efecto de línea, y el de tipo Bouchard (prueba 24) alcanza también el orden, pero repite parejas de palabras y palabras parecidas mucho más que el Voynich. Al combinarlos (prueba 26) aparece un compromiso que no se resuelve: el orden solo sale de copiar parejas exactas, y entonces se repiten demasiadas. Además, cada línea del Voynich es una unidad cerrada: la dependencia entre palabras vecinas no cruza el salto de línea (prueba 27).",
+   f"Voynich word order carries little information. Test 3 put it at zero, but test 17 showed that measure was cancelled out by the last word of each line: corrected, it gives {rango(oc_voy, L, 3)} bits, at the low end of real languages ({rango(oc_leng, L, 2)}, the minimum in Persian) and well above meaningless self-citation ({rango(oc_g4, L, 3)}). That dependence lies mostly in the last letter of a word and the first of the next, more than in any language. Near-identical words appear together more often than expected, as in a copying process. No meaningless copier tested reproduces everything at once: the test 5 one has neither order nor line effect; with fit rules (test 18) it gains the line effect, and the Bouchard-style one (test 24) also reaches the order, but repeats word pairs and similar words far more than the Voynich. Combining them (test 26) reveals a trade-off that does not resolve: order only comes from copying exact pairs, and then too many repeat. Moreover, each Voynich line is a closed unit: the dependence between neighbouring words does not cross the line break (test 27).")}</li>
+<li><strong>{t("Código silábico", "Syllabic code")}</strong>
+{t("(cada palabra del Voynich sería una sílaba, con varias formas; latín, español, italiano)",
+   "(each Voynich word would be a syllable, with several forms; Latin, Spanish, Italian)")}:
+<span class="veredicto no">{t("muy improbable", "very unlikely")}</span>.
+{t(f"Imita la falta de orden, pero no las repeticiones: el Voynich repite la misma palabra seguida {rango(rep_voy4, L, 1)} veces por mil y estos códigos, {rango(rep_cod4, L, 1)}. Un código de palabras completas queda descartado, porque conserva el orden de la lengua.",
+   f"It mimics the lack of order, but not the repetitions: the Voynich repeats the same word immediately {rango(rep_voy4, L, 1)} times per 1,000 and these codes {rango(rep_cod4, L, 1)}. A whole-word code is ruled out, because it keeps the language's word order.")}</li>
+</ol>
+<p><strong>{t("Cifrados y disfraces de la época", "Period ciphers and disguises")}</strong>
+<span class="veredicto parcial">{t("casi todos descartados", "almost all rejected")}</span>
+{t(f"(prueba 7). Quitar vocales, abreviar, poner espacios falsos, revolver el orden, una palabra por letra o un polialfabético: ninguno da la huella del Voynich. Solo un nomenclátor (código de palabras) con palabras nulas copiadas de las vecinas se le acerca: con pocas nulas se parece al Voynich B, pero para llegar al orden casi nulo del Voynich A agrupa demasiado las palabras parecidas, y nunca alcanza su vocabulario raro.",
+   f"(test 7). Removing vowels, abbreviating, false spaces, scrambling the order, one word per letter or a polyalphabetic cipher: none gives the Voynich fingerprint. Only a nomenclator (word code) with null words copied from neighbours comes close: with few nulls it resembles Voynich B, but to reach Voynich A's near-zero order it clusters similar words too much, and it never reaches the Voynich's rare vocabulary.")}</p>
+<p><strong>{t("Alemán medieval", "Medieval German")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 8). Un texto de hacia 1400 (<em>Der Ackermann aus Böhmen</em>) se parece al Voynich en longitud de palabra y vocabulario, pero conserva el orden de la lengua y no agrupa palabras parecidas. El descifrado con un modelo de alemán medieval no produce texto legible.",
+   "(test 8). A text from around 1400 (<em>Der Ackermann aus Böhmen</em>) resembles the Voynich in word length and vocabulary, but keeps the language's word order and does not cluster similar words. Decipherment with a medieval German model produces no readable text.")}</p>
+<p><strong>{t("Occitano e italiano antiguo", "Old Occitan and Old Italian")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 9). Los trovadores occitanos, Dante y Boccaccio se parecen al Voynich en riqueza de vocabulario, pero conservan el orden de la lengua y no agrupan ni repiten palabras como él. Descifrar con modelos de estas lenguas solo da palabras cortas sueltas, sin frases.",
+   "(test 9). The Occitan troubadours, Dante and Boccaccio resemble the Voynich in vocabulary richness, but keep the language's word order and do not cluster or repeat words as it does. Deciphering with models of these languages only yields loose short words, no sentences.")}</p>
+<p><strong>{t("Hebreo medieval", "Medieval Hebrew")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 10). El hebreo agrupa palabras parecidas como el Voynich, pero por sus prefijos de una letra; sin ellos, la agrupación casi desaparece y la del Voynich no. Conserva el orden de la lengua, y el descifrado con un modelo hebreo solo da palabras cortas sueltas.",
+   "(test 10). Hebrew clusters similar words like the Voynich, but because of its one-letter prefixes; without them the clustering almost disappears, whereas the Voynich's does not. It keeps the language's word order, and decipherment with a Hebrew model only yields loose short words.")}</p>
+<p><strong>{t("Árabe medieval", "Medieval Arabic")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 11). Como el hebreo, el árabe agrupa palabras parecidas por sus prefijos y sus palabras gramaticales cortas, pero en mucha menor cantidad que el Voynich, y conserva el orden de la lengua. En el descifrado, el Voynich supera al Voynich falso más que con otras lenguas, pero un texto sin significado que repite palabras como el Voynich obtiene casi lo mismo.",
+   "(test 11). Like Hebrew, Arabic clusters similar words through its prefixes and short function words, but far less than the Voynich, and it keeps the language's word order. In the decipherment the Voynich beats the fake Voynich more than with other languages, but a meaningless text that repeats words like the Voynich scores almost the same.")}</p>
+<p><strong>{t("Catalán medieval", "Medieval Catalan")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 12). La crónica de Muntaner (1325-1328) y <em>Curial e Güelfa</em> (hacia 1435-1462) se comportan como las demás lenguas europeas: conservan el orden, no agrupan ni repiten palabras como el Voynich, y el descifrado con un modelo catalán solo da palabras cortas sueltas.",
+   "(test 12). Muntaner's chronicle (1325-1328) and <em>Curial e Güelfa</em> (c. 1435-1462) behave like the other European languages: they keep word order, do not cluster or repeat words as the Voynich does, and decipherment with a Catalan model only yields loose short words.")}</p>
+<p><strong>{t("Veneciano y milanés antiguos", "Old Venetian and Old Milanese")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 13). Unos sermones en veneciano de hacia 1300 y los poemas de Bonvesin da la Riva en milanés (hacia 1270-1300) se comportan como las demás lenguas europeas: conservan el orden, no agrupan ni repiten palabras como el Voynich, y el descifrado con un modelo de estos dialectos solo da palabras cortas sueltas.",
+   "(test 13). Venetian sermons from c. 1300 and Bonvesin da la Riva's poems in Milanese (c. 1270-1300) behave like the other European languages: they keep word order, do not cluster or repeat words as the Voynich does, and decipherment with a model of these dialects only yields loose short words.")}</p>
+<p><strong>{t("Arco alpino", "The Alpine arc")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 14). Los sermones subalpinos en piamontés (hacia 1200), la crónica de Berna de Justinger en alemánico (1420) y los salmos romanches de Chiampel (1562) se comportan como las demás lenguas europeas: conservan el orden, no agrupan ni repiten palabras como el Voynich, y el descifrado con modelos alemánico y romanche solo da palabras cortas sueltas. Con el alemánico, el Voynich B superó por primera vez a la autocopia sin significado, pero el exceso desaparece al quitar del diccionario los restos de OCR.",
+   "(test 14). The Sermoni subalpini in Piedmontese (c. 1200), Justinger's Bern chronicle in Alemannic (1420) and Chiampel's Romansh psalms (1562) behave like the other European languages: they keep word order, do not cluster or repeat words as the Voynich does, and decipherment with Alemannic and Romansh models only yields loose short words. With Alemannic, Voynich B beat meaningless self-citation for the first time, but the excess disappears once OCR leftovers are removed from the dictionary.")}</p>
+<p><strong>{t("Turco anatolio antiguo", "Old Anatolian Turkish")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 15). El <em>Libro de Dede Korkut</em> (s. XV) y el verso de Ahmedî y Süleyman Çelebi (1390-1409) son la lengua que más se acerca al Voynich en repeticiones seguidas y en agrupación de palabras parecidas, por las reduplicaciones de la épica y los sufijos. Pero conservan el orden y la entropía de una lengua, y su agrupación es mucho menor en números absolutos. En el descifrado, el Voynich supera por primera vez a la autocopia sin significado en todas las semillas, también con el diccionario estricto, pero solo en cadenas de tres letras (muchas, sufijos); no acierta palabras largas ni da frases.",
+   "(test 15). The <em>Book of Dede Korkut</em> (15th c.) and the verse of Ahmedî and Süleyman Çelebi (1390-1409) are the language that comes closest to the Voynich in immediate repeats and clustering of similar words, because of epic reduplication and suffixes. But they keep a language's word order and entropy, and their clustering is far smaller in absolute terms. In the decipherment, the Voynich beats meaningless self-citation in every seed for the first time, also with the strict dictionary, but only in three-letter strings (many of them suffixes); it hits no long words and yields no sentences.")}</p>
+<p><strong>{t("El Voynich barajado", "The shuffled Voynich")}</strong>
+<span class="veredicto no">{t("el orden no aporta nada", "order adds nothing")}</span>
+{t("(prueba 16). Con las mismas palabras del Voynich en orden aleatorio, el descifrado con el modelo turco acierta lo mismo que con el Voynich real. El exceso de la prueba 15 viene de la forma de las palabras, no de su secuencia, y ningún «descifrado» del Voynich, real o barajado, forma pares de palabras turcas seguidas.",
+   "(test 16). With the Voynich's own words in random order, decipherment with the Turkish model scores the same as with the real Voynich. The excess in test 15 comes from the form of the words, not their sequence, and no «decipherment» of the Voynich, real or shuffled, forms consecutive pairs of Turkish words.")}</p>
+<p><strong>{t("Relación con los dibujos", "Link to the drawings")}</strong>
+<span class="veredicto parcial">{t("débil", "weak")}</span>
+{t(f"(prueba 6). En la sección farmacéutica, las etiquetas de frascos y raíces no aparecen en el texto de su página más que en el de otra ({n(v6a('farmacéutico', 0, 'pct_en_su_pagina'))} % frente a {n(v6a('farmacéutico', 0, 'pct_en_otra_pagina_media'))} %). Las etiquetas del zodíaco no se comportan como una lista de nombres distintos. Solo la primera palabra de cada página del herbario es especial: es única en el {n(V6['C_herbario']['pct_unica_primera_de_pagina'], 0)} % de los casos, como si fuera el nombre de la planta.",
+   f"(test 6). In the pharmaceutical section, the labels of jars and roots appear in their own page's text no more than in another page's ({n(v6a('farmacéutico', 0, 'pct_en_su_pagina'))}% versus {n(v6a('farmacéutico', 0, 'pct_en_otra_pagina_media'))}%). Zodiac labels do not behave like a list of distinct names. Only the first word of each herbal page stands out: it is unique in {n(V6['C_herbario']['pct_unica_primera_de_pagina'], 0)}% of cases, as if it were the plant's name.")}</p>
+<p><strong>{t("Dibujos del herbario", "Herbal drawings")}</strong>
+<span class="veredicto no">{t("sin relación detectable", "no detectable link")}</span>
+{t("(prueba 23). Con las imágenes de la Beinecke, las páginas con plantas parecidas no comparten más vocabulario que las demás una vez se descuentan el cuadernillo y la lengua, aunque el contraste detectaría que solo el 2 % de las palabras dependiera del dibujo.",
+   "(test 23). Using the Beinecke images, pages with similar plants share no more vocabulary than others once quire and language are accounted for, although the contrast would detect it if only 2% of the words depended on the drawing.")}</p>
+<p><strong>{t("Pruebas de robustez", "Robustness checks")}</strong>
+<span class="veredicto dato">{t("la huella se mantiene", "the fingerprint holds")}</span>
+{t("(pruebas 19-21). La clave que «descifra» el Voynich se mantiene en páginas apartadas, pero igual que en los textos sin significado (prueba 19). Barajar el Voynich tampoco cambia lo que acierta con los modelos de árabe, alemánico y catalán (prueba 20). Y la huella es la misma con las transliteraciones de Takahashi y de Glen Claston (v101), que distingue muchos más signos (prueba 21).",
+   "(tests 19-21). The key that «deciphers» the Voynich holds on held-out pages, but just as in the meaningless texts (test 19). Shuffling the Voynich does not change what it scores with the Arabic, Alemannic and Catalan models either (test 20). And the fingerprint is the same with Takahashi's and Glen Claston's (v101) transliterations, the latter distinguishing many more signs (test 21).")}</p>
+<p><strong>{t("Persa y chagatai", "Persian and Chagatai")}</strong>
+<span class="veredicto no">{t("sin indicios", "no sign")}</span>
+{t("(prueba 22). Saadi y Hafez (persa) y Sayf Sarayi (chagatai, 1391) se comportan como lenguas: entropía alta, pocas repeticiones y sin agrupación. El persa, escrito sin vocales, es la lengua con menos orden de palabras y en eso se solapa con el Voynich; en el descifrado, el Voynich no acierta más que la autocopia sin significado.",
+   "(test 22). Saadi and Hafez (Persian) and Sayf Sarayi (Chagatai, 1391) behave like languages: high entropy, few repeats and no clustering. Persian, written without vowels, is the language with the least word order and there it overlaps the Voynich; in the decipherment, the Voynich scores no more than meaningless self-citation.")}</p>
+<p><strong>{t("Cifrado Naibbe", "Naibbe cipher")}</strong>
+<span class="veredicto no">{t("reproduce la forma, no la secuencia", "reproduces the shape, not the sequence")}</span>
+{t("(prueba 28). El cifrado verboso con dados y naipes que Greshko publicó en 2025 da palabras con la forma y la entropía del Voynich, pero ninguno de sus rasgos de secuencia: repeticiones, agrupación de palabras parecidas, efecto de línea y letras de contacto.",
+   "(test 28). The verbose dice-and-cards cipher Greshko published in 2025 gives words with the Voynich's shape and entropy, but none of its sequence features: repeats, clustering of similar words, line effect and contact letters.")}</p>
+<p><strong>{t("Espacios falsos y latín abreviado", "False spaces and abbreviated Latin")}</strong>
+<span class="veredicto parcial">{t("explican una parte", "explain one part")}</span>
+{t("(pruebas 25 y 29). Si los espacios cortan las palabras por dentro, las letras de contacto suben y el orden baja, como en el Voynich, pero la entropía sigue siendo la de una lengua. Los manuscritos latinos con sus abreviaturas y sus líneas reales tienen parte del efecto de línea del Voynich, pero su texto sí sigue de una línea a la siguiente.",
+   "(tests 25 and 29). If spaces cut words internally, contact letters rise and order drops, as in the Voynich, but the entropy stays that of a language. Latin manuscripts with their abbreviations and real lines have part of the Voynich's line effect, but their text does run on from one line to the next.")}</p>
+<p><strong>{t("Zodíaco", "Zodiac")}</strong>
+<span class="veredicto no">{t("no es un calendario numerado", "not a numbered calendar")}</span>
+{t("(prueba 30). Hay 27-30 figuras por signo, como días de un mes, pero sus etiquetas no se repiten mes a mes en la misma posición.",
+   "(test 30). There are 27-30 figures per sign, like days of a month, but their labels do not recur month by month in the same position.")}</p>
+<p><strong>{t("Clave reiniciada en cada línea", "Key restarted on each line")}</strong>
+<span class="veredicto parcial">{t("explica la línea como unidad, no el resto", "explains the line as a unit, not the rest")}</span>
+{t("(prueba 31). El Naibbe con una autoclave que vuelve a empezar en cada línea es el primer cifrado probado que da a la vez la forma de las palabras, las letras de contacto dentro de la línea y su corte en el salto de línea. Pero repite poco las palabras, no las agrupa, no marca el final de la línea y tiene demasiado orden entre palabras; además, esas claves están documentadas solo después de la fecha del pergamino.",
+   "(test 31). Naibbe with an autokey that restarts on each line is the first cipher tested that gives at once the shape of the words, the contact letters within the line and their cut at the line break. But it repeats words little, does not cluster them, does not mark the line end and has too much order between words; moreover, such keys are documented only after the vellum's date.")}</p>
+<p><strong>{t("Autoclave con nulas copiadas", "Autokey with copied nulls")}</strong>
+<span class="veredicto parcial">{t("se acerca más, pero no del todo", "comes closer, but not all the way")}</span>
+{t("(prueba 32). Si a ese cifrado se le intercalan nulas copiadas de lo ya escrito (un 40 % de las palabras), la entropía, las repeticiones, el orden entre palabras y el corte de las letras entre líneas quedan a la vez cerca de los del Voynich. Pero las nulas diluyen también las letras de contacto, no aparece la agrupación de palabras parecidas y el final de línea sigue sin marcarse.",
+   "(test 32). If copied nulls (40% of the words) are inserted into that cipher, entropy, repeats, order between words and the cut of the letters between lines all fall near the Voynich's at once. But the nulls also dilute the contact letters, clustering of similar words does not appear and the line end is still unmarked.")}</p>
+<p><strong>{t("Gestos del escriba y ajuste conjunto", "Scribal gestures and joint fit")}</strong>
+<span class="veredicto parcial">{t("cerca, pero con muchos parámetros", "close, but with many parameters")}</span>
+{t("(pruebas 33, 34 y 36). Tres gestos de copista (abreviar al final de línea, nulas que obedecen a la autoclave y copia de lo inmediato) arreglan cada uno su rasgo. Con los parámetros ajustados, ese escriba deja 9 de 12 rasgos dentro de las bandas del Voynich en textos que el ajuste no vio, pero ajustar ocho parámetros no prueba nada por sí solo. Un texto llano de entradas cortas e independientes quita el cruce de palabras entre líneas.",
+   "(tests 33, 34 and 36). Three copyist's gestures (abbreviating at line end, nulls that obey the autokey and copying from what is just written) each fix their feature. With tuned parameters, that scribe leaves 9 of 12 features inside the Voynich's bands on texts the fit did not see, but fitting eight parameters proves nothing by itself. A plaintext of short, independent entries removes the word crossing between lines.")}</p>
+<p><strong>{t("Otras estructuras", "Other structures")}</strong>
+<span class="veredicto no">{t("descartadas", "ruled out")}</span>
+{t("(pruebas 35, 37, 38, 40, 41 y 42). El galimatías que escriben las personas no tiene efecto de línea ni letras de contacto. A y B difieren en la ortografía interna de las palabras más de lo que cambia este cifrado con otra clave. Una palabra del texto por línea da líneas demasiado cortas; ni registros de tabla con campos fijos, ni un nomenclátor de códigos, ni tablas de números reproducen el texto.",
+   "(tests 35, 37, 38, 40, 41 and 42). Gibberish written by people has no line effect or contact letters. A and B differ in the internal spelling of words more than this cipher changes with another key. One plaintext word per line gives lines that are too short; neither table records with fixed fields, nor a nomenclator of codes, nor tables of numbers reproduce the text.")}</p>
+<p><strong>{t("Lenguas inventadas y chino", "Invented languages and Chinese")}</strong>
+<span class="veredicto no">{t("descartados", "ruled out")}</span>
+{t("(pruebas 44, 45 y 46). Las voces mágicas del <em>Ars notoria</em> y la <em>Lingua ignota</em> de Hildegarda tienen la entropía de una lengua y pocas palabras parecidas entre sí; la segunda solo coincide con el Voynich en lo repetidos que son sus finales. El chino clásico en pinyin, una sílaba por palabra, iguala la entropía y las repeticiones, pero tiene un vocabulario de cuatro a cinco veces menor, mucho orden entre palabras y ningún efecto de línea.",
+   "(tests 44, 45 and 46). The magical words of the <em>Ars notoria</em> and Hildegard's <em>Lingua ignota</em> have the entropy of a language and few similar words; the latter matches the Voynich only in how repetitive its endings are. Classical Chinese in pinyin, one syllable per word, matches entropy and repeats, but has a vocabulary four to five times smaller, much order between words and no line effect.")}</p>
+<p><strong>{t("Sustitutos comunes", "Shared substitutes")}</strong>
+<span class="veredicto dato">{t("dato", "finding")}</span>
+{t("(prueba 51). Los cinco escribas prefieren las mismas parejas de iniciales, también entre Currier A y B. Una tabla sacada del escriba 1 predice las preferencias de los escribas 2 y 3 en una comprobación registrada de antemano. Pero cambiar la letra solo cuando se repetiría no da toda la fuerza: la preferencia afecta a todas las líneas.",
+   "(test 51). The five scribes prefer the same pairs of initials, also across Currier A and B. A table taken from scribe 1 predicts the preferences of scribes 2 and 3 in a check registered in advance. But swapping the letter only when it would repeat does not give the full strength: the preference affects every line.")}</p>
+<p><strong>{t("Alternancia de iniciales", "Alternation of initials")}</strong>
+<span class="veredicto parcial">{t("parcial", "partial")}</span>
+{t("(prueba 50). El enlace de iniciales del Voynich tiene dos partes: evitar repetir la inicial y preferir ciertas parejas. Solo evitar la repetición no basta. Una costumbre sencilla, cambiar la letra repetida por un sustituto fijo, reproduce las dos partes y mantiene 9 de 12 rasgos, pero con un enlace algo más fuerte que el del manuscrito; esa regla se pensó después de ver los primeros resultados.",
+   "(test 50). The Voynich initials link has two parts: avoiding repeating the initial and preferring certain pairs. Avoiding repeats alone is not enough. A simple habit, swapping the repeated letter for a fixed substitute, reproduces both parts and keeps 9 of 12 features, but with a link somewhat stronger than the manuscript's; that rule was devised after seeing the first results.")}</p>
+<p><strong>{t("El escriba a examen", "The scribe under examination")}</strong>
+<span class="veredicto parcial">{t("parcial", "partial")}</span>
+{t("(pruebas 47, 48 y 49). El enlace de las iniciales de línea lo comparten tres escribas en cuatro secciones, siempre evitando repetir la inicial de la línea anterior. El escriba ajustado se parece a cada sección casi tanto como las secciones entre sí, pero enlaza las iniciales al revés: repitiéndolas. La tinta, a 2000 px, cambia cada pocas palabras y da un indicio débil, no significativo, de que la pluma se mojaba al empezar línea.",
+   "(tests 47, 48 and 49). The line-initial link is shared by three scribes in four sections, always avoiding repeating the previous line's initial. The tuned scribe resembles each section almost as much as the sections resemble one another, but links initials the other way round: by repeating them. The ink, at 2000 px, changes every few words and gives a weak, non-significant hint that the pen was dipped at the start of a line.")}</p>
+<p><strong>{t("Iniciales de línea enlazadas", "Linked line initials")}</strong>
+<span class="veredicto dato">{t("hallazgo nuevo", "new finding")}</span>
+{t("(prueba 39). El primer signo de cada línea depende del de la línea anterior, algo que no pasa en ninguna lengua medida; no llega a dos líneas de distancia y es más débil que un acróstico: parece una regla de alternancia del escriba. La tinta, a la resolución disponible, no muestra que la pluma se recargara al empezar cada línea (prueba 43).",
+   "(test 39). The first sign of each line depends on that of the previous line, which happens in none of the languages measured; it does not reach two lines apart and is weaker than an acrostic: it looks like a scribal alternation rule. The ink, at the available resolution, does not show the pen being reloaded at the start of each line (test 43).")}</p>
+<p>{t("Los generadores de galimatías más simples (cadena de Markov, tablas y rejilla) no reproducen el Voynich. La «autocopia» reproduce varias de sus rarezas; mejorada, gana vocabulario a costa de perder la agrupación de palabras parecidas, y no genera el efecto de línea; con reglas de encaje lo gana (prueba 18), y copiando tramos de palabras gana también el orden (prueba 24), pero a costa de repetir demasiado. El Voynich combina rasgos que no aparecen juntos ni en las lenguas ni en los generadores probados.",
+      "The simplest gibberish generators (Markov chain, tables and grille) do not reproduce the Voynich. «Self-citation» reproduces several of its quirks; improved, it gains vocabulary at the cost of losing the clustering of similar words, and it does not produce the line effect; with fit rules it gains it (test 18), and by copying runs of words it also gains the order (test 24), but at the cost of repeating too much. The Voynich combines features that appear together neither in the languages nor in the generators tested.")}</p>
+</div>
+<nav><strong>{t("Contenido", "Contents")}</strong><ol>
+<li><a href="#datos">{t("Datos y estadística básica", "Data and basic statistics")}</a></li>
+<li><a href="#p1">{t("Prueba 1: sustitución simple", "Test 1: simple substitution")}</a></li>
+<li><a href="#p2">{t("Prueba 2: cifrado verboso", "Test 2: verbose cipher")}</a></li>
+<li><a href="#p3">{t("Prueba 3: texto sin significado", "Test 3: meaningless text")}</a></li>
+<li><a href="#p4">{t("Prueba 4: código silábico", "Test 4: syllabic code")}</a></li>
+<li><a href="#p5">{t("Prueba 5: autocopia mejorada", "Test 5: improved self-citation")}</a></li>
+<li><a href="#p6">{t("Prueba 6: etiquetas y dibujos", "Test 6: labels and drawings")}</a></li>
+<li><a href="#p7">{t("Prueba 7: cifrados de la época", "Test 7: period ciphers")}</a></li>
+<li><a href="#p8">{t("Prueba 8: alemán medieval", "Test 8: medieval German")}</a></li>
+<li><a href="#p9">{t("Prueba 9: occitano e italiano antiguo", "Test 9: Old Occitan and Old Italian")}</a></li>
+<li><a href="#p10">{t("Prueba 10: hebreo medieval", "Test 10: medieval Hebrew")}</a></li>
+<li><a href="#p11">{t("Prueba 11: árabe medieval", "Test 11: medieval Arabic")}</a></li>
+<li><a href="#p12">{t("Prueba 12: catalán medieval", "Test 12: medieval Catalan")}</a></li>
+<li><a href="#p13">{t("Prueba 13: veneciano y milanés antiguos", "Test 13: Old Venetian and Old Milanese")}</a></li>
+<li><a href="#p14">{t("Prueba 14: arco alpino", "Test 14: the Alpine arc")}</a></li>
+<li><a href="#p15">{t("Prueba 15: turco anatolio antiguo", "Test 15: Old Anatolian Turkish")}</a></li>
+<li><a href="#p16">{t("Prueba 16: el Voynich barajado", "Test 16: the shuffled Voynich")}</a></li>
+<li><a href="#p17">{t("Prueba 17: orden por escriba y sección", "Test 17: order by scribe and section")}</a></li>
+<li><a href="#p18">{t("Prueba 18: copiadora con reglas de línea", "Test 18: copier with line rules")}</a></li>
+<li><a href="#p19">{t("Prueba 19: clave en páginas apartadas", "Test 19: key on held-out pages")}</a></li>
+<li><a href="#p20">{t("Prueba 20: Voynich barajado con otras lenguas", "Test 20: shuffled Voynich, other languages")}</a></li>
+<li><a href="#p21">{t("Prueba 21: otras transliteraciones", "Test 21: other transliterations")}</a></li>
+<li><a href="#p22">{t("Prueba 22: persa y chagatai", "Test 22: Persian and Chagatai")}</a></li>
+<li><a href="#p23">{t("Prueba 23: dibujos del herbario", "Test 23: herbal drawings")}</a></li>
+<li><a href="#p24">{t("Prueba 24: generador tipo Bouchard", "Test 24: Bouchard-style generator")}</a></li>
+<li><a href="#p25">{t("Prueba 25: ¿espacios falsos?", "Test 25: false spaces?")}</a></li>
+<li><a href="#p26">{t("Prueba 26: generador combinado", "Test 26: combined generator")}</a></li>
+<li><a href="#p27">{t("Prueba 27: la línea como unidad", "Test 27: the line as a unit")}</a></li>
+<li><a href="#p28">{t("Prueba 28: cifrado Naibbe", "Test 28: Naibbe cipher")}</a></li>
+<li><a href="#p29">{t("Prueba 29: latín con abreviaturas", "Test 29: abbreviated Latin")}</a></li>
+<li><a href="#p30">{t("Prueba 30: etiquetas del zodíaco", "Test 30: zodiac labels")}</a></li>
+<li><a href="#p31">{t("Prueba 31: clave reiniciada en cada línea", "Test 31: key restarted on each line")}</a></li>
+<li><a href="#p32">{t("Prueba 32: autoclave con autocopia", "Test 32: autokey with self-citation")}</a></li>
+<li><a href="#p33">{t("Prueba 33: entradas cortas", "Test 33: short entries")}</a></li>
+<li><a href="#p34">{t("Prueba 34: gestos del escriba", "Test 34: scribal gestures")}</a></li>
+<li><a href="#p35">{t("Prueba 35: galimatías humano", "Test 35: human gibberish")}</a></li>
+<li><a href="#p36">{t("Prueba 36: tablero y búsqueda", "Test 36: scoreboard and search")}</a></li>
+<li><a href="#p37">{t("Prueba 37: A y B, ¿dos claves?", "Test 37: A and B, two keys?")}</a></li>
+<li><a href="#p38">{t("Prueba 38: una palabra por línea", "Test 38: one word per line")}</a></li>
+<li><a href="#p39">{t("Prueba 39: ¿un acróstico?", "Test 39: an acrostic?")}</a></li>
+<li><a href="#p40">{t("Prueba 40: registros de tabla", "Test 40: table records")}</a></li>
+<li><a href="#p41">{t("Prueba 41: nomenclátor", "Test 41: nomenclator")}</a></li>
+<li><a href="#p42">{t("Prueba 42: números", "Test 42: numbers")}</a></li>
+<li><a href="#p43">{t("Prueba 43: la tinta", "Test 43: the ink")}</a></li>
+<li><a href="#p44">{t("Prueba 44: voces del Ars notoria", "Test 44: voces of the Ars notoria")}</a></li>
+<li><a href="#p45">{t("Prueba 45: Lingua ignota", "Test 45: Lingua ignota")}</a></li>
+<li><a href="#p46">{t("Prueba 46: chino con tonos", "Test 46: Chinese with tones")}</a></li>
+<li><a href="#p47">{t("Prueba 47: iniciales por escriba", "Test 47: initials by scribe")}</a></li>
+<li><a href="#p48">{t("Prueba 48: el escriba ajustado, a examen", "Test 48: the tuned scribe, examined")}</a></li>
+<li><a href="#p49">{t("Prueba 49: la tinta palabra a palabra", "Test 49: the ink word by word")}</a></li>
+<li><a href="#p50">{t("Prueba 50: escriba con alternancia", "Test 50: scribe with alternation")}</a></li>
+<li><a href="#p51">{t("Prueba 51: sustitutos comunes", "Test 51: shared substitutes")}</a></li>
+<li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
+<li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
+</ol></nav>""")
+
+    # ------------------------------------------------------------- 0. datos
+    pal_A, pal_B = R0["palabras_A"], R0["palabras_B"]
+    e_voy, e_lat, e_esp, e_ing = (est["Voynich (EVA)"], est["Latín (César)"], est["Español (Quijote)"],
+                                  est["Inglés (Austen)"])
+    h.append(f"""<h2 id="datos">{t("Datos y estadística básica", "Data and basic statistics")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Contexto", "Context")}</span>
+<p>{t(f"Se ha guardado en local el texto completo: la transliteración Landini-Zandbergen v3b (voynich.nu, mayo de 2025), con {R0['paginas']} páginas y {n(R0['lineas'], 0)} líneas. Se usan {n(R0['palabras_parrafo_legibles'], 0)} palabras de los párrafos: {n(pal_A, 0)} de la «lengua A» de Currier y {n(pal_B, 0)} de la «lengua B».",
+      f"The full text is stored locally: the Landini-Zandbergen v3b transliteration (voynich.nu, May 2025), with {R0['paginas']} pages and {n(R0['lineas'], 0)} lines. The analysis uses {n(R0['palabras_parrafo_legibles'], 0)} words from the paragraphs: {n(pal_A, 0)} in Currier's «language A» and {n(pal_B, 0)} in «language B».")}
+{t("Su estadística se parece a la de una lengua en el vocabulario y la ley de Zipf. No se parece en la previsibilidad de las letras ni en la estructura de las palabras.",
+   "Its statistics look like a language in vocabulary size and Zipf's law, but not in how predictable its letters are or in how its words are built.")}</p></div>
+<p>{t("La transliteración EVA asigna letras latinas arbitrarias a cada glifo; <code>daiin</code> no significa nada por sí mismo. Así empieza el folio 1r:",
+      "The EVA transliteration assigns arbitrary Latin letters to each glyph; <code>daiin</code> means nothing by itself. This is how folio 1r begins:")}</p>
+<pre>fachys ykal ar ataiin shol shory cthres y kor sholdy
+sory ckhar or y kair chtaiin shar ase cthar cthar dan
+syaiir sheky or ykaiin shod cthoary cthes daraiin sy</pre>
+<h3>{t(f"Comparación con lenguas reales ({n(e_voy['palabras_muestra'], 0)} palabras de cada texto)", f"Comparison with real languages ({n(e_voy['palabras_muestra'], 0)} words per text)")}</h3>""")
+    filas, cl = [], []
+    for k in ("Voynich (EVA)", "Latín (César)", "Latín (Descartes)", "Español (Quijote)", "Inglés (Austen)"):
+        r = est[k]
+        filas.append([nombre(k, L), n(r["vocabulario"], 0), n(r["pct_hapax"]), n(r["long_media"], 2),
+                      n(r["h1"], 2), n(r["h2_condicional"], 2), n(r["repeticiones_consecutivas_por_mil"])])
+        cl.append("voy" if k.startswith("Voynich") else "")
+    h.append(tabla([t("Texto", "Text"), t("Vocabulario", "Vocabulary"), t("% palabras únicas", "% unique words"),
+                    t("Longitud media", "Mean length"), "h1 (bits)", t("h2 condicional (bits)", "conditional h2 (bits)"),
+                    t("Repeticiones seguidas por mil", "Immediate repeats per 1,000")], filas, cl))
+    q, nfin, mfin = POS["q"], POS["n"], POS["m"]
+    h.append(f"""<ul>
+<li>{t(f"<strong>Letras demasiado previsibles:</strong> h2 = {n(e_voy['h2_condicional'], 2)} bits frente a {n(e_esp['h2_condicional'], 2)}–{n(e_ing['h2_condicional'], 2)} en las lenguas. Una sustitución simple no cambia h2, así que no puede convertir latín o español en algo así.",
+      f"<strong>Letters are too predictable:</strong> h2 = {n(e_voy['h2_condicional'], 2)} bits versus {n(e_esp['h2_condicional'], 2)}–{n(e_ing['h2_condicional'], 2)} in the languages. Simple substitution leaves h2 unchanged, so it cannot turn Latin or Spanish into this.")}</li>
+<li>{t(f"<strong>Palabras de estructura rígida:</strong> <code>q</code> va al principio en el {n(q['pct_inicial'], 0)} % de los casos; <code>n</code> ({n(nfin['pct_final'], 0)} %) y <code>m</code> ({n(mfin['pct_final'], 0)} %) van al final.",
+      f"<strong>Rigidly built words:</strong> <code>q</code> is word-initial in {n(q['pct_inicial'], 0)}% of cases; <code>n</code> ({n(nfin['pct_final'], 0)}%) and <code>m</code> ({n(mfin['pct_final'], 0)}%) are word-final.")}</li>
+<li>{t("<strong>Repeticiones seguidas</strong> unas 20 veces más frecuentes que en las lenguas (<code>chol chol</code>, <code>qokedy qokedy</code>).",
+      "<strong>Immediate repetitions</strong> about 20 times more frequent than in the languages (<code>chol chol</code>, <code>qokedy qokedy</code>).")}</li>
+<li>{t("<strong>Efecto de línea:</strong> la primera palabra de cada línea empieza por <code>p</code> en el 9,1 % de los casos, frente al 0,5 % en el resto de posiciones.",
+      "<strong>Line effect:</strong> the first word of a line begins with <code>p</code> in 9.1% of cases, versus 0.5% elsewhere.")}</li>
+</ul>
+<figure><img src="{fig_zipf(L)}" alt="Zipf"><figcaption>{t("Ley de Zipf: el Voynich se comporta como las lenguas reales.", "Zipf's law: the Voynich behaves like real languages.")}</figcaption></figure>
+<figure><img src="{fig_longitud(L)}" alt="length"><figcaption>{t("Longitud de palabra: el Voynich se concentra en 4-6 letras, con pocas palabras cortas o largas.", "Word length: the Voynich concentrates on 4-6 letters, with few short or long words.")}</figcaption></figure>""")
+
+    # ------------------------------------------------------------- prueba 1
+    la, sp = exp1["latín"], exp1["español"]
+    h.append(f"""<h2 id="p1">{t("Prueba 1: sustitución simple", "Test 1: simple substitution")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Descartada", "Rejected")}</span>
+<p>{t(f"Un programa que recupera sin ayuda un texto latino o español cifrado letra a letra ({n(la['control_palabras_exactas_pct'])} % y {n(sp['control_palabras_exactas_pct'])} % de palabras exactas) no saca latín ni español del Voynich. Solo el {n(la['voynich_aciertos_vocab_pct'])} % y el {n(sp['voynich_aciertos_vocab_pct'])} % de las palabras resultantes existen, y son coincidencias cortas.",
+      f"A program that recovers, unaided, a Latin or Spanish text enciphered letter by letter ({n(la['control_palabras_exactas_pct'])}% and {n(sp['control_palabras_exactas_pct'])}% exact words) gets neither Latin nor Spanish out of the Voynich. Only {n(la['voynich_aciertos_vocab_pct'])}% and {n(sp['voynich_aciertos_vocab_pct'])}% of the output words exist, and they are short coincidences.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Ascenso de colina sobre la clave de sustitución, maximizando la verosimilitud de pares de letras de la lengua. Antes, los glifos compuestos de EVA (<code>ch</code>, <code>sh</code>, <code>cth</code>…) se tratan como un solo signo. Se usan 4.000 palabras. Control: un texto real de la lengua cifrado con una clave aleatoria. El diccionario sale de otro libro de la misma lengua.",
+      "Hill climbing over the substitution key, maximising the likelihood of the language's letter pairs. EVA compound glyphs (<code>ch</code>, <code>sh</code>, <code>cth</code>…) are first treated as single signs. 4,000 words are used. Control: a real text in the language enciphered with a random key. The dictionary comes from a different book in the same language.")}</p>""")
+    h.append(tabla([t("Prueba", "Test"), t("Latín", "Latin"), t("Español", "Spanish")], [
+        [t("Control cifrado: palabras exactas recuperadas", "Enciphered control: exact words recovered"), f"{n(la['control_palabras_exactas_pct'])} %", f"{n(sp['control_palabras_exactas_pct'])} %"],
+        [t("Techo: texto sin cifrar, palabras en el diccionario", "Ceiling: plain text, words in dictionary"), f"{n(la['techo_texto_real_sin_cifrar_pct'])} %", f"{n(sp['techo_texto_real_sin_cifrar_pct'])} %"],
+        [t("<strong>Voynich</strong>: palabras en el diccionario", "<strong>Voynich</strong>: words in dictionary"), f"<strong>{n(la['voynich_aciertos_vocab_pct'])} %</strong>", f"<strong>{n(sp['voynich_aciertos_vocab_pct'])} %</strong>"],
+        [t("Voynich con claves al azar", "Voynich with random keys"), f"{n(la['voynich_azar_aciertos_media_pct'])} %", f"{n(sp['voynich_azar_aciertos_media_pct'])} %"],
+    ]).replace(" %", " %" if es else "%"))
+    h.append(f"""<p>{t("Folio 1r con la mejor clave en español:", "Folio 1r with the best Spanish key:")}</p>
+<pre>{esc(R0['f1r_descifrado']['español'])}</pre>""")
+
+    # ------------------------------------------------------------- prueba 2
+    filas = []
+    for lg in ("latín", "español", "italiano", "alemán"):
+        r = v2[lg]
+        filas.append([nombre(lg, L).capitalize(), f"{n(r['control_exactas'])} %", f"{n(r['control_diccionario'])} %",
+                      f"{n(r['nulo_min'])}–{n(r['nulo_max'])} %", f"<strong>{n(r['voynich_A'])} %</strong>",
+                      f"<strong>{n(r['voynich_B'])} %</strong>"])
+    t2 = tabla([t("Lengua", "Language"), t("Control cifrado: palabras exactas", "Enciphered control: exact words"),
+                t("Control cifrado: en diccionario", "Enciphered control: in dictionary"),
+                t("Voynich falso (4 réplicas)", "Fake Voynich (4 replicates)"), "Voynich A", "Voynich B"], filas)
+    if not es:
+        t2 = t2.replace(" %", "%")
+    ej_ctrl = V2_EJ["español | Control: texto real cifrado | 60"]["descifrado"]
+    ej_voy = V2_EJ["italiano | Voynich B | 20"]["descifrado"]
+    h.append(f"""<h2 id="p2">{t("Prueba 2: cifrado verboso con homófonos", "Test 2: verbose cipher with homophones")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Descartada", "Rejected")}</span>
+<p>{t("La hipótesis es que cada letra se escribía con un grupo de 1-3 glifos, con varias variantes para las letras frecuentes. Eso explicaría la baja entropía. El método descifra sin ayuda textos reales cifrados así en cuatro lenguas. En el Voynich no encuentra más palabras reales que en un «Voynich falso» generado al azar, sin ningún significado.",
+      "The hypothesis is that each letter was written as a group of 1-3 glyphs, with several variants for frequent letters. That would explain the low entropy. The method deciphers, unaided, real texts enciphered this way in four languages. In the Voynich it finds no more real words than in a random «fake Voynich» with no meaning at all.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("1) Se cortan las palabras en unidades uniendo los pares de signos más frecuentes (BPE, 0-80 uniones), sin saber dónde están los grupos. 2) Se asigna una letra a cada unidad (varias unidades pueden dar la misma letra), maximizando un modelo de trigramas de la lengua con una penalización para que las frecuencias de letras coincidan. 3) Se mide el % de palabras descifradas de 3 o más letras que están en el diccionario. Se usan 12.000 palabras por texto y la mejor segmentación de cada uno, con la misma regla para todos.",
+      "1) Words are split into units by merging the most frequent symbol pairs (BPE, 0-80 merges), without knowing where the groups are. 2) Each unit is assigned a letter (several units may share one), maximising a trigram model of the language with a penalty that keeps letter frequencies matched. 3) The share of decoded words of 3+ letters found in the dictionary is measured. Each text uses 12,000 words and its best segmentation, with the same rule for all.")}</p>
+{t2}
+<ul>
+<li>{t("Control descifrado (español):", "Deciphered control (Spanish):")} <em>{esc(" ".join(ej_ctrl.split()[:16]))}…</em></li>
+<li>{t("Voynich B «en italiano»:", "Voynich B «in Italian»:")} <em>{esc(" ".join(ej_voy.split()[:14]))}…</em></li>
+<li>{t(f"<strong>Italiano:</strong> el Voynich queda algo por encima del texto falso, pero no de forma estable. Si se cuentan palabras distintas en vez de apariciones, acierta un {rango(TIPOS['voynich'], L, 0)} % frente a un {rango(TIPOS['nulo'], L, 0)} % del texto falso y un {rango(TIPOS['Control: texto real cifrado'], L, 0)} % del control. El exceso venía de unas pocas palabras cortas muy repetidas («dia», «ora», «era»).",
+      f"<strong>Italian:</strong> the Voynich scores slightly above the fake text, but not consistently. Counting distinct words instead of occurrences, it scores {rango(TIPOS['voynich'], L, 0)}% versus {rango(TIPOS['nulo'], L, 0)}% for the fake text and {rango(TIPOS['Control: texto real cifrado'], L, 0)}% for the control. The excess came from a few very frequent short words («dia», «ora», «era»).")}</li>
+<li>{t(f"<strong>Palabras demasiado cortas:</strong> con los cortes en que el control funciona, cada palabra del Voynich queda en {rango(U_PAL, L, 1)} unidades, es decir, palabras de unas 2 letras. Las lenguas probadas tienen de media {n(min(L_PAL), 1)}–{n(max(L_PAL), 1)}.",
+      f"<strong>Words too short:</strong> at the segmentations where the control works, each Voynich word has {rango(U_PAL, L, 1)} units, i.e. words of about 2 letters. The languages tested average {n(min(L_PAL), 1)}–{n(max(L_PAL), 1)}.")}</li>
+</ul>""")
+
+    # ------------------------------------------------------------- prueba 3
+    filas, cl = [], []
+    orden_filas = (["Voynich B (real)", "Voynich A (real)"] + lenguas3
+                   + ["Latín de Markov (galimatías)", "G1 Markov de letras", "G2 Tablas y rejilla", "G3 Autocopia"])
+    for k in orden_filas:
+        rs_ = v3[k]
+        fila = [nombre(k, L) + (f" (×{len(rs_)})" if len(rs_) > 1 else "")]
+        for c in COLS3:
+            d = 3 if c in ("orden_en_linea_bits", "temas_bits") else 2 if c in ("h2", "vecinos_razon") else 1
+            if c == "pct_hapax":
+                d = 0
+            fila.append(rango([float(r[c]) for r in rs_], L, d).replace("de ", "").replace(" a ", " – ").replace(" to ", " – "))
+        filas.append(fila)
+        cl.append("voy" if k.startswith("Voynich") else "")
+    t3 = tabla([t("Texto", "Text"), "h2 (bits)", t("% palabras únicas", "% unique words"),
+                t("Repeticiones por mil", "Repeats per 1,000"), t("Palabras parecidas cerca (razón)", "Similar words nearby (ratio)"),
+                t("Orden en la línea (bits)", "Within-line order (bits)"), t("Temas (bits)", "Topics (bits)")], filas, cl)
+    m = V3_M["muestras"]
+    h.append(f"""<h2 id="p3">{t("Prueba 3: texto sin significado", "Test 3: meaningless text")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("No demostrada, pero es la que mejor encaja", "Not proven, but the best fit")}</span>
+<p>{t(f"Que un texto no signifique nada no se puede demostrar. Lo que sí se puede medir es si tiene los rasgos que todo texto con significado comparte. En el Voynich falta el principal: dentro de una línea, el orden de las palabras no lleva información ({rango(ordL_voy, L, 3)} bits). Es lo mismo que en los generadores de galimatías ({rango(ordL_gen, L, 3)}), mientras que las {CUANTOS['es'][len(ordL_leng)]} lenguas reales dan {rango(ordL_leng, L, 2)}.",
+      f"Meaninglessness cannot be proven. What can be measured is whether a text has the features that all meaningful text shares. The Voynich lacks the main one: within a line, word order carries no information ({rango(ordL_voy, L, 3)} bits). That is the same as gibberish generators ({rango(ordL_gen, L, 3)}), whereas the {CUANTOS['en'][len(ordL_leng)]} real languages give {rango(ordL_leng, L, 2)}.")}</p>
+<p>{t(f"Además, palabras casi iguales aparecen cerca unas de otras {rango(vec_voy, L, 2)} veces más que al azar, algo que no ocurre en las lenguas europeas ({rango(vec_leng, L, 2)}). En hebreo y árabe sí ocurre ({rango(vec_heb, L, 2)}), pero por otras razones: sus prefijos de una letra («y», «el», «en») hacen que la misma palabra reaparezca con y sin prefijo, y sus palabras gramaticales cortas se diferencian en una sola letra (pruebas 10 y 11). Encaja con un escriba que copia y retoca palabras ya escritas («autocopia»). Ese mecanismo reproduce las repeticiones, la agrupación de palabras parecidas y la concentración por secciones, pero no la riqueza del vocabulario.",
+      f"Moreover, near-identical words appear close together {rango(vec_voy, L, 2)} times more than by chance, which does not happen in the European languages ({rango(vec_leng, L, 2)}). It does happen in Hebrew and Arabic ({rango(vec_heb, L, 2)}), but for other reasons: their one-letter prefixes («and», «the», «in») make the same word reappear with and without a prefix, and their short function words differ by a single letter (tests 10 and 11). This fits a scribe who copies and modifies words already written («self-citation»). That mechanism reproduces the repetitions, the clustering of similar words and the concentration by section, but not the richness of the vocabulary.")}</p></div>
+<p class="nota"><strong>{t("Corrección (prueba 17).", "Correction (test 17).")}</strong> {t(f"La medida de orden de esta prueba sale cercana a cero en el Voynich porque incluye la última palabra de cada línea, muy distinta de las demás. Sin la primera ni la última palabra, y comparando solo con palabras de la misma página y posición, el Voynich tiene un orden débil ({rango(oc_voy, L, 3)} bits), en el extremo bajo de las lenguas y muy por encima de los generadores. Las cifras de esta tabla se mantienen como se midieron.",
+   f"This test's order measure comes out near zero for the Voynich because it includes the last word of each line, which is very different from the others. Without the first and last words, and comparing only with words from the same page and position, the Voynich has a weak order ({rango(oc_voy, L, 3)} bits), at the low end of the languages and well above the generators. The figures in this table are kept as measured.")}</p>
+<p><strong>{t("Generadores de galimatías", "Gibberish generators")}</strong> {t("(alimentados solo con el Voynich B; tres réplicas de cada uno):", "(fed only with Voynich B; three replicates each):")}</p>
+<ul>
+<li><strong>G1</strong> {t("Cadena de Markov de letras: cada palabra se inventa letra a letra, sin relación con las vecinas.", "Letter Markov chain: each word is invented letter by letter, unrelated to its neighbours.")}</li>
+<li><strong>G2</strong> {t("Tablas y rejilla (idea de Rugg, 2004): prefijo, cuerpo y sufijo se eligen por separado de tablas.", "Tables and grille (after Rugg, 2004): prefix, body and suffix are drawn separately from tables.")}</li>
+<li><strong>G3</strong> {t(f"Autocopia (idea de Timm y Schinner, 2020; implementación propia): cada palabra copia otra ya escrita, casi siempre cercana, y a menudo la retoca. Se calibra solo con el vocabulario, la longitud de palabra y las repeticiones del Voynich B (copia exacta {n(AUTO['p_exacta'] * 100, 0)} %, fuente cercana {n(AUTO['p_local'] * 100, 0)} %). Las demás medidas quedan fuera de la calibración.",
+      f"Self-citation (after Timm and Schinner, 2020; own implementation): each word copies one already written, usually nearby, and often modifies it. It is calibrated only on Voynich B's vocabulary, word length and repeats (exact copy {n(AUTO['p_exacta'] * 100, 0)}%, nearby source {n(AUTO['p_local'] * 100, 0)}%). The other measures are kept out of the calibration.")}</li>
+</ul>
+<p><strong>{t("Medidas", "Measures")}</strong> {t("(10.000 palabras por texto; «barajado» = las mismas palabras en orden aleatorio):", "(10,000 words per text; «shuffled» = the same words in random order):")}</p>
+<ul>
+<li>{t("<em>Palabras parecidas cerca</em>: proporción de palabras que difieren en una sola letra de alguna de las 10 anteriores, dividida por la del texto barajado. Si vale más de 1, las palabras parecidas se agrupan.",
+      "<em>Similar words nearby</em>: share of words differing by one letter from one of the previous 10, divided by the shuffled text's share. Above 1 means similar words cluster.")}</li>
+<li>{t("<em>Orden en la línea</em>: información mutua entre palabras consecutivas menos la que queda al barajar solo dentro de cada línea, sin contar la primera palabra. Aísla la sintaxis del hecho de compartir línea. Los textos sin líneas se cortan con las longitudes de línea del Voynich B.",
+      "<em>Within-line order</em>: mutual information between consecutive words minus that left after shuffling only within each line, excluding the first word. It isolates syntax from merely sharing a line. Texts without lines are cut using Voynich B's line lengths.")}</li>
+<li>{t("<em>Temas</em>: cuánto se concentran las palabras frecuentes en partes concretas del texto, frente al texto barajado.",
+      "<em>Topics</em>: how much frequent words concentrate in particular parts of the text, compared with the shuffled text.")}</li>
+</ul>
+{t3}
+<figure><img src="{fig_prueba3(L)}" alt="test 3"><figcaption>{t("Cada punto es un texto. Las lenguas reales quedan arriba (el orden importa); el Voynich queda abajo, con los galimatías, y a la derecha (palabras parecidas agrupadas), cerca de la autocopia. El hebreo y el árabe también quedan a la derecha, por sus prefijos y palabras cortas (pruebas 10 y 11), pero arriba, porque conservan el orden. Los tres textos alpinos de la prueba 14 quedan, sin etiqueta, junto al catalán (orden 0,34 bits). El turco anatolio (prueba 15) también queda a la derecha, por sus sufijos y reduplicaciones, pero arriba.", "Each dot is a text. Real languages sit high (order matters); the Voynich sits low, with the gibberish, and to the right (similar words clustered), near self-citation. Hebrew and Arabic also sit to the right, because of their prefixes and short words (tests 10 and 11), but high, because they keep word order. The three Alpine texts of test 14 sit, unlabelled, next to Catalan (order 0.34 bits). Old Anatolian Turkish (test 15) also sits to the right, because of its suffixes and reduplication, but high.")}</figcaption></figure>
+<h3>{t("Qué reproduce cada generador", "What each generator reproduces")}</h3>
+<ul>
+<li>{t(f"<strong>G1 y G2</strong> reproducen la baja entropía, pero no los temas ({rango(tem_g12, L, 2)} bits frente a {rango(tem_voy, L, 2)} en el Voynich) ni la agrupación de palabras parecidas. Quedan descartados como explicación completa.",
+      f"<strong>G1 and G2</strong> reproduce the low entropy, but not the topics ({rango(tem_g12, L, 2)} bits versus {rango(tem_voy, L, 2)} in the Voynich) nor the clustering of similar words. They are ruled out as a full explanation.")}</li>
+<li>{t(f"<strong>G3 (autocopia)</strong> reproduce, sin haberse calibrado con ellos, la agrupación de palabras parecidas ({rango(vec_g3, L, 2)}), los temas ({rango(tem_g3, L, 2)} bits) y la ausencia de orden. Falla en la riqueza de vocabulario: {rango(hap_g3, L, 0)} % de palabras únicas frente al {rango(hap_voy, L, 0)} % del Voynich.",
+      f"<strong>G3 (self-citation)</strong> reproduces, without being calibrated on them, the clustering of similar words ({rango(vec_g3, L, 2)}), the topics ({rango(tem_g3, L, 2)} bits) and the lack of order. It fails on vocabulary richness: {rango(hap_g3, L, 0)}% unique words versus {rango(hap_voy, L, 0)}% in the Voynich.")}</li>
+<li>{t(f"Con el barajado global, el Voynich sí muestra algo de información de orden ({rango(ord_voy, L, 2)} bits). Esa señal desaparece al barajar solo dentro de la línea: viene de qué palabras comparten línea, no de su orden.",
+      f"With global shuffling, the Voynich does show some order information ({rango(ord_voy, L, 2)} bits). It disappears when shuffling only within the line: it comes from which words share a line, not from their order.")}</li>
+</ul>
+<details><summary>{t("Muestras de cada texto", "Samples of each text")}</summary>
+<pre>Voynich B:  {esc(m['Voynich B (real)'])}
+G1:         {esc(m['G1 Markov de letras #1'])}
+G2:         {esc(m['G2 Tablas y rejilla #1'])}
+G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
+<p class="nota"><strong>{t("Límite importante.", "Important caveat.")}</strong> {t("Un orden sin información también aparecería si el texto tuviera significado pero no estuviera escrito en frases (listas, etiquetas, tablas) o si los espacios no separaran palabras, por ejemplo con un código silábico con homófonos (prueba 4). En cambio, un código de palabras completas no lo explica, porque conserva el orden de la lengua (también en la prueba 4). La prueba descarta una lengua escrita como prosa normal, no cualquier contenido con significado.",
+      "Order without information would also appear if the text were meaningful but not written as sentences (lists, labels, tables) or if spaces did not separate words, for instance with a syllabic code with homophones (test 4). A whole-word code, however, does not explain it, because it keeps the language's word order (also in test 4). The test rules out a language written as ordinary prose, not every form of meaningful content.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 4
+    variantes = [("Sílabas sin cifrar", t("Sílabas sin cifrar", "Plain syllables")),
+                 ("Código silábico con homófonos", t("Código silábico, homófonos al azar", "Syllabic code, random homophones")),
+                 ("Código silábico, homófonos parecidos", t("Código silábico, homófonos parecidos", "Syllabic code, similar homophones")),
+                 ("Código de palabras con homófonos", t("Código de palabras con homófonos", "Whole-word code with homophones"))]
+    filas, cl = [], []
+    for k in ("Voynich B (real)", "Voynich A (real)"):
+        r = [x for x in V4H if x["texto"] == k][0]
+        filas.append([k, n(r["vocab"], 0), n(r["h2"], 2), n(r["repes_por_mil"], 1), n(r["vecinos_razon"], 2),
+                      n(r["orden_en_linea_bits"], 3)])
+        cl.append("voy")
+    for clave, etiqueta in variantes:
+        rr = [x for x in V4H if x["texto"] == clave]
+        f = lambda c, d: rango([float(x[c]) for x in rr], L, d).replace("de ", "").replace(" a ", " – ").replace(" to ", " – ")  # noqa: E731
+        filas.append([etiqueta, f("vocab", 0), f("h2", 2), f("repes_por_mil", 1), f("vecinos_razon", 2),
+                      f("orden_en_linea_bits", 3)])
+        cl.append("")
+    t4 = tabla([t("Texto (rango en latín, español e italiano)", "Text (range over Latin, Spanish, Italian)"),
+                t("Vocabulario", "Vocabulary"), "h2 (bits)", t("Repeticiones por mil", "Repeats per 1,000"),
+                t("Palabras parecidas cerca (razón)", "Similar words nearby (ratio)"),
+                t("Orden en la línea (bits)", "Within-line order (bits)")], filas, cl)
+    filas = []
+    for lg in ("latín", "español", "italiano"):
+        d = {x["texto"]: x for x in V4D if x["lengua"] == lg}
+        filas.append([nombre(lg, L).capitalize(),
+                      f"{n(d['Control sin homófonos']['pct_azar_frecuencia'])} %",
+                      f"{n(d['Control sin homófonos']['pct_silabas_correctas'])} %",
+                      f"{n(d['Control: texto real con código silábico']['pct_silabas_correctas'])} %",
+                      n(d["Control sin homófonos"]["ganancia_orden_nats"], 3),
+                      n(d["Control: texto real con código silábico"]["ganancia_orden_nats"], 3),
+                      n(d["Voynich B"]["ganancia_orden_nats"], 3)])
+    t4d = tabla([t("Lengua", "Language"), t("Azar: decir siempre la sílaba más frecuente", "Chance: always the most frequent syllable"),
+                 t("Control sin homófonos: sílabas correctas", "Control without homophones: correct syllables"),
+                 t("Control con homófonos: sílabas correctas", "Control with homophones: correct syllables"),
+                 t("Ganancia por el orden, control sin homófonos", "Gain from order, control without homophones"),
+                 t("Ganancia, control con homófonos", "Gain, control with homophones"), t("Ganancia, Voynich B", "Gain, Voynich B")], filas)
+    if not es:
+        t4d = t4d.replace(" %", "%")
+    h.append(f"""<h2 id="p4">{t("Prueba 4: código silábico", "Test 4: syllabic code")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Muy improbable", "Very unlikely")}</span>
+<p>{t(f"La hipótesis es que cada palabra del Voynich sea una sílaba, y los espacios separen sílabas y no palabras. Con una sola forma por sílaba no encaja: el latín, el español y el italiano tienen {rango(voc_sil4, L, 0)} sílabas distintas en 10.000, y el Voynich B tiene {n(voc_voyB4, 0)} palabras distintas. Con varias formas por sílaba (homófonos) se iguala el vocabulario y desaparece la información de orden, como en el Voynich. Pero el texto resultante casi nunca repite la misma palabra seguida ({rango(rep_cod4, L, 1)} por mil, frente a {rango(rep_voy4, L, 1)} en el Voynich) y no agrupa palabras parecidas.",
+      f"The hypothesis is that each Voynich word is a syllable, with spaces separating syllables rather than words. With one form per syllable it does not fit: Latin, Spanish and Italian have {rango(voc_sil4, L, 0)} distinct syllables per 10,000, while Voynich B has {n(voc_voyB4, 0)} distinct words. With several forms per syllable (homophones), the vocabulary matches and order information disappears, as in the Voynich. But the resulting text almost never repeats the same word immediately ({rango(rep_cod4, L, 1)} per 1,000, versus {rango(rep_voy4, L, 1)} in the Voynich) and does not cluster similar words.")}</p>
+<p>{t(f"Un código de palabras completas queda descartado: conserva el orden de la lengua ({rango(ord_pal4, L, 2)} bits frente a {rango(ord_voy4, L, 2)}). El intento de descifrado sílaba a sílaba no permite concluir nada, porque el método no rompe ni sus propios controles.",
+      f"A whole-word code is ruled out: it keeps the language's word order ({rango(ord_pal4, L, 2)} bits versus {rango(ord_voy4, L, 2)}). The syllable-by-syllable decipherment attempt is inconclusive, because the method does not break even its own controls.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Se silabean textos reales con reglas aproximadas de las lenguas romances (por ejemplo, <em>lu-gar</em>, <em>man-cha</em>, <em>di-vi-sa</em>). Después se cifra cada sílaba con una «palabra» tomada del propio Voynich B, de modo que el aspecto es idéntico. El número de homófonos se calibra para que el vocabulario sea el del Voynich B. En la variante «homófonos parecidos», las formas de una misma sílaba difieren en un solo glifo, como <code>qokedy</code>/<code>qokeedy</code>. Se aplican las medidas de la prueba 3 a 10.000 unidades, con todos los textos cortados en líneas de la misma longitud. El Voynich también se corta así, y por eso su orden en la línea es algo mayor que en la prueba 3, donde se usaron sus líneas reales.",
+      "Real texts are syllabified with approximate Romance rules (e.g. <em>lu-gar</em>, <em>man-cha</em>, <em>di-vi-sa</em>). Each syllable is then enciphered as a «word» taken from Voynich B itself, so the result looks identical. The number of homophones is calibrated so that the vocabulary matches Voynich B. In the «similar homophones» variant, the forms of one syllable differ by a single glyph, like <code>qokedy</code>/<code>qokeedy</code>. The measures of test 3 are applied to 10,000 units, with all texts cut into lines of the same length. The Voynich is cut the same way, which is why its within-line order is slightly higher than in test 3, where its real lines were used.")}</p>
+{t4}
+<p>{t("Ejemplo de código silábico (latín, «ga-llia est om-nis di-vi-sa…»):", "Syllabic code example (Latin, «ga-llia est om-nis di-vi-sa…»):")}</p>
+<pre>{esc(V4M["latín código silábico"][:120])}…</pre>
+<h3>{t("Intento de descifrado", "Decipherment attempt")}</h3>
+<p>{t("Se asigna una sílaba a cada palabra distinta, entre las 400 más frecuentes de la lengua, maximizando un modelo de pares de sílabas, con 20.000 unidades. La «ganancia por el orden» compara la verosimilitud del texto con la del mismo texto barajado, en nats por unidad: mide cuánto aprovecha el orden real.",
+      "Each distinct word is assigned a syllable, from the language's 400 most frequent, maximising a syllable-pair model, using 20,000 units. The «gain from order» compares the text's likelihood with that of the same text shuffled, in nats per unit: it measures how much the real order helps.")}</p>
+{t4d}
+<p>{t("El solver acierta muy pocas sílabas incluso sin homófonos, en torno a lo que se obtiene diciendo siempre la sílaba más frecuente, así que no sirve para decidir. Que en el Voynich tampoco funcione no demuestra nada. Romper un código con miles de formas y solo unas 38.000 palabras exigiría una pista externa, como una palabra conocida junto a un dibujo.",
+      "The solver gets very few syllables right even without homophones, about what always guessing the most frequent syllable achieves, so it cannot decide anything. That it also fails on the Voynich proves nothing. Breaking a code with thousands of forms and only about 38,000 words would require an external clue, such as a known word next to a drawing.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 5
+    par = V5M["parametros"]
+
+    def r5(prefijo, col, d):
+        v = _v5(prefijo, col) if prefijo else None
+        return rango(v, L, d).replace("de ", "").replace(" a ", " – ").replace(" to ", " – ")
+
+    grupos5 = [("Voynich B", "Voynich B (real)"), ("Voynich A", "Voynich A (real)"),
+               ("G3 Autocopia (prueba 3)", t("G3 Autocopia, prueba 3 (×3)", "G3 Self-citation, test 3 (×3)")),
+               ("G4 Autocopia mejorada", t("G4 Autocopia mejorada (×3)", "G4 Improved self-citation (×3)")),
+               ("Latín", nombre("Latín (César)", L)), ("Español", nombre("Español (Quijote)", L))]
+    fc, ft, cl = [], [], []
+    for pref, et in grupos5:
+        fc.append([et, r5(pref, "vocab", 0), r5(pref, "long_media", 2), r5(pref, "repes_por_mil", 1), r5(pref, "pct_hapax", 0)])
+        ft.append([et, r5(pref, "h2", 2), r5(pref, "vecinos_razon", 2), r5(pref, "temas_bits", 2),
+                   r5(pref, "efecto_linea", 2), r5(pref, "orden_en_linea_bits", 3)])
+        cl.append("voy" if pref.startswith("Voynich") else "")
+    t5c = tabla([t("Texto", "Text"), t("Vocabulario", "Vocabulary"), t("Longitud media", "Mean length"),
+                 t("Repeticiones por mil", "Repeats per 1,000"), t("% palabras únicas", "% unique words")], fc, cl)
+    t5t = tabla([t("Texto", "Text"), "h2 (bits)", t("Palabras parecidas cerca (razón)", "Similar words nearby (ratio)"),
+                 t("Temas (bits)", "Topics (bits)"), t("Efecto de línea", "Line effect"),
+                 t("Orden en la línea (bits)", "Within-line order (bits)")], ft, cl)
+    fs = []
+    for r in V5S:
+        w = r["ventana"]
+        fs.append([t("todo el texto", "whole text") if w == "todo" else n(w, 0), n(r["pct_hapax"], 0),
+                   n(r["vecinos_razon"], 2), n(r["temas_bits"], 2), n(r["efecto_linea"], 2)])
+    t5s = tabla([t("Ventana de copia lejana (palabras)", "Distant-copy window (words)"), t("% palabras únicas", "% unique words"),
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Temas (bits)", "Topics (bits)"),
+                 t("Efecto de línea", "Line effect")], fs)
+    h.append(f"""<h2 id="p5">{t("Prueba 5: autocopia mejorada", "Test 5: improved self-citation")}</h2>
+<div class="resumen"><span class="veredicto no">{t("No reproduce el Voynich", "Does not reproduce the Voynich")}</span>
+<p>{t(f"Se añadieron al copista tres mecanismos: inventar palabras nuevas con la «gramática» del Voynich, copiar de más atrás y copiar la primera palabra de la línea anterior. El vocabulario mejora ({rango(hap5_g3, L, 0)} % → {rango(hap5_g4, L, 0)} % de palabras únicas, frente al {rango(hap5_voy, L, 0)} % del Voynich), pero a costa de otras cosas. Cuantas más palabras inventa el copista, menos se agrupan las palabras parecidas: con un 90 % de palabras nuevas llega al {n(fr_max_hap, 0)} % de palabras únicas, pero la agrupación cae a {rango(fr_vec_en_max, L, 2)}, como en un texto barajado.",
+      f"Three mechanisms were added to the copier: inventing new words with the Voynich «grammar», copying from further back, and copying the first word of the previous line. Vocabulary improves ({rango(hap5_g3, L, 0)}% → {rango(hap5_g4, L, 0)}% unique words, versus {rango(hap5_voy, L, 0)}% in the Voynich), but at a cost. The more words the copier invents, the less similar words cluster: with 90% new words it reaches {n(fr_max_hap, 0)}% unique words, but clustering drops to {rango(fr_vec_en_max, L, 2)}, as in a shuffled text.")}</p>
+<p>{t(f"El efecto de principio de línea no aparece con ninguna variante ({rango(lin5_g, L, 2)}, igual que las lenguas sin líneas reales, {rango(lin5_leng, L, 2)}), frente a {rango(lin5_voy, L, 2)} en el Voynich. Ningún copiador probado reproduce el Voynich completo. Esto no demuestra que tenga significado, pero sí que la autocopia sencilla no basta para explicarlo.",
+      f"The line-start effect does not appear in any variant ({rango(lin5_g, L, 2)}, like languages without real lines, {rango(lin5_leng, L, 2)}), versus {rango(lin5_voy, L, 2)} in the Voynich. No copier tested reproduces the whole Voynich. This does not show that it is meaningful, but it does show that simple self-citation is not enough to explain it.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t(f"El nuevo generador (G4) amplía la autocopia de la prueba 3 con tres mecanismos. Dos se fijaron de antemano: copia lejana desde las últimas {V5M['ventana']} palabras y un {n(V5M['p_ini'] * 100, 0)} % de primeras palabras copiadas de la línea anterior. Las cuatro probabilidades se calibran en una rejilla solo con rasgos de forma: vocabulario, longitud, repeticiones y % de palabras únicas. Resultado: {n(par['p_nueva'] * 100, 0)} % de palabras nuevas y {n(par['p_exacta'] * 100, 0)} % de copias exactas. Se evalúa con cinco rasgos estructurales que no entran en la calibración. El <em>efecto de línea</em> es la diferencia (de 0 a 1) entre la primera letra de las palabras que abren línea y la del resto. G3 se vuelve a generar con el mismo código y todos los textos se miden con sus propias líneas.",
+      f"The new generator (G4) extends test 3's self-citation with three mechanisms. Two were fixed in advance: distant copying from the last {V5M['ventana']} words and {n(V5M['p_ini'] * 100, 0)}% of first words copied from the previous line. The four probabilities are calibrated on a grid using only form features: vocabulary, length, repeats and % unique words. Result: {n(par['p_nueva'] * 100, 0)}% new words and {n(par['p_exacta'] * 100, 0)}% exact copies. It is evaluated on five structural features kept out of calibration. The <em>line effect</em> is the difference (0 to 1) between the first letter of line-initial words and that of the rest. G3 is regenerated with the same code, and every text is measured with its own lines.")}</p>
+<h3>{t("Rasgos usados para calibrar", "Features used for calibration")}</h3>
+{t5c}
+<h3>{t("Rasgos de evaluación (fuera de la calibración)", "Evaluation features (kept out of calibration)")}</h3>
+{t5t}
+<figure><img src="{fig_prueba5(L)}" alt="test 5"><figcaption>{t("Compromiso del copista: al inventar más palabras sube la riqueza de vocabulario (derecha), pero desaparece la agrupación de palabras parecidas (abajo). Ningún punto verde llega a la posición del Voynich. Los puntos naranjas cercanos son el hebreo y el árabe, cuya agrupación se debe a sus prefijos y a sus palabras gramaticales cortas (pruebas 10 y 11).", "The copier's trade-off: inventing more words raises vocabulary richness (right) but removes the clustering of similar words (down). No green dot reaches the Voynich's position. The nearby orange dots are Hebrew and Arabic, whose clustering comes from their prefixes and short function words (tests 10 and 11).")}</figcaption></figure>
+<p>{t("<strong>Sensibilidad a la ventana.</strong> Es una exploración declarada, no una selección: con cada ventana se repite la calibración. La ventana cambia sobre todo los temas, y ninguna corrige el vocabulario ni el efecto de línea:",
+      "<strong>Sensitivity to the window.</strong> This is a declared exploration, not a selection: calibration is repeated for each window. The window mainly changes the topics, and none fixes the vocabulary or the line effect:")}</p>
+{t5s}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Esta es una familia concreta de copistas. Una regla explícita para la primera palabra de cada línea reproduciría el efecto de línea por construcción, pero eso no sería una explicación. Otros procedimientos sin significado siguen sin probar.",
+      "This is one particular family of copiers. An explicit rule for each line's first word would reproduce the line effect by construction, but that would not be an explanation. Other meaningless procedures remain untested.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 6
+    B6, C6 = V6["B_zodiaco"], V6["C_herbario"]
+    nombres_grupo = {"Todas las secciones": t("Todas las secciones", "All sections"),
+                     "cosmológico": t("Cosmológica", "Cosmological"), "balneológico": t("Balneológica", "Balneological"),
+                     "farmacéutico": t("Farmacéutica", "Pharmaceutical")}
+    fa = []
+    for g in ("farmacéutico", "balneológico", "cosmológico", "Todas las secciones"):
+        r0 = [r for r in V6A if r["grupo"] == g and r["distancia_max"] == "0"][0]
+        fa.append([nombres_grupo[g], n(r0["paginas"], 0), n(r0["etiquetas"], 0),
+                   f"{n(v6a(g, 0, 'pct_en_su_pagina'))} % / {n(v6a(g, 0, 'pct_en_otra_pagina_media'))} %",
+                   np_(v6a(g, 0, "p_valor"), L),
+                   f"{n(v6a(g, 1, 'pct_en_su_pagina'))} % / {n(v6a(g, 1, 'pct_en_otra_pagina_media'))} %",
+                   np_(v6a(g, 1, "p_valor"), L)])
+    t6a = tabla([t("Sección", "Section"), t("Páginas", "Pages"), t("Etiquetas", "Labels"),
+                 t("Exacta: su página / otra", "Exact: own page / other"), "p",
+                 t("Con 1 glifo de diferencia: su página / otra", "Within 1 glyph: own page / other"), "p"], fa)
+    t6b = tabla([t("Grupo de palabras", "Word group"), t("Distancia a la más parecida (0-1)", "Distance to most similar (0-1)")], [
+        [t("Etiquetas de una misma página del zodíaco", "Labels from one zodiac page"), n(B6["dist_misma_pagina"], 2)],
+        [t("Etiquetas comparadas con las de otra página", "Labels compared with another page's"), n(B6["dist_otra_pagina_media"], 2)],
+        [t("Palabras del texto de una misma página del Voynich", "Words from one Voynich text page"), n(B6["dist_texto_misma_pagina_media"], 2)],
+        [t("Palabras distintas de un texto latino (lista de nombres)", "Distinct words from a Latin text (name list)"), n(B6["dist_latin_palabras_distintas_media"], 2)],
+    ])
+    t6c = tabla([t("Palabras del herbario", "Herbal words"), t("Únicas en el libro", "Unique in the book"),
+                 t("Empiezan por «gallow»", "Begin with a gallows")], [
+        [t("Primera de cada página", "First of each page"), f"{n(C6['pct_unica_primera_de_pagina'])} %", f"{n(C6['pct_primera_empieza_gallow'])} %"],
+        [t("Primera de otros párrafos", "First of other paragraphs"), f"{n(C6['pct_unica_primera_de_parrafo'])} %", "—"],
+        [t("Resto de palabras", "Other words"), f"{n(C6['pct_unica_resto_palabras'])} %", f"{n(C6['pct_resto_empieza_gallow'])} %"],
+        [t("Control: palabras del resto que empiezan por «gallow»", "Control: other words beginning with a gallows"), f"{n(C6['pct_unica_control_con_gallow'])} %", "100 %"],
+    ])
+    if not es:
+        t6a, t6c = t6a.replace(" %", "%"), t6c.replace(" %", "%")
+    ej = V6["ejemplos"]
+    h.append(f"""<h2 id="p6">{t("Prueba 6: etiquetas y dibujos", "Test 6: labels and drawings")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Relación débil con los dibujos", "Weak link to the drawings")}</span>
+<p>{t(f"En un libro ilustrado con significado, la etiqueta de un dibujo suele aparecer en el texto de su página, y cada entrada de un herbario empieza con el nombre de la planta. En el Voynich, las etiquetas de los frascos y raíces de la sección farmacéutica no aparecen en su página más que en otra ({n(v6a('farmacéutico', 0, 'pct_en_su_pagina'))} % frente a {n(v6a('farmacéutico', 0, 'pct_en_otra_pagina_media'))} %; p = {n(v6a('farmacéutico', 0, 'p_valor'), 2)}). El pequeño vínculo global (p = {n(v6a('Todas las secciones', 0, 'p_valor'), 3)}) viene en buena parte (más de la mitad de las coincidencias de más) de solo 4 páginas cosmológicas.",
+      f"In a meaningful illustrated book, a drawing's label usually appears in its page's text, and each herbal entry starts with the plant's name. In the Voynich, the labels of jars and roots in the pharmaceutical section appear on their own page no more than on another ({n(v6a('farmacéutico', 0, 'pct_en_su_pagina'))}% versus {n(v6a('farmacéutico', 0, 'pct_en_otra_pagina_media'))}%; p = {n(v6a('farmacéutico', 0, 'p_valor'), 2)}). The small overall link (p = {n(v6a('Todas las secciones', 0, 'p_valor'), 3)}) comes largely (over half of the excess matches) from just 4 cosmological pages.")}</p>
+<p>{t(f"Las etiquetas del zodíaco son variantes unas de otras: el {n(B6['pct_repetidas_en_otra_pagina'], 0)} % se repite en otra página y el {n(B6['pct_empiezan_o_gallow'], 0)} % empieza por <code>ot</code>, <code>ok</code>, <code>op</code> u <code>of</code> (en el texto, el {n(B6['pct_empiezan_o_gallow_texto'], 0)} %). Lo único que parece un encabezado es la primera palabra de cada página del herbario: es única en el {n(C6['pct_unica_primera_de_pagina'], 0)} % de los casos y su rareza no se explica solo por la «gallow» inicial. Encaja con el nombre de una planta, aunque un copista que empieza página sin nada que copiar también la produciría.",
+      f"Zodiac labels are variants of one another: {n(B6['pct_repetidas_en_otra_pagina'], 0)}% recur on another page and {n(B6['pct_empiezan_o_gallow'], 0)}% begin with <code>ot</code>, <code>ok</code>, <code>op</code> or <code>of</code> ({n(B6['pct_empiezan_o_gallow_texto'], 0)}% in the text). The only thing that looks like a heading is the first word of each herbal page: it is unique in {n(C6['pct_unica_primera_de_pagina'], 0)}% of cases and its rarity is not explained by the initial gallows alone. That fits a plant name, although a copier starting a page with nothing to copy would also produce it.")}</p></div>
+<h3>{t("A. Etiquetas y texto de su página", "A. Labels and their page's text")}</h3>
+<p>{t(f"Se toman las etiquetas de una sola palabra (3 o más glifos) de las páginas que también tienen texto. Se mide qué % aparece en el texto de su página y se compara con el de otra página de la misma sección elegida al azar ({n(V6['permutaciones'], 0)} permutaciones). Solo el {n(V6['pct_etiquetas_en_el_libro'], 0)} % de las etiquetas aparece en algún lugar del texto del libro.",
+      f"Single-word labels (3+ glyphs) are taken from pages that also have text. The share found in their page's text is compared with the share found in another random page of the same section ({n(V6['permutaciones'], 0)} permutations). Only {n(V6['pct_etiquetas_en_el_libro'], 0)}% of labels appear anywhere in the book's text.")}</p>
+{t6a}
+<p>{t("Ejemplo, etiquetas de f88r (farmacéutica):", "Example, labels of f88r (pharmaceutical):")} <code>{esc(" ".join(ej["etiquetas_farmaceutico"]["f88r"]))}</code></p>
+<h3>{t("B. Etiquetas del zodíaco", "B. Zodiac labels")}</h3>
+<p>{t(f"{B6['etiquetas']} etiquetas en {B6['paginas']} páginas. Para cada etiqueta se calcula la distancia de edición normalizada a la más parecida de su grupo (0 = idéntica, 1 = nada en común). Las de una misma página se parecen más entre sí que a las de otras páginas (p = {n(B6['p_valor'], 3)}), y tanto como palabras corrientes del texto. Una lista de nombres distintos de una lengua real es mucho más variada.",
+      f"{B6['etiquetas']} labels on {B6['paginas']} pages. For each label, the normalised edit distance to the most similar one in its group is computed (0 = identical, 1 = nothing in common). Labels on the same page resemble each other more than those on other pages (p = {n(B6['p_valor'], 3)}), and as much as ordinary text words do. A list of distinct names in a real language is far more varied.")}</p>
+{t6b}
+<p>{t("Ejemplo, f70v2 (Piscis):", "Example, f70v2 (Pisces):")} <code>{esc(" ".join(ej["zodiaco"]["f70v2"]))}</code></p>
+<h3>{t("C. Primera palabra de cada página del herbario", "C. First word of each herbal page")}</h3>
+<p>{t(f"En {C6['paginas_herbario']} páginas del herbario. Al quitar la «gallow» inicial (<code>p</code>, <code>t</code>, <code>k</code>, <code>f</code>…), solo el {n(C6['pct_sin_gallow_existe_primera'], 0)} % de las primeras palabras se convierte en una palabra que existe en el libro, frente al {n(C6['pct_sin_gallow_existe_control'], 0)} % del control. Su rareza, por tanto, no se debe solo al glifo decorativo.",
+      f"Across {C6['paginas_herbario']} herbal pages. When the initial gallows (<code>p</code>, <code>t</code>, <code>k</code>, <code>f</code>…) is removed, only {n(C6['pct_sin_gallow_existe_primera'], 0)}% of first words become a word that exists in the book, versus {n(C6['pct_sin_gallow_existe_control'], 0)}% for the control. Their rarity is therefore not just due to the decorative glyph.")}</p>
+{t6c}
+<p>{t("Primeras palabras de las primeras páginas:", "First words of the first pages:")} <code>{esc(" ".join(ej["primeras_herbario"][:12]))}</code></p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Sin las imágenes no se puede comprobar si una etiqueta corresponde a lo que señala. Las identificaciones de plantas que recoge la transliteración son propuestas de investigadores y no se han usado. En la sección cosmológica, la comparación es solo entre 4 páginas, que pueden diferir por otros motivos.",
+      "Without the images it cannot be checked whether a label matches what it points to. The plant identifications in the transliteration are researchers' proposals and were not used. In the cosmological section, the comparison involves only 4 pages, which may differ for other reasons.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 7
+    grupos7 = [("Voynich B (líneas reales)", t("Voynich B, líneas reales", "Voynich B, real lines")),
+               ("Voynich A (líneas reales)", t("Voynich A, líneas reales", "Voynich A, real lines")),
+               ("Voynich B (pseudolíneas)", t("Voynich B, pseudolíneas", "Voynich B, pseudo-lines")),
+               ("Voynich A (pseudolíneas)", t("Voynich A, pseudolíneas", "Voynich A, pseudo-lines")),
+               ("Texto original", t(f"Lenguas sin cifrar ({len(v7('Texto original', 'h2'))})", f"Unenciphered languages ({len(v7('Texto original', 'h2'))})")),
+               ("T1", t("T1 Sin vocales", "T1 No vowels")),
+               ("T2", t("T2 Abreviaturas", "T2 Abbreviations")),
+               ("T3", t("T3 Espacios falsos", "T3 False spaces")),
+               ("T4", t("T4 Orden revuelto en la línea", "T4 Order scrambled within the line")),
+               ("T5", t("T5 Nomenclátor con nulas", "T5 Nomenclator with nulls")),
+               ("T6", t("T6 Una palabra por letra, con homófonos", "T6 One word per letter, with homophones")),
+               ("T7", t("T7 Polialfabético tipo Alberti", "T7 Alberti-style polyalphabetic"))]
+
+    def r7(pref, col, d):
+        v = v7(pref, col)
+        return rango(v, L, d).replace("de ", "").replace(" a ", " – ").replace(" to ", " – ") if v else "—"
+    f7, c7 = [], []
+    for pref, et in grupos7:
+        f7.append([et, r7(pref, "h2", 2), r7(pref, "long_media", 1), r7(pref, "pct_hapax", 0), r7(pref, "repes_por_mil", 1),
+                   r7(pref, "vecinos_razon", 2), r7(pref, "temas_bits", 2), r7(pref, "orden_en_linea_bits", 2)])
+        c7.append("voy" if pref.startswith("Voynich") else "")
+    t7 = tabla([t("Texto", "Text"), "h2 (bits)", t("Longitud media", "Mean length"), t("% palabras únicas", "% unique words"),
+                t("Repeticiones por mil", "Repeats per 1,000"), t("Palabras parecidas cerca", "Similar words nearby"),
+                t("Temas (bits)", "Topics (bits)"), t("Orden en la línea (bits)", "Within-line order (bits)")], f7, c7)
+    cal = V7M["calibracion_nulas"]
+    f7c = []
+    for lengua, c in cal.items():
+        r = [x for x in V7 if x["texto"].startswith("T5") and x["lengua"] == lengua][0]
+        f7c.append([nombre(lengua, L), n(c["q"] * 100, 0) + (" %" if es else "%"), n(c["p_exacta"] * 100, 0) + (" %" if es else "%"),
+                    n(r["repes_por_mil"], 1), n(r["pct_hapax"], 0), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t7c = tabla([t("Lengua", "Language"), t("Nulas por palabra", "Nulls per word"), t("Nulas copiadas exactas", "Exact-copy nulls"),
+                 t("Repeticiones por mil", "Repeats per 1,000"), t("% palabras únicas", "% unique words"),
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")], f7c)
+    vec5 = v7("T5", "vecinos_razon")
+    ord5 = v7("T5", "orden_en_linea_bits")
+    hap5 = v7("T5", "pct_hapax")
+    hap6 = v7("T6", "pct_hapax")
+    h.append(f"""<h2 id="p7">{t("Prueba 7: cifrados y disfraces de la época", "Test 7: period ciphers and disguises")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Casi todos descartados", "Almost all rejected")}</span>
+<p>{t(f"El pergamino se ha datado en 1404-1438. Las pruebas 1, 2 y 4 ya cubrían la sustitución simple, los homófonos y los códigos de sílabas y de palabras. Aquí se aplican siete procedimientos más a {CUANTOS['es'][len(v7('Texto original', 'h2'))]} textos reales en once lenguas y cuatro dialectos (diecisiete medievales: alemán, occitano, italiano antiguo, catalán, veneciano, milanés, piamontés, alemánico de Berna, hebreo, árabe y turco anatolio; y romanche de 1562). Los que transforman cada palabra por separado (quitar vocales, abreviar) conservan el orden de la lengua, que el Voynich no tiene. Los que rompen las palabras (espacios falsos, una palabra por letra, polialfabético) destrozan el vocabulario. Revolver el orden dentro de la línea borra el orden, pero no crea la agrupación de palabras parecidas; el hebreo y el árabe la conservan porque ya la tenían por sus prefijos (pruebas 10 y 11), pero entonces fallan en la entropía.",
+      f"The vellum has been dated to 1404-1438. Tests 1, 2 and 4 already covered simple substitution, homophones, and syllable and word codes. Here seven more procedures are applied to {CUANTOS['en'][len(v7('Texto original', 'h2'))]} real texts in eleven languages and four dialects (seventeen medieval: German, Occitan, Old Italian, Catalan, Venetian, Milanese, Piedmontese, Bernese Alemannic, Hebrew, Arabic and Old Anatolian Turkish; plus Romansh from 1562). Those that transform each word separately (removing vowels, abbreviating) keep the language's word order, which the Voynich lacks. Those that break words up (false spaces, one word per letter, polyalphabetic) wreck the vocabulary. Scrambling the order within the line erases order but does not create the clustering of similar words; Hebrew and Arabic keep it because they already had it from their prefixes (tests 10 and 11), but then fail on entropy.")}</p>
+<p class="nota"><strong>{t("Nota (pruebas 17 y 25).", "Note (tests 17 and 25).")}</strong> {t("El Voynich sí tiene un orden débil (prueba 17). Con las medidas nuevas, los espacios falsos reproducen el reparto entre orden y letras de contacto del Voynich, aunque no su entropía (prueba 25).",
+   "The Voynich does have a weak order (test 17). With the new measures, false spaces reproduce the Voynich's split between order and contact letters, though not its entropy (test 25).")}</p>
+<p>{t(f"El único que se acerca es un <strong>nomenclátor con nulas</strong>: cada palabra se sustituye por una palabra-código y entre ellas se intercalan palabras de relleno copiadas de las anteriores. Calibrado solo con las repeticiones y las palabras únicas, da repeticiones y temas como el Voynich. Con pocas nulas (un 20 % por palabra) se parece al Voynich B en orden y agrupación. Pero hay un compromiso: para llegar al orden casi nulo del Voynich A hacen falta muchas más nulas, y entonces las palabras parecidas se agrupan demasiado (hasta {n(max(vec5), 1)} frente a {rango(v7('Voynich', 'vecinos_razon'), L, 2)}). Además, las palabras únicas se quedan en {rango(hap5, L, 0)} %, frente al {rango(v7('Voynich', 'pct_hapax'), L, 0)} %. No queda descartado, pero no encaja del todo.",
+      f"The only one that comes close is a <strong>nomenclator with nulls</strong>: each word is replaced by a code word, and filler words copied from earlier ones are inserted between them. Calibrated only on repeats and unique words, it gives Voynich-like repeats and topics. With few nulls (20% per word) it resembles Voynich B in order and clustering. But there is a trade-off: reaching Voynich A's near-zero order needs many more nulls, and then similar words cluster too much (up to {n(max(vec5), 1)} versus {rango(v7('Voynich', 'vecinos_razon'), L, 2)}). Unique words also stay at {rango(hap5, L, 0)}%, versus {rango(v7('Voynich', 'pct_hapax'), L, 0)}%. It is not ruled out, but it does not fully fit.")}</p></div>
+<p><strong>{t("Método.", "Method.")}</strong> {t("Los textos sin líneas se cortan en pseudolíneas con las longitudes de línea del Voynich B, y el Voynich se mide también así para comparar en igualdad. Con pseudolíneas, el orden en la línea del Voynich sube a 0,02-0,11, porque las pseudolíneas cruzan los saltos de línea reales. Las palabras-código y las de T6 se toman del Voynich B por frecuencia, así que la entropía y la longitud de T5 y T6 se parecen al Voynich por construcción; lo que se evalúa son los rasgos estructurales. El efecto de principio de línea no se puede evaluar en textos sin líneas reales.",
+      "Texts without lines are cut into pseudo-lines with Voynich B line lengths, and the Voynich is also measured that way for a like-for-like comparison. With pseudo-lines, the Voynich's within-line order rises to 0.02-0.11, because pseudo-lines cross real line breaks. Code words in T5 and T6 are taken from Voynich B by frequency, so the entropy and length of T5 and T6 resemble the Voynich by construction; what is evaluated is the structural features. The line-start effect cannot be assessed in texts without real lines.")}</p>
+<ul>
+<li>{t("<strong>T1 Sin vocales</strong>, como las escrituras semíticas. <strong>T2 Abreviaturas</strong>: las palabras largas se reducen a sus 3 primeras letras y la última, como en los manuscritos medievales.", "<strong>T1 No vowels</strong>, as in Semitic scripts. <strong>T2 Abbreviations</strong>: long words are cut to their first 3 letters plus the last, as in medieval manuscripts.")}</li>
+<li>{t("<strong>T3 Espacios falsos</strong>: se escribe todo seguido y se cortan «palabras» con las longitudes del Voynich.", "<strong>T3 False spaces</strong>: the text is run together and cut into «words» with Voynich lengths.")}</li>
+<li>{t("<strong>T4 Orden revuelto</strong>: transposición de las palabras dentro de cada línea.", "<strong>T4 Scrambled order</strong>: transposition of words within each line.")}</li>
+<li>{t("<strong>T5 Nomenclátor con nulas</strong>: los nomenclátores eran el cifrado habitual de las cancillerías italianas del siglo XV. La proporción de nulas y de copias exactas se calibra solo con las repeticiones y las palabras únicas.", "<strong>T5 Nomenclator with nulls</strong>: nomenclators were the usual cipher of 15th-century Italian chanceries. The share of nulls and of exact copies is calibrated only on repeats and unique words.")}</li>
+<li>{t(f"<strong>T6 Una palabra por letra, con homófonos</strong>, como los homófonos de las vocales de la cifra de Mantua (1401). El número de homófonos se calibra con el vocabulario del Voynich, pero las palabras únicas se quedan en {rango(hap6, L, 0)} %.", f"<strong>T6 One word per letter, with homophones</strong>, like the vowel homophones of the Mantua cipher (1401). The number of homophones is calibrated on the Voynich vocabulary, but unique words stay at {rango(hap6, L, 0)}%.")}</li>
+<li>{t("<strong>T7 Polialfabético tipo Alberti</strong> (1467, algo posterior a la datación): 4 alfabetos que se turnan cada 3 palabras.", "<strong>T7 Alberti-style polyalphabetic</strong> (1467, slightly later than the dating): 4 alphabets rotating every 3 words.")}</li>
+</ul>
+{t7}
+<h3>{t("El nomenclátor con nulas", "The nomenclator with nulls")}</h3>
+{t7c}
+<figure><img src="{fig_prueba7(L)}" alt="test 7"><figcaption>{t("Cada línea verde es una lengua cifrada con un nomenclátor al que se añaden cada vez más nulas (10 % a 60 % por palabra, un 30 % copiadas exactas). Al añadir nulas, el orden de la lengua baja hacia el del Voynich, pero la agrupación de palabras parecidas se dispara. Las líneas pasan cerca del Voynich B, pero no del Voynich A, que tiene a la vez poco orden y poca agrupación.", "Each green line is a language enciphered with a nomenclator with more and more nulls (10% to 60% per word, 30% exact copies). Adding nulls lowers the language's word order towards the Voynich's, but the clustering of similar words shoots up. The lines pass near Voynich B, but not near Voynich A, which has both little order and little clustering.")}</figcaption></figure>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las fechas y usos de estos cifrados (cifra de Mantua de 1401, nomenclátores, disco de Alberti de 1467) proceden de la historia de la criptografía y no se han verificado en estas pruebas. Cada procedimiento se ha probado en una versión concreta; combinaciones más elaboradas siguen sin probar.",
+      "The dates and uses of these ciphers (Mantua cipher of 1401, nomenclators, Alberti's disk of 1467) come from the history of cryptography and were not verified in these tests. Each procedure was tested in one specific version; more elaborate combinations remain untested.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 8
+    MED = ["Alemán temprano (Ackermann, h. 1400)", "Alemán medio (Nibelungos, h. 1200)"]
+    f8 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + MED + ["Alemán (Fontane)"]:
+        r = v3[k][0]
+        f8.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                   n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t8a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                 t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                f8, ["voy", "voy", "", "", ""])
+    f8b = []
+    for sem, d in V8:
+        f8b.append([sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])])
+    t8b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                 t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"], f8b)
+    ack = v3[MED[0]][0]
+    b_sobre = sum(d["B"] > d["nulo_max"] for _, d in V8)
+    a_sobre = sum(d["A"] > d["nulo_max"] for _, d in V8)
+    ej8 = json.loads((RES / "hipotesis_verbosa_ejemplos_alemán_medieval.json").read_text())["ejemplos"]
+    mejor_b = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_alemán_medieval.csv").open()) if f["texto"] == "Voynich B"))
+    dec_b = ej8[f"alemán_medieval | Voynich B | {mejor_b[1]}"]["descifrado"]
+    h.append(f"""<h2 id="p8">{t("Prueba 8: alemán medieval", "Test 8: medieval German")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de alemán medieval", "No sign of medieval German")}</span>
+<p>{t(f"Se añadieron dos textos de la zona y la época que a veces se proponen para el manuscrito: <em>Der Ackermann aus Böhmen</em> (Johannes von Tepl, hacia 1400, prosa) y el <em>Cantar de los Nibelungos</em> (hacia 1200, verso). El <em>Ackermann</em> se parece al Voynich en la forma: longitud media {n(ack['long_media'], 2)} y {n(ack['pct_hapax'], 0)} % de palabras únicas, como el Voynich. Pero conserva el orden de la lengua ({n(ack['orden_en_linea_bits'], 2)} bits) y no agrupa palabras parecidas ({n(ack['vecinos_razon'], 2)}), igual que el resto de lenguas europeas.",
+      f"Two texts from the region and period sometimes proposed for the manuscript were added: <em>Der Ackermann aus Böhmen</em> (Johannes von Tepl, c. 1400, prose) and the <em>Nibelungenlied</em> (c. 1200, verse). The <em>Ackermann</em> resembles the Voynich in form: mean length {n(ack['long_media'], 2)} and {n(ack['pct_hapax'], 0)}% unique words, like the Voynich. But it keeps the language's word order ({n(ack['orden_en_linea_bits'], 2)} bits) and does not cluster similar words ({n(ack['vecinos_razon'], 2)}), like the other European languages.")}</p>
+<p>{t(f"El descifrado verboso de la prueba 2 con un modelo de alemán medieval descifra el control (un {n(V8[0][1]['exactas'], 0)} % de palabras exactas). En el Voynich B da algo más de palabras de diccionario que en el Voynich falso en {b_sobre} de {len(V8)} semillas (en dos, por solo 1-2 puntos), pero el resultado no tiene sentido: son unas pocas palabras cortas muy repetidas (como <code>ine</code>, <code>ere</code> o <code>die</code>) dentro de un texto ilegible. Probablemente se debe a que el Voynich B repite mucho unas pocas palabras, algo que el Voynich falso no imita. El Voynich A no supera al falso en ninguna ({a_sobre} de {len(V8)}). Los cifrados de la época de la prueba 7 dan con estos textos lo mismo que con las demás lenguas.",
+      f"The verbose decipherment of test 2 with a medieval German model deciphers the control ({n(V8[0][1]['exactas'], 0)}% exact words). On Voynich B it yields slightly more dictionary words than on the fake Voynich in {b_sobre} of {len(V8)} seeds (in two, by only 1-2 points), but the result is meaningless: a few very frequent short words (such as <code>ine</code>, <code>ere</code> or <code>die</code>) inside unreadable text. This is probably because Voynich B repeats a few words very often, which the fake Voynich does not imitate. Voynich A beats the fake in none ({a_sobre} of {len(V8)}). The period ciphers of test 7 give the same with these texts as with the other languages.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t8a}
+<p>{t("El <em>Ackermann</em> solo tiene unas 9.900 palabras (el resto de textos, 10.000), lo que apenas cambia el vocabulario. El alemán moderno (Fontane) se incluye para comparar.",
+      "The <em>Ackermann</em> has only about 9,900 words (other texts, 10,000), which barely changes the vocabulary. Modern German (Fontane) is included for comparison.")}</p>
+<h3>{t("Descifrado verboso con alemán medieval", "Verbose decipherment with medieval German")}</h3>
+<p>{t("Modelo y diccionario: los Nibelungos más la primera mitad del <em>Ackermann</em>; control: el resto de los Nibelungos. Para cada texto se toma la mejor de las cinco segmentaciones, la misma regla para todos. Se repitió con dos semillas más para ver si el exceso del Voynich B es estable.",
+      "Model and dictionary: the Nibelungenlied plus the first half of the <em>Ackermann</em>; control: the rest of the Nibelungenlied. For each text the best of five segmentations is taken, the same rule for all. It was repeated with two more seeds to check whether the Voynich B excess is stable.")}</p>
+{t8b}
+<p>{t("Comienzo del mejor «descifrado» del Voynich B:", "Start of the best Voynich B «decipherment»:")} <code>{esc(dec_b[:150])}…</code></p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las dos ediciones son del siglo XIX y normalizan parte de la ortografía; un manuscrito de la época tendría más variación y abreviaturas. El origen alemán del Voynich es solo una de las propuestas: los nombres de meses del zodíaco parecen romances. El occitano y el italiano antiguo se prueban en la prueba 9.",
+      "Both editions are 19th-century and normalise part of the spelling; a period manuscript would show more variation and abbreviations. A German origin for the Voynich is only one proposal: the zodiac month names look Romance. Old Occitan and Old Italian are tested in test 9.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 9
+    ROM = ["Occitano (trovadores, h. 1100-1290)", "Italiano antiguo (Dante, h. 1310)", "Italiano antiguo (Boccaccio, h. 1360)"]
+    f9 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + ROM + ["Italiano (Manzoni)"]:
+        r = v3[k][0]
+        f9.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                   n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t9a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                 t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                 t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                f9, ["voy", "voy", "", "", "", ""])
+    f9b = []
+    for lg, filas_lg in V9.items():
+        for sem, d in filas_lg:
+            f9b.append([nombre(lg, L) if L == "en" else {"occitano_medieval": "Occitano antiguo", "italiano_medieval": "Italiano del siglo XIV"}[lg],
+                        sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])])
+    t9b = tabla([t("Modelo", "Model"), t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                 t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"], f9b)
+    sobre = {lg: (sum(d["B"] > d["nulo_max"] for _, d in v), sum(d["A"] > d["nulo_max"] for _, d in v), len(v),
+                  max(max(d["B"], d["A"]) - d["nulo_max"] for _, d in v)) for lg, v in V9.items()}
+    exact9 = [d["exactas"] for v in V9.values() for _, d in v]
+    rom = [v3[k][0] for k in ROM]
+    ordL9 = [float(r["orden_en_linea_bits"]) for r in rom]
+    vec9 = [float(r["vecinos_razon"]) for r in rom]
+    hap9 = [float(r["pct_hapax"]) for r in rom]
+    rep9 = [float(r["repes_por_mil"]) for r in rom]
+    t5 = {r["lengua"]: r for r in V7 if r["texto"].startswith("T5")}
+    t5_oc, t5_it = t5[ROM[0]], [t5[k] for k in ROM[1:]]
+    ej9 = json.loads((RES / "hipotesis_verbosa_ejemplos_occitano_medieval.json").read_text())["ejemplos"]
+    mejor_oc = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_occitano_medieval.csv").open()) if f["texto"] == "Voynich B"))
+    dec_oc = ej9[f"occitano_medieval | Voynich B | {mejor_oc[1]}"]["descifrado"]
+    so, si = sobre["occitano_medieval"], sobre["italiano_medieval"]
+    h.append(f"""<h2 id="p9">{t("Prueba 9: occitano e italiano antiguo", "Test 9: Old Occitan and Old Italian")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de occitano ni de italiano antiguo", "No sign of Old Occitan or Old Italian")}</span>
+<p>{t(f"Se añadieron lenguas romances de la época: una antología de trovadores occitanos (h. 1100-1290), las poesías del trovador Peire Raimon de Toulouse y el italiano florentino del siglo XIV de Dante (verso) y Boccaccio (prosa). Como el alemán medieval, se parecen al Voynich en riqueza de vocabulario ({rango(hap9, L, 0)} % de palabras únicas, frente al {rango(v7('Voynich', 'pct_hapax'), L, 0)} %). Pero conservan el orden de la lengua ({rango(ordL9, L, 2)} bits), no agrupan palabras parecidas ({rango(vec9, L, 2)}) y casi no repiten la misma palabra seguida ({rango(rep9, L, 1)} por mil, frente a 8-10 en el Voynich).",
+      f"Romance languages of the period were added: an anthology of Occitan troubadours (c. 1100-1290), the poems of the troubadour Peire Raimon of Toulouse, and the 14th-century Florentine Italian of Dante (verse) and Boccaccio (prose). Like medieval German, they resemble the Voynich in vocabulary richness ({rango(hap9, L, 0)}% unique words, versus {rango(v7('Voynich', 'pct_hapax'), L, 0)}%). But they keep the language's word order ({rango(ordL9, L, 2)} bits), do not cluster similar words ({rango(vec9, L, 2)}) and hardly ever repeat the same word immediately ({rango(rep9, L, 1)} per 1,000, versus 8-10 in the Voynich).")}</p>
+<p>{t(f"El descifrado verboso de la prueba 2 descifra los dos controles ({rango(exact9, L, 0)} % de palabras exactas). Con el modelo occitano, el Voynich B supera al Voynich falso en {so[0]} de {so[2]} semillas y el A en {so[1]} de {so[2]}, como mucho por {n(so[3], 0)} puntos; con el italiano del siglo XIV, el B en {si[0]} de {si[2]} y el A en {si[1]} de {si[2]}, como mucho por {n(si[3], 0)} puntos. Son excesos pequeños e inestables entre semillas, del mismo orden que con el alemán medieval, y probablemente se deben a que el Voynich falso no imita las repeticiones del Voynich. En todos los casos el resultado es ilegible: palabras muy cortas sueltas, sin frases. En la prueba 7, el nomenclátor con nulas aplicado a estos textos da lo mismo que con las demás lenguas: con el italiano se acerca al Voynich B, y con el occitano agrupa demasiado las palabras parecidas.",
+      f"The verbose decipherment of test 2 deciphers both controls ({rango(exact9, L, 0)}% exact words). With the Occitan model, Voynich B beats the fake Voynich in {so[0]} of {so[2]} seeds and A in {so[1]} of {so[2]}, by at most {n(so[3], 0)} points; with 14th-century Italian, B in {si[0]} of {si[2]} and A in {si[1]} of {si[2]}, by at most {n(si[3], 0)} points. These excesses are small and unstable across seeds, of the same order as with medieval German, and probably arise because the fake Voynich does not imitate the Voynich's repetitions. In every case the result is unreadable: loose very short words, no sentences. In test 7, the nomenclator with nulls applied to these texts gives the same as with the other languages: with Italian it comes close to Voynich B, and with Occitan it clusters similar words too much.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t9a}
+<p>{t("La longitud media del occitano es baja porque las elisiones (<em>qu'</em>, <em>l'</em>, <em>m'</em>) se separan como palabras de una letra, con la misma regla que en el resto de textos. El italiano moderno (Manzoni) se incluye para comparar.",
+      "Occitan's mean length is low because elisions (<em>qu'</em>, <em>l'</em>, <em>m'</em>) are split off as one-letter words, with the same rule as for the other texts. Modern Italian (Manzoni) is included for comparison.")}</p>
+<h3>{t("Descifrado verboso con lenguas romances medievales", "Verbose decipherment with medieval Romance languages")}</h3>
+<p>{t("Occitano: modelo y diccionario con la antología (menos sus últimas 12.000 palabras) y Peire Raimon; control: esas 12.000 palabras. Italiano: modelo con Dante y la primera parte de Boccaccio; control: las últimas 12.000 palabras de Boccaccio. Para cada texto se toma la mejor de las cinco segmentaciones y se repite con tres semillas.",
+      "Occitan: model and dictionary from the anthology (minus its last 12,000 words) and Peire Raimon; control: those 12,000 words. Italian: model from Dante and the first part of Boccaccio; control: Boccaccio's last 12,000 words. For each text the best of five segmentations is taken, repeated with three seeds.")}</p>
+{t9b}
+<p>{t("Comienzo del mejor «descifrado» occitano del Voynich B:", "Start of the best Occitan «decipherment» of Voynich B:")} <code>{esc(dec_oc[:150])}…</code></p>
+<p>{t(f"Nomenclátor con nulas (prueba 7), calibrado igual que con las demás lenguas: occitano, palabras parecidas cerca {n(t5_oc['vecinos_razon'], 2)} y orden en la línea {n(t5_oc['orden_en_linea_bits'], 3)} bits; Dante y Boccaccio, {rango([float(r['vecinos_razon']) for r in t5_it], L, 2)} y {rango([float(r['orden_en_linea_bits']) for r in t5_it], L, 3)} bits. El Voynich B con pseudolíneas da {n(v7('Voynich B (pseudo', 'vecinos_razon')[0], 2)} y {n(v7('Voynich B (pseudo', 'orden_en_linea_bits')[0], 3)}.",
+      f"Nomenclator with nulls (test 7), calibrated as for the other languages: Occitan, similar words nearby {n(t5_oc['vecinos_razon'], 2)} and within-line order {n(t5_oc['orden_en_linea_bits'], 3)} bits; Dante and Boccaccio, {rango([float(r['vecinos_razon']) for r in t5_it], L, 2)} and {rango([float(r['orden_en_linea_bits']) for r in t5_it], L, 3)} bits. Voynich B with pseudo-lines gives {n(v7('Voynich B (pseudo', 'vecinos_razon')[0], 2)} and {n(v7('Voynich B (pseudo', 'orden_en_linea_bits')[0], 3)}.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("La antología occitana procede de un OCR de 1917 y conserva errores de lectura (por ejemplo, «uii» por «un»), que entran en el diccionario. Dante y Boccaccio son florentinos literarios, no dialectos del norte de Italia ni de los Alpes. El catalán se probó después (prueba 12); el veneciano y el milanés antiguos, en la prueba 13, y el arco alpino, en la prueba 14. Que los nombres de meses del zodíaco apunten a una lengua romance concreta es una propuesta de otros autores, no verificada en estas pruebas.",
+      "The Occitan anthology comes from a 1917 OCR and keeps reading errors (e.g. «uii» for «un»), which enter the dictionary. Dante and Boccaccio are literary Florentine, not northern Italian or Alpine dialects. Catalan was tested later (test 12); Old Venetian and Old Milanese in test 13, and the Alpine arc in test 14. That the zodiac month names point to a specific Romance language is a proposal by other authors, not verified in these tests.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 10
+    HEBS = ["Hebreo (Albo, 1425)", "Hebreo (Nissim de Gerona, s. XIV)"]
+    f10 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + HEBS + ["Italiano (Manzoni)"]:
+        r = v3[k][0]
+        f10.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t10a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f10, ["voy", "voy", "", "", ""])
+    t10p = tabla([t("Texto", "Text"), t("Con palabras parecidas cerca (%)", "With similar words nearby (%)"), t("Razón", "Ratio"),
+                  t("Sin pares de prefijo (%)", "Without prefix pairs (%)"), t("Razón sin prefijos", "Ratio without prefixes")],
+                 [[nombre(r["texto"], L), n(100 * float(r["prop_todos"]), 1), n(r["razon_todos"], 2),
+                   n(100 * float(r["prop_sin_prefijos"]), 1), n(r["razon_sin_prefijos"], 2)] for r in V10P if not r["texto"].startswith(("Árabe", "Turco"))],
+                 ["voy", "voy", "", "", ""])
+    t10b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"],
+                 [[sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])]
+                  for sem, d in V10])
+    pref = {r["texto"]: r for r in V10P}
+    rz_h = [float(pref[k]["razon_todos"]) for k in HEBS]
+    rz_h2 = [float(pref[k]["razon_sin_prefijos"]) for k in HEBS]
+    rz_v2 = [float(pref[k]["razon_sin_prefijos"]) for k in ("Voynich B (real)", "Voynich A (real)")]
+    pr_h = [100 * float(pref[k]["prop_todos"]) for k in HEBS]
+    pr_v = [100 * float(pref[k]["prop_todos"]) for k in ("Voynich B (real)", "Voynich A (real)")]
+    heb = [v3[k][0] for k in HEBS]
+    a_sobre = sum(d["A"] > d["nulo_max"] for _, d in V10)
+    b_sobre = sum(d["B"] > d["nulo_max"] for _, d in V10)
+    exc_a = [d["A"] - d["nulo_max"] for _, d in V10]
+    nulos10 = [x for _, d in V10 for x in (d["nulo_min"], d["nulo_max"])]
+    t4 = [r for r in V7 if r["texto"].startswith("T4") and r["lengua"] in HEBS]
+    t5h = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in HEBS]
+    ej10 = json.loads((RES / "hipotesis_verbosa_ejemplos_hebreo_medieval.json").read_text())["ejemplos"]
+    mejor_a = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_hebreo_medieval.csv").open()) if f["texto"] == "Voynich A"))
+    dec_a = ej10[f"hebreo_medieval | Voynich A | {mejor_a[1]}"]["descifrado"]
+    dec_a = " ".join(dec_a.split()[:22])
+    h.append(f"""<h2 id="p10">{t("Prueba 10: hebreo medieval", "Test 10: medieval Hebrew")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de hebreo medieval", "No sign of medieval Hebrew")}</span>
+<p>{t(f"Se añadieron dos obras escritas en hebreo en la península ibérica: el <em>Sefer ha-Ikkarim</em> de Joseph Albo (1425, contemporáneo del pergamino) y los sermones de Nissim de Gerona (siglo XIV). Para medirlas, cada letra hebrea se escribe con una letra latina fija. El hebreo se escribe casi sin vocales y pega a la palabra los prefijos «y», «el», «en» o «a». Por eso agrupa palabras parecidas como el Voynich, igual que el árabe de la prueba 11 ({rango(rz_h, L, 2)} frente a {rango([float(pref[k]['razon_todos']) for k in ('Voynich B (real)', 'Voynich A (real)')], L, 2)}). Pero la causa es distinta: sin contar los pares que solo difieren en un prefijo, el hebreo baja a {rango(rz_h2, L, 3)} y el Voynich se queda en {rango(rz_v2, L, 2)}. Además, en el Voynich tienen una palabra parecida cerca el {rango(pr_v, L, 1)} % de las palabras, y en hebreo el {rango(pr_h, L, 1)} %. Como las demás lenguas, el hebreo conserva el orden ({rango([float(r['orden_en_linea_bits']) for r in heb], L, 2)} bits).",
+      f"Two works written in Hebrew in the Iberian peninsula were added: Joseph Albo's <em>Sefer ha-Ikkarim</em> (1425, contemporary with the vellum) and the sermons of Nissim of Gerona (14th century). To measure them, each Hebrew letter is written with a fixed Latin letter. Hebrew is written almost without vowels and attaches the prefixes «and», «the», «in» or «to» to the word. That is why it clusters similar words like the Voynich, as Arabic does in test 11 ({rango(rz_h, L, 2)} versus {rango([float(pref[k]['razon_todos']) for k in ('Voynich B (real)', 'Voynich A (real)')], L, 2)}). But the cause is different: excluding pairs that differ only by a prefix, Hebrew drops to {rango(rz_h2, L, 3)} while the Voynich stays at {rango(rz_v2, L, 2)}. Moreover, {rango(pr_v, L, 1)}% of Voynich words have a similar word nearby, versus {rango(pr_h, L, 1)}% in Hebrew. Like the other languages, Hebrew keeps word order ({rango([float(r['orden_en_linea_bits']) for r in heb], L, 2)} bits).")}</p>
+<p>{t(f"El descifrado verboso con un modelo hebreo descifra el control (un {rango([d['exactas'] for _, d in V10], L, 0)} % de palabras exactas). El Voynich A supera al Voynich falso en {a_sobre} de {len(V10)} semillas, por {rango(exc_a, L, 1)} puntos, y el B en {b_sobre} de {len(V10)}. El exceso es pequeño, un texto sin significado que repite palabras como el Voynich saca más (prueba 11) y el resultado son palabras cortas sueltas, sin frases. Además, en hebreo sin vocales casi cualquier grupo de 2-3 consonantes es una palabra: el propio Voynich falso ya da un {rango(nulos10, L, 0)} % de palabras de diccionario (con el árabe, aún más: prueba 11).",
+      f"The verbose decipherment with a Hebrew model deciphers the control ({rango([d['exactas'] for _, d in V10], L, 0)}% exact words). Voynich A beats the fake Voynich in {a_sobre} of {len(V10)} seeds, by {rango(exc_a, L, 1)} points, and B in {b_sobre} of {len(V10)}. The excess is small, a meaningless text that repeats words like the Voynich scores higher (test 11) and the result is loose short words, no sentences. Moreover, in vowel-less Hebrew almost any group of 2-3 consonants is a word: the fake Voynich itself already gets {rango(nulos10, L, 0)}% dictionary words (with Arabic, even more: test 11).")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t10a}
+<h3>{t("¿De dónde viene la agrupación?", "Where does the clustering come from?")}</h3>
+<p>{t("Proporción de palabras que tienen otra a distancia de edición 1 entre las 10 anteriores, y su razón frente al texto barajado; después, sin contar los pares que solo difieren en una letra añadida al principio (como <code>hwa</code> / <code>whwa</code>, «él» / «y él»). Primeras 10.000 palabras, 3 barajados.",
+      "Share of words that have another word at edit distance 1 among the previous 10, and its ratio to the shuffled text; then, excluding pairs that differ only by one letter added at the start (such as <code>hwa</code> / <code>whwa</code>, «he» / «and he»). First 10,000 words, 3 shuffles.")}</p>
+{t10p}
+<h3>{t("Descifrado verboso con hebreo medieval", "Verbose decipherment with medieval Hebrew")}</h3>
+<p>{t("Modelo y diccionario: Albo y las <em>Derashot</em> salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. Para cada texto se toma la mejor de las cinco segmentaciones, con tres semillas.",
+      "Model and dictionary: Albo and the <em>Derashot</em> except their last 12,000 words; control: those 12,000 words. For each text the best of five segmentations is taken, with three seeds.")}</p>
+{t10b}
+<p>{t("Comienzo del mejor «descifrado» del Voynich A, en la transliteración y en letras hebreas:", "Start of the best Voynich A «decipherment», in transliteration and in Hebrew letters:")} <code>{esc(dec_a)}…</code><br><span dir="rtl" lang="he" style="font-size:1.1em">{esc(a_hebreo(dec_a))}…</span></p>
+<p>{t(f"En la prueba 7, revolver el orden dentro de la línea en el hebreo es lo que más se acerca al Voynich en agrupación ({rango([float(r['vecinos_razon']) for r in t4], L, 2)}), orden ({rango([float(r['orden_en_linea_bits']) for r in t4], L, 3)} bits) y palabras únicas ({rango([float(r['pct_hapax']) for r in t4], L, 0)} %). Pero falla en la entropía de pares de letras ({rango([float(r['h2']) for r in t4], L, 2)} bits frente a {rango(v7('Voynich', 'h2'), L, 2)}) y en las repeticiones ({rango([float(r['repes_por_mil']) for r in t4], L, 1)} por mil frente a {rango(v7('Voynich', 'repes_por_mil'), L, 1)}), y su agrupación viene de los prefijos. El nomenclátor con nulas agrupa demasiado ({rango([float(r['vecinos_razon']) for r in t5h], L, 1)}). Quitar vocales apenas cambia nada, porque el hebreo ya no las escribe: solo quita álef y áyin.",
+      f"In test 7, scrambling the order within the line in Hebrew comes closest to the Voynich in clustering ({rango([float(r['vecinos_razon']) for r in t4], L, 2)}), order ({rango([float(r['orden_en_linea_bits']) for r in t4], L, 3)} bits) and unique words ({rango([float(r['pct_hapax']) for r in t4], L, 0)}%). But it fails on letter-pair entropy ({rango([float(r['h2']) for r in t4], L, 2)} bits versus {rango(v7('Voynich', 'h2'), L, 2)}) and repeats ({rango([float(r['repes_por_mil']) for r in t4], L, 1)} per 1,000 versus {rango(v7('Voynich', 'repes_por_mil'), L, 1)}), and its clustering comes from prefixes. The nomenclator with nulls clusters too much ({rango([float(r['vecinos_razon']) for r in t5h], L, 1)}). Removing vowels hardly changes anything, since Hebrew does not write them: it only removes aleph and ayin.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las ediciones son modernas (Husik, 1929-1930; Wikisource) y su ortografía puede diferir de la de un manuscrito del siglo XV, que usaría más abreviaturas. La transliteración letra a letra es una decisión de método: el Voynich podría codificar el hebreo de otra manera. La licencia de las <em>Derashot</em> en Sefaria figura como desconocida. Que el «descifrado» no tenga sentido es una valoración de este análisis, no de un hebraísta.",
+      "The editions are modern (Husik, 1929-1930; Wikisource) and their spelling may differ from a 15th-century manuscript, which would use more abbreviations. The letter-for-letter transliteration is a methodological choice: the Voynich could encode Hebrew differently. The licence of the <em>Derashot</em> on Sefaria is listed as unknown. That the «decipherment» is meaningless is this analysis's judgement, not a Hebraist's.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 11
+    ARS = ["Árabe (Ibn Battuta, 1355)", "Árabe (Ibn al-Baytar, h. 1240)"]
+    f11 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + ARS + ["Hebreo (Albo, 1425)", "Italiano (Manzoni)"]:
+        r = v3[k][0]
+        f11.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t11a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f11, ["voy", "voy", "", "", "", ""])
+    pref = {r["texto"]: r for r in V10P}
+    orden11 = ["Voynich B (real)", "Voynich A (real)"] + ARS + HEBS + ["Italiano (Manzoni)"]
+    t11p = tabla([t("Texto", "Text"), t("Todas: % / razón", "All: % / ratio"),
+                  t("Sin pares de prefijo: % / razón", "Without prefix pairs: % / ratio"),
+                  t("Solo palabras de 4+ letras: % / razón", "Only 4+ letter words: % / ratio")],
+                 [[nombre(k, L)] + [f"{n(100 * float(pref[k]['prop_' + c]), 1)} / {n(pref[k]['razon_' + c], 2)}"
+                                    for c in ("todos", "sin_prefijos", "largas")] for k in orden11],
+                 ["voy", "voy", "", "", "", "", ""])
+    t11b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"],
+                 [[sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])]
+                  for sem, d in V11])
+    nul = collections.defaultdict(dict)
+    for r in V11N:
+        if r["lengua"] in ("catalan_medieval", "norte_italia_medieval", "aleman_alpino", "romanche_alpino", "turco_anatolio"):   # pruebas 12-15
+            continue
+        nul[(r["lengua"], r["semilla"])][r["texto"]] = float(r["mejor_pct_diccionario"])
+    filas_n, sobre_n = [], {}
+    for (lg, sem), v in nul.items():
+        g = [x for k, x in v.items() if k.startswith("Nulo")]
+        sobre_n.setdefault(lg, []).append((v["Voynich A"] > max(g), v["Voynich B"] > max(g), v["Voynich A"] - max(g), v["Voynich B"] - max(g)))
+        filas_n.append([t("Hebreo", "Hebrew") if lg.startswith("hebreo") else t("Árabe", "Arabic"), sem, f"{n(min(g))}–{n(max(g))}",
+                        n(v["Voynich A"]), n(v["Voynich B"])])
+    filas_n.sort(key=lambda f: (f[0], f[1]))
+    t11n = tabla([t("Modelo", "Model"), t("Semilla", "Seed"), t("Autocopia sin significado (4 réplicas, %)", "Meaningless self-citation (4 replicates, %)"),
+                  "Voynich A (%)", "Voynich B (%)"], filas_n)
+    sa, sh = sobre_n["arabe_medieval"], sobre_n["hebreo_medieval"]
+    a_sobre = sum(d["A"] > d["nulo_max"] for _, d in V11)
+    b_sobre = sum(d["B"] > d["nulo_max"] for _, d in V11)
+    exc = [d[x] - d["nulo_max"] for _, d in V11 for x in ("A", "B")]
+    bs_main = {sem: d["B"] for sem, d in V11}
+    bs_null = {sem: v["Voynich B"] for (lg, sem), v in nul.items() if lg == "arabe_medieval"}
+    dif_b = [abs(bs_main[k] - bs_null[k]) for k in bs_main if k in bs_null]
+    rz_a = [float(pref[k]["razon_todos"]) for k in ARS]
+    rz_a2 = [float(pref[k]["razon_sin_prefijos"]) for k in ARS]
+    pl_v = [100 * float(pref[k]["prop_largas"]) for k in ("Voynich B (real)", "Voynich A (real)")]
+    pl_l = [100 * float(pref[k]["prop_largas"]) for k in ARS + HEBS]
+    ara = [v3[k][0] for k in ARS]
+    t4a = [r for r in V7 if r["texto"].startswith("T4") and r["lengua"] in ARS]
+    t5a = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in ARS]
+    ej11 = json.loads((RES / "hipotesis_verbosa_ejemplos_arabe_medieval.json").read_text())["ejemplos"]
+    mejor_b = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_arabe_medieval.csv").open()) if f["texto"] == "Voynich B"))
+    dec_b = " ".join(ej11[f"arabe_medieval | Voynich B | {mejor_b[1]}"]["descifrado"].split()[:22])
+    techo = float(next(csv.DictReader((RES / "hipotesis_verbosa_arabe_medieval.csv").open()))["techo_texto_sin_cifrar"])
+    h.append(f"""<h2 id="p11">{t("Prueba 11: árabe medieval", "Test 11: medieval Arabic")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de árabe medieval", "No sign of medieval Arabic")}</span>
+<p>{t(f"Se añadieron dos obras en árabe: la <em>Rihla</em> de Ibn Battuta (dictada en 1355; relato de viajes) y el <em>Kitab al-Jami'</em> de Ibn al-Baytar (hacia 1240; diccionario andalusí de plantas medicinales, temático como el herbario del Voynich). Como con el hebreo, cada letra árabe se escribe con una letra latina fija. El árabe también agrupa palabras parecidas ({rango(rz_a, L, 2)}) por sus prefijos (<em>wa-</em> «y», <em>bi-</em> «con», <em>li-</em> «para») y porque muchas palabras gramaticales cortas se diferencian en una sola letra (<em>mn</em> «de», <em>an</em> «que», <em>ʿan</em> «sobre»). Sin los pares de prefijo queda en {rango(rz_a2, L, 2)}. La diferencia con el Voynich está en la cantidad: en el Voynich el {rango(pl_v, L, 1)} % de las palabras son palabras de cuatro o más letras con otra casi igual cerca; en árabe y hebreo, el {rango(pl_l, L, 1)} %. El árabe conserva el orden de la lengua ({rango([float(r['orden_en_linea_bits']) for r in ara], L, 2)} bits).",
+      f"Two works in Arabic were added: Ibn Battuta's <em>Rihla</em> (dictated in 1355; a travel account) and Ibn al-Baytar's <em>Kitab al-Jami'</em> (c. 1240; an Andalusian dictionary of medicinal plants, thematic like the Voynich herbal). As with Hebrew, each Arabic letter is written with a fixed Latin letter. Arabic also clusters similar words ({rango(rz_a, L, 2)}) because of its prefixes (<em>wa-</em> «and», <em>bi-</em> «with», <em>li-</em> «for») and because many short function words differ by a single letter (<em>mn</em> «from», <em>an</em> «that», <em>ʿan</em> «about»). Without prefix pairs it stays at {rango(rz_a2, L, 2)}. The difference from the Voynich is in the amount: in the Voynich {rango(pl_v, L, 1)}% of words are words of four or more letters with a near-identical word nearby; in Arabic and Hebrew, {rango(pl_l, L, 1)}%. Arabic keeps the language's word order ({rango([float(r['orden_en_linea_bits']) for r in ara], L, 2)} bits).")}</p>
+<p>{t(f"En el descifrado verboso, el Voynich A supera al Voynich falso en {a_sobre} de {len(V11)} semillas y el B en {b_sobre} de {len(V11)}, por {rango(exc, L, 1)} puntos: el mayor exceso de todas las lenguas. Pero no indica árabe. Un texto sin significado que repite palabras como el Voynich (la autocopia de la prueba 5) saca casi lo mismo: el Voynich A queda por encima en {sum(x[0] for x in sa)} de 3 semillas y el B en {sum(x[1] for x in sa)} de 3, y con el hebreo ninguno de los dos supera a la autocopia en ninguna semilla. Además, el resultado de un mismo texto cambia hasta {n(max(dif_b), 0)} puntos de una ejecución a otra, y el «descifrado» son palabras de una a tres letras sin frases.",
+      f"In the verbose decipherment, Voynich A beats the fake Voynich in {a_sobre} of {len(V11)} seeds and B in {b_sobre} of {len(V11)}, by {rango(exc, L, 1)} points: the largest excess of any language. But it does not point to Arabic. A meaningless text that repeats words like the Voynich (the self-citation of test 5) scores almost the same: Voynich A stays above it in {sum(x[0] for x in sa)} of 3 seeds and B in {sum(x[1] for x in sa)} of 3, and with Hebrew neither beats the self-citation in any seed. Moreover, the score of the same text changes by up to {n(max(dif_b), 0)} points from one run to another, and the «decipherment» is words of one to three letters with no sentences.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t11a}
+<p>{t("Se incluyen el hebreo de Albo y el italiano moderno para comparar. Los textos árabes no tienen vocales breves escritas, como los manuscritos de la época.",
+      "Albo's Hebrew and modern Italian are included for comparison. The Arabic texts have no written short vowels, like manuscripts of the period.")}</p>
+<h3>{t("¿De dónde viene la agrupación?", "Where does the clustering come from?")}</h3>
+<p>{t("Misma medida que en la prueba 10, ampliada: proporción de palabras con otra a distancia de edición 1 entre las 10 anteriores y su razón frente al texto barajado; sin los pares que solo difieren en una letra inicial; y, además, contando solo palabras de cuatro o más letras, para dejar fuera las palabras gramaticales cortas. La razón sola engaña: en las lenguas sube porque en el texto barajado casi no hay coincidencias, pero afecta a muy pocas palabras.",
+      "Same measure as in test 10, extended: share of words with another at edit distance 1 among the previous 10 and its ratio to the shuffled text; without pairs that differ only by an initial letter; and, in addition, counting only words of four or more letters, to leave out short function words. The ratio alone is misleading: in the languages it rises because the shuffled text has almost no matches, but it affects very few words.")}</p>
+{t11p}
+<h3>{t("Descifrado verboso con árabe medieval", "Verbose decipherment with medieval Arabic")}</h3>
+<p>{t(f"Modelo y diccionario: Ibn al-Baytar y la <em>Rihla</em> salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. El control se descifra (más de la mitad de las palabras exactas), pero su porcentaje de diccionario es bajo porque el propio texto sin cifrar solo tiene un {n(techo, 0)} % de palabras en el diccionario: está lleno de nombres de lugares y personas.",
+      f"Model and dictionary: Ibn al-Baytar and the <em>Rihla</em> except its last 12,000 words; control: those 12,000 words. The control is deciphered (more than half the words exact), but its dictionary share is low because the plain text itself only has {n(techo, 0)}% of its words in the dictionary: it is full of place and person names.")}</p>
+{t11b}
+<p>{t("Comienzo del mejor «descifrado» del Voynich B, en la transliteración y en letras árabes:", "Start of the best Voynich B «decipherment», in transliteration and in Arabic letters:")} <code>{esc(dec_b)}…</code><br><span dir="rtl" lang="ar" style="font-size:1.1em">{esc(a_arabe(dec_b))}…</span></p>
+<h3>{t("¿El exceso se debe a las repeticiones?", "Is the excess due to repetition?")}</h3>
+<p>{t("El Voynich falso es una cadena de Markov de letras: imita sus letras, pero no repite palabras enteras como él. Aquí el nulo es la autocopia mejorada de la prueba 5, calibrada con el vocabulario, la longitud, las repeticiones y las palabras únicas del Voynich, sin ningún significado. Mismo código de descifrado, 4 réplicas, tres semillas, mejor segmentación por texto.",
+      "The fake Voynich is a letter Markov chain: it imitates its letters but does not repeat whole words as it does. Here the null is the improved self-citation of test 5, calibrated to the Voynich's vocabulary, length, repeats and unique words, with no meaning at all. Same decipherment code, 4 replicates, three seeds, best segmentation per text.")}</p>
+{t11n}
+<p>{t(f"En la prueba 7, revolver el orden dentro de la línea en árabe vuelve a acercarse al Voynich en orden ({rango([float(r['orden_en_linea_bits']) for r in t4a], L, 3)} bits) y agrupación ({rango([float(r['vecinos_razon']) for r in t4a], L, 2)}), pero no en entropía de pares de letras ({rango([float(r['h2']) for r in t4a], L, 2)} bits frente a {rango(v7('Voynich', 'h2'), L, 2)}) ni en repeticiones ({rango([float(r['repes_por_mil']) for r in t4a], L, 1)} por mil frente a {rango(v7('Voynich', 'repes_por_mil'), L, 1)}). El nomenclátor con nulas da agrupaciones de {rango([float(r['vecinos_razon']) for r in t5a], L, 2)}.",
+      f"In test 7, scrambling the order within the line in Arabic again comes close to the Voynich in order ({rango([float(r['orden_en_linea_bits']) for r in t4a], L, 3)} bits) and clustering ({rango([float(r['vecinos_razon']) for r in t4a], L, 2)}), but not in letter-pair entropy ({rango([float(r['h2']) for r in t4a], L, 2)} bits versus {rango(v7('Voynich', 'h2'), L, 2)}) or repeats ({rango([float(r['repes_por_mil']) for r in t4a], L, 1)} per 1,000 versus {rango(v7('Voynich', 'repes_por_mil'), L, 1)}). The nomenclator with nulls gives clustering of {rango([float(r['vecinos_razon']) for r in t5a], L, 2)}.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las ediciones son modernas (Rabat, 1417 h. = 1996-1997; Beirut, 2001) y vienen de bibliotecas digitales (al-Maktaba al-Shamila y otra, marcada «JK», cuya identidad no se ha verificado), sin cotejar con manuscritos. Para caber en 25 letras latinas se unieron tres pares de consonantes: <bdi>ث</bdi> con <bdi>ت</bdi>, <bdi>ذ</bdi> con <bdi>د</bdi> y <bdi>ظ</bdi> con <bdi>ض</bdi>. La transliteración letra a letra es una decisión de método. Que el «descifrado» no tenga sentido es una valoración de este análisis, no de un arabista. Licencia del corpus: CC BY-NC-SA 4.0.",
+      "The editions are modern (Rabat, 1417 AH = 1996-1997; Beirut, 2001) and come from digital libraries (al-Maktaba al-Shamila and another, labelled «JK», whose identity has not been verified), not checked against manuscripts. To fit into 25 Latin letters three consonant pairs were merged: <bdi>ث</bdi> with <bdi>ت</bdi>, <bdi>ذ</bdi> with <bdi>د</bdi> and <bdi>ظ</bdi> with <bdi>ض</bdi>. The letter-for-letter transliteration is a methodological choice. That the «decipherment» is meaningless is this analysis's judgement, not an Arabist's. Corpus licence: CC BY-NC-SA 4.0.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 12
+    CATS = ["Catalán (Muntaner, h. 1325)", "Catalán (Curial e Güelfa, h. 1440)"]
+    f12 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + CATS + ["Occitano (trovadores, h. 1100-1290)", "Español (Quijote)"]:
+        r = v3[k][0]
+        f12.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t12a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f12, ["voy", "voy", "", "", "", ""])
+    t12b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"],
+                 [[sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])]
+                  for sem, d in V12])
+    cat = [v3[k][0] for k in CATS]
+    a12 = sum(d["A"] > d["nulo_max"] for _, d in V12)
+    b12 = sum(d["B"] > d["nulo_max"] for _, d in V12)
+    exc12 = [d[x] - d["nulo_max"] for _, d in V12 for x in ("A", "B")]
+    t5c = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in CATS]
+    t1c = [r for r in V7 if r["texto"].startswith("T1") and r["lengua"] in CATS]
+    n12 = collections.defaultdict(dict)
+    for r in V11N:
+        if r["lengua"] == "catalan_medieval":
+            n12[r["semilla"]][r["texto"]] = float(r["mejor_pct_diccionario"])
+    g12 = {sem: max(x for k, x in v.items() if k.startswith("Nulo")) for sem, v in n12.items()}
+    a12n = sum(v["Voynich A"] > g12[sem] for sem, v in n12.items())
+    b12n = sum(v["Voynich B"] > g12[sem] for sem, v in n12.items())
+    g12r = [x for v in n12.values() for k, x in v.items() if k.startswith("Nulo")]
+    if a12n + b12n == 0:
+        nota12_es, nota12_en = "más que el Voynich A y el B en todas las semillas", "more than Voynich A and B in every seed"
+    else:
+        nota12_es = f"y el Voynich A lo supera en {a12n} de {len(n12)} semillas y el B en {b12n} de {len(n12)}"
+        nota12_en = f"and Voynich A beats it in {a12n} of {len(n12)} seeds and B in {b12n} of {len(n12)}"
+    ej12 = json.loads((RES / "hipotesis_verbosa_ejemplos_catalan_medieval.json").read_text())["ejemplos"]
+    mejor_b12 = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_catalan_medieval.csv").open()) if f["texto"] == "Voynich B"))
+    dec_b12 = " ".join(ej12[f"catalan_medieval | Voynich B | {mejor_b12[1]}"]["descifrado"].split()[:22])
+    h.append(f"""<h2 id="p12">{t("Prueba 12: catalán medieval", "Test 12: medieval Catalan")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de catalán medieval", "No sign of medieval Catalan")}</span>
+<p>{t(f"Se añadieron dos obras en prosa catalana: la <em>Crònica</em> de Ramon Muntaner (1325-1328) y la novela anónima <em>Curial e Güelfa</em> (hacia 1435-1462, contemporánea del pergamino). El catalán se comporta como el resto de lenguas europeas: conserva el orden de las palabras ({rango([float(r['orden_en_linea_bits']) for r in cat], L, 2)} bits frente a {rango(ordL_voy, L, 3)} en el Voynich), no agrupa palabras parecidas ({rango([float(r['vecinos_razon']) for r in cat], L, 2)} frente a {rango(vec_voy, L, 2)}), casi no repite palabras seguidas ({rango([float(r['repes_por_mil']) for r in cat], L, 1)} por mil frente a {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) y tiene menos palabras únicas ({rango([float(r['pct_hapax']) for r in cat], L, 0)} % frente a 69 %).",
+      f"Two works of Catalan prose were added: Ramon Muntaner's <em>Crònica</em> (1325-1328) and the anonymous novel <em>Curial e Güelfa</em> (c. 1435-1462, contemporary with the vellum). Catalan behaves like the other European languages: it keeps word order ({rango([float(r['orden_en_linea_bits']) for r in cat], L, 2)} bits versus {rango(ordL_voy, L, 3)} in the Voynich), does not cluster similar words ({rango([float(r['vecinos_razon']) for r in cat], L, 2)} versus {rango(vec_voy, L, 2)}), hardly repeats words immediately ({rango([float(r['repes_por_mil']) for r in cat], L, 1)} per 1,000 versus {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) and has fewer unique words ({rango([float(r['pct_hapax']) for r in cat], L, 0)}% versus 69%).")}</p>
+<p>{t(f"El descifrado verboso con un modelo catalán descifra el control ({rango([d['exactas'] for _, d in V12], L, 0)} % de palabras exactas). El Voynich A supera al Voynich falso en {a12} de {len(V12)} semillas y el B en {b12} de {len(V12)}, por {rango(exc12, L, 1)} puntos, del mismo orden que con el occitano. Pero un texto sin significado que repite palabras como el Voynich (la autocopia de la prueba 5) saca {rango(g12r, L, 0)} %, {nota12_es}: el exceso se debe a las repeticiones. El resultado son palabras cortas sueltas, sin frases.",
+      f"The verbose decipherment with a Catalan model deciphers the control ({rango([d['exactas'] for _, d in V12], L, 0)}% exact words). Voynich A beats the fake Voynich in {a12} of {len(V12)} seeds and B in {b12} of {len(V12)}, by {rango(exc12, L, 1)} points, of the same order as with Occitan. But a meaningless text that repeats words like the Voynich (the self-citation of test 5) scores {rango(g12r, L, 0)}%, {nota12_en}: the excess comes from repetition. The result is loose short words, no sentences.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t12a}
+<p>{t("Se incluyen el occitano y el español para comparar. Las ediciones escriben sin apóstrofos («lamor», «sen»), como los manuscritos, así que no hay palabras de una letra por elisión.",
+      "Occitan and Spanish are included for comparison. The editions write without apostrophes («lamor», «sen»), like the manuscripts, so there are no one-letter words from elision.")}</p>
+<h3>{t("Descifrado verboso con catalán medieval", "Verbose decipherment with medieval Catalan")}</h3>
+<p>{t("Modelo y diccionario: la <em>Crònica</em> de Muntaner y <em>Curial e Güelfa</em> salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. Para cada texto se toma la mejor de las cinco segmentaciones, con tres semillas.",
+      "Model and dictionary: Muntaner's <em>Crònica</em> and <em>Curial e Güelfa</em> except its last 12,000 words; control: those 12,000 words. For each text the best of five segmentations is taken, with three seeds.")}</p>
+{t12b}
+<p>{t("Comienzo del mejor «descifrado» catalán del Voynich B:", "Start of the best Catalan «decipherment» of Voynich B:")} <code>{esc(dec_b12)}…</code></p>
+<p>{t(f"En la prueba 7, los procedimientos de la época dan con el catalán lo mismo que con las demás lenguas: quitar vocales conserva el orden ({rango([float(r['orden_en_linea_bits']) for r in t1c], L, 2)} bits) y el nomenclátor con nulas agrupa {rango([float(r['vecinos_razon']) for r in t5c], L, 2)} con un orden de {rango([float(r['orden_en_linea_bits']) for r in t5c], L, 3)} bits.",
+      f"In test 7, the period procedures give the same with Catalan as with the other languages: removing vowels keeps the order ({rango([float(r['orden_en_linea_bits']) for r in t1c], L, 2)} bits) and the nomenclator with nulls clusters {rango([float(r['vecinos_razon']) for r in t5c], L, 2)} with an order of {rango([float(r['orden_en_linea_bits']) for r in t5c], L, 3)} bits.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las ediciones son del siglo XIX y principios del XX (Lanz, 1844; Rubió y Lluch, 1901) y siguen cada una una fuente concreta; su ortografía puede diferir de la de otros manuscritos. Son prosa narrativa, no textos de medicina o de plantas. Los nombres de meses del zodíaco («abril», «mars») encajan con varias lenguas romances, el catalán entre ellas; estas pruebas no permiten atribuirlos a una sola.",
+      "The editions are from the 19th and early 20th centuries (Lanz, 1844; Rubió y Lluch, 1901) and each follows a specific source; their spelling may differ from other manuscripts. They are narrative prose, not medical or plant texts. The zodiac month names («abril», «mars») fit several Romance languages, Catalan among them; these tests cannot assign them to just one.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 13
+    NIS = ["Veneciano antiguo (Trattati, h. 1300)", "Milanés antiguo (Bonvesin, h. 1280)"]
+    f13 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + NIS + ["Italiano antiguo (Dante, h. 1310)", "Catalán (Muntaner, h. 1325)"]:
+        r = v3[k][0]
+        f13.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t13a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f13, ["voy", "voy", "", "", "", ""])
+    t13b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (4 réplicas, %)", "Fake Voynich (4 replicates, %)"), "Voynich A (%)", "Voynich B (%)"],
+                 [[sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}", n(d["A"]), n(d["B"])]
+                  for sem, d in V13])
+    nit = [v3[k][0] for k in NIS]
+    a13 = sum(d["A"] > d["nulo_max"] for _, d in V13)
+    b13 = sum(d["B"] > d["nulo_max"] for _, d in V13)
+    exc13 = [d[x] - d["nulo_max"] for _, d in V13 for x in ("A", "B")]
+    t5n = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in NIS]
+    t1n = [r for r in V7 if r["texto"].startswith("T1") and r["lengua"] in NIS]
+    n13 = collections.defaultdict(dict)
+    for r in V11N:
+        if r["lengua"] == "norte_italia_medieval":
+            n13[r["semilla"]][r["texto"]] = float(r["mejor_pct_diccionario"])
+    g13 = {sem: max(x for k, x in v.items() if k.startswith("Nulo")) for sem, v in n13.items()}
+    a13n = sum(v["Voynich A"] > g13[sem] for sem, v in n13.items())
+    b13n = sum(v["Voynich B"] > g13[sem] for sem, v in n13.items())
+    g13r = [x for v in n13.values() for k, x in v.items() if k.startswith("Nulo")]
+    t13n = tabla([t("Semilla", "Seed"), t("Autocopia sin significado (4 réplicas, %)", "Meaningless self-citation (4 replicates, %)"),
+                  "Voynich A (%)", "Voynich B (%)"],
+                 [[sem, f"{n(min(x for k, x in v.items() if k.startswith('Nulo')))}–{n(g13[sem])}", n(v["Voynich A"]), n(v["Voynich B"])]
+                  for sem, v in sorted(n13.items())])
+    if a13 + b13 == 0:
+        fals13_es, fals13_en = "A y el B no superan al Voynich falso en ninguna semilla", "A and B do not beat the fake Voynich in any seed"
+    else:
+        fals13_es = f"A supera al Voynich falso en {a13} de {len(V13)} semillas y el B en {b13} de {len(V13)}, por {n(max(exc13), 1)} puntos como mucho"
+        fals13_en = f"A beats the fake Voynich in {a13} of {len(V13)} seeds and B in {b13} of {len(V13)}, by at most {n(max(exc13), 1)} points"
+    if a13n + b13n == 0:
+        nota13_es, nota13_en = "más que el Voynich A y el B en todas las semillas", "more than Voynich A and B in every seed"
+    else:
+        nota13_es = f"y el Voynich A lo supera en {a13n} de {len(n13)} semillas y el B en {b13n} de {len(n13)}"
+        nota13_en = f"and Voynich A beats it in {a13n} of {len(n13)} seeds and B in {b13n} of {len(n13)}"
+    ej13 = json.loads((RES / "hipotesis_verbosa_ejemplos_norte_italia_medieval.json").read_text())["ejemplos"]
+    mejor_b13 = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_norte_italia_medieval.csv").open()) if f["texto"] == "Voynich B"))
+    techo13 = float(next(csv.DictReader((RES / "hipotesis_verbosa_norte_italia_medieval.csv").open()))["techo_texto_sin_cifrar"])
+    dec_b13 = " ".join(ej13[f"norte_italia_medieval | Voynich B | {mejor_b13[1]}"]["descifrado"].split()[:22])
+    h.append(f"""<h2 id="p13">{t("Prueba 13: veneciano y milanés antiguos", "Test 13: Old Venetian and Old Milanese")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de dialectos del norte de Italia", "No sign of northern Italian dialects")}</span>
+<p>{t(f"El norte de Italia es una de las procedencias que se han propuesto para el manuscrito (propuesta de otros autores, no verificada aquí). Se añadieron dos textos en dialecto: sermones y ejemplos en veneciano antiguo (manuscrito de hacia 1300, edición de Ulrich, 1891) y los poemas religiosos de Bonvesin da la Riva en milanés antiguo (hacia 1270-1300, edición de 1901). Los dos se comportan como las demás lenguas europeas: conservan el orden de las palabras ({rango([float(r['orden_en_linea_bits']) for r in nit], L, 2)} bits frente a {rango(ordL_voy, L, 3)} en el Voynich), no agrupan palabras parecidas ({rango([float(r['vecinos_razon']) for r in nit], L, 2)} frente a {rango(vec_voy, L, 2)}), repiten poco palabras seguidas ({rango([float(r['repes_por_mil']) for r in nit], L, 1)} por mil frente a {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) y tienen una entropía de pares de letras de lengua europea ({rango([float(r['h2']) for r in nit], L, 2)} bits frente a {rango(v7('Voynich', 'h2'), L, 2)}).",
+      f"Northern Italy is one of the origins proposed for the manuscript (a proposal by other authors, not verified here). Two dialect texts were added: sermons and exempla in Old Venetian (manuscript of c. 1300, Ulrich's 1891 edition) and Bonvesin da la Riva's religious poems in Old Milanese (c. 1270-1300, 1901 edition). Both behave like the other European languages: they keep word order ({rango([float(r['orden_en_linea_bits']) for r in nit], L, 2)} bits versus {rango(ordL_voy, L, 3)} in the Voynich), do not cluster similar words ({rango([float(r['vecinos_razon']) for r in nit], L, 2)} versus {rango(vec_voy, L, 2)}), rarely repeat words immediately ({rango([float(r['repes_por_mil']) for r in nit], L, 1)} per 1,000 versus {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) and have a European letter-pair entropy ({rango([float(r['h2']) for r in nit], L, 2)} bits versus {rango(v7('Voynich', 'h2'), L, 2)}).")}</p>
+<p>{t(f"El descifrado verboso con un modelo de estos dialectos descifra el control ({rango([d['exactas'] for _, d in V13], L, 0)} % de palabras exactas). El Voynich {fals13_es}. Un texto sin significado que repite palabras como el Voynich (la autocopia de la prueba 5) saca {rango(g13r, L, 0)} %, {nota13_es}. El resultado son palabras cortas sueltas, sin frases.",
+      f"The verbose decipherment with a model of these dialects deciphers the control ({rango([d['exactas'] for _, d in V13], L, 0)}% exact words). Voynich {fals13_en}. A meaningless text that repeats words like the Voynich (the self-citation of test 5) scores {rango(g13r, L, 0)}%, {nota13_en}. The result is loose short words, no sentences.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t13a}
+<p>{t("Se incluyen Dante (florentino) y Muntaner (catalán) para comparar.", "Dante (Florentine) and Muntaner (Catalan) are included for comparison.")}</p>
+<h3>{t("Descifrado verboso con veneciano y milanés antiguos", "Verbose decipherment with Old Venetian and Old Milanese")}</h3>
+<p>{t(f"Modelo y diccionario: Bonvesin y los sermones venecianos salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. Para cada texto se toma la mejor de las cinco segmentaciones, con tres semillas. Aunque el control se descifra, su porcentaje de diccionario es moderado porque el propio texto sin cifrar solo tiene un {n(techo13, 0)} % de palabras en el diccionario: los textos son cortos y tienen errores de OCR.",
+      f"Model and dictionary: Bonvesin and the Venetian sermons except their last 12,000 words; control: those 12,000 words. For each text the best of five segmentations is taken, with three seeds. Although the control is deciphered, its dictionary share is moderate because the plain text itself only has {n(techo13, 0)}% of its words in the dictionary: the texts are short and have OCR errors.")}</p>
+{t13b}
+<p>{t("Comparación con la autocopia sin significado (mismo código, 4 réplicas por semilla):", "Comparison with meaningless self-citation (same code, 4 replicates per seed):")}</p>
+{t13n}
+<p>{t("Comienzo del mejor «descifrado» del Voynich B:", "Start of the best «decipherment» of Voynich B:")} <code>{esc(dec_b13)}…</code></p>
+<p>{t(f"En la prueba 7, los procedimientos de la época dan lo mismo que con las demás lenguas: quitar vocales conserva el orden ({rango([float(r['orden_en_linea_bits']) for r in t1n], L, 2)} bits) y el nomenclátor con nulas agrupa {rango([float(r['vecinos_razon']) for r in t5n], L, 2)} con un orden de {rango([float(r['orden_en_linea_bits']) for r in t5n], L, 3)} bits.",
+      f"In test 7, the period procedures give the same as with the other languages: removing vowels keeps the order ({rango([float(r['orden_en_linea_bits']) for r in t1n], L, 2)} bits) and the nomenclator with nulls clusters {rango([float(r['vecinos_razon']) for r in t5n], L, 2)} with an order of {rango([float(r['orden_en_linea_bits']) for r in t5n], L, 3)} bits.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los dos textos son OCR de ediciones de 1891 y 1901 y conservan errores de lectura (por ejemplo, «honiini» por «homini»), que entran en el diccionario. Son textos más cortos que los de otras lenguas (unas 32.000 y 19.000 palabras). De Bonvesin se dejó fuera la «Scrittura rossa», la única parte con variantes del editor mezcladas con el texto. Bonvesin es verso, no prosa. Son textos religiosos, no de medicina o de plantas. Se descargó también la <em>Navigatio Sancti Brendani</em> veneciana (edición de Novati, 1892), pero no se usó porque su OCR confunde letras de forma irregular. El arco alpino se prueba en la prueba 14.",
+      "Both texts are OCR of editions from 1891 and 1901 and keep reading errors (e.g. «honiini» for «homini»), which enter the dictionary. They are shorter than the texts of other languages (about 32,000 and 19,000 words). The «Scrittura rossa» was left out of Bonvesin, as it is the only part with editorial variants mixed into the text. Bonvesin is verse, not prose. They are religious texts, not medical or plant texts. The Venetian <em>Navigatio Sancti Brendani</em> (Novati's 1892 edition) was also downloaded but not used, because its OCR confuses letters irregularly. The Alpine arc is covered in test 14.")}</p>""")
+
+    # ------------------------------------------------------------- prueba 14
+    NOM14 = {"aleman_alpino": ("Alemánico", "Alemannic"), "romanche_alpino": ("Romanche", "Romansh")}
+    ALP = ["Piamontés antiguo (Sermoni subalpini, h. 1200)", "Alemánico (Justinger, h. 1420)", "Romanche (Chiampel, 1562)"]
+    f14 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + ALP + ["Alemán temprano (Ackermann, h. 1400)", "Veneciano antiguo (Trattati, h. 1300)"]:
+        r = v3[k][0]
+        f14.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t14a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f14, ["voy", "voy", "", "", "", "", ""])
+    alp = [v3[k][0] for k in ALP]
+    n14 = collections.defaultdict(dict)
+    for r in V11N:
+        if r["lengua"] in V14:
+            n14[(r["lengua"], r["semilla"])][r["texto"]] = float(r["mejor_pct_diccionario"])
+    filas14, res14 = [], {}
+    for lg, filas in V14.items():
+        for sem, d in filas:
+            v = n14[(lg, sem)]
+            g = [x for k, x in v.items() if k.startswith("Nulo")]
+            filas14.append([NOM14[lg][L == "en"], sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}",
+                            f"{n(min(g))}–{n(max(g))}", n(d["A"]), n(d["B"])])
+            r = res14.setdefault(lg, {"fA": 0, "fB": 0, "gA": 0, "gB": 0, "exc": [], "g": [], "ex": []})
+            r["fA"] += d["A"] > d["nulo_max"]; r["fB"] += d["B"] > d["nulo_max"]
+            r["gA"] += d["A"] > max(g); r["gB"] += d["B"] > max(g)
+            r["exc"] += [d["A"] - d["nulo_max"], d["B"] - d["nulo_max"]]; r["g"] += g; r["ex"].append(d["exactas"])
+    t14b = tabla([t("Modelo", "Model"), t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (%)", "Fake Voynich (%)"), t("Autocopia sin significado (%)", "Meaningless self-citation (%)"),
+                  "Voynich A (%)", "Voynich B (%)"], filas14)
+    nsem = len(V14["aleman_alpino"])
+
+    def frase14(lg, L):
+        r = res14[lg]
+        if L == "es":
+            fal = (f"el Voynich A supera al Voynich falso en {r['fA']} de {nsem} semillas y el B en {r['fB']}"
+                   + (f", por {n(max(r['exc']), 1)} puntos como mucho" if r["fA"] + r["fB"] else ""))
+            aut = ("la autocopia sin significado saca más que los dos en todas las semillas" if r["gA"] + r["gB"] == 0
+                   else f"la autocopia sin significado queda por debajo del A en {r['gA']} y del B en {r['gB']} de {nsem} semillas")
+        else:
+            fal = (f"Voynich A beats the fake Voynich in {r['fA']} of {nsem} seeds and B in {r['fB']}"
+                   + (f", by at most {n(max(r['exc']), 1)} points" if r["fA"] + r["fB"] else ""))
+            aut = ("meaningless self-citation scores more than both in every seed" if r["gA"] + r["gB"] == 0
+                   else f"meaningless self-citation stays below A in {r['gA']} and below B in {r['gB']} of {nsem} seeds")
+        return f"{fal}; {aut}"
+    t5p = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in ALP]
+    t1p = [r for r in V7 if r["texto"].startswith("T1") and r["lengua"] in ALP]
+    ej14 = {}
+    for lg in V14:
+        ej = json.loads((RES / f"hipotesis_verbosa_ejemplos_{lg}.json").read_text())["ejemplos"]
+        mb = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / f"hipotesis_verbosa_{lg}.csv").open()) if f["texto"] == "Voynich B"))
+        ej14[lg] = " ".join(ej[f"{lg} | Voynich B | {mb[1]}"]["descifrado"].split()[:18])
+    ex14 = [x for r in res14.values() for x in r["ex"]]
+    # comprobación con diccionario estricto (misma ejecución para todos los textos)
+    estr14 = collections.defaultdict(dict)
+    for r in csv.DictReader((RES / "prueba_alpino_diccionario_estricto.csv").open()):
+        estr14[(r["lengua"], r["semilla"])][r["texto"]] = (float(r["pct_dicc_todas"]), float(r["pct_dicc_estricto"]))
+    filas_e, cuenta_e, dif_e = [], collections.defaultdict(collections.Counter), collections.defaultdict(list)
+    for (lg, sem), v in sorted(estr14.items()):
+        fila = [NOM14[lg][L == "en"], sem]
+        for j in (0, 1):
+            g = max(x[j] for k, x in v.items() if k.startswith("Autocopia"))
+            f = max(x[j] for k, x in v.items() if k.startswith("Voynich falso"))
+            fila += [n(v["Control: texto real cifrado"][j]), n(f), n(g), n(v["Voynich A"][j]), n(v["Voynich B"][j])]
+            for x in ("A", "B"):
+                cuenta_e[(lg, j)][x] += v[f"Voynich {x}"][j] > g
+                dif_e[(lg, j, x)].append(v[f"Voynich {x}"][j] - g)
+        filas_e.append(fila)
+    sub = [t("Control", "Control"), t("Falso", "Fake"), t("Autocopia", "Self-cit."), "A", "B"]
+    t14e = tabla([t("Modelo", "Model"), t("Semilla", "Seed")] + [f"{x}<br><small>{t('todas', 'all words')}</small>" for x in sub]
+                 + [f"{x}<br><small>{t('estricto', 'strict')}</small>" for x in sub], filas_e)
+    nse = len({k[1] for k in estr14})
+    ctrl_e = [v["Control: texto real cifrado"][1] for (lg, sem), v in estr14.items() if lg == "aleman_alpino"]
+    dif_b14 = [v["Voynich B"] - max(x for k, x in v.items() if k.startswith("Nulo")) for (lg, sem), v in n14.items() if lg == "aleman_alpino"]
+    var_b14 = max(max(vals) - min(vals) for vals in (
+        [d["B"] for sem2, d in V14["aleman_alpino"] if sem2 == sem] + [n14[("aleman_alpino", sem)]["Voynich B"], estr14[("aleman_alpino", sem)]["Voynich B"][0]]
+        for sem in [s_ for s_, _ in V14["aleman_alpino"]]))
+    h.append(f"""<h2 id="p14">{t("Prueba 14: arco alpino", "Test 14: the Alpine arc")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de lenguas alpinas", "No sign of Alpine languages")}</span>
+<p>{t(f"De los valles alpinos casi no se conservan textos medievales extensos. Se añadieron tres, uno por cada familia de la zona: los <em>Sermoni subalpini</em> en piamontés antiguo (hacia 1200, el texto más antiguo de la Italia del noroeste), la crónica de Berna de Conrad Justinger en alemánico (empezada en 1420, contemporánea del pergamino) y los salmos de Durich Chiampel en romanche de la Engadina (1562; no es medieval, pero es de los primeros textos romanches extensos). Los tres se comportan como las demás lenguas europeas: conservan el orden de las palabras ({rango([float(r['orden_en_linea_bits']) for r in alp], L, 2)} bits frente a {rango(ordL_voy, L, 3)} en el Voynich), no agrupan palabras parecidas ({rango([float(r['vecinos_razon']) for r in alp], L, 2)} frente a {rango(vec_voy, L, 2)}), repiten poco palabras seguidas ({rango([float(r['repes_por_mil']) for r in alp], L, 1)} por mil frente a {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) y tienen una entropía de pares de letras de lengua europea ({rango([float(r['h2']) for r in alp], L, 2)} bits frente a {rango(v7('Voynich', 'h2'), L, 2)}).",
+      f"Very few long medieval texts survive from the Alpine valleys. Three were added, one per language family of the area: the <em>Sermoni subalpini</em> in Old Piedmontese (c. 1200, the oldest text from north-western Italy), Conrad Justinger's Bern chronicle in Alemannic (begun in 1420, contemporary with the vellum) and Durich Chiampel's psalms in Engadine Romansh (1562; not medieval, but among the first long Romansh texts). All three behave like the other European languages: they keep word order ({rango([float(r['orden_en_linea_bits']) for r in alp], L, 2)} bits versus {rango(ordL_voy, L, 3)} in the Voynich), do not cluster similar words ({rango([float(r['vecinos_razon']) for r in alp], L, 2)} versus {rango(vec_voy, L, 2)}), rarely repeat words immediately ({rango([float(r['repes_por_mil']) for r in alp], L, 1)} per 1,000 versus {rango(v7('Voynich', 'repes_por_mil'), L, 1)}) and have a European letter-pair entropy ({rango([float(r['h2']) for r in alp], L, 2)} bits versus {rango(v7('Voynich', 'h2'), L, 2)}).")}</p>
+<p>{t(f"El descifrado verboso se hizo con dos modelos, alemánico y romanche (los sermones son demasiado cortos para entrenar uno). Los dos descifran el control ({rango(ex14, L, 0)} % de palabras exactas). Con el romanche, como en las pruebas anteriores, la autocopia sin significado saca más que el Voynich A y el B en {nsem - max(res14['romanche_alpino']['gA'], res14['romanche_alpino']['gB'])} de {nsem} semillas. Con el alemánico pasó por primera vez lo contrario: en la comprobación con autocopia, el Voynich B la superó en las {nsem} semillas, por {rango(dif_b14, L, 1)} puntos. Pero sus «aciertos» son fragmentos de tres letras (<em>den</em>, <em>ire</em>, <em>ine</em>, <em>een</em>, <em>ern</em>), varios de ellos restos de OCR que aparecen una sola vez en la crónica, y el diccionario del método admite cualquier palabra vista una vez. Repetido todo en una sola ejecución con un diccionario estricto (solo palabras que aparecen al menos dos veces), el control sigue descifrándose ({rango(ctrl_e, L, 0)} % en el diccionario) y el Voynich B ya no supera a la autocopia en ninguna semilla ({cuenta_e[('aleman_alpino', 1)]['B']} de {nse}; el A, en {cuenta_e[('aleman_alpino', 1)]['A']}). El exceso venía de esos fragmentos y de la variación entre ejecuciones (el mismo Voynich B cambia hasta {n(var_b14, 1)} puntos); con el romanche y el diccionario estricto, el B supera a la autocopia en {cuenta_e[('romanche_alpino', 1)]['B']} de {nse} semillas, por {n(max(dif_e[('romanche_alpino', 1, 'B')]), 1)} puntos como mucho, dentro de esa variación. El resultado son palabras cortas sueltas, sin frases.",
+      f"The verbose decipherment was run with two models, Alemannic and Romansh (the sermons are too short to train one). Both decipher the control ({rango(ex14, L, 0)}% exact words). With Romansh, as in earlier tests, meaningless self-citation scores more than Voynich A and B in {nsem - max(res14['romanche_alpino']['gA'], res14['romanche_alpino']['gB'])} of {nsem} seeds. With Alemannic the opposite happened for the first time: in the self-citation check, Voynich B beat it in all {nsem} seeds, by {rango(dif_b14, L, 1)} points. But its «hits» are three-letter fragments (<em>den</em>, <em>ire</em>, <em>ine</em>, <em>een</em>, <em>ern</em>), several of them OCR leftovers that occur only once in the chronicle, and the method's dictionary accepts any word seen once. Re-running everything in a single run with a strict dictionary (only words occurring at least twice), the control is still deciphered ({rango(ctrl_e, L, 0)}% in the dictionary) and Voynich B no longer beats self-citation in any seed ({cuenta_e[('aleman_alpino', 1)]['B']} of {nse}; A in {cuenta_e[('aleman_alpino', 1)]['A']}). The excess came from those fragments and from run-to-run variation (the same Voynich B changes by up to {n(var_b14, 1)} points); with Romansh and the strict dictionary, B beats self-citation in {cuenta_e[('romanche_alpino', 1)]['B']} of {nse} seeds, by at most {n(max(dif_e[('romanche_alpino', 1, 'B')]), 1)} points, within that variation. The result is loose short words, no sentences.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t14a}
+<p>{t("Se incluyen el alemán de Bohemia de hacia 1400 (<em>Ackermann</em>) y el veneciano antiguo para comparar.", "Bohemian German from c. 1400 (<em>Ackermann</em>) and Old Venetian are included for comparison.")}</p>
+<h3>{t("Descifrado verboso con alemánico y romanche", "Verbose decipherment with Alemannic and Romansh")}</h3>
+<p>{t("Para cada modelo, entrenamiento y diccionario con el texto salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. Mejor de cinco segmentaciones por texto, tres semillas. El Voynich falso es la cadena de Markov de letras; la autocopia sin significado es la de la prueba 5, con 4 réplicas por semilla.",
+      "For each model, training and dictionary with the text except its last 12,000 words; control: those 12,000 words. Best of five segmentations per text, three seeds. The fake Voynich is the letter Markov chain; the meaningless self-citation is that of test 5, with 4 replicates per seed.")}</p>
+{t14b}
+<p>{t("Las columnas del Voynich falso, A y B vienen de la ejecución principal; las de la autocopia, de la comprobación aparte (mismo código y semillas). Entre ejecuciones, un mismo texto puede variar unos puntos.",
+      "The fake Voynich, A and B columns come from the main run; the self-citation ones from the separate check (same code and seeds). Between runs, the same text can vary by a few points.")}</p>
+<h3>{t("¿El exceso con el alemánico es real?", "Is the excess with Alemannic real?")}</h3>
+<p>{t("Todos los textos en una sola ejecución (control, 4 Voynich falsos, 4 autocopias, Voynich A y B), con el diccionario de siempre y con uno estricto que solo admite palabras que aparecen al menos dos veces en el entrenamiento. Se muestra el máximo de las 4 réplicas de cada nulo.",
+      "All texts in a single run (control, 4 fake Voynich, 4 self-citation, Voynich A and B), with the usual dictionary and with a strict one that only accepts words occurring at least twice in training. The maximum of the 4 replicates of each null is shown.")}</p>
+{t14e}
+<p>{t("Comienzo del mejor «descifrado» del Voynich B:", "Start of the best «decipherment» of Voynich B:")} {t("alemánico", "Alemannic")} <code>{esc(ej14['aleman_alpino'])}…</code>; {t("romanche", "Romansh")} <code>{esc(ej14['romanche_alpino'])}…</code></p>
+<p>{t(f"En la prueba 7, los procedimientos de la época dan lo mismo que con las demás lenguas: quitar vocales conserva el orden ({rango([float(r['orden_en_linea_bits']) for r in t1p], L, 2)} bits) y el nomenclátor con nulas agrupa {rango([float(r['vecinos_razon']) for r in t5p], L, 2)} con un orden de {rango([float(r['orden_en_linea_bits']) for r in t5p], L, 3)} bits.",
+      f"In test 7, the period procedures give the same as with the other languages: removing vowels keeps the order ({rango([float(r['orden_en_linea_bits']) for r in t1p], L, 2)} bits) and the nomenclator with nulls clusters {rango([float(r['vecinos_razon']) for r in t5p], L, 2)} with an order of {rango([float(r['orden_en_linea_bits']) for r in t5p], L, 3)} bits.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los tres textos son OCR de ediciones de 1871 a 1906 y conservan errores de lectura. En los sermones, la «ſ» larga del manuscrito sale siempre como «f» («fo» por «ſo») y «est» como «ejl»; son errores constantes, como una forma de escribir. Las citas latinas de los sermones y de la crónica se quitaron frase a frase con un léxico latino: en lo que queda, alrededor de un 4 % de las palabras de los sermones siguen pareciendo latinas. De la crónica se quitaron las notas de variantes del editor, con algunos restos. El romanche es de 1562 y en verso. Los sermones son cortos (unas 18.000 palabras). No se encontraron textos extensos en ladino, friulano o franco-provenzal medievales, ni ediciones descargables de Oswald von Wolkenstein (Tirol, h. 1400-1445).",
+      "All three are OCR of editions from 1871 to 1906 and keep reading errors. In the sermons, the manuscript's long «ſ» always comes out as «f» («fo» for «ſo») and «est» as «ejl»; these are constant errors, like a spelling convention. Latin quotations in the sermons and the chronicle were removed sentence by sentence with a Latin lexicon: in what remains, about 4% of the sermons' words still look Latin. The editor's variant notes were removed from the chronicle, with some leftovers. The Romansh is from 1562 and in verse. The sermons are short (about 18,000 words). No long medieval texts in Ladin, Friulian or Franco-Provençal were found, nor downloadable editions of Oswald von Wolkenstein (Tyrol, c. 1400-1445).")}</p>""")
+
+    # ------------------------------------------------------------- prueba 15
+    TUR = ["Turco anatolio (Dede Korkut, s. XV)", "Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)"]
+    f15 = []
+    for k in ["Voynich B (real)", "Voynich A (real)"] + TUR + ["Hebreo (Albo, 1425)", "Árabe (Ibn Battuta, 1355)", "Alemán temprano (Ackermann, h. 1400)"]:
+        r = v3[k][0]
+        f15.append([nombre(k, L), n(r["long_media"], 2), n(r["vocab"], 0), n(r["pct_hapax"], 0), n(r["repes_por_mil"], 1),
+                    n(r["h2"], 2), n(r["vecinos_razon"], 2), n(r["orden_en_linea_bits"], 3)])
+    t15a = tabla([t("Texto", "Text"), t("Longitud media", "Mean length"), t("Vocabulario", "Vocabulary"),
+                  t("% palabras únicas", "% unique words"), t("Repeticiones por mil", "Repeats per 1,000"), "h2 (bits)",
+                  t("Palabras parecidas cerca", "Similar words nearby"), t("Orden en la línea (bits)", "Within-line order (bits)")],
+                 f15, ["voy", "voy", "", "", "", "", "", ""])
+    tur = [v3[k][0] for k in TUR]
+    dede = v3[TUR[0]][0]
+    pref15 = {r["texto"]: r for r in V10P}
+    ord15 = ["Voynich B (real)", "Voynich A (real)"] + TUR + ["Hebreo (Albo, 1425)", "Árabe (Ibn Battuta, 1355)", "Italiano (Manzoni)"]
+    t15p = tabla([t("Texto", "Text"), t("Todas: % / razón", "All: % / ratio"),
+                  t("4+ letras, sin prefijos: % / razón", "4+ letters, no prefixes: % / ratio"),
+                  t("4+ letras, sin prefijos ni finales: % / razón", "4+ letters, no prefixes or endings: % / ratio")],
+                 [[nombre(k, L)] + [f"{n(100 * float(pref15[k]['prop_' + c]), 1)} / {n(pref15[k]['razon_' + c], 2)}"
+                                    for c in ("todos", "largas", "sin_extremos")] for k in ord15],
+                 ["voy", "voy", "", "", "", "", ""])
+    ext_t = [100 * float(pref15[k]["prop_sin_extremos"]) for k in TUR]
+    ext_v = [100 * float(pref15[k]["prop_sin_extremos"]) for k in ("Voynich B (real)", "Voynich A (real)")]
+    tod_t = [100 * float(pref15[k]["prop_todos"]) for k in TUR]
+    tod_v = [100 * float(pref15[k]["prop_todos"]) for k in ("Voynich B (real)", "Voynich A (real)")]
+    n15 = collections.defaultdict(dict)
+    for r in V11N:
+        if r["lengua"] == "turco_anatolio":
+            n15[r["semilla"]][r["texto"]] = float(r["mejor_pct_diccionario"])
+    filas15, r15 = [], {"fA": 0, "fB": 0, "gA": 0, "gB": 0, "exc": [], "g": [], "ex": [], "ct": []}
+    for sem, d in V15:
+        g = [x for k, x in n15[sem].items() if k.startswith("Nulo")]
+        filas15.append([sem, f"{n(d['control'])} / {n(d['exactas'])}", f"{n(d['nulo_min'])}–{n(d['nulo_max'])}",
+                        f"{n(min(g))}–{n(max(g))}", n(d["A"]), n(d["B"])])
+        r15["fA"] += d["A"] > d["nulo_max"]; r15["fB"] += d["B"] > d["nulo_max"]
+        r15["gA"] += d["A"] > max(g); r15["gB"] += d["B"] > max(g)
+        r15["exc"] += [d["A"] - d["nulo_max"], d["B"] - d["nulo_max"]]; r15["g"] += g; r15["ex"].append(d["exactas"]); r15["ct"].append(d["techo"])
+    t15b = tabla([t("Semilla", "Seed"), t("Control: diccionario / exactas (%)", "Control: dictionary / exact (%)"),
+                  t("Voynich falso (%)", "Fake Voynich (%)"), t("Autocopia sin significado (%)", "Meaningless self-citation (%)"),
+                  "Voynich A (%)", "Voynich B (%)"], filas15)
+    ns15 = len(V15)
+    if L == "es":
+        fal15 = (f"el Voynich A supera al Voynich falso en {r15['fA']} de {ns15} semillas y el B en {r15['fB']}"
+                 + (f", por {n(max(r15['exc']), 1)} puntos como mucho" if r15["fA"] + r15["fB"] else ""))
+        aut15 = ("la autocopia sin significado saca más que los dos en todas las semillas" if r15["gA"] + r15["gB"] == 0
+                 else f"la autocopia sin significado queda por debajo del A en {r15['gA']} y del B en {r15['gB']} de {ns15} semillas")
+    else:
+        fal15 = (f"Voynich A beats the fake Voynich in {r15['fA']} of {ns15} seeds and B in {r15['fB']}"
+                 + (f", by at most {n(max(r15['exc']), 1)} points" if r15["fA"] + r15["fB"] else ""))
+        aut15 = ("meaningless self-citation scores more than both in every seed" if r15["gA"] + r15["gB"] == 0
+                 else f"meaningless self-citation stays below A in {r15['gA']} and below B in {r15['gB']} of {ns15} seeds")
+    # diccionario estricto (misma ejecución para todos los textos)
+    estr15 = collections.defaultdict(dict)
+    for r in csv.DictReader((RES / "prueba_diccionario_estricto_turco_anatolio.csv").open()):
+        estr15[r["semilla"]][r["texto"]] = (float(r["pct_dicc_todas"]), float(r["pct_dicc_estricto"]))
+    filas15e, cuenta15e, dif15e = [], collections.Counter(), collections.defaultdict(list)
+    for sem, v in sorted(estr15.items()):
+        fila = [sem]
+        for j in (0, 1):
+            g = max(x[j] for k, x in v.items() if k.startswith("Autocopia"))
+            f = max(x[j] for k, x in v.items() if k.startswith("Voynich falso"))
+            fila += [n(v["Control: texto real cifrado"][j]), n(f), n(g), n(v["Voynich A"][j]), n(v["Voynich B"][j])]
+            for x in ("A", "B"):
+                cuenta15e[(j, x)] += v[f"Voynich {x}"][j] > g
+                dif15e[(j, x)].append(v[f"Voynich {x}"][j] - g)
+        filas15e.append(fila)
+    sub15 = [t("Control", "Control"), t("Falso", "Fake"), t("Autocopia", "Self-cit."), "A", "B"]
+    t15e = tabla([t("Semilla", "Seed")] + [f"{x}<br><small>{t('todas', 'all words')}</small>" for x in sub15]
+                 + [f"{x}<br><small>{t('estricto', 'strict')}</small>" for x in sub15], filas15e)
+    nse15 = len(estr15)
+    ctrl15e = [v["Control: texto real cifrado"][1] for v in estr15.values()]
+
+    def frase_estr15(L):
+        a, b = cuenta15e[(1, "A")], cuenta15e[(1, "B")]
+        mx = max(dif15e[(1, "A")] + dif15e[(1, "B")])
+        if L == "es":
+            return (f"Con un diccionario estricto (solo palabras que aparecen al menos dos veces en el entrenamiento), el control sigue descifrándose ({rango(ctrl15e, L, 0)} % en el diccionario) y el Voynich supera a la autocopia en "
+                    + (f"{a} de {nse15} semillas el A y {b} el B, por {n(mx, 1)} puntos como mucho." if a + b else "ninguna semilla."))
+        return (f"With a strict dictionary (only words occurring at least twice in training), the control is still deciphered ({rango(ctrl15e, L, 0)}% in the dictionary) and the Voynich beats self-citation in "
+                + (f"{a} of {nse15} seeds for A and {b} for B, by at most {n(mx, 1)} points." if a + b else "no seed."))
+    # desglose de aciertos por longitud (misma ejecución que el diccionario estricto)
+    ac15 = [r for r in csv.DictReader((RES / "prueba_turco_aciertos.csv").open()) if r["diccionario"] == "todas"]
+
+    def grupo15(txt):
+        return ("Control" if txt.startswith("Control") else "Voynich falso" if txt.startswith("Voynich falso")
+                else "Autocopia" if txt.startswith("Autocopia") else txt)
+    NG15 = {"Control": ("Control: texto real cifrado", "Control: enciphered real text"), "Voynich falso": ("Voynich falso (4 réplicas)", "Fake Voynich (4 replicates)"),
+            "Autocopia": ("Autocopia sin significado (4 réplicas)", "Meaningless self-citation (4 replicates)"), "Voynich A": ("Voynich A", "Voynich A"), "Voynich B": ("Voynich B", "Voynich B")}
+    g15 = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in ac15:
+        for c in ("pct", "pct_3", "pct_4", "pct_5mas"):
+            g15[grupo15(r["texto"])][c].append(float(r[c]))
+    t15c = tabla([t("Texto", "Text"), t("Aciertos (%)", "Hits (%)"), t("de 3 letras", "3 letters"), t("de 4 letras", "4 letters"), t("de 5 o más", "5 or more")],
+                 [[NG15[k][L == "en"]] + [rango(g15[k][c], L, 1) for c in ("pct", "pct_3", "pct_4", "pct_5mas")]
+                  for k in ("Control", "Voynich falso", "Autocopia", "Voynich A", "Voynich B")], ["", "", "", "voy", "voy"])
+    v5_15 = g15["Voynich A"]["pct_5mas"] + g15["Voynich B"]["pct_5mas"]
+    ej15 = json.loads((RES / "hipotesis_verbosa_ejemplos_turco_anatolio.json").read_text())["ejemplos"]
+    mb15 = max(((float(f["pct_palabras_en_diccionario"]), f["uniones_bpe"]) for f in csv.DictReader((RES / "hipotesis_verbosa_turco_anatolio.csv").open()) if f["texto"] == "Voynich B"))
+    dec_b15 = " ".join(ej15[f"turco_anatolio | Voynich B | {mb15[1]}"]["descifrado"].split()[:22])
+    t5t = [r for r in V7 if r["texto"].startswith("T5") and r["lengua"] in TUR]
+    t1t = [r for r in V7 if r["texto"].startswith("T1") and r["lengua"] in TUR]
+    t4t = [r for r in V7 if r["texto"].startswith("T4") and r["lengua"] in TUR]
+    h.append(f"""<h2 id="p15">{t("Prueba 15: turco anatolio antiguo", "Test 15: Old Anatolian Turkish")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de turco anatolio", "No sign of Old Anatolian Turkish")}</span>
+<p>{t(f"El turco forma las palabras añadiendo sufijos a una raíz, así que podría producir palabras casi iguales cerca unas de otras sin depender de prefijos, como pasaba con el hebreo y el árabe. Se añadieron textos de la época del pergamino: el <em>Libro de Dede Korkut</em> (relatos épicos oguces compuestos hacia el s. XV, transcripción del manuscrito de Dresde) y una muestra en verso de 1390-1409 (el <em>İskendernâme</em> de Ahmedî y el <em>Mevlid</em> de Süleyman Çelebi). Es la lengua que más se acerca al Voynich en dos rasgos. En <em>Dede Korkut</em>, las palabras parecidas aparecen juntas {n(float(dede['vecinos_razon']), 2)} veces más de lo esperado (el Voynich, {rango(vec_voy, L, 2)}) y hay {n(float(dede['repes_por_mil']), 1)} repeticiones seguidas por mil (el Voynich, {rango(v7('Voynich', 'repes_por_mil'), L, 1)}), por las reduplicaciones de la épica (<em>tavla tavla</em>, <em>katar katar</em>, <em>ogul ogul</em>). Pero en lo demás es una lengua: conserva el orden de las palabras ({rango([float(r['orden_en_linea_bits']) for r in tur], L, 2)} bits frente a {rango(ordL_voy, L, 3)} en el Voynich) y su entropía de pares de letras es de lengua ({rango([float(r['h2']) for r in tur], L, 2)} bits frente a {rango(v7('Voynich', 'h2'), L, 2)}). Y su agrupación es pequeña en números absolutos: solo el {rango(tod_t, L, 1)} % de sus palabras tiene otra casi igual entre las diez anteriores (el Voynich, {rango(tod_v, L, 1)} %), y sin contar palabras cortas ni pares que solo cambian el principio o el final, {rango(ext_t, L, 1)} % frente a {rango(ext_v, L, 1)} %.",
+      f"Turkish builds words by adding suffixes to a root, so it could produce near-identical words close together without relying on prefixes, as Hebrew and Arabic did. Texts from the period of the vellum were added: the <em>Book of Dede Korkut</em> (Oghuz epic tales composed around the 15th century, transcription of the Dresden manuscript) and a verse sample from 1390-1409 (Ahmedî's <em>İskendernâme</em> and Süleyman Çelebi's <em>Mevlid</em>). It is the language that comes closest to the Voynich on two features. In <em>Dede Korkut</em>, similar words appear together {n(float(dede['vecinos_razon']), 2)} times more than expected (the Voynich, {rango(vec_voy, L, 2)}) and there are {n(float(dede['repes_por_mil']), 1)} immediate repeats per 1,000 (the Voynich, {rango(v7('Voynich', 'repes_por_mil'), L, 1)}), because of epic reduplication (<em>tavla tavla</em>, <em>katar katar</em>, <em>ogul ogul</em>). But otherwise it behaves like a language: it keeps word order ({rango([float(r['orden_en_linea_bits']) for r in tur], L, 2)} bits versus {rango(ordL_voy, L, 3)} in the Voynich) and its letter-pair entropy is that of a language ({rango([float(r['h2']) for r in tur], L, 2)} bits versus {rango(v7('Voynich', 'h2'), L, 2)}). And its clustering is small in absolute terms: only {rango(tod_t, L, 1)}% of its words have a near-identical one among the previous ten (the Voynich, {rango(tod_v, L, 1)}%), and leaving out short words and pairs that only change at the start or the end, {rango(ext_t, L, 1)}% versus {rango(ext_v, L, 1)}%.")}</p>
+<p>{t(f"El descifrado verboso con un modelo turco descifra el control ({rango(r15['ex'], L, 0)} % de palabras exactas). En la ejecución principal, {fal15}; en la comprobación aparte, {aut15}. {frase_estr15(L)} Es el mayor exceso sobre la autocopia de todas las lenguas probadas (sobre el Voynich falso, el árabe dio más), pero está entero en palabras de tres letras: en las de cinco o más, el Voynich acierta un {rango(v5_15, L, 1)} %, frente a un {rango(g15['Control']['pct_5mas'], L, 0)} % del control. Sus «aciertos» son las mismas cadenas cortas que salen del Voynich falso (<em>dan</em>, <em>den</em>, <em>ali</em>, <em>alq</em>), varias de ellas sufijos turcos. El turco tiene muchas palabras y sufijos de tres letras, y las palabras del Voynich se cortan en unidades que dan palabras de unas tres letras. El resultado son cadenas cortas sueltas, sin frases.",
+      f"The verbose decipherment with a Turkish model deciphers the control ({rango(r15['ex'], L, 0)}% exact words). In the main run, {fal15}; in the separate check, {aut15}. {frase_estr15(L)} It is the largest excess over self-citation of all the languages tested (over the fake Voynich, Arabic gave more), but it lies entirely in three-letter words: in words of five or more letters, the Voynich scores {rango(v5_15, L, 1)}%, versus {rango(g15['Control']['pct_5mas'], L, 0)}% for the control. Its «hits» are the same short strings that come out of the fake Voynich (<em>dan</em>, <em>den</em>, <em>ali</em>, <em>alq</em>), several of them Turkish suffixes. Turkish has many three-letter words and suffixes, and Voynich words split into units that yield words of about three letters. The result is loose short strings, no sentences.")}</p></div>
+<h3>{t("Huella estadística", "Statistical fingerprint")}</h3>
+{t15a}
+<p>{t("Se incluyen el hebreo, el árabe y el alemán de hacia 1400 para comparar.", "Hebrew, Arabic and German from c. 1400 are included for comparison.")}</p>
+<h3>{t("¿De dónde sale la agrupación?", "Where does the clustering come from?")}</h3>
+<p>{t("La misma comprobación de las pruebas 10 y 11 (proporción de palabras con otra a una letra de distancia entre las diez anteriores, y razón frente al texto barajado), ahora también sin los pares que solo cambian la última letra o añaden una al final, que es como varía una palabra turca.",
+      "The same check as in tests 10 and 11 (share of words with another one letter away among the previous ten, and ratio to the shuffled text), now also without pairs that only change the last letter or add one at the end, which is how a Turkish word varies.")}</p>
+{t15p}
+<h3>{t("Descifrado verboso con turco anatolio", "Verbose decipherment with Old Anatolian Turkish")}</h3>
+<p>{t(f"Modelo y diccionario: el verso de Ahmedî y Süleyman Çelebi y <em>Dede Korkut</em> salvo sus últimas 12.000 palabras; control: esas 12.000 palabras. Mejor de cinco segmentaciones por texto, tres semillas. El porcentaje de diccionario del control es moderado porque, al formar palabras con sufijos, el turco tiene muchas formas que no aparecen en el entrenamiento: el propio texto sin cifrar solo tiene un {rango(r15['ct'], L, 0)} % de palabras en el diccionario. La «ı» sin punto se escribe «q».",
+      f"Model and dictionary: the verse of Ahmedî and Süleyman Çelebi and <em>Dede Korkut</em> except its last 12,000 words; control: those 12,000 words. Best of five segmentations per text, three seeds. The control's dictionary share is moderate because, building words with suffixes, Turkish has many forms that do not occur in training: the plain text itself only has {rango(r15['ct'], L, 0)}% of its words in the dictionary. The dotless «ı» is written «q».")}</p>
+{t15b}
+<p>{t("Las columnas del Voynich falso, A y B vienen de la ejecución principal; las de la autocopia, de la comprobación aparte (mismo código y semillas).",
+      "The fake Voynich, A and B columns come from the main run; the self-citation ones from the separate check (same code and seeds).")}</p>
+<p>{t("Todos los textos en una sola ejecución, con el diccionario de siempre y con el estricto (máximo de las 4 réplicas de cada nulo):",
+      "All texts in a single run, with the usual dictionary and the strict one (maximum of the 4 replicates of each null):")}</p>
+{t15e}
+<h3>{t("¿Qué palabras acierta?", "Which words does it hit?")}</h3>
+<p>{t("La misma ejecución, separando los aciertos por la longitud de la palabra descifrada (diccionario de siempre; rangos de las tres semillas y, en los nulos, de las cuatro réplicas). Los porcentajes de cada longitud se calculan sobre todas las palabras de 3 o más letras, así que suman el total.",
+      "The same run, splitting hits by the length of the deciphered word (usual dictionary; ranges over the three seeds and, for the nulls, the four replicates). Each length's share is computed over all words of 3+ letters, so they add up to the total.")}</p>
+{t15c}
+<p>{t("Comienzo del mejor «descifrado» del Voynich B:", "Start of the best «decipherment» of Voynich B:")} <code>{esc(dec_b15)}…</code></p>
+<p>{t(f"En la prueba 7, los procedimientos de la época dan lo mismo que con las demás lenguas: quitar vocales conserva el orden ({rango([float(r['orden_en_linea_bits']) for r in t1t], L, 2)} bits), revolver el orden en la línea lo borra pero deja la entropía de lengua ({rango([float(r['h2']) for r in t4t], L, 2)} bits) y el nomenclátor con nulas agrupa {rango([float(r['vecinos_razon']) for r in t5t], L, 2)} con un orden de {rango([float(r['orden_en_linea_bits']) for r in t5t], L, 3)} bits.",
+      f"In test 7, the period procedures give the same as with the other languages: removing vowels keeps the order ({rango([float(r['orden_en_linea_bits']) for r in t1t], L, 2)} bits), scrambling the order within the line erases it but leaves a language's entropy ({rango([float(r['h2']) for r in t4t], L, 2)} bits) and the nomenclator with nulls clusters {rango([float(r['vecinos_razon']) for r in t5t], L, 2)} with an order of {rango([float(r['orden_en_linea_bits']) for r in t5t], L, 3)} bits.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los textos están en transcripción latina moderna, no en la escritura árabe original, que no escribe la mayoría de las vocales. El manuscrito de <em>Dede Korkut</em> es del s. XVI, aunque los relatos se compusieron antes; la transcripción es de Wikisource, sin revisión filológica. El <em>Mevlid</em> es OCR de una edición de 1990 y conserva errores de lectura; de él solo se tomaron los dísticos del texto antiguo, sin la traducción moderna ni las notas. Del <em>İskendernâme</em> solo están los primeros 700 dísticos. Al leer los textos, «ş», «ç», «ğ», «ö» y «ü» pierden el signo, y en la prueba 7 la «ı» no cuenta como vocal. Otras variantes cercanas en fecha (persa del s. XV, chagatai) quedan sin probar.",
+      "The texts are in modern Latin transcription, not in the original Arabic script, which leaves out most vowels. The <em>Dede Korkut</em> manuscript is from the 16th century, although the tales were composed earlier; the transcription is from Wikisource, without philological review. The <em>Mevlid</em> is OCR of a 1990 edition and keeps reading errors; only the couplets of the old text were taken, without the modern translation or notes. Only the first 700 couplets of the <em>İskendernâme</em> are available. When the texts are read, «ş», «ç», «ğ», «ö» and «ü» lose their marks, and in test 7 «ı» does not count as a vowel. Other variants close in date (15th-century Persian, Chagatai) remain untested.")}</p>""")
+
+    # ------------------------------------------------------------- 16. Voynich barajado
+    v16 = list(csv.DictReader((RES / "prueba_voynich_barajado.csv").open()))
+    ref16 = json.loads((RES / "prueba_voynich_barajado_ejemplos.json").read_text())["_referencia"]
+
+    def g16(txt):
+        return "Control" if txt.startswith("Control") else txt.split(" barajado")[0] + (" barajado" if "barajado" in txt else "")
+    d16 = collections.defaultdict(lambda: collections.defaultdict(list))   # (grupo, dic, semilla) -> col -> valores
+    for r in v16:
+        for c in ("pct", "pct_3", "pct_4", "pct_5mas", "pct_pares_turcos"):
+            d16[(g16(r["texto"]), r["diccionario"], r["semilla"])][c].append(float(r[c]))
+    sem16 = sorted({r["semilla"] for r in v16})
+    filas16a, dentro16, encima16, debajo16 = [], 0, [], []
+    for s in sem16:
+        fila = [s, n(d16[("Control", "todas", s)]["pct"][0])]
+        for dic in ("todas", "estricto"):
+            for x in ("A", "B"):
+                real = d16[(f"Voynich {x}", dic, s)]["pct"][0]
+                bar = d16[(f"Voynich {x} barajado", dic, s)]["pct"]
+                fila += [n(real), rango(bar, L, 1)]
+                if dic == "todas":
+                    if min(bar) <= real <= max(bar):
+                        dentro16 += 1
+                    elif real > max(bar):
+                        encima16.append(real - max(bar))
+                    else:
+                        debajo16.append(min(bar) - real)
+        filas16a.append(fila)
+    cab16 = [t("Semilla", "Seed"), t("Control", "Control")]
+    for dic in (t("todas", "all words"), t("estricto", "strict")):
+        cab16 += [f"A real<br><small>{dic}</small>", f"{t('A barajado', 'A shuffled')}<br><small>{dic}</small>",
+                  f"B real<br><small>{dic}</small>", f"{t('B barajado', 'B shuffled')}<br><small>{dic}</small>"]
+    t16a = tabla(cab16, filas16a, [""] * len(filas16a))
+    n16 = len(sem16) * 2
+    media16 = {x: sum(d16[(f"Voynich {x}", "todas", s)]["pct"][0] for s in sem16) / len(sem16)
+               - sum(sum(d16[(f"Voynich {x} barajado", "todas", s)]["pct"]) / len(d16[(f"Voynich {x} barajado", "todas", s)]["pct"])
+                     for s in sem16) / len(sem16) for x in ("A", "B")}
+
+    ampl16 = max(max(v) - min(v) for x in ("A", "B") for s in sem16 for v in [d16[(f"Voynich {x} barajado", "todas", s)]["pct"]])
+
+    def signo16(v):
+        return ("+" if v >= 0 else "−") + n(abs(v), 1)
+
+    def todos16(grupo, col, dic="todas"):
+        return [v for s in sem16 for v in d16[(grupo, dic, s)][col]]
+    NG16 = [("Control", t("Control: texto turco real cifrado", "Control: enciphered real Turkish text"), ""),
+            ("Voynich A", "Voynich A", "voy"), ("Voynich A barajado", t("Voynich A barajado (4 réplicas)", "Voynich A shuffled (4 replicates)"), ""),
+            ("Voynich B", "Voynich B", "voy"), ("Voynich B barajado", t("Voynich B barajado (4 réplicas)", "Voynich B shuffled (4 replicates)"), "")]
+    t16b = tabla([t("Texto", "Text"), t("Aciertos (%)", "Hits (%)"), t("de 3 letras", "3 letters"), t("de 5 o más", "5 or more"),
+                  t("Pares seguidos que existen en turco (%)", "Consecutive pairs found in Turkish (%)")],
+                 [[nom] + [rango(todos16(k, c), L, 1) for c in ("pct", "pct_3", "pct_5mas", "pct_pares_turcos")] for k, nom, _ in NG16],
+                 [c for _, _, c in NG16])
+    real16 = todos16("Voynich A", "pct") + todos16("Voynich B", "pct")
+    pares_voy16 = todos16("Voynich A", "pct_pares_turcos") + todos16("Voynich B", "pct_pares_turcos") + \
+        todos16("Voynich A barajado", "pct_pares_turcos") + todos16("Voynich B barajado", "pct_pares_turcos")
+    fuera16_es = ((f"; queda por encima en {len(encima16)}, por {rango(encima16, L, 1)} puntos" if encima16 else "")
+                  + (f", y por debajo en {len(debajo16)}, por {rango(debajo16, L, 1)}" if debajo16 else ""))
+    fuera16_en = ((f"; it is above in {len(encima16)}, by {rango(encima16, L, 1)} points" if encima16 else "")
+                  + (f", and below in {len(debajo16)}, by {rango(debajo16, L, 1)}" if debajo16 else ""))
+    h.append(f"""<h2 id="p16">{t("Prueba 16: el Voynich barajado", "Test 16: the shuffled Voynich")}</h2>
+<div class="resumen"><span class="veredicto no">{t("El orden de las palabras no aporta nada", "Word order adds nothing")}</span>
+<p>{t(f"En la prueba 15, el Voynich superó con el modelo turco a todos los textos sin significado, pero solo con cadenas de tres letras. Esos textos se inventan sus palabras. Aquí el testigo sin mensaje es el propio Voynich con sus palabras barajadas: conserva exactamente las mismas palabras y cuántas veces aparece cada una, y solo pierde el orden. La idea sale del trabajo de Alex Bouchard, que compara cada resultado con secuencias fabricadas sin mensaje. Si el Voynich real acertara claramente más que el barajado, la secuencia aportaría algo; si acierta lo mismo, el exceso está en la forma de las palabras.",
+      f"In test 15, with the Turkish model, the Voynich beat every meaningless text, but only through three-letter strings. Those texts invent their own words. Here the message-less witness is the Voynich itself with its words shuffled: it keeps exactly the same words and how often each occurs, and only loses the order. The idea comes from Alex Bouchard's work, which compares each result with sequences built without a message. If the real Voynich scored clearly more than the shuffled one, the sequence would add something; if it scores the same, the excess lies in the form of the words.")}</p>
+<p>{t(f"El Voynich barajado acierta lo mismo que el real. En {dentro16} de {n16} comparaciones (tres semillas, A y B), el real queda dentro del rango de sus cuatro versiones barajadas{fuera16_es}. De media, la diferencia entre el real y el barajado es de {signo16(media16['A'])} puntos en el A y {signo16(media16['B'])} en el B, mucho menos de lo que difieren entre sí las réplicas barajadas (hasta {n(ampl16, 1)} puntos). Tampoco hay frases: el control forma pares de palabras seguidas que existen en turco en un {rango(todos16('Control', 'pct_pares_turcos'), L, 1)} % de los casos (el texto turco sin cifrar, {n(ref16['pct_pares_turcos_texto_sin_cifrar'], 1)} %), mientras que el Voynich, real o barajado, se queda en un {rango(pares_voy16, L, 1)} %. El exceso de la prueba 15 viene de cómo están hechas las palabras del Voynich, no de su secuencia.",
+      f"The shuffled Voynich scores the same as the real one. In {dentro16} of {n16} comparisons (three seeds, A and B), the real one falls within the range of its four shuffled versions{fuera16_en}. On average, the difference between the real and the shuffled text is {signo16(media16['A'])} points for A and {signo16(media16['B'])} for B, much less than the shuffled replicates differ from one another (up to {n(ampl16, 1)} points). Nor are there sentences: the control forms consecutive word pairs that exist in Turkish in {rango(todos16('Control', 'pct_pares_turcos'), L, 1)}% of cases (the plain Turkish text, {n(ref16['pct_pares_turcos_texto_sin_cifrar'], 1)}%), whereas the Voynich, real or shuffled, stays at {rango(pares_voy16, L, 1)}%. The excess in test 15 comes from how Voynich words are built, not from their sequence.")}</p></div>
+<h3>{t("Aciertos del Voynich real y barajado", "Hits of the real and shuffled Voynich")}</h3>
+<p>{t("Mismo código, textos, semillas y regla de mejor segmentación que la prueba 15; el control y el Voynich real salen idénticos a los de entonces. Cada semilla baraja el Voynich A y el B cuatro veces. Porcentaje de palabras de 3 o más letras que están en el diccionario turco, con el diccionario de siempre y con el estricto (palabras vistas al menos dos veces).",
+      "Same code, texts, seeds and best-segmentation rule as test 15; the control and the real Voynich come out identical to then. Each seed shuffles Voynich A and B four times. Share of words of 3 or more letters found in the Turkish dictionary, with the usual dictionary and the strict one (words seen at least twice).")}</p>
+{t16a}
+<h3>{t("¿Qué acierta y forma frases?", "What does it hit, and does it form sentences?")}</h3>
+<p>{t("Rangos de las tres semillas (y de las cuatro réplicas barajadas), diccionario de siempre. La última columna mide el orden directamente: de los pares de palabras seguidas del descifrado (las dos de 3 o más letras), qué parte aparece tal cual, una detrás de otra, en el texto turco de entrenamiento.",
+      "Ranges over the three seeds (and the four shuffled replicates), usual dictionary. The last column measures order directly: of the consecutive word pairs in the decipherment (both of 3 or more letters), the share that appears as such, one after the other, in the Turkish training text.")}</p>
+{t16b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("El método de descifrado solo ve el orden de las palabras a través de las combinaciones de letras que cruzan el espacio entre dos palabras (la última de una y la primera de la siguiente); por eso se añadió la medida de pares, que depende del orden directamente. Una réplica barajada da un 4 % de aciertos en palabras de cinco o más letras: una palabra frecuente del Voynich se descifró allí como <em>eydur</em> («dice») 182 veces. La prueba se hizo solo con el modelo turco, el de mayor exceso.",
+      "The decipherment method only sees word order through the letter combinations that cross the space between two words (the last letter of one and the first of the next); that is why the pair measure, which depends on order directly, was added. One shuffled replicate scores 4% in words of five or more letters: there, a frequent Voynich word was deciphered as <em>eydur</em> («says») 182 times. The test used only the Turkish model, the one with the largest excess.")}</p>""")
+
+    h.extend(secciones_17_24(L, t, n))
+    h.extend(secciones_25_30(L, t, n))
+    h.extend(secciones_33_43(L, t, n))
+    h.extend(secciones_44_46(L, t, n))
+    h.extend(secciones_47_49(L, t, n))
+    h.extend(seccion_50(L, t, n))
+    h.extend(seccion_51(L, t, n))
+
+    # ------------------------------------------------------------- legible
+    h.append(f"""<h2 id="legible">{t("Lo único legible", "The only readable parts")}</h2>
+<p>{t("Según las notas de la propia transliteración, hay añadidos posteriores en alfabeto latino. Ninguno descifra el texto principal:",
+      "According to the transliteration's own notes, there are later additions in the Latin alphabet. None of them deciphers the main text:")}</p>
+<ul>
+<li>{t("Nombres de meses en el zodíaco: «abril» junto a Aries (f70v1) y «mars» junto a Piscis (f70v2).", "Month names in the zodiac section: «abril» beside Aries (f70v1) and «mars» beside Pisces (f70v2).")}</li>
+<li>{t("f116v, la última página: palabras como «maria» o «porta» y una línea con aspecto de alemán («valsch vbren so nim gaf mich»).", "f116v, the last page: words such as «maria» or «porta» and a line that looks German («valsch vbren so nim gaf mich»).")}</li>
+<li>{t("f1r: una secuencia parecida a un alfabeto (a, b, c… r) en el margen.", "f1r: an alphabet-like sequence (a, b, c… r) in the margin.")}</li>
+</ul>""")
+
+    # ------------------------------------------------------------- repro
+    h.append(f"""<h2 id="repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</h2>
+<ul>
+<li>{t("Texto: transliteración ZL v3b de voynich.nu (13/05/2025). Textos de comparación: Project Gutenberg (César, Descartes, Cervantes, Manzoni, Fontane, Austen, <em>Ackermann</em>, Nibelungos, Peire Raimon, Dante, Boccaccio) Internet Archive (antología de trovadores de Lommatzsch, texto de OCR) la exportación de Sefaria en Hugging Face (Albo, Nissim de Gerona) el corpus OpenITI (Ibn Battuta, Ibn al-Baytar) y Viquitexts (Muntaner, <em>Curial e Güelfa</em>), además de cinco ediciones de 1871 a 1906 en Internet Archive (sermones en veneciano antiguo editados por Ulrich; Bonvesin da la Riva; sermones subalpinos editados por Foerster; Justinger; Chiampel; texto de OCR), Wikisource en turco (<em>Dede Korkut</em>, <em>İskendernâme</em> de Ahmedî) y la edición del <em>Mevlid</em> de Süleyman Çelebi preparada por Timurtaş (1990; OCR de Internet Archive); Wikisource en persa (Saadi, Hafez) y la edición de Sayf Sarayi de Davron (1989; OCR de Internet Archive); las transliteraciones de Takahashi y Claston de voynich.nu; las imágenes del herbario de la digitalización de la Beinecke (IIIF de Yale); el código y las tablas del cifrado Naibbe (repositorio de M. A. Greshko, licencia MIT modificada), y las transcripciones de manuscritos latinos de CREMMA Medii Aevi (HTR-United, CC BY 4.0). Procedencia y SHA-256 en <code>datos/PROCEDENCIA.md</code>.",
+      "Text: ZL v3b transliteration from voynich.nu (13/05/2025). Comparison texts: Project Gutenberg (Caesar, Descartes, Cervantes, Manzoni, Fontane, Austen, <em>Ackermann</em>, Nibelungenlied, Peire Raimon, Dante, Boccaccio) Internet Archive (Lommatzsch's troubadour anthology, OCR text) Sefaria's export on Hugging Face (Albo, Nissim of Gerona) the OpenITI corpus (Ibn Battuta, Ibn al-Baytar) and Viquitexts (Muntaner, <em>Curial e Güelfa</em>), plus five editions from 1871 to 1906 on Internet Archive (Old Venetian sermons edited by Ulrich; Bonvesin da la Riva; the Sermoni subalpini edited by Foerster; Justinger; Chiampel; OCR text), Turkish Wikisource (<em>Dede Korkut</em>, Ahmedî's <em>İskendernâme</em>) and Timurtaş's edition of Süleyman Çelebi's <em>Mevlid</em> (1990; OCR from Internet Archive); Persian Wikisource (Saadi, Hafez) and Davron's edition of Sayf Sarayi (1989; OCR from Internet Archive); Takahashi's and Claston's transliterations from voynich.nu; the herbal images from the Beinecke digitisation (Yale IIIF); the code and tables of the Naibbe cipher (M. A. Greshko's repository, modified MIT licence), and the Latin manuscript transcriptions of CREMMA Medii Aevi (HTR-United, CC BY 4.0). Provenance and SHA-256 in <code>datos/PROCEDENCIA.md</code>.")}</li>
+<li>{t("Las pruebas solo valen para las lenguas, los tipos de cifrado y los generadores descritos. Las imágenes del manuscrito solo se usan en la prueba 23, con rasgos sencillos de color y forma.",
+      "The tests only cover the languages, cipher types and generators described. Images of the manuscript are used only in test 23, with simple colour and shape features.")}</li>
+<li>{t("Contexto no verificado en estas pruebas: datación del pergamino por radiocarbono en 1404-1438; lenguas A y B (Currier, 1976); cinco escribas (Davis, 2020).",
+      "Context not verified in these tests: radiocarbon dating of the vellum to 1404-1438; languages A and B (Currier, 1976); five scribes (Davis, 2020).")}</li>
+<li>{t("Repetibilidad comprobada: al volver a ejecutar la prueba 4 en una carpeta aparte (10/12/2026), sus cuatro archivos de resultados salieron idénticos byte a byte. La prueba 1 y la comprobación en italiano de la prueba 2 también se repitieron con resultado idéntico; el resto de pruebas usa semillas fijas, pero no se ha repetido.",
+      "Repeatability checked: re-running test 4 in a separate folder (10/12/2026) produced its four result files byte-for-byte identical. Test 1 and the Italian check of test 2 were also repeated with identical results; the other tests use fixed seeds but have not been repeated.")}</li>
+<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/generar_informes.py</code>.</li>
+</ul>
+</main></body></html>""")
+    return "\n".join(h)
+
+
+for L in ("es", "en"):
+    (OUT / f"informe_voynich_{L}.html").write_text(informe(L), encoding="utf-8")
+    print("escrito", OUT / f"informe_voynich_{L}.html")

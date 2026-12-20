@@ -1,0 +1,142 @@
+{
+ "semilla": 20261211,
+ "N": 10000,
+ "autocopia": {
+  "p_exacta": 0.4,
+  "p_local": 0.3,
+  "p_linea": 0.0,
+  "p_mut": 0.3,
+  "calibracion": [
+   [
+    0.365,
+    0.4,
+    0.3,
+    0.0,
+    1961,
+    5.82,
+    9.5
+   ],
+   [
+    0.441,
+    0.25,
+    0.3,
+    0.05,
+    1751,
+    5.74,
+    10.3
+   ],
+   [
+    0.46,
+    0.1,
+    0.5,
+    0.0,
+    2875,
+    5.31,
+    8.5
+   ],
+   [
+    0.475,
+    0.1,
+    0.5,
+    0.05,
+    2263,
+    5.16,
+    14.0
+   ],
+   [
+    0.499,
+    0.1,
+    0.3,
+    0.15,
+    2391,
+    5.89,
+    12.6
+   ],
+   [
+    0.548,
+    0.1,
+    0.3,
+    0.05,
+    2430,
+    5.7,
+    6.5
+   ],
+   [
+    0.633,
+    0.25,
+    0.3,
+    0.0,
+    1941,
+    5.66,
+    6.6
+   ],
+   [
+    0.697,
+    0.1,
+    0.3,
+    0.0,
+    2376,
+    5.86,
+    5.1
+   ],
+   [
+    0.948,
+    0.25,
+    0.3,
+    0.15,
+    2195,
+    5.86,
+    17.0
+   ],
+   [
+    0.948,
+    0.4,
+    0.3,
+    0.05,
+    2034,
+    5.81,
+    16.4
+   ]
+  ]
+ },
+ "muestras": {
+  "Voynich B (real)": "s aiin qotar chy dar lo r ar cheey keeol chedy qokey daiin sheeody qokeor tshokeody qokedy qotedy chepos cheda s aiin dal ykeedar saiin",
+  "Voynich A (real)": "dal chtor chol chok choty chotey dchaiin kchsy chydaiin ol o l tchey char cfhar am yteey char or ochy dcho lkody okodar chody da",
+  "Latín (César)": "et civitati persuasit ut de finibus suis cum omnibus copiis exirent perfacile esse cum virtute omnibus praestarent totius galliae imperio potiri id hoc facilius iis",
+  "Español (Quijote)": "a nuestro cuento basta que en la narracion del no se salga un punto de la verdad es pues de saber que este sobredicho hidalgo",
+  "Italiano (Manzoni)": "di nome piu oscuro e di forma piu comune per un buon pezzo la costa sale con un pendio lento e continuo poi si rompe",
+  "Alemán (Fontane)": "gewahrte bei bewolktem himmel einen angenehmen und zugleich allerlei zerstreuung bietenden aufenthalt an tagen aber wo die sonne niederbrannte wurde die gartenseite ganz entschieden bevorzugt",
+  "Inglés (Austen)": "and four to see the place and was so much delighted with it that he agreed with mr morris immediately that he is to take",
+  "Latín de Markov (galimatías)": "ocum que ad immonsperes ad consce cum varpautris et eunt opictas vollo utes acut id succerum omaedit verenisse ubertant ii frum anorum quastitanos aciteressenus perium",
+  "G1 Markov de letras #1": "qotedy shedy aral keodaiin keedy okeeey tchedy ytedy or kaiin ar ol ol chedy schy chekain oin sheeedy okchdy y saiin aiin pchedy sheeal eey",
+  "G2 Tablas y rejilla #1": "chkey qoteal areey qol cht qoairdy ockh shedyeedy lkchdy yk qoockheedy cht chkech qotair ot chlo aiindy chol qodalor kar otar qctheey okedy qotedy deeod",
+  "G3 Autocopia #1": "ypchar shofo qypchey das dofo cheey dafoor ypshar yeey ypshar chephdy ar cheey dshey dshey chedy aior qafoor ledy oin qor chedy sheey oin qyfchor",
+  "G1 Markov de letras #2": "chofor shechedy tchechedy qokolkeedy ches okol olfy okar qokal qoky qokar otal kaiin oly checkhy chcthy okeey oty aiin al otar otaiin qocthy dain dol",
+  "G2 Tablas y rejilla #2": "shpchy qoy qokshdy tar oteeeey kal ootdy oteedy otar oeogy ckheedy chtsheedy kchaiin chedyar chkcheo oarar choleey qoaiinar dtal oaiineey yar ykchaiin qoekdy otededy opedy",
+  "G3 Autocopia #2": "adeool ypchey psheoky psheoky ypchey adeool fsheoty psheoky ydeoy opo yfchey adeeool chypchey fsheoks shlam psheoky qay deaor ypshedy ofchod dfshedy qady deaor ofshod fcheoky",
+  "G1 Markov de letras #3": "oteol shedy olchedy qeedy chey otaiin shr chedy oty otedy keey ar daiin qokain shdy ods chey chey olked olchedaiin al chy kchdy olar lchy",
+  "G2 Tablas y rejilla #3": "qoky opch chte keeey otchedy eey sharain o oal kal k shk ed shaiiindy oly lain chleedy oteey cheeedy chey skey otdy chrey oainedy shlkeeoedy",
+  "G3 Autocopia #3": "qfshod chfshad ofshod qfchad chol ykecthey kecthey shy yecthedy chefhdy tecthy apshod qfchad ypchain chol apchod doiin qaiin shy chefhdy qtecthy apshod shain ypchain dal",
+  "Alemán temprano (Ackermann, h. 1400)": "wo ir wandrent und wo ir wonent von mir und allermenigclichen sei uber euch ernstlichen zetter geschrien mit gewunden henden hort hort hort new wunder",
+  "Alemán medio (Nibelungos, h. 1200)": "hiess dancrat der in diu erbe liess sit nach sinem lebene ein ellens richer man der ouch in siner jugende grosser eren vil gewan die",
+  "Occitano (trovadores, h. 1100-1290)": "part cofolen et anc no n vis bellazor mon escien aquest non er ja camjatz ni per aur ni per argen qu ie l doney",
+  "Italiano antiguo (Dante, h. 1310)": "viva poi ch ei posato un poco il corpo lasso ripresi via per la piaggia diserta si che l pie fermo sempre era l piu",
+  "Italiano antiguo (Boccaccio, h. 1360)": "fini della terra e con la fama toccaron le stelle le vestigie de quali in cosi alti esempli non solamente da successori presenti e massimamente",
+  "Hebreo (Albo, 1425)": "wybar bmh twkr hdt halhyt mn hdt hmzwyypt hmtdmh balhyt hmamr hb bbyawr hoqr ha vhwa mcyawt h whoqrym hntlym bw wmstopym mmnw hmamr hg",
+  "Hebreo (Nissim de Gerona, s. XIV)": "mcd hvtwp hnmca bynyhm bjwmr wam la hyh mjwmr ajd hyh zh mkj hnmno od vhskymw hjkmym ky ay apvr vywvb hyswd hpvwf ocm gwpw",
+  "Árabe (Ibn Battuta, 1355)": "alaodaa upaerue ola apear almle albipaa uqamua bhquqea alkrime mn alejre ualnyre ualaiuaa uaqthmua dune nar albas hamie uwapua bhr almut ojaja unstueb alle toala",
+  "Árabe (Ibn al-Baytar, h. 1240)": "mqalat mn mfrdate bfye tm alhqt bqulema mn aqual almhdtin fi aladuie alnbatie ualmodnie ualhiuanie ma lm idkrae uuyft fiea on tqat almhdtin uolmaa alnbatiin",
+  "Catalán (Muntaner, h. 1325)": "ramon muntaner nadiu de la vila de peralada e ciutada de valentia es raho que faca moltes gracies a nostre senyor ver deus e a",
+  "Catalán (Curial e Güelfa, h. 1440)": "gracia de les gents que no de aquells bens que als homes a us comu la fortuna comana car solament era senyor duna casa baxa",
+  "Veneciano antiguo (Trattati, h. 1300)": "e sancto petro dise huniilie ve soto la posente man de dio ac o che ve e xalte in lo di de la visitacion e",
+  "Milanés antiguo (Bonvesin, h. 1280)": "con lo core e con la mente e sospirare e pianzere deverave amaramente de la nasione de l omo la nassione de omo si e",
+  "Piamontés antiguo (Sermoni subalpini, h. 1200)": "iauer en quel guifa il facrificauen a deu auean fait un alter de terra e fi metean fore leigna alal e fore la leigna metean",
+  "Alemánico (Justinger, h. 1420)": "darzu etlich stritte und gefechte so in den kreissen des romschen riches in tutschenlanden kurzlich beschechen sint ouch ze merkende und won aller zergenglicher dingen",
+  "Romanche (Chiampel, 1562)": "tuot ils psalms h chiantzuns chia qui aint staun moa siand chia lg stampadur nun haa tngud par deart ilg uorden da schquitschar las noattas",
+  "Turco anatolio (Dede Korkut, s. XV)": "altqna dosediler kara koyun yahnqsqndan onine geturdiler bayqndqr handan buyruk boyledur hanum dediler deruse han eydur bayqndqr han benum ne egsukligum gordi kqlqcumdanmq gordi soframdanmq",
+  "Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "k ibrahim bigi derd ola nar q nemrud ana bag q verd ola derdi vardq kim didi ana kerim inne ibrahime evvahun halim can icinden",
+  "Persa (Saadi, Golestán, 1258)": "tu nani bkf ari u bvflt nwuri eme az ber tu sr kcte u frmanbrdar crg anyaf nbacd ke tu frman nbri dr wbrst az",
+  "Persa (Hafez, Diván, h. 1340-1390)": "ke dr dl dftr niamdst dard ju ab wame tu br sr zban dst tra babr ke iard cbie krd jun bdre bdre ain ded",
+  "Chagatai (Sayf Sarayi, 1391)": "bob tekma bir jonga mufarrah bolmaga tekma hotirni musharraf kilmaga bu gulistonga tamosho qilgan er dam badam mani emishin toza er jon qachon bolgay gulistondin"
+ }
+}

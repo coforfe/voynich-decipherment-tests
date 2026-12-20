@@ -1,0 +1,35 @@
+[     1s] catalan_medieval Control: texto real cifrado    bpe= 0 unid= 19 u/pal=9.89 dicc=  2.1%  exactas=0.0
+[     3s] catalan_medieval Control: texto real cifrado    bpe=20 unid= 39 u/pal=6.76 dicc=  7.8%  exactas=11.508333333333333
+[     6s] catalan_medieval Control: texto real cifrado    bpe=40 unid= 55 u/pal=4.99 dicc= 39.9%  exactas=48.916666666666664
+[     9s] catalan_medieval Control: texto real cifrado    bpe=60 unid= 72 u/pal=4.19 dicc= 80.3%  exactas=81.89166666666667
+[    14s] catalan_medieval Control: texto real cifrado    bpe=80 unid= 91 u/pal=3.94 dicc= 66.8%  exactas=65.625
+[    15s] catalan_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 18.0%  exactas=None
+[    16s] catalan_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 29.2%  exactas=None
+[    18s] catalan_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 24.3%  exactas=None
+[    20s] catalan_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 23.9%  exactas=None
+[    23s] catalan_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 23.3%  exactas=None
+[    23s] catalan_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 15.5%  exactas=None
+[    25s] catalan_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 27.7%  exactas=None
+[    26s] catalan_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 26.0%  exactas=None
+[    29s] catalan_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 17.9%  exactas=None
+[    32s] catalan_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 23.6%  exactas=None
+[    32s] catalan_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 14.6%  exactas=None
+[    33s] catalan_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 29.5%  exactas=None
+[    35s] catalan_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 27.1%  exactas=None
+[    37s] catalan_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 18.1%  exactas=None
+[    40s] catalan_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 22.3%  exactas=None
+[    40s] catalan_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 18.7%  exactas=None
+[    41s] catalan_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 27.1%  exactas=None
+[    43s] catalan_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 22.7%  exactas=None
+[    45s] catalan_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 17.7%  exactas=None
+[    47s] catalan_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 21.2%  exactas=None
+[    48s] catalan_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 17.6%  exactas=None
+[    49s] catalan_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 29.2%  exactas=None
+[    51s] catalan_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 32.7%  exactas=None
+[    53s] catalan_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 29.9%  exactas=None
+[    56s] catalan_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 26.8%  exactas=None
+[    56s] catalan_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 18.7%  exactas=None
+[    57s] catalan_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 31.3%  exactas=None
+[    59s] catalan_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 34.6%  exactas=None
+[    61s] catalan_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 28.7%  exactas=None
+[    63s] catalan_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 30.4%  exactas=None

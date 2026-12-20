@@ -1,0 +1,364 @@
+{
+ "_referencia": {
+  "pct_pares_turcos_texto_sin_cifrar": 50.17
+ },
+ "20261210 | Control: texto real cifrado": {
+  "inicio_descifrado": "ne molt gran plaer e ho publica a tots e volguera de curial sa vengues a ell tot dret desimajant auancarlo e ferli algun be mas curial se tenia tant per rich de no pasaua en allo lo rey de",
+  "pares_turcos_mas_frecuentes": [
+   "tots los (27)",
+   "les sues (22)",
+   "del mon (21)",
+   "molt gran (19)",
+   "axi mateix (17)",
+   "totes les (17)",
+   "los seus (14)",
+   "tan gran (11)",
+   "axi com (10)",
+   "nulls temps (9)",
+   "per ell (9)",
+   "los turchs (8)",
+   "tot hom (8)",
+   "del rey (8)",
+   "del emperador (7)"
+  ]
+ },
+ "20261210 | Voynich A": {
+  "inicio_descifrado": "reas no a ela e laa dsis a la ee saa la a a les lla la esi da da les saens lla a na li deaa dis laa sa sent lo lies sala dna e la a les ses",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (5)",
+   "lla era (3)",
+   "les ales (1)"
+  ]
+ },
+ "20261210 | Voynich B": {
+  "inicio_descifrado": "nlma elens aa ensiel canta ane e cene tnio lta eliieo ariuria e ara o turio ps ea siuria urio eea aria ee le a la s a s da tes ara da ara tra la elen s eo sa",
+  "pares_turcos_mas_frecuentes": [
+   "dia era (4)",
+   "ara mes (2)",
+   "leo ara (2)",
+   "ara era (2)",
+   "sia ara (2)",
+   "ara sen (2)",
+   "ara les (1)",
+   "ana ala (1)",
+   "era ell (1)",
+   "sia sere (1)",
+   "sie res (1)",
+   "ara sie (1)",
+   "les lla (1)",
+   "sia ala (1)",
+   "ala era (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 1": {
+  "inicio_descifrado": "ae la aloa a ala es a le rea le lot lo nlra resa e e lola e la a llae sa la ee lo e lo a da a lo la a lo l ca o ca gua la",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (4)",
+   "lla era (4)",
+   "ara les (2)",
+   "ara era (1)",
+   "ala era (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 2": {
+  "inicio_descifrado": "rlia nia o lies lma e ea la e ala mo la l s la cia mes e pla ea la e a lia le co e llsa lla me la e e sennt lia ene s lent la la",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (8)",
+   "lla era (4)"
+  ]
+ },
+ "20261210 | Voynich A barajado 3": {
+  "inicio_descifrado": "la sla sa ta lde e to als la e la lse a e co las pa las la la la sos e e lo es slal s la lla pers e dla na alol a ls ea la le",
+  "pares_turcos_mas_frecuentes": [
+   "lla era (2)",
+   "les lla (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 4": {
+  "inicio_descifrado": "llia to e lla a cues le es uoa e lla e ea en s le a ce la e la la ea e a lo e la lua aoaa ienya a lenea lrles ca la la la gr a",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (4)",
+   "les era (3)",
+   "ella les (1)",
+   "lla era (1)",
+   "ses mes (1)",
+   "ala era (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 1": {
+  "inicio_descifrado": "la ne ala la le lia lne e da saa ca lo ale die e are le cae e ale da e dea ae ls e le de a e ae lia na lla de la alea le e ala",
+  "pares_turcos_mas_frecuentes": [
+   "lla los (2)",
+   "ara nes (1)",
+   "aue los (1)",
+   "les lla (1)",
+   "ora del (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 2": {
+  "inicio_descifrado": "a liil alo ee na le e e le lo e lo le la na no ce lelp lila la lle la lae la e cla da e no a lao e mila arll ra le lla lo gual ge",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (5)",
+   "ell les (1)",
+   "ara les (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 3": {
+  "inicio_descifrado": "lr le lo mla a ce lca ce le la liip la e e seent mlamo e laeura ela ca e la ae es co da lell aua dla ca lla s ala da lo e e a gt la",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (3)"
+  ]
+ },
+ "20261210 | Voynich B barajado 4": {
+  "inicio_descifrado": "de aa a de le de e alo de ralela ma de sant e de de me le e ne dla lo eea de are lle ae ae de le ne prla lue de te a nala e lo e",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (3)",
+   "lla los (2)",
+   "ell los (1)"
+  ]
+ },
+ "20261216 | Control: texto real cifrado": {
+  "inicio_descifrado": "ne molt gran ttsnaer e ho publica a tots e volguera de curial sen vengues a ell tot dret desisuant auancarlo e carli algun be mas curial se tenia tant per rich qua no pensaua en allo lo rey de",
+  "pares_turcos_mas_frecuentes": [
+   "tots los (23)",
+   "del mon (21)",
+   "les sues (18)",
+   "molt gran (15)",
+   "los seus (15)",
+   "axi mateix (14)",
+   "totes les (14)",
+   "axi com (10)",
+   "los turchs (10)",
+   "nulls temps (10)",
+   "tan gran (9)",
+   "del emperador (9)",
+   "del rey (8)",
+   "sen ana (7)",
+   "grans senyors (7)"
+  ]
+ },
+ "20261216 | Voynich A": {
+  "inicio_descifrado": "reas no a ela e laa tsus a la ee saa ra a a les lla la esu ta ta les saens lla a na li teaa tus laa sa sent lo lues sala tna e la a les ses",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (4)",
+   "lla era (3)",
+   "les ales (1)",
+   "era ella (1)"
+  ]
+ },
+ "20261216 | Voynich B": {
+  "inicio_descifrado": "nlda urens aa unsiur canta ane e cunu tnia rta eriiua ariolta e ala a tolta ps ue siolia olta eua aria ee re a la s e s da tus ala da ala tra re ures s ea se",
+  "pares_turcos_mas_frecuentes": [
+   "dia era (2)",
+   "dia mes (1)",
+   "ana ala (1)",
+   "sia ala (1)",
+   "ala era (1)",
+   "era res (1)",
+   "mes era (1)",
+   "sie res (1)",
+   "ala mia (1)",
+   "mes mes (1)",
+   "sia sere (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 1": {
+  "inicio_descifrado": "cla a llo ia lla lla a ce ment la sa le de sulo deis loa s e cues e sent lia arla co la le le e la l lae ga ro e e ala a ari ene aa",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (7)",
+   "les era (3)",
+   "lla era (2)",
+   "mes les (1)",
+   "ala era (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 2": {
+  "inicio_descifrado": "ala lle la a pria da la da ma lla lo la ma la rea a ma cia la la la lena lia ma s ia a le a e cuis pria l la riue la esa lo lo gre",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (7)",
+   "les era (3)",
+   "ala era (3)",
+   "los les (1)",
+   "dia era (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 3": {
+  "inicio_descifrado": "le ent c lla ra la erea da da la lla lena lest mo sa ala mus e la e le es eno a lla gla e la e a la ca pria la asa saa la e le a",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (4)",
+   "lla era (2)",
+   "sia ala (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 4": {
+  "inicio_descifrado": "es lele les s le lia cia lla la la do llla ee lae s le so e lo a le la lla le da la llia le lo lo llo slla loa lre loe e lla gra le la",
+  "pares_turcos_mas_frecuentes": [
+   "lla era (3)",
+   "les lla (3)",
+   "les era (2)",
+   "les mes (1)",
+   "ala era (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 1": {
+  "inicio_descifrado": "a a sa era rens la lcure exa reta ar de re pe tra dia pria sca une le la tre lea alire re eria de coria colia ala eta de onta tus pta se iia dia dia apre etn",
+  "pares_turcos_mas_frecuentes": [
+   "sia ala (1)",
+   "pus ara (1)",
+   "res sia (1)",
+   "una ala (1)",
+   "ala era (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 2": {
+  "inicio_descifrado": "a a e le dea mo e lle rae da dee no e de e le p da e de e diil lla ldae e lluaa da a e le e liles ala la aura alo e ea laue de",
+  "pares_turcos_mas_frecuentes": [
+   "los les (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 3": {
+  "inicio_descifrado": "lia a lo a i a e dle a ma a li ea aa lie lla e dla ara lo lala ele e e e e d aa leus nle nea da e as ca la e g ci e",
+  "pares_turcos_mas_frecuentes": [
+   "lla una (1)",
+   "sia ell (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 4": {
+  "inicio_descifrado": "de asa letis pla unes ree re ae reen e la e ma eta a la dita porta da e e ee dca cs se era ca la re e e pla se ria e re une plia pata cen",
+  "pares_turcos_mas_frecuentes": [
+   "dia era (3)",
+   "era ple (2)",
+   "sia ara (2)",
+   "ala era (1)",
+   "sia res (1)",
+   "sia ala (1)",
+   "dia sen (1)",
+   "ala mia (1)",
+   "pare era (1)"
+  ]
+ },
+ "20261217 | Control: texto real cifrado": {
+  "inicio_descifrado": "ne molt gran plaer e ho publica a tots e volguera de curial sen vengues a ell tot dret desiusant auancirlo e ferare algun be mas curial se tenia tant per rit de no pensaua en allo lo rey de",
+  "pares_turcos_mas_frecuentes": [
+   "tots los (27)",
+   "del mon (24)",
+   "molt gran (20)",
+   "los seus (15)",
+   "les sues (15)",
+   "los turchs (13)",
+   "totes les (13)",
+   "tan gran (11)",
+   "tot hom (8)",
+   "del emperador (8)",
+   "del rey (7)",
+   "hom del (6)",
+   "per amor (6)",
+   "gentils homens (5)",
+   "nulls temps (5)"
+  ]
+ },
+ "20261217 | Voynich A": {
+  "inicio_descifrado": "reas no a ela e laa msis a la ee saa ra a a les lla la esi ma ma les saens lla a na li meaa mis laa sa sent lo lies sala mna e la a les ses",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (5)",
+   "lla era (3)",
+   "les ales (1)",
+   "ala mia (1)",
+   "era ella (1)"
+  ]
+ },
+ "20261217 | Voynich B": {
+  "inicio_descifrado": "rlda alens ga aulal lare are e laua lrra le oliia miera e alo a lera ps ae les era aaa me ae e a la s e s e las alo e alo llo e ala s ea se",
+  "pares_turcos_mas_frecuentes": [
+   "les era (2)",
+   "les lla (2)",
+   "aco era (1)",
+   "los les (1)",
+   "ala era (1)",
+   "sant dia (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 1": {
+  "inicio_descifrado": "ala lle la a pria da la da ma lla lo la ma la rea a ma cia la la la lena lia ma s ia a le a e cuis pria l la riue la esa lo lo gre",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (7)",
+   "les era (3)",
+   "ala era (3)",
+   "los les (1)",
+   "dia era (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 2": {
+  "inicio_descifrado": "le ent c lla ra la erea da da la lla lena lest mo sa ala mus e la e le es eno a lla gla e la e a la ca pria la asa saa la e le a",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (4)",
+   "lla era (2)",
+   "sia ala (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 3": {
+  "inicio_descifrado": "es lele les s le lia cia lla la la do llla ee lae s le so e lo a le la lla le da la llia le lo lo llo slla loa lre loe e lla pla le la",
+  "pares_turcos_mas_frecuentes": [
+   "les lla (6)",
+   "lla era (1)",
+   "les mes (1)",
+   "ala era (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 4": {
+  "inicio_descifrado": "ilo etros la sias s e tra deua ae nel el la lae a eats a la es lro e peala era aent es e tra la aes sera a serrnt e es e la rrdeus deua es encla ela",
+  "pares_turcos_mas_frecuentes": [
+   "los les (4)",
+   "era los (3)",
+   "era sen (2)",
+   "les era (1)",
+   "los era (1)",
+   "ala era (1)",
+   "deus sera (1)",
+   "ell sera (1)",
+   "era pera (1)",
+   "tros era (1)",
+   "les sen (1)",
+   "deus los (1)",
+   "lla era (1)",
+   "los sis (1)",
+   "les lla (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 1": {
+  "inicio_descifrado": "a a e le dea mo e lle rae da dee co e de e le p da e de e diil lla ldae e lluaa da a e le e liles ala la aura alo e ea laue de",
+  "pares_turcos_mas_frecuentes": [
+   "los les (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 2": {
+  "inicio_descifrado": "lia e lo aa e e a dlle e de a ale dee ae lia lna la dala are lo lele lala da e la de d ae lens mle mela da a as se cla e sa se le",
+  "pares_turcos_mas_frecuentes": [
+   "ara les (1)",
+   "lla los (1)",
+   "mila los (1)",
+   "los les (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 3": {
+  "inicio_descifrado": "de aco lelis na aues ea le pe ea e lo e ro ae a e die gona da a a ee de ls se ta la e le a e na se le e le aue ne ae la",
+  "pares_turcos_mas_frecuentes": [
+   "los les (1)",
+   "lla los (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 4": {
+  "inicio_descifrado": "sie la cu elia re da lua re nisia dia pta ce sse e sa urent e ne rta a de se dia pe alia a tere le racrca re le lie ca de ne da sie ea de re",
+  "pares_turcos_mas_frecuentes": [
+   "sia ala (3)",
+   "dire pus (1)",
+   "sia lla (1)",
+   "dire les (1)"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+[     1s] norte_italia_medieval Control: texto real cifrado    bpe= 0 unid= 20 u/pal=9.18 dicc=  4.0%  exactas=0.0
+[     2s] norte_italia_medieval Control: texto real cifrado    bpe=20 unid= 40 u/pal=6.21 dicc= 15.4%  exactas=12.408333333333333
+[     5s] norte_italia_medieval Control: texto real cifrado    bpe=40 unid= 58 u/pal=4.54 dicc= 30.3%  exactas=61.15
+[     9s] norte_italia_medieval Control: texto real cifrado    bpe=60 unid= 78 u/pal=3.89 dicc= 55.3%  exactas=82.33333333333333
+[    14s] norte_italia_medieval Control: texto real cifrado    bpe=80 unid= 98 u/pal=3.69 dicc= 47.3%  exactas=65.93333333333334
+[    14s] norte_italia_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 12.5%  exactas=None
+[    16s] norte_italia_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 15.6%  exactas=None
+[    17s] norte_italia_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 20.8%  exactas=None
+[    20s] norte_italia_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 21.8%  exactas=None
+[    23s] norte_italia_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 20.8%  exactas=None
+[    24s] norte_italia_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc=  8.7%  exactas=None
+[    25s] norte_italia_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 18.9%  exactas=None
+[    27s] norte_italia_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 22.4%  exactas=None
+[    29s] norte_italia_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 21.0%  exactas=None
+[    32s] norte_italia_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 21.2%  exactas=None
+[    33s] norte_italia_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  9.0%  exactas=None
+[    34s] norte_italia_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 18.5%  exactas=None
+[    36s] norte_italia_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 19.3%  exactas=None
+[    38s] norte_italia_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 21.1%  exactas=None
+[    41s] norte_italia_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 21.3%  exactas=None
+[    41s] norte_italia_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 10.9%  exactas=None
+[    42s] norte_italia_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 24.0%  exactas=None
+[    44s] norte_italia_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 22.0%  exactas=None
+[    47s] norte_italia_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 24.6%  exactas=None
+[    49s] norte_italia_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 22.6%  exactas=None
+[    50s] norte_italia_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc=  8.4%  exactas=None
+[    51s] norte_italia_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 25.7%  exactas=None
+[    53s] norte_italia_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 27.7%  exactas=None
+[    55s] norte_italia_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 24.1%  exactas=None
+[    58s] norte_italia_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 24.2%  exactas=None
+[    58s] norte_italia_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 10.4%  exactas=None
+[    60s] norte_italia_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 24.7%  exactas=None
+[    61s] norte_italia_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 20.6%  exactas=None
+[    63s] norte_italia_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 23.3%  exactas=None
+[    66s] norte_italia_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 25.6%  exactas=None

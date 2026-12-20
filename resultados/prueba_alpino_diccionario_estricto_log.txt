@@ -1,0 +1,66 @@
+[   48s] 20261210 aleman_alpino    Control: texto real cifrado  todas  72.0% estricto  69.5%
+[   83s] 20261210 aleman_alpino    Voynich A                    todas  38.1% estricto  26.1%
+[  113s] 20261210 aleman_alpino    Voynich B                    todas  43.2% estricto  27.9%
+[  153s] 20261210 aleman_alpino    Voynich falso 1              todas  38.7% estricto  27.0%
+[  187s] 20261210 aleman_alpino    Voynich falso 2              todas  34.5% estricto  25.0%
+[  221s] 20261210 aleman_alpino    Voynich falso 3              todas  34.4% estricto  26.2%
+[  256s] 20261210 aleman_alpino    Voynich falso 4              todas  38.6% estricto  25.5%
+[  298s] 20261210 aleman_alpino    Autocopia G4 1               todas  31.8% estricto  23.8%
+[  328s] 20261210 aleman_alpino    Autocopia G4 2               todas  39.1% estricto  23.1%
+[  357s] 20261210 aleman_alpino    Autocopia G4 3               todas  36.6% estricto  20.4%
+[  385s] 20261210 aleman_alpino    Autocopia G4 4               todas  39.4% estricto  28.0%
+[  437s] 20261210 romanche_alpino  Control: texto real cifrado  todas  63.8% estricto  60.0%
+[  461s] 20261210 romanche_alpino  Voynich A                    todas  38.0% estricto  25.3%
+[  482s] 20261210 romanche_alpino  Voynich B                    todas  40.7% estricto  27.5%
+[  499s] 20261210 romanche_alpino  Voynich falso 1              todas  37.5% estricto  25.9%
+[  513s] 20261210 romanche_alpino  Voynich falso 2              todas  39.7% estricto  25.8%
+[  525s] 20261210 romanche_alpino  Voynich falso 3              todas  37.9% estricto  26.7%
+[  537s] 20261210 romanche_alpino  Voynich falso 4              todas  39.2% estricto  27.2%
+[  548s] 20261210 romanche_alpino  Autocopia G4 1               todas  42.0% estricto  30.4%
+[  560s] 20261210 romanche_alpino  Autocopia G4 2               todas  48.0% estricto  38.8%
+[  572s] 20261210 romanche_alpino  Autocopia G4 3               todas  45.3% estricto  34.3%
+[  584s] 20261210 romanche_alpino  Autocopia G4 4               todas  43.7% estricto  28.7%
+[  601s] 20261216 aleman_alpino    Control: texto real cifrado  todas  75.2% estricto  72.8%
+[  611s] 20261216 aleman_alpino    Voynich A                    todas  39.1% estricto  24.8%
+[  620s] 20261216 aleman_alpino    Voynich B                    todas  42.0% estricto  26.0%
+[  630s] 20261216 aleman_alpino    Voynich falso 1              todas  38.1% estricto  26.8%
+[  642s] 20261216 aleman_alpino    Voynich falso 2              todas  34.9% estricto  24.4%
+[  655s] 20261216 aleman_alpino    Voynich falso 3              todas  36.3% estricto  26.8%
+[  674s] 20261216 aleman_alpino    Voynich falso 4              todas  35.6% estricto  25.6%
+[  697s] 20261216 aleman_alpino    Autocopia G4 1               todas  34.7% estricto  21.3%
+[  719s] 20261216 aleman_alpino    Autocopia G4 2               todas  36.4% estricto  22.4%
+[  746s] 20261216 aleman_alpino    Autocopia G4 3               todas  40.3% estricto  28.4%
+[  772s] 20261216 aleman_alpino    Autocopia G4 4               todas  40.3% estricto  24.6%
+[  818s] 20261216 romanche_alpino  Control: texto real cifrado  todas  60.4% estricto  56.2%
+[  844s] 20261216 romanche_alpino  Voynich A                    todas  35.7% estricto  24.2%
+[  874s] 20261216 romanche_alpino  Voynich B                    todas  40.8% estricto  33.9%
+[  909s] 20261216 romanche_alpino  Voynich falso 1              todas  37.2% estricto  25.6%
+[  940s] 20261216 romanche_alpino  Voynich falso 2              todas  40.6% estricto  25.8%
+[  971s] 20261216 romanche_alpino  Voynich falso 3              todas  39.3% estricto  26.9%
+[ 1001s] 20261216 romanche_alpino  Voynich falso 4              todas  40.7% estricto  27.0%
+[ 1037s] 20261216 romanche_alpino  Autocopia G4 1               todas  40.8% estricto  29.6%
+[ 1067s] 20261216 romanche_alpino  Autocopia G4 2               todas  42.5% estricto  28.4%
+[ 1093s] 20261216 romanche_alpino  Autocopia G4 3               todas  44.2% estricto  31.9%
+[ 1119s] 20261216 romanche_alpino  Autocopia G4 4               todas  41.6% estricto  29.4%
+[ 1168s] 20261217 aleman_alpino    Control: texto real cifrado  todas  74.5% estricto  71.6%
+[ 1193s] 20261217 aleman_alpino    Voynich A                    todas  37.2% estricto  26.7%
+[ 1216s] 20261217 aleman_alpino    Voynich B                    todas  41.4% estricto  25.6%
+[ 1243s] 20261217 aleman_alpino    Voynich falso 1              todas  38.1% estricto  25.9%
+[ 1262s] 20261217 aleman_alpino    Voynich falso 2              todas  37.0% estricto  27.3%
+[ 1282s] 20261217 aleman_alpino    Voynich falso 3              todas  34.8% estricto  23.4%
+[ 1299s] 20261217 aleman_alpino    Voynich falso 4              todas  36.4% estricto  26.1%
+[ 1312s] 20261217 aleman_alpino    Autocopia G4 1               todas  36.0% estricto  22.1%
+[ 1326s] 20261217 aleman_alpino    Autocopia G4 2               todas  41.8% estricto  25.7%
+[ 1339s] 20261217 aleman_alpino    Autocopia G4 3               todas  40.5% estricto  22.8%
+[ 1352s] 20261217 aleman_alpino    Autocopia G4 4               todas  41.9% estricto  23.7%
+[ 1377s] 20261217 romanche_alpino  Control: texto real cifrado  todas  62.4% estricto  57.2%
+[ 1391s] 20261217 romanche_alpino  Voynich A                    todas  39.7% estricto  30.4%
+[ 1403s] 20261217 romanche_alpino  Voynich B                    todas  39.7% estricto  27.3%
+[ 1417s] 20261217 romanche_alpino  Voynich falso 1              todas  39.7% estricto  26.4%
+[ 1430s] 20261217 romanche_alpino  Voynich falso 2              todas  39.2% estricto  26.6%
+[ 1446s] 20261217 romanche_alpino  Voynich falso 3              todas  38.9% estricto  26.4%
+[ 1459s] 20261217 romanche_alpino  Voynich falso 4              todas  38.0% estricto  25.2%
+[ 1473s] 20261217 romanche_alpino  Autocopia G4 1               todas  39.6% estricto  29.6%
+[ 1483s] 20261217 romanche_alpino  Autocopia G4 2               todas  44.4% estricto  33.2%
+[ 1493s] 20261217 romanche_alpino  Autocopia G4 3               todas  42.2% estricto  30.3%
+[ 1505s] 20261217 romanche_alpino  Autocopia G4 4               todas  43.8% estricto  33.1%

@@ -1,0 +1,61 @@
+{
+ "semilla": 20261224,
+ "N": 10000,
+ "variantes": [
+  [
+   "Bouchard (seis gestos)",
+   {}
+  ],
+  [
+   "Bouchard v3 (cadena)",
+   {
+    "v3": true
+   }
+  ],
+  [
+   "Seis gestos, vecina 0,8 %",
+   {
+    "p_izq": 0.008
+   }
+  ],
+  [
+   "Seis gestos, vecina 0,8 %, sin seguir copiando",
+   {
+    "p_izq": 0.008,
+    "p_suite": 0.0
+   }
+  ]
+ ],
+ "muestras": {
+  "Bouchard (seis gestos)": [
+   "ytcheddy qcheeky qolkoin checkhdy cheees tchedy dhcthy chl shl tcheesy oimg",
+   "kqoltoin qalkoin checthy qoim qdhcthsy tchedy qortoin oltoin otey tcheeddy qokedy",
+   "tsheddy chees orkoin checkhdy dhcthy dhcthsy checthy chr shr orkoin orkoin",
+   "stsheedy tchedddy qokedy shcthy tcheeey qcheky shl oltoin qshg"
+  ],
+  "Bouchard v3 (cadena)": [
+   "tedy shedy shedy shedy qotesy dchol edy shey pchcthy qochees oteeg",
+   "dteee pqotain cheees tee chey eddy qochees chees chor chckhy shol",
+   "dchckhy pqotain cheo tchey ee dy shckhy chckh dy ke dchom",
+   "ledy tchey dchor cheeed te chckh otedy chckhdy saiig"
+  ],
+  "Seis gestos, vecina 0,8 %": [
+   "yqoteeeesy sain aror orol otey sain otey dar oror oteeeey qraiim",
+   "kyqateeeesy oteeey qatedy qotey dal odor qapchddy qot atey dan ot",
+   "cdain son qapchdy qopchddy sar qatedy qoror atey arar qokedy kyqateeedy",
+   "tcdan son orol otey oteey qopchddy sar qrain qatedy"
+  ],
+  "Seis gestos, vecina 0,8 %, sin seguir copiando": [
+   "qakoiig shey shey sheey sor lkeedy dchedy shey cheetdy qotaiig lkeeddg",
+   "ydchedy lkeeddy qatoiig lsy shey shey cheetsy dhey qakoiig dhedy tsol",
+   "pqatoiig tsor ydshedy dhey shey otaiig lsy yched rkeedy qatoiig shey",
+   "slkeeedy ycheed dhey qatoiig shey ychees cheetdy ydsheedy shey"
+  ]
+ },
+ "muestras_voynich_B": [
+  "pcheeody qop chedal checfhy chefchol or cheef alaiin opal sheo otar",
+  "olkeedam ches chol keeol checkhy okeol okal oky cheokar okor ary",
+  "ykaiin chee ksheey ychekeeor cheor o r checthy okechoked lchey okam",
+  "ytecheol sheoeky okeos aiin aikhedy chkaiin chetchey ctheey okear"
+ ]
+}

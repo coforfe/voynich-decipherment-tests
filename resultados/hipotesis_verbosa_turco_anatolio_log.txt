@@ -1,0 +1,35 @@
+[     1s] turco_anatolio Control: texto real cifrado    bpe= 0 unid= 19 u/pal=13.02 dicc=  0.2%  exactas=0.0
+[     3s] turco_anatolio Control: texto real cifrado    bpe=20 unid= 39 u/pal=9.23 dicc=  2.7%  exactas=2.316666666666667
+[     7s] turco_anatolio Control: texto real cifrado    bpe=40 unid= 58 u/pal=6.78 dicc=  5.4%  exactas=0.43333333333333335
+[    12s] turco_anatolio Control: texto real cifrado    bpe=60 unid= 78 u/pal=5.56 dicc= 62.4%  exactas=79.98333333333333
+[    19s] turco_anatolio Control: texto real cifrado    bpe=80 unid= 98 u/pal=5.26 dicc= 49.4%  exactas=55.68333333333333
+[    19s] turco_anatolio Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 13.7%  exactas=None
+[    20s] turco_anatolio Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 24.3%  exactas=None
+[    22s] turco_anatolio Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 25.0%  exactas=None
+[    25s] turco_anatolio Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 28.1%  exactas=None
+[    28s] turco_anatolio Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 22.2%  exactas=None
+[    28s] turco_anatolio Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 14.7%  exactas=None
+[    30s] turco_anatolio Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 21.5%  exactas=None
+[    32s] turco_anatolio Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 27.2%  exactas=None
+[    34s] turco_anatolio Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 25.2%  exactas=None
+[    37s] turco_anatolio Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 25.1%  exactas=None
+[    37s] turco_anatolio Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 15.6%  exactas=None
+[    39s] turco_anatolio Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 22.6%  exactas=None
+[    40s] turco_anatolio Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 27.9%  exactas=None
+[    43s] turco_anatolio Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 26.5%  exactas=None
+[    46s] turco_anatolio Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 27.5%  exactas=None
+[    47s] turco_anatolio Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 15.6%  exactas=None
+[    48s] turco_anatolio Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 23.6%  exactas=None
+[    50s] turco_anatolio Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 22.9%  exactas=None
+[    52s] turco_anatolio Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 23.0%  exactas=None
+[    55s] turco_anatolio Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 24.6%  exactas=None
+[    55s] turco_anatolio Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 17.8%  exactas=None
+[    57s] turco_anatolio Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 28.5%  exactas=None
+[    59s] turco_anatolio Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 26.7%  exactas=None
+[    61s] turco_anatolio Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 29.1%  exactas=None
+[    64s] turco_anatolio Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 25.5%  exactas=None
+[    64s] turco_anatolio Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 16.2%  exactas=None
+[    66s] turco_anatolio Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 26.9%  exactas=None
+[    67s] turco_anatolio Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 25.0%  exactas=None
+[    70s] turco_anatolio Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 27.1%  exactas=None
+[    72s] turco_anatolio Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 33.9%  exactas=None

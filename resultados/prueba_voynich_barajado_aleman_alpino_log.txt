@@ -1,0 +1,33 @@
+[   15s] 20261210 Control: texto real cifrado  todas  72.0 (3: 32.6, 5+: 26.2) | estricto  69.5 | pares turcos 28.4 %
+[   24s] 20261210 Voynich A                    todas  38.1 (3: 33.9, 5+: 0.1) | estricto  26.1 | pares turcos  0.7 %
+[   32s] 20261210 Voynich B                    todas  43.2 (3: 38.5, 5+: 0.6) | estricto  27.9 | pares turcos  1.1 %
+[   40s] 20261210 Voynich A barajado 1         todas  39.3 (3: 36.1, 5+: 0.2) | estricto  26.7 | pares turcos  0.1 %
+[   50s] 20261210 Voynich A barajado 2         todas  36.3 (3: 32.1, 5+: 0.2) | estricto  25.5 | pares turcos  0.9 %
+[   59s] 20261210 Voynich A barajado 3         todas  38.4 (3: 34.7, 5+: 0.0) | estricto  26.2 | pares turcos  0.7 %
+[   68s] 20261210 Voynich A barajado 4         todas  36.2 (3: 32.2, 5+: 0.2) | estricto  25.7 | pares turcos  0.9 %
+[   77s] 20261210 Voynich B barajado 1         todas  40.9 (3: 38.4, 5+: 0.1) | estricto  27.3 | pares turcos  0.8 %
+[   85s] 20261210 Voynich B barajado 2         todas  43.1 (3: 38.4, 5+: 0.6) | estricto  28.0 | pares turcos  2.5 %
+[   93s] 20261210 Voynich B barajado 3         todas  41.9 (3: 37.4, 5+: 0.6) | estricto  28.4 | pares turcos  3.1 %
+[  101s] 20261210 Voynich B barajado 4         todas  40.5 (3: 36.7, 5+: 0.4) | estricto  26.5 | pares turcos  0.8 %
+[  116s] 20261216 Control: texto real cifrado  todas  75.2 (3: 31.4, 5+: 30.5) | estricto  72.8 | pares turcos 32.0 %
+[  125s] 20261216 Voynich A                    todas  39.1 (3: 34.5, 5+: 0.1) | estricto  24.8 | pares turcos  0.9 %
+[  133s] 20261216 Voynich B                    todas  42.0 (3: 37.5, 5+: 0.6) | estricto  26.0 | pares turcos  1.1 %
+[  142s] 20261216 Voynich A barajado 1         todas  36.7 (3: 32.6, 5+: 0.2) | estricto  24.6 | pares turcos  0.5 %
+[  151s] 20261216 Voynich A barajado 2         todas  37.7 (3: 34.1, 5+: 0.2) | estricto  25.9 | pares turcos  0.5 %
+[  159s] 20261216 Voynich A barajado 3         todas  37.4 (3: 33.5, 5+: 0.1) | estricto  23.9 | pares turcos  0.2 %
+[  168s] 20261216 Voynich A barajado 4         todas  37.8 (3: 33.6, 5+: 0.1) | estricto  24.3 | pares turcos  0.9 %
+[  176s] 20261216 Voynich B barajado 1         todas  40.4 (3: 36.0, 5+: 0.5) | estricto  26.3 | pares turcos  2.2 %
+[  184s] 20261216 Voynich B barajado 2         todas  43.5 (3: 38.7, 5+: 0.6) | estricto  29.1 | pares turcos  2.0 %
+[  192s] 20261216 Voynich B barajado 3         todas  41.2 (3: 36.5, 5+: 0.6) | estricto  30.6 | pares turcos  1.4 %
+[  200s] 20261216 Voynich B barajado 4         todas  41.2 (3: 36.5, 5+: 0.6) | estricto  28.4 | pares turcos  2.1 %
+[  214s] 20261217 Control: texto real cifrado  todas  74.5 (3: 36.1, 5+: 25.3) | estricto  71.6 | pares turcos 31.3 %
+[  223s] 20261217 Voynich A                    todas  37.2 (3: 33.5, 5+: 0.2) | estricto  26.7 | pares turcos  0.8 %
+[  231s] 20261217 Voynich B                    todas  41.4 (3: 37.6, 5+: 0.0) | estricto  25.6 | pares turcos  0.7 %
+[  240s] 20261217 Voynich A barajado 1         todas  39.1 (3: 35.7, 5+: 0.2) | estricto  27.9 | pares turcos  2.2 %
+[  249s] 20261217 Voynich A barajado 2         todas  38.3 (3: 35.0, 5+: 0.0) | estricto  27.2 | pares turcos  0.2 %
+[  257s] 20261217 Voynich A barajado 3         todas  38.2 (3: 34.9, 5+: 0.1) | estricto  26.3 | pares turcos  0.7 %
+[  266s] 20261217 Voynich A barajado 4         todas  38.2 (3: 33.9, 5+: 0.2) | estricto  25.7 | pares turcos  0.7 %
+[  274s] 20261217 Voynich B barajado 1         todas  42.1 (3: 36.8, 5+: 0.3) | estricto  28.4 | pares turcos  1.8 %
+[  282s] 20261217 Voynich B barajado 2         todas  41.1 (3: 38.5, 5+: 0.1) | estricto  27.4 | pares turcos  0.4 %
+[  290s] 20261217 Voynich B barajado 3         todas  43.3 (3: 38.6, 5+: 0.5) | estricto  28.8 | pares turcos  2.5 %
+[  298s] 20261217 Voynich B barajado 4         todas  39.8 (3: 37.5, 5+: 0.1) | estricto  27.8 | pares turcos  0.6 %

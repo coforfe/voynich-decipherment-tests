@@ -1,0 +1,33 @@
+[   20s] 20261210 turco_anatolio   Control: texto real cifrado  todas  62.4% estricto  55.5%
+[   30s] 20261210 turco_anatolio   Voynich A                    todas  29.0% estricto  21.5%
+[   38s] 20261210 turco_anatolio   Voynich B                    todas  34.7% estricto  27.0%
+[   48s] 20261210 turco_anatolio   Voynich falso 1              todas  28.8% estricto  22.3%
+[   58s] 20261210 turco_anatolio   Voynich falso 2              todas  28.0% estricto  20.5%
+[   67s] 20261210 turco_anatolio   Voynich falso 3              todas  26.8% estricto  19.8%
+[   77s] 20261210 turco_anatolio   Voynich falso 4              todas  26.8% estricto  19.4%
+[   86s] 20261210 turco_anatolio   Autocopia G4 1               todas  16.1% estricto  12.8%
+[   96s] 20261210 turco_anatolio   Autocopia G4 2               todas  24.2% estricto  19.3%
+[  106s] 20261210 turco_anatolio   Autocopia G4 3               todas  20.0% estricto  15.5%
+[  116s] 20261210 turco_anatolio   Autocopia G4 4               todas  23.5% estricto  17.8%
+[  135s] 20261216 turco_anatolio   Control: texto real cifrado  todas  65.9% estricto  58.7%
+[  144s] 20261216 turco_anatolio   Voynich A                    todas  28.0% estricto  22.0%
+[  152s] 20261216 turco_anatolio   Voynich B                    todas  31.5% estricto  23.6%
+[  161s] 20261216 turco_anatolio   Voynich falso 1              todas  28.5% estricto  22.1%
+[  170s] 20261216 turco_anatolio   Voynich falso 2              todas  28.9% estricto  20.3%
+[  179s] 20261216 turco_anatolio   Voynich falso 3              todas  28.9% estricto  21.1%
+[  189s] 20261216 turco_anatolio   Voynich falso 4              todas  25.8% estricto  20.3%
+[  198s] 20261216 turco_anatolio   Autocopia G4 1               todas  17.9% estricto  13.0%
+[  208s] 20261216 turco_anatolio   Autocopia G4 2               todas  19.2% estricto  15.5%
+[  217s] 20261216 turco_anatolio   Autocopia G4 3               todas  20.8% estricto  16.6%
+[  228s] 20261216 turco_anatolio   Autocopia G4 4               todas  24.2% estricto  17.8%
+[  248s] 20261217 turco_anatolio   Control: texto real cifrado  todas  63.8% estricto  57.2%
+[  257s] 20261217 turco_anatolio   Voynich A                    todas  26.3% estricto  20.7%
+[  265s] 20261217 turco_anatolio   Voynich B                    todas  30.2% estricto  23.6%
+[  274s] 20261217 turco_anatolio   Voynich falso 1              todas  26.1% estricto  16.4%
+[  284s] 20261217 turco_anatolio   Voynich falso 2              todas  26.1% estricto  19.7%
+[  293s] 20261217 turco_anatolio   Voynich falso 3              todas  27.2% estricto  20.6%
+[  302s] 20261217 turco_anatolio   Voynich falso 4              todas  27.0% estricto  23.0%
+[  311s] 20261217 turco_anatolio   Autocopia G4 1               todas  17.0% estricto  12.3%
+[  320s] 20261217 turco_anatolio   Autocopia G4 2               todas  22.4% estricto  17.3%
+[  330s] 20261217 turco_anatolio   Autocopia G4 3               todas  23.3% estricto  18.1%
+[  339s] 20261217 turco_anatolio   Autocopia G4 4               todas  22.1% estricto  17.7%

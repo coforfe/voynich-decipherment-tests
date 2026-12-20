@@ -1,0 +1,12 @@
+grupo_1,grupo_2,relacion,casillas,r,r_nulo_media,r_nulo_sd,z,sucesor_igual,iniciales_comparadas,sucesor_igual_nulo,parejas_usadas
+"Escriba 1, herbario, Currier A","Escriba 1, farmacia, Currier A",mismo escriba,18,0.6105446416481897,0.015814470134725103,0.2887177865571428,2.0599013957727053,1,5,0.98,interiores
+"Escriba 1, herbario, Currier A","Escriba 3, estrellas, Currier B",escriba y lengua distintos,32,0.36492633616527836,-0.00231539841917816,0.21698157529244785,1.6925019282834866,1,7,1.32,interiores
+"Escriba 1, herbario, Currier A","Escriba 2, balneológica, Currier B",escriba y lengua distintos,32,0.42295169913647657,-0.01659806918880745,0.2032402959112755,2.1627097439238594,2,7,1.3,interiores
+"Escriba 1, herbario, Currier A","Escriba 2, herbario, Currier B",escriba y lengua distintos,17,0.5058515758364162,0.045076043509098475,0.31442105794261055,1.465472876856169,1,6,1.15,interiores
+"Escriba 1, farmacia, Currier A","Escriba 3, estrellas, Currier B",escriba y lengua distintos,17,-0.013803653846063926,0.025027131430278977,0.3215425493636589,-0.12076406482809207,1,5,0.76,interiores
+"Escriba 1, farmacia, Currier A","Escriba 2, balneológica, Currier B",escriba y lengua distintos,17,0.40300556910676066,0.02385703435027182,0.3074473079837989,1.2332146839824283,1,5,0.98,interiores
+"Escriba 1, farmacia, Currier A","Escriba 2, herbario, Currier B",escriba y lengua distintos,11,0.69755351114718,-0.07950991203259468,0.36020331528634486,2.1572911469791594,3,5,0.87,interiores
+"Escriba 3, estrellas, Currier B","Escriba 2, balneológica, Currier B",misma lengua de Currier,27,0.484210451952986,-0.008784708053608948,0.226320918434929,2.178301340484968,4,7,2.2,interiores
+"Escriba 3, estrellas, Currier B","Escriba 2, herbario, Currier B",misma lengua de Currier,15,0.1889301034686453,0.027504859591735455,0.2971832842764105,0.543184130527234,3,6,1.72,interiores
+"Escriba 2, balneológica, Currier B","Escriba 2, herbario, Currier B",mismo escriba,15,0.5555800357645375,0.043009906504819236,0.291900995811576,1.7559725270364803,2,6,1.19,interiores
+MEDIA DE LAS 10 PAREJAS,,global,,0.42197502703804063,-0.009583158665803301,0.09569047595383028,4.50993875202446,,,0,interiores

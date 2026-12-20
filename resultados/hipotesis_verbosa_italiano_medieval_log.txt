@@ -1,0 +1,35 @@
+[     1s] italiano_medieval Control: texto real cifrado    bpe= 0 unid= 18 u/pal=10.96 dicc=  1.9%  exactas=0.0
+[     4s] italiano_medieval Control: texto real cifrado    bpe=20 unid= 37 u/pal=7.51 dicc=  4.7%  exactas=6.416666666666667
+[     9s] italiano_medieval Control: texto real cifrado    bpe=40 unid= 55 u/pal=5.47 dicc= 31.6%  exactas=47.958333333333336
+[    15s] italiano_medieval Control: texto real cifrado    bpe=60 unid= 71 u/pal=4.59 dicc= 76.0%  exactas=78.88333333333334
+[    21s] italiano_medieval Control: texto real cifrado    bpe=80 unid= 89 u/pal=4.37 dicc= 64.2%  exactas=65.85833333333333
+[    22s] italiano_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc=  6.2%  exactas=None
+[    24s] italiano_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 20.9%  exactas=None
+[    26s] italiano_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 23.3%  exactas=None
+[    30s] italiano_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 23.4%  exactas=None
+[    34s] italiano_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 21.2%  exactas=None
+[    34s] italiano_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 14.3%  exactas=None
+[    36s] italiano_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 17.1%  exactas=None
+[    39s] italiano_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 24.8%  exactas=None
+[    42s] italiano_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 19.6%  exactas=None
+[    46s] italiano_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 25.9%  exactas=None
+[    46s] italiano_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 11.6%  exactas=None
+[    48s] italiano_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 16.3%  exactas=None
+[    50s] italiano_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 23.5%  exactas=None
+[    53s] italiano_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 19.6%  exactas=None
+[    57s] italiano_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 24.8%  exactas=None
+[    57s] italiano_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc=  7.4%  exactas=None
+[    59s] italiano_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 15.7%  exactas=None
+[    62s] italiano_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 22.7%  exactas=None
+[    65s] italiano_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 21.1%  exactas=None
+[    71s] italiano_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 25.3%  exactas=None
+[    71s] italiano_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 16.8%  exactas=None
+[    73s] italiano_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 23.8%  exactas=None
+[    77s] italiano_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 23.5%  exactas=None
+[    80s] italiano_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 25.9%  exactas=None
+[    86s] italiano_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 24.5%  exactas=None
+[    87s] italiano_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 13.8%  exactas=None
+[    89s] italiano_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 27.6%  exactas=None
+[    92s] italiano_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 25.3%  exactas=None
+[    96s] italiano_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 25.9%  exactas=None
+[   101s] italiano_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 27.5%  exactas=None

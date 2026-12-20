@@ -1,0 +1,151 @@
+{
+ "semilla": 20261214,
+ "permutaciones": 2000,
+ "pct_etiquetas_en_el_libro": 50.63451776649746,
+ "B_zodiaco": {
+  "paginas": 12,
+  "etiquetas": 340,
+  "dist_misma_pagina": 0.32272078507660695,
+  "dist_otra_pagina_media": 0.40530616781283063,
+  "dist_otra_pagina_p5": 0.3795775188184632,
+  "p_valor": 0.004975124378109453,
+  "dist_texto_misma_pagina_media": 0.3296740570540571,
+  "dist_latin_palabras_distintas_media": 0.5475640048705962,
+  "pct_repetidas_en_otra_pagina": 28.529411764705884,
+  "pct_empiezan_o_gallow": 52.94117647058823,
+  "pct_empiezan_o_gallow_texto": 12.259159141887617
+ },
+ "C_herbario": {
+  "paginas_herbario": 128,
+  "pct_unica_primera_de_pagina": 55.46875,
+  "pct_unica_primera_de_parrafo": 25.0,
+  "pct_unica_resto_palabras": 13.826104663001425,
+  "pct_primera_empieza_gallow": 87.5,
+  "pct_resto_empieza_gallow": 13.622480146609652,
+  "pct_sin_gallow_existe_primera": 63.392857142857146,
+  "pct_sin_gallow_existe_control": 83.78176382660688,
+  "pct_unica_control_con_gallow": 17.638266068759343
+ },
+ "ejemplos": {
+  "etiquetas_farmaceutico": {
+   "f88r": [
+    "otorchety",
+    "osal",
+    "orald",
+    "oldar",
+    "otoky",
+    "otaly",
+    "otaldy",
+    "oram"
+   ],
+   "f88v": [
+    "okalyd",
+    "cheocthy",
+    "cpheor",
+    "otokol",
+    "otoram",
+    "otora",
+    "cheosdy",
+    "okaiin"
+   ],
+   "f89r1": [
+    "okchshy",
+    "qkol",
+    "oldam",
+    "otoldy",
+    "ararchodaiin",
+    "ykyd",
+    "otorain",
+    "ykocfhy"
+   ]
+  },
+  "zodiaco": {
+   "f70v2": [
+    "otalalg",
+    "ykary",
+    "oty",
+    "oky",
+    "ody",
+    "oty",
+    "ar",
+    "okala",
+    "otody",
+    "otald",
+    "otaldar",
+    "okody"
+   ],
+   "f70v1": [
+    "otalchy",
+    "tar",
+    "am",
+    "dy",
+    "opchey",
+    "sal",
+    "otakaizan",
+    "okalal",
+    "otaly",
+    "oalcheg",
+    "otchodals",
+    "okolshy"
+   ],
+   "f71r": [
+    "oteos",
+    "arar",
+    "okldam",
+    "oteoaldy",
+    "oteolar",
+    "okeoaly",
+    "otaleky",
+    "otalsar",
+    "cheary",
+    "oteotey",
+    "rary",
+    "otalaly"
+   ]
+  },
+  "primeras_herbario": [
+   "kchsy",
+   "kydainy",
+   "kooiin",
+   "tsheos",
+   "koaiin",
+   "kodalchy",
+   "pchooiin",
+   "kchody",
+   "k",
+   "foar",
+   "koary",
+   "fchodaiin",
+   "polyshy",
+   "pshol",
+   "sol",
+   "tydlo",
+   "fochor",
+   "pchocthy",
+   "paiin",
+   "tshol"
+  ],
+  "primeras_sin_gallow": [
+   "chsy",
+   "ydainy",
+   "ooiin",
+   "sheos",
+   "oaiin",
+   "odalchy",
+   "chooiin",
+   "chody",
+   null,
+   "oar",
+   "oary",
+   "chodaiin",
+   "olyshy",
+   "shol",
+   null,
+   "ydlo",
+   "ochor",
+   "chocthy",
+   "aiin",
+   "shol"
+  ]
+ }
+}

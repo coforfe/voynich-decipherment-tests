@@ -1,1 +1,185 @@
-# voynich-decipherment-tests
+# Voynich Manuscript: 51 reproducible decipherment tests
+
+**No hidden language was found. The text does have structure, and one feature had not been described before: the first
+glyph of each line depends on the first glyph of the line before.**
+
+This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
+Library). It covers 51 tests, each run on the full transliteration and checked against real texts of the period and
+against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
+when it was downloaded and its SHA-256.
+
+![Cover slide](docs/img/slide_09.jpg)
+
+## Key findings
+
+1. **No language underneath.**
+   - The simple-substitution solver recovers 99.8–100% of the words of real Latin and Spanish enciphered that way, but
+     reads only chance coincidences in the Voynich.
+   - A verbose cipher with homophones breaks real texts enciphered that way, but does no better than chance on the
+     Voynich.
+   - 25 texts in languages close to the manuscript's date (c. 1404–1438) show no sign of a match:
+     - Latin;
+     - Old Italian and Old Occitan;
+     - Middle High German;
+     - medieval Hebrew and Arabic;
+     - Catalan;
+     - Venetian, Milanese and Piedmontese;
+     - Alemannic and Romansh;
+     - Old Anatolian Turkish;
+     - Persian and Chagatai.
+2. **It looks like a language, almost.** Word frequencies follow Zipf's law, but:
+   - letters are far too predictable (2.11 bits against 3.04–3.32 in real languages);
+   - the same word repeats immediately about 20 times more often;
+   - words are built from parts in fixed positions.
+3. **The line is a unit.**
+   - Word order carries only 0.06–0.14 bits, against 0.09–0.54 in languages.
+   - Almost all of that order is in the letters that touch between neighbouring words.
+   - The strongest dependence between words is inside a line. Between one line and the next there is none.
+4. **New finding: line initials are linked** (tests 39, 47, 50 and 51).
+   - The first glyph of a line depends on that of the previous line, at 0.09–0.16 bits.
+   - Lines avoid repeating the previous initial: in herbal A, 5.7% of consecutive lines start the same way, against
+     20.3% expected by chance.
+   - Three of the scribes identified by Lisa Fagin Davis (2020) do it, in four sections. None of the 25 languages does.
+   - The preferred pairs of initials (o → q, d → q, q → c, …) are shared by every scribe and by Currier A and B:
+     - the mean correlation is 0.44 (z 6.6);
+     - a table taken only from scribe 1 predicts the preferences of scribes 2 and 3, in a check registered beforehand.
+5. **The closest model is a systematic scribe.**
+   - The scribe enciphers with a key that restarts on every line and pads with copied words.
+   - Tuned on two texts, it reproduces 9 of 12 features on new texts.
+   - It does not reproduce the full strength of the initials rule.
+6. **Ink.**
+   - At 500 px there is no signal at line starts.
+   - At 2000 px there is a weak, non-significant hint of a pen refill when a new line starts.
+
+![Line initials are linked: folio 44v](docs/img/slide_29.jpg)
+
+![Languages of the period, one by one](docs/img/slide_19.jpg)
+
+## Read the results
+
+| File | What it is |
+|:--|:--|
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 51 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
+| [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
+| [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
+| [`resultados/`](resultados/) | CSV results of every test |
+
+While the repository is private, download the HTML report and open it in a browser. GitHub only shows HTML files as
+source code.
+
+## The 51 tests
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 1 | Simple substitution | Rejected |
+| 2 | Verbose cipher with homophones | Rejected |
+| 3 | Meaningless text | Not proven, but the best fit |
+| 4 | Syllabic code | Very unlikely |
+| 5 | Improved self-citation generator | Does not reproduce the Voynich |
+| 6 | Labels and drawings | Weak link to the drawings |
+| 7 | Period ciphers and disguises | Almost all rejected |
+| 8–15 | Medieval German, Old Occitan and Old Italian, Hebrew, Arabic, Catalan, Venetian and Milanese, Alpine languages, Old Anatolian Turkish | No sign |
+| 16 | The shuffled Voynich | Word order adds nothing to decipherment |
+| 17 | Word order by scribe and section | Weak order, not zero |
+| 18 | A copier with line rules | Reproduces the line, not the order |
+| 19 | The key on held-out pages | No sign |
+| 20 | The shuffled Voynich with other languages | Order adds nothing |
+| 21 | Other transliterations | The fingerprint holds |
+| 22 | Persian and Chagatai | No sign |
+| 23 | The herbal drawings and their text | No detectable link |
+| 24 | A generator in the style of Bouchard | Mimics the order, but leaves a trace |
+| 25 | False spaces? | Explains the contact letters, not the shape |
+| 26 | A combined generator | No setting fits |
+| 27 | The line as a unit | Each line is a unit |
+| 28 | The Naibbe cipher | Reproduces the shape, not the sequence |
+| 29 | Medieval Latin with its abbreviations | No sign, but explains part of the line effect |
+| 30 | Are the zodiac labels a calendar? | Not a numbered calendar |
+| 31 | A cipher that restarts its key on each line | Explains the line as a unit, not the rest |
+| 32 | Line autokey with self-citation | Comes closer; the nulls dilute the contact letters |
+| 33 | Plaintext of short entries | The crossing between lines disappears; the rest does not change |
+| 34 | Three scribal gestures | Each fixes its feature, but overshoots |
+| 35 | Gibberish written by people | Lacks the Voynich's line features |
+| 36 | Joint scoreboard and parameter search | The tuned scribe reaches 9 of 12 features on new texts |
+| 37 | A and B, the same cipher with two keys? | A and B differ more than two keys would |
+| 38 | One plaintext word per line | Lines too short or too many nulls |
+| 39 | An acrostic? | **Finding:** each line's initial depends on the previous line's |
+| 40 | Each line a table record? | No visible fixed fields |
+| 41 | Nomenclator with slot-built words | Keeps the language's entropy and sequence |
+| 42 | Words that are numbers? | Vocabulary ten times smaller |
+| 43 | Ink at the start and end of the line (500 px) | No signal at this resolution |
+| 44 | The «magical words» of the *Ars notoria* | They look like names in a language, not like Voynich |
+| 45 | Hildegard of Bingen's *Lingua ignota* | Matches only in the endings |
+| 46 | Classical Chinese with tones | Matches entropy and repeats, not the rest |
+| 47 | The initials link, by scribe and section | Three scribes do it, in four sections |
+| 48 | The tuned scribe against each section | Passes the section exam; fails the initials one |
+| 49 | Ink word by word (2000 px) | Weak hint of a refill at the line start |
+| 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
+| 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
+
+![What remains](docs/img/slide_33.jpg)
+
+*The slides come from the narrated summary video of the first 49 tests.*
+
+## Repository layout
+
+```
+analisis/      Python scripts: one per test (prueba_*.py, hipotesis_*.py), shared engines and report generators
+resultados/    CSV and JSON results of every test, plus a few image crops
+figuras/       Basic statistics figures
+informes/      Self-contained HTML reports (English and Spanish)
+datos/         PROCEDENCIA.md: provenance of every external file (the files themselves are not included)
+docs/img/      Images used in this README
+```
+
+Script names, comments and the working log are in Spanish. The English report explains each test in full.
+
+## Reproduce
+
+**Requirements:**
+- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1.
+- Test 46 also needs pypinyin 0.56.
+- The videos need ffmpeg and the macOS `say` command.
+
+**Data.** The source files are not included, because of their size (about 1 GB) and because several have their own
+licences: CC BY-SA, CC BY-NC-SA, the Beinecke image rights and others. To rebuild them:
+1. Download each file listed in [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) into `datos/raw/` or
+   `datos/referencia/`, as that file shows.
+2. Check it against the SHA-256 listed there.
+3. Run the `analisis/preparar_*.py` scripts to rebuild `datos/derivados/`.
+
+The main sources are:
+- the Landini–Zandbergen transliteration ZL3b in EVA ([voynich.nu](https://www.voynich.nu/));
+- Project Gutenberg, Wikisource, Sefaria, OpenITI and the Internet Archive for the texts in other languages;
+- the Beinecke Library's IIIF images.
+
+**Commands.** Every test runs as `python3 -I analisis/<script>.py .` from the repository root. The full ordered list,
+with seeds and run times, is in the «Reproducir» section of [`informe_voynich.md`](informe_voynich.md). Rebuild the
+reports with:
+
+```bash
+python3 -I analisis/generar_informes.py .
+```
+
+Test 51 registered its prediction before the check. The prediction is in `resultados/prueba_sustitutos_prediccion.json`,
+and a copy of the script at that moment is kept, with the same SHA-256.
+
+## Limits
+
+- The tests cover only the languages, ciphers and generators described. Other choices could give other figures.
+- The cipher and scribe rules are this project's own. Some variants were designed after seeing earlier results; the
+  report flags each one.
+- The ink tests measure apparent darkness in photographs, not the amount of ink.
+- A negative result means «no sign with this method», not proof of absence.
+
+## Credits
+
+- Images of the manuscript: Beinecke MS 408, Yale University Library.
+- Transliteration: René Zandbergen and Gabriel Landini.
+- Scribe identification: Lisa Fagin Davis (2020).
+- Each external text and its licence is listed in `datos/PROCEDENCIA.md`.
+
+The analyses were written and run with the help of Claude (Anthropic) as a coding assistant.
+
+**Licence:** not chosen yet, so all rights are reserved for now. A licence will be added before the repository is
+made public.

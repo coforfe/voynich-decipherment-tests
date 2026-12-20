@@ -1,0 +1,1369 @@
+{
+ "semilla": 20261215,
+ "objetivo_repes": 9.9,
+ "calibracion_nulas": {
+  "Latín (César)": {
+   "q": 0.4,
+   "p_exacta": 0.1,
+   "repes_calibracion": 10.05,
+   "hapax_calibracion": 62.92769942068422,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 3.5,
+     "hapax": 64.49003178272176,
+     "vecinos": 1.2782579787234043,
+     "orden_en_linea": 0.12202381610236213
+    },
+    {
+     "q": 0.2,
+     "repes": 8.9,
+     "hapax": 63.18493150684932,
+     "vecinos": 1.6571230262016312,
+     "orden_en_linea": 0.0814134898883232
+    },
+    {
+     "q": 0.3,
+     "repes": 12.9,
+     "hapax": 60.95537757437071,
+     "vecinos": 2.1306504961411243,
+     "orden_en_linea": 0.048517583870302694
+    },
+    {
+     "q": 0.4,
+     "repes": 17.7,
+     "hapax": 58.3404134806004,
+     "vecinos": 2.7894844517184945,
+     "orden_en_linea": 0.029513640075206737
+    },
+    {
+     "q": 0.5,
+     "repes": 25.1,
+     "hapax": 56.42999714856002,
+     "vecinos": 3.3090682196339434,
+     "orden_en_linea": 0.03942446504989228
+    },
+    {
+     "q": 0.6,
+     "repes": 31.2,
+     "hapax": 54.137447405329596,
+     "vecinos": 4.731169774763865,
+     "orden_en_linea": -0.007015308598367298
+    }
+   ],
+   "homofonos_por_1pct": 23.332420349121087
+  },
+  "Español (Quijote)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 9.850000000000001,
+   "hapax_calibracion": 61.73213523504256,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.3,
+     "hapax": 62.419093851132686,
+     "vecinos": 1.1591511936339522,
+     "orden_en_linea": 0.16476509768368608
+    },
+    {
+     "q": 0.2,
+     "repes": 11.2,
+     "hapax": 60.353839967832734,
+     "vecinos": 1.2892346434031836,
+     "orden_en_linea": 0.13048794748152037
+    },
+    {
+     "q": 0.3,
+     "repes": 13.8,
+     "hapax": 57.16,
+     "vecinos": 1.5215089981714947,
+     "orden_en_linea": 0.06271256348504295
+    },
+    {
+     "q": 0.4,
+     "repes": 20.0,
+     "hapax": 55.72609208972845,
+     "vecinos": 1.782599774289525,
+     "orden_en_linea": 0.024149651751904422
+    },
+    {
+     "q": 0.5,
+     "repes": 23.3,
+     "hapax": 55.10752688172043,
+     "vecinos": 2.1475372797107997,
+     "orden_en_linea": 0.0014237205096474526
+    },
+    {
+     "q": 0.6,
+     "repes": 31.5,
+     "hapax": 53.822975517890775,
+     "vecinos": 2.6070318105716335,
+     "orden_en_linea": 0.006898061320775639
+    }
+   ],
+   "homofonos_por_1pct": 23.35682220458984
+  },
+  "Italiano (Manzoni)": {
+   "q": 0.45,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.6,
+   "hapax_calibracion": 65.70194760004864,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 6.2,
+     "hapax": 65.9122085048011,
+     "vecinos": 1.2082952468007313,
+     "orden_en_linea": 0.12520631173107155
+    },
+    {
+     "q": 0.2,
+     "repes": 10.3,
+     "hapax": 64.20492348636061,
+     "vecinos": 1.460545366795367,
+     "orden_en_linea": 0.09070539078186002
+    },
+    {
+     "q": 0.3,
+     "repes": 15.5,
+     "hapax": 62.93796207007393,
+     "vecinos": 1.787929697596278,
+     "orden_en_linea": 0.058203757031425774
+    },
+    {
+     "q": 0.4,
+     "repes": 18.9,
+     "hapax": 59.92850178745531,
+     "vecinos": 2.161205220772008,
+     "orden_en_linea": 0.0073097994206650085
+    },
+    {
+     "q": 0.5,
+     "repes": 28.1,
+     "hapax": 58.29934107310951,
+     "vecinos": 2.5922070196311724,
+     "orden_en_linea": 0.013897027116175131
+    },
+    {
+     "q": 0.6,
+     "repes": 32.5,
+     "hapax": 55.64747056951957,
+     "vecinos": 3.315235008103728,
+     "orden_en_linea": 0.00801166027000022
+    }
+   ],
+   "homofonos_por_1pct": 23.387324523925777
+  },
+  "Alemán (Fontane)": {
+   "q": 0.2,
+   "p_exacta": 0.3,
+   "repes_calibracion": 9.8,
+   "hapax_calibracion": 61.428233411380276,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.7,
+     "hapax": 62.15155084413035,
+     "vecinos": 1.1720195971692975,
+     "orden_en_linea": 0.14434556653727082
+    },
+    {
+     "q": 0.2,
+     "repes": 9.6,
+     "hapax": 61.19174942704355,
+     "vecinos": 1.4009941047277774,
+     "orden_en_linea": 0.11404707961121474
+    },
+    {
+     "q": 0.3,
+     "repes": 15.0,
+     "hapax": 58.658806190125276,
+     "vecinos": 1.7448752778463816,
+     "orden_en_linea": 0.07086224511882655
+    },
+    {
+     "q": 0.4,
+     "repes": 17.8,
+     "hapax": 57.66290498725883,
+     "vecinos": 2.0784261241970023,
+     "orden_en_linea": 0.03190593346107207
+    },
+    {
+     "q": 0.5,
+     "repes": 26.7,
+     "hapax": 53.982300884955755,
+     "vecinos": 2.5354207990932274,
+     "orden_en_linea": 0.044002556945370586
+    },
+    {
+     "q": 0.6,
+     "repes": 31.5,
+     "hapax": 51.435935198821795,
+     "vecinos": 3.1846937201049217,
+     "orden_en_linea": 0.023319699123917736
+    }
+   ],
+   "homofonos_por_1pct": 23.35682220458984
+  },
+  "Inglés (Austen)": {
+   "q": 0.55,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.5,
+   "hapax_calibracion": 57.40433217152021,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.6,
+     "hapax": 50.34013605442177,
+     "vecinos": 1.1456467979875502,
+     "orden_en_linea": 0.3462751833919837
+    },
+    {
+     "q": 0.2,
+     "repes": 9.5,
+     "hapax": 50.63559322033898,
+     "vecinos": 1.2826509001058948,
+     "orden_en_linea": 0.23063328284445372
+    },
+    {
+     "q": 0.3,
+     "repes": 14.0,
+     "hapax": 51.79303278688525,
+     "vecinos": 1.5127553421820579,
+     "orden_en_linea": 0.15930011742065364
+    },
+    {
+     "q": 0.4,
+     "repes": 19.2,
+     "hapax": 49.95178399228544,
+     "vecinos": 1.8027919574955726,
+     "orden_en_linea": 0.09533249239469122
+    },
+    {
+     "q": 0.5,
+     "repes": 24.7,
+     "hapax": 49.44341372912802,
+     "vecinos": 2.127110441983009,
+     "orden_en_linea": 0.04932739472857417
+    },
+    {
+     "q": 0.6,
+     "repes": 32.7,
+     "hapax": 47.17685487634158,
+     "vecinos": 2.538998835855646,
+     "orden_en_linea": 0.03317998512738285
+    }
+   ],
+   "homofonos_por_1pct": 23.3751235961914
+  },
+  "Alemán temprano (Ackermann, h. 1400)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 10.05,
+   "hapax_calibracion": 63.52432756468842,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.9,
+     "hapax": 66.25541847282427,
+     "vecinos": 1.1310634328358211,
+     "orden_en_linea": 0.10681215713293568
+    },
+    {
+     "q": 0.2,
+     "repes": 8.6,
+     "hapax": 64.28334988414433,
+     "vecinos": 1.3663039491380364,
+     "orden_en_linea": 0.07869371641522349
+    },
+    {
+     "q": 0.3,
+     "repes": 14.4,
+     "hapax": 61.100260416666664,
+     "vecinos": 1.8146249325418244,
+     "orden_en_linea": 0.044990448237852476
+    },
+    {
+     "q": 0.4,
+     "repes": 20.8,
+     "hapax": 58.62995298858294,
+     "vecinos": 2.1094297323805518,
+     "orden_en_linea": 0.009282270806245663
+    },
+    {
+     "q": 0.5,
+     "repes": 27.9,
+     "hapax": 56.30252100840336,
+     "vecinos": 2.523028209556707,
+     "orden_en_linea": 0.0033379980436167855
+    },
+    {
+     "q": 0.6,
+     "repes": 31.3,
+     "hapax": 53.973509933774835,
+     "vecinos": 3.30971000325839,
+     "orden_en_linea": 0.026047151672417
+    }
+   ],
+   "homofonos_por_1pct": 23.369023132324216
+  },
+  "Alemán medio (Nibelungos, h. 1200)": {
+   "q": 0.55,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.55,
+   "hapax_calibracion": 56.158217681816836,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.8,
+     "hapax": 50.40128410914928,
+     "vecinos": 1.1494968854815526,
+     "orden_en_linea": 0.21605075616716363
+    },
+    {
+     "q": 0.2,
+     "repes": 8.4,
+     "hapax": 51.59548355424644,
+     "vecinos": 1.3642777945771596,
+     "orden_en_linea": 0.14829172380818179
+    },
+    {
+     "q": 0.3,
+     "repes": 12.8,
+     "hapax": 51.227573182247404,
+     "vecinos": 1.6200232337100011,
+     "orden_en_linea": 0.07429988162224532
+    },
+    {
+     "q": 0.4,
+     "repes": 16.6,
+     "hapax": 50.02320185614849,
+     "vecinos": 1.8866442199775533,
+     "orden_en_linea": 0.020316011669383016
+    },
+    {
+     "q": 0.5,
+     "repes": 25.8,
+     "hapax": 48.921832884097036,
+     "vecinos": 2.2415424651052756,
+     "orden_en_linea": 0.01841541342230446
+    },
+    {
+     "q": 0.6,
+     "repes": 31.7,
+     "hapax": 47.86649767638361,
+     "vecinos": 2.7777049180327866,
+     "orden_en_linea": 0.016297737844092275
+    }
+   ],
+   "homofonos_por_1pct": 23.448329162597652
+  },
+  "Occitano (trovadores, h. 1100-1290)": {
+   "q": 0.5,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.5,
+   "hapax_calibracion": 64.38979028090361,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.0,
+     "hapax": 64.37883435582822,
+     "vecinos": 1.1675597691673538,
+     "orden_en_linea": 0.2034855544459555
+    },
+    {
+     "q": 0.2,
+     "repes": 9.9,
+     "hapax": 62.702906757266895,
+     "vecinos": 1.3472927241962775,
+     "orden_en_linea": 0.10039179217060923
+    },
+    {
+     "q": 0.3,
+     "repes": 13.4,
+     "hapax": 60.17634092578986,
+     "vecinos": 1.6359883980365908,
+     "orden_en_linea": 0.060917933270268065
+    },
+    {
+     "q": 0.4,
+     "repes": 19.1,
+     "hapax": 57.513513513513516,
+     "vecinos": 2.0067817509247843,
+     "orden_en_linea": 0.043478502778966366
+    },
+    {
+     "q": 0.5,
+     "repes": 25.9,
+     "hapax": 56.30898287312129,
+     "vecinos": 2.409487315010571,
+     "orden_en_linea": 0.006118769908597166
+    },
+    {
+     "q": 0.6,
+     "repes": 31.9,
+     "hapax": 53.73287671232877,
+     "vecinos": 3.185527328714396,
+     "orden_en_linea": 0.03035884489003493
+    }
+   ],
+   "homofonos_por_1pct": 23.387324523925777
+  },
+  "Italiano antiguo (Dante, h. 1310)": {
+   "q": 0.15,
+   "p_exacta": 0.5,
+   "repes_calibracion": 10.0,
+   "hapax_calibracion": 63.14091101733365,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.9,
+     "hapax": 65.75098109168748,
+     "vecinos": 1.206381883685023,
+     "orden_en_linea": 0.2051430577543032
+    },
+    {
+     "q": 0.2,
+     "repes": 8.6,
+     "hapax": 64.15357766143106,
+     "vecinos": 1.4122994652406418,
+     "orden_en_linea": 0.11005127766767409
+    },
+    {
+     "q": 0.3,
+     "repes": 13.8,
+     "hapax": 62.06776108976598,
+     "vecinos": 1.6696679797411371,
+     "orden_en_linea": 0.09611311821042179
+    },
+    {
+     "q": 0.4,
+     "repes": 18.3,
+     "hapax": 59.464161447459986,
+     "vecinos": 2.009126788357178,
+     "orden_en_linea": 0.04339124908698011
+    },
+    {
+     "q": 0.5,
+     "repes": 26.3,
+     "hapax": 56.1726211531659,
+     "vecinos": 2.3276633840644583,
+     "orden_en_linea": 0.02935495517898623
+    },
+    {
+     "q": 0.6,
+     "repes": 32.2,
+     "hapax": 53.501207312866505,
+     "vecinos": 2.9776348487063293,
+     "orden_en_linea": 0.04080081165965854
+    }
+   ],
+   "homofonos_por_1pct": 23.35682220458984
+  },
+  "Italiano antiguo (Boccaccio, h. 1360)": {
+   "q": 0.15,
+   "p_exacta": 0.5,
+   "repes_calibracion": 9.85,
+   "hapax_calibracion": 61.6268815881219,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.3,
+     "hapax": 63.74458874458875,
+     "vecinos": 1.1863458310016788,
+     "orden_en_linea": 0.15283278494522623
+    },
+    {
+     "q": 0.2,
+     "repes": 9.1,
+     "hapax": 61.181882519462135,
+     "vecinos": 1.416077840843276,
+     "orden_en_linea": 0.11621834306281364
+    },
+    {
+     "q": 0.3,
+     "repes": 14.3,
+     "hapax": 58.36834733893557,
+     "vecinos": 1.7403076923076923,
+     "orden_en_linea": 0.06873501365844348
+    },
+    {
+     "q": 0.4,
+     "repes": 17.5,
+     "hapax": 57.52025361042621,
+     "vecinos": 2.015730629225169,
+     "orden_en_linea": 0.03543287248895055
+    },
+    {
+     "q": 0.5,
+     "repes": 24.5,
+     "hapax": 55.01551189245088,
+     "vecinos": 2.584937712344281,
+     "orden_en_linea": 0.02076958591416922
+    },
+    {
+     "q": 0.6,
+     "repes": 32.9,
+     "hapax": 52.852348993288594,
+     "vecinos": 3.2280370894232275,
+     "orden_en_linea": 0.006249453064086197
+    }
+   ],
+   "homofonos_por_1pct": 23.35682220458984
+  },
+  "Hebreo (Albo, 1425)": {
+   "q": 0.5,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.5,
+   "hapax_calibracion": 61.32609436224989,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.3,
+     "hapax": 59.53145057766367,
+     "vecinos": 1.3092608326253186,
+     "orden_en_linea": 0.3291742125999173
+    },
+    {
+     "q": 0.2,
+     "repes": 8.3,
+     "hapax": 58.87472800746037,
+     "vecinos": 1.7410961431998524,
+     "orden_en_linea": 0.21677242803979624
+    },
+    {
+     "q": 0.3,
+     "repes": 13.1,
+     "hapax": 57.32165206508135,
+     "vecinos": 2.1945743685687558,
+     "orden_en_linea": 0.15303801216009738
+    },
+    {
+     "q": 0.4,
+     "repes": 17.7,
+     "hapax": 55.54520037278658,
+     "vecinos": 2.748810467882633,
+     "orden_en_linea": 0.1136499089234082
+    },
+    {
+     "q": 0.5,
+     "repes": 26.8,
+     "hapax": 54.41497659906396,
+     "vecinos": 3.33265678912117,
+     "orden_en_linea": 0.05532907316500957
+    },
+    {
+     "q": 0.6,
+     "repes": 32.6,
+     "hapax": 52.565284178187405,
+     "vecinos": 4.3906567366283005,
+     "orden_en_linea": 0.015949918360607995
+    }
+   ],
+   "homofonos_por_1pct": 23.36292266845703
+  },
+  "Hebreo (Nissim de Gerona, s. XIV)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 9.899999999999999,
+   "hapax_calibracion": 64.93284931657479,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.2,
+     "hapax": 65.97532160672093,
+     "vecinos": 1.4287146581110886,
+     "orden_en_linea": 0.1790376739490469
+    },
+    {
+     "q": 0.2,
+     "repes": 8.5,
+     "hapax": 64.15686274509804,
+     "vecinos": 1.8532388663967614,
+     "orden_en_linea": 0.11750487636331819
+    },
+    {
+     "q": 0.3,
+     "repes": 14.1,
+     "hapax": 61.977084998667735,
+     "vecinos": 2.410928961748634,
+     "orden_en_linea": 0.06957784057913052
+    },
+    {
+     "q": 0.4,
+     "repes": 19.5,
+     "hapax": 59.19759825327511,
+     "vecinos": 3.0876168224299065,
+     "orden_en_linea": 0.039171868222618755
+    },
+    {
+     "q": 0.5,
+     "repes": 26.8,
+     "hapax": 57.11987127916331,
+     "vecinos": 4.033163265306122,
+     "orden_en_linea": 0.04675496694318859
+    },
+    {
+     "q": 0.6,
+     "repes": 34.3,
+     "hapax": 56.17561491668871,
+     "vecinos": 5.717014399059654,
+     "orden_en_linea": -0.000577883169697202
+    }
+   ],
+   "homofonos_por_1pct": 23.314118957519526
+  },
+  "Árabe (Ibn Battuta, 1355)": {
+   "q": 0.1,
+   "p_exacta": 0.7,
+   "repes_calibracion": 10.0,
+   "hapax_calibracion": 68.80948853311345,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.3,
+     "hapax": 71.52202354993459,
+     "vecinos": 1.409605172015701,
+     "orden_en_linea": 0.14649633073667978
+    },
+    {
+     "q": 0.2,
+     "repes": 7.9,
+     "hapax": 69.2257785467128,
+     "vecinos": 2.0422885572139307,
+     "orden_en_linea": 0.09475384141463827
+    },
+    {
+     "q": 0.3,
+     "repes": 12.2,
+     "hapax": 67.0830593907517,
+     "vecinos": 2.7252311756935277,
+     "orden_en_linea": 0.057437897135811156
+    },
+    {
+     "q": 0.4,
+     "repes": 20.7,
+     "hapax": 64.31638418079096,
+     "vecinos": 3.4288074910492976,
+     "orden_en_linea": 0.042533337600319854
+    },
+    {
+     "q": 0.5,
+     "repes": 26.6,
+     "hapax": 62.301860785665056,
+     "vecinos": 4.393071858001718,
+     "orden_en_linea": 0.020538611382052707
+    },
+    {
+     "q": 0.6,
+     "repes": 33.9,
+     "hapax": 60.17185322805388,
+     "vecinos": 6.021400778210117,
+     "orden_en_linea": 0.015059070598775648
+    }
+   ],
+   "homofonos_por_1pct": 23.39342498779296
+  },
+  "Árabe (Ibn al-Baytar, h. 1240)": {
+   "q": 0.5,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.85,
+   "hapax_calibracion": 66.90227428294921,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.2,
+     "hapax": 65.67596002104156,
+     "vecinos": 1.3481934208161064,
+     "orden_en_linea": 0.1643024080552813
+    },
+    {
+     "q": 0.2,
+     "repes": 8.3,
+     "hapax": 64.34128630705395,
+     "vecinos": 1.7993414681386792,
+     "orden_en_linea": 0.12950202785452092
+    },
+    {
+     "q": 0.3,
+     "repes": 13.2,
+     "hapax": 63.459103570524185,
+     "vecinos": 2.3616006634874562,
+     "orden_en_linea": 0.051961161937786216
+    },
+    {
+     "q": 0.4,
+     "repes": 20.5,
+     "hapax": 60.78886310904873,
+     "vecinos": 2.9404913172384584,
+     "orden_en_linea": 0.03366487880276736
+    },
+    {
+     "q": 0.5,
+     "repes": 26.9,
+     "hapax": 59.08496732026144,
+     "vecinos": 3.626657675882221,
+     "orden_en_linea": 0.01684198804980319
+    },
+    {
+     "q": 0.6,
+     "repes": 31.5,
+     "hapax": 55.993606819392646,
+     "vecinos": 4.625180201826046,
+     "orden_en_linea": 0.020324938819124228
+    }
+   ],
+   "homofonos_por_1pct": 23.344621276855463
+  },
+  "Catalán (Muntaner, h. 1325)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 9.25,
+   "hapax_calibracion": 58.08388042208395,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.8,
+     "hapax": 59.0510572460031,
+     "vecinos": 1.1282861768560637,
+     "orden_en_linea": 0.38377558473789897
+    },
+    {
+     "q": 0.2,
+     "repes": 9.2,
+     "hapax": 56.723107569721115,
+     "vecinos": 1.2984988926257075,
+     "orden_en_linea": 0.2817748560711415
+    },
+    {
+     "q": 0.3,
+     "repes": 14.2,
+     "hapax": 55.746304244158324,
+     "vecinos": 1.5,
+     "orden_en_linea": 0.1475713551116664
+    },
+    {
+     "q": 0.4,
+     "repes": 20.4,
+     "hapax": 53.462081959491286,
+     "vecinos": 1.695903788769328,
+     "orden_en_linea": 0.0845084582066793
+    },
+    {
+     "q": 0.5,
+     "repes": 26.0,
+     "hapax": 49.44134078212291,
+     "vecinos": 2.0418665067945647,
+     "orden_en_linea": 0.05821904463680205
+    },
+    {
+     "q": 0.6,
+     "repes": 34.7,
+     "hapax": 48.67256637168141,
+     "vecinos": 2.579020493226815,
+     "orden_en_linea": 0.04581949708624222
+    }
+   ],
+   "homofonos_por_1pct": 23.350721740722655
+  },
+  "Catalán (Curial e Güelfa, h. 1440)": {
+   "q": 0.55,
+   "p_exacta": 0.02,
+   "repes_calibracion": 9.649999999999999,
+   "hapax_calibracion": 60.94054610401405,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 3.9,
+     "hapax": 59.47741364038973,
+     "vecinos": 1.1917300565632922,
+     "orden_en_linea": 0.2300484504008331
+    },
+    {
+     "q": 0.2,
+     "repes": 8.8,
+     "hapax": 58.070099524015575,
+     "vecinos": 1.3816459564066002,
+     "orden_en_linea": 0.15810045648302395
+    },
+    {
+     "q": 0.3,
+     "repes": 12.9,
+     "hapax": 56.2157606405394,
+     "vecinos": 1.5733277504448864,
+     "orden_en_linea": 0.09380817761485005
+    },
+    {
+     "q": 0.4,
+     "repes": 18.4,
+     "hapax": 55.240793201133144,
+     "vecinos": 1.953949657812319,
+     "orden_en_linea": 0.06597192894054871
+    },
+    {
+     "q": 0.5,
+     "repes": 25.6,
+     "hapax": 52.55832992222677,
+     "vecinos": 2.2144371172868578,
+     "orden_en_linea": -0.0016823381743202859
+    },
+    {
+     "q": 0.6,
+     "repes": 32.6,
+     "hapax": 52.29862475442043,
+     "vecinos": 2.7002567394094994,
+     "orden_en_linea": 0.011217727728641158
+    }
+   ],
+   "homofonos_por_1pct": 23.47883148193359
+  },
+  "Veneciano antiguo (Trattati, h. 1300)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 9.8,
+   "hapax_calibracion": 62.82072830308658,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.9,
+     "hapax": 64.07982261640798,
+     "vecinos": 1.1203688723507526,
+     "orden_en_linea": 0.3129381661075996
+    },
+    {
+     "q": 0.2,
+     "repes": 10.1,
+     "hapax": 61.40651801029159,
+     "vecinos": 1.2861014652324891,
+     "orden_en_linea": 0.22520613364518205
+    },
+    {
+     "q": 0.3,
+     "repes": 16.0,
+     "hapax": 60.11115861479264,
+     "vecinos": 1.4714952859282755,
+     "orden_en_linea": 0.1326154193249529
+    },
+    {
+     "q": 0.4,
+     "repes": 21.1,
+     "hapax": 57.41429161503511,
+     "vecinos": 1.7542067892228383,
+     "orden_en_linea": 0.08584835039510352
+    },
+    {
+     "q": 0.5,
+     "repes": 27.2,
+     "hapax": 54.439349729053774,
+     "vecinos": 2.0663000622535797,
+     "orden_en_linea": 0.02522799189506042
+    },
+    {
+     "q": 0.6,
+     "repes": 35.4,
+     "hapax": 52.36746256576285,
+     "vecinos": 2.5890875102231563,
+     "orden_en_linea": 0.015430283951827661
+    }
+   ],
+   "homofonos_por_1pct": 23.36292266845703
+  },
+  "Milanés antiguo (Bonvesin, h. 1280)": {
+   "q": 0.4,
+   "p_exacta": 0.05,
+   "repes_calibracion": 9.5,
+   "hapax_calibracion": 62.77644468687322,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.5,
+     "hapax": 61.24787775891341,
+     "vecinos": 1.143258426966292,
+     "orden_en_linea": 0.30184532500306727
+    },
+    {
+     "q": 0.2,
+     "repes": 9.3,
+     "hapax": 59.577989242863055,
+     "vecinos": 1.3361731296513906,
+     "orden_en_linea": 0.15252108665000108
+    },
+    {
+     "q": 0.3,
+     "repes": 14.1,
+     "hapax": 58.4,
+     "vecinos": 1.596886177151273,
+     "orden_en_linea": 0.09491152566504812
+    },
+    {
+     "q": 0.4,
+     "repes": 20.0,
+     "hapax": 56.252465483234715,
+     "vecinos": 1.87856829161177,
+     "orden_en_linea": 0.03427437237814601
+    },
+    {
+     "q": 0.5,
+     "repes": 25.8,
+     "hapax": 53.35717123559793,
+     "vecinos": 2.2381635581061694,
+     "orden_en_linea": 0.03237285059726158
+    },
+    {
+     "q": 0.6,
+     "repes": 34.4,
+     "hapax": 50.49242424242424,
+     "vecinos": 2.981076944483094,
+     "orden_en_linea": 0.011296552958139472
+    }
+   ],
+   "homofonos_por_1pct": 23.399525451660153
+  },
+  "Piamontés antiguo (Sermoni subalpini, h. 1200)": {
+   "q": 0.25,
+   "p_exacta": 0.2,
+   "repes_calibracion": 9.45,
+   "hapax_calibracion": 63.04227366163196,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.3,
+     "hapax": 63.66130929047432,
+     "vecinos": 1.1714635063957863,
+     "orden_en_linea": 0.2637414321082874
+    },
+    {
+     "q": 0.2,
+     "repes": 9.6,
+     "hapax": 62.466072120977124,
+     "vecinos": 1.338670548277535,
+     "orden_en_linea": 0.14927659101808555
+    },
+    {
+     "q": 0.3,
+     "repes": 14.2,
+     "hapax": 58.743169398907106,
+     "vecinos": 1.6183977497656006,
+     "orden_en_linea": 0.13117057880684868
+    },
+    {
+     "q": 0.4,
+     "repes": 21.2,
+     "hapax": 58.323721645520955,
+     "vecinos": 1.8546240851630076,
+     "orden_en_linea": 0.04196050290523079
+    },
+    {
+     "q": 0.5,
+     "repes": 27.1,
+     "hapax": 55.17638036809816,
+     "vecinos": 2.239882697947214,
+     "orden_en_linea": 0.03210599776379386
+    },
+    {
+     "q": 0.6,
+     "repes": 31.2,
+     "hapax": 52.75471698113208,
+     "vecinos": 2.7092010602044683,
+     "orden_en_linea": 0.009371712999394433
+    }
+   ],
+   "homofonos_por_1pct": 23.381224060058592
+  },
+  "Alemánico (Justinger, h. 1420)": {
+   "q": 0.35,
+   "p_exacta": 0.1,
+   "repes_calibracion": 9.4,
+   "hapax_calibracion": 60.89444513984506,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 4.5,
+     "hapax": 61.29441624365482,
+     "vecinos": 1.126984126984127,
+     "orden_en_linea": 0.26915632855591376
+    },
+    {
+     "q": 0.2,
+     "repes": 9.7,
+     "hapax": 60.04123711340206,
+     "vecinos": 1.3247904891833948,
+     "orden_en_linea": 0.17283291850675297
+    },
+    {
+     "q": 0.3,
+     "repes": 14.4,
+     "hapax": 59.83733539891557,
+     "vecinos": 1.6079616506877865,
+     "orden_en_linea": 0.08825109925263241
+    },
+    {
+     "q": 0.4,
+     "repes": 18.9,
+     "hapax": 55.725806451612904,
+     "vecinos": 1.8407070049880718,
+     "orden_en_linea": 0.06201739080127666
+    },
+    {
+     "q": 0.5,
+     "repes": 28.2,
+     "hapax": 52.63361735089078,
+     "vecinos": 2.311449060336301,
+     "orden_en_linea": 0.018988764734961805
+    },
+    {
+     "q": 0.6,
+     "repes": 33.0,
+     "hapax": 52.60952380952381,
+     "vecinos": 2.8276089828269484,
+     "orden_en_linea": 0.004261277082211912
+    }
+   ],
+   "homofonos_por_1pct": 23.48493194580078
+  },
+  "Romanche (Chiampel, 1562)": {
+   "q": 0.1,
+   "p_exacta": 0.7,
+   "repes_calibracion": 9.95,
+   "hapax_calibracion": 62.23042484697487,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.0,
+     "hapax": 64.41741859552766,
+     "vecinos": 1.163247490178961,
+     "orden_en_linea": 0.29970344187923015
+    },
+    {
+     "q": 0.2,
+     "repes": 10.0,
+     "hapax": 60.67636649626426,
+     "vecinos": 1.3755165866190104,
+     "orden_en_linea": 0.20365603029718038
+    },
+    {
+     "q": 0.3,
+     "repes": 12.8,
+     "hapax": 57.60956175298805,
+     "vecinos": 1.7363068251439773,
+     "orden_en_linea": 0.12062596364635247
+    },
+    {
+     "q": 0.4,
+     "repes": 20.4,
+     "hapax": 55.37190082644628,
+     "vecinos": 1.945952615992103,
+     "orden_en_linea": 0.09178496817101767
+    },
+    {
+     "q": 0.5,
+     "repes": 25.1,
+     "hapax": 54.10569105691057,
+     "vecinos": 2.364177131526768,
+     "orden_en_linea": 0.07168732705699998
+    },
+    {
+     "q": 0.6,
+     "repes": 30.3,
+     "hapax": 51.62523900573614,
+     "vecinos": 3.014131088394468,
+     "orden_en_linea": 0.035672522622038016
+    }
+   ],
+   "homofonos_por_1pct": 23.41172637939453
+  },
+  "Turco anatolio (Dede Korkut, s. XV)": {
+   "q": 0.35,
+   "p_exacta": 0.02,
+   "repes_calibracion": 10.3,
+   "hapax_calibracion": 63.95711349550281,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 9.4,
+     "hapax": 61.57984144960363,
+     "vecinos": 1.5125111706881142,
+     "orden_en_linea": 0.3103322824731958
+    },
+    {
+     "q": 0.2,
+     "repes": 12.1,
+     "hapax": 59.94318181818182,
+     "vecinos": 1.9680970568411589,
+     "orden_en_linea": 0.22883956554409757
+    },
+    {
+     "q": 0.3,
+     "repes": 17.0,
+     "hapax": 59.0311986863711,
+     "vecinos": 2.73001508295626,
+     "orden_en_linea": 0.1653510826119824
+    },
+    {
+     "q": 0.4,
+     "repes": 20.6,
+     "hapax": 57.65740995325818,
+     "vecinos": 3.648760330578513,
+     "orden_en_linea": 0.10003095942901119
+    },
+    {
+     "q": 0.5,
+     "repes": 31.7,
+     "hapax": 55.285674855092466,
+     "vecinos": 4.546115798661623,
+     "orden_en_linea": 0.06066938584938164
+    },
+    {
+     "q": 0.6,
+     "repes": 33.5,
+     "hapax": 54.990429313645066,
+     "vecinos": 6.075970003260515,
+     "orden_en_linea": 0.03184810985685793
+    }
+   ],
+   "homofonos_por_1pct": 23.387324523925777
+  },
+  "Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": {
+   "q": 0.4,
+   "p_exacta": 0.05,
+   "repes_calibracion": 9.45,
+   "hapax_calibracion": 63.60334874977458,
+   "frontera": [
+    {
+     "q": 0.1,
+     "repes": 5.4,
+     "hapax": 63.59475129691791,
+     "vecinos": 1.2798378621828554,
+     "orden_en_linea": 0.10990549125262028
+    },
+    {
+     "q": 0.2,
+     "repes": 9.1,
+     "hapax": 62.324469674335226,
+     "vecinos": 1.6059497295577474,
+     "orden_en_linea": 0.10513818973053812
+    },
+    {
+     "q": 0.3,
+     "repes": 16.2,
+     "hapax": 59.99403341288783,
+     "vecinos": 2.0615911035072716,
+     "orden_en_linea": 0.02388882500252265
+    },
+    {
+     "q": 0.4,
+     "repes": 19.4,
+     "hapax": 58.624813153961135,
+     "vecinos": 2.5709893289925847,
+     "orden_en_linea": 0.048633597312520926
+    },
+    {
+     "q": 0.5,
+     "repes": 27.3,
+     "hapax": 55.68934376881397,
+     "vecinos": 3.2288250048234612,
+     "orden_en_linea": 0.02019289101962496
+    },
+    {
+     "q": 0.6,
+     "repes": 35.6,
+     "hapax": 54.24976986805768,
+     "vecinos": 4.0683357274779395,
+     "orden_en_linea": -0.000862058525284759
+    }
+   ],
+   "homofonos_por_1pct": 23.53373565673828
+  }
+ },
+ "muestras": {
+  "Voynich B (líneas reales) · —": "psheoky odaiir qoy ofshod chypchey ypchedy ain chofo chephdy dchey adeeody ykecthey chedy ytedy dy checthedy ls oaiin shcthy cthedy oloy ykeedy olchedy dal y sheey s aiin s qokedy cheos ytedy qokedy ytedy chekedy daiin odam s aldy saiin",
+  "Voynich A (líneas reales) · —": "fachys ykal ar ataiin shol shory cthres y kor sholdy sory ckhar or y kair chtaiin shar ase cthar cthar dan syaiir sheky or ykaiin shod cthoary cthes daraiin sy soiin oteey oteos roloty cthiar daiin okaiin or okan sair",
+  "Voynich B (pseudolíneas) · —": "psheoky odaiir qoy ofshod chypchey ypchedy ain chofo chephdy dchey adeeody ykecthey chedy ytedy dy checthedy ls oaiin shcthy cthedy oloy ykeedy olchedy dal y sheey s aiin s qokedy cheos ytedy qokedy ytedy chekedy daiin odam s aldy saiin",
+  "Voynich A (pseudolíneas) · —": "fachys ykal ar ataiin shol shory cthres y kor sholdy sory ckhar or y kair chtaiin shar ase cthar cthar dan syaiir sheky or ykaiin shod cthoary cthes daraiin sy soiin oteey oteos roloty cthiar daiin okaiin or okan sair",
+  "Texto original · Latín (César)": "gallia est omnis divisa in partes tres quarum unam incolunt belgae aliam aquitani tertiam qui ipsorum lingua celtae nostra galli appellantur hi omnes lingua institutis legibus inter se differunt gallos ab aquitanis garumna flumen a belgis matrona et sequana dividit",
+  "T1 Sin vocales · Latín (César)": "gll est omns dvs in prts trs qrm unm inclnt blg alm aqtn trtm q ipsrm lng clt nstr gll appllntr h omns lng insttts lgbs intr s dffrnt glls ab aqtns grmn flmn a blgs mtrn et sqn dvdt",
+  "T2 Abreviaturas · Latín (César)": "gala est omns diva in pars tres quam unam inct bele alim aqui term qui ipsm lina cele nosa gali appr hi omns lina inss legs intr se dift gals ab aqus gara flun a bels mata et seqa divt",
+  "T3 Espacios falsos · Latín (César)": "gallia estomni sdivi sainpar testres qu arumun aminc oluntbe lgae alia maquita niter tiamquiip soruml in guac el ta enost raga lliapp ellant urhiom neslin guainst itutisl eg ib usint ersed iffer untga llosa baqu ita nis garu mnaflum enab",
+  "T4 Orden revuelto en la línea · Latín (César)": "omnis in incolunt unam quarum partes est tres divisa belgae gallia aquitani lingua aliam celtae tertiam ipsorum qui lingua omnes gallos nostra galli se legibus differunt hi appellantur institutis inter horum flumen dividit garumna aquitanis matrona a et sequana belgis",
+  "T5 Nomenclátor con nulas · Latín (César)": "oly yly yly qokal olkey kshd oldy shkal chedy qkshd om chetain qokal qakal olain shedal orom shkal olal qopchol cheoty qoeear oror qokain qokain shcthhy chror kaiiin kan qokees dror olam cthhy lfchy qokeeal chlfchy lky chol kaiiin sheokaiin",
+  "T6 Una palabra por letra con homófonos · Latín (César)": "fcham ochey ypches ypches cho kedar chaiin lod shain otardam cheked teo oteey ykees chcphhy okol tchdoltdy cheedy qolcheedy cheety dar chlal shckhed teeedy chtl lpchedy orol chcthhy loiin qotolcheo okshey orchey teyteg qotedar alain qolcheey ksheey aldar opches ota",
+  "T7 Polialfabético tipo Alberti · Latín (César)": "epnnbp drk uchbr mqdquf qo aftpeu rohl aueoun uben wlsbxvlz dkxyjk jxwjo pzvbkphb kdfkbpc zvb qaunthr gqoihf kegpfe bzlroe devvm effhvvebruo gw bolkp xwlyvj bhrkbkvkbr ndebxvr bhkdf ue mqccethop ifggnu ec eaumrebml deounbe uxvokl j dkxywp cpkfuhp dk rdzvphp mqdqmqp",
+  "Texto original · Español (Quijote)": "en un lugar de la mancha de cuyo nombre no quiero acordarme no ha mucho tiempo que vivia un hidalgo de los de lanza en astillero adarga antigua rocin flaco y galgo corredor una olla de algo mas vaca que",
+  "T1 Sin vocales · Español (Quijote)": "en un lgr d l mnch d cy nmbr n qr acrdrm n h mch tmp q vv un hdlg d ls d lnz en astllr adrg antg rcn flc y glg crrdr un oll d alg ms vc q",
+  "T2 Abreviaturas · Español (Quijote)": "en un lugr de la mana de cuyo nome no quio acoe no ha muco tieo que viva un hido de los de lana en asto adaa anta rocn flao y galo corr una olla de algo mas vaca que",
+  "T3 Espacios falsos · Español (Quijote)": "enunluga rdela mancha decuy onombre noqui eroaco rdarmen oham uch otiempo queviv iaunh idalgod elo sdelan zaena stiller oada rgaan tiguaroc infl acoygal goco rredo run aoll adea lgomas vaca quecarn erosal piconl asmasno chesdue l osyque bran tos lossa",
+  "T4 Orden revuelto en la línea · Español (Quijote)": "lugar no cuyo de mancha quiero un en nombre la de acordarme mucho hidalgo tiempo un ha que vivia no los en flaco antigua adarga rocin de lanza astillero de mas y corredor vaca de algo olla carnero que una",
+  "T5 Nomenclátor con nulas · Español (Quijote)": "qokedy qol qy okey qotedy ol qokeedy dkey qoteedy qey chedal ol soraiin dy lkeey qokain soraiin qakain lcheey lcheeey kcheeky saraiin qokain sain dol qokeeey chedy todaiin qol chekal ol qokeey ol otchedy qokedy todeeey todaiin dary qoteor chdain",
+  "T6 Una palabra por letra con homófonos · Español (Quijote)": "chees arodl dalain qot toky ypchedpy dairol olol opchody dold qotchy ychor dchdy axor sheos octhey opdarshdy ltaiin she kshy otal oteoly chpy tolchd oto cheop ytody chedaiir chedykar chkeedy lcheey qoekedy oy poleedaran teoly alkeedy yteey sarar oteo cheeor",
+  "T7 Polialfabético tipo Alberti · Español (Quijote)": "dh vh nvepf me gf rfokzf gh putz bzncoh lb hvwkrb jsbrqjrok hu op cvaou pqeran vhe dqdqf ub jmgevdz gh xbp qk xjlaj dh prkbnndfu pmpfep fopqihf tnkqo cgfkn t devdz pzoohgzo vlj bxxj qk pneu cpr qpap vhe",
+  "Texto original · Italiano (Manzoni)": "quel ramo del lago di como che volge a mezzogiorno tra due catene non interrotte di monti tutte a seni e a golfi a seconda dello sporgere e del rientrare di quelli vien quasi a un tratto a ristringersi e",
+  "T1 Sin vocales · Italiano (Manzoni)": "ql rm dl lg d cm ch vlg a mzzgrn tr d ctn nn intrrtt d mnt ttt a sn e a glf a scnd dll sprgr e dl rntrr d qll vn qs a un trtt a rstrngrs e",
+  "T2 Abreviaturas · Italiano (Manzoni)": "quel ramo del lago di como che vole a mezo tra due cate non inte di moni tute a seni e a goli a seca delo spoe e del riee di quei vien quai a un trao a risi e",
+  "T3 Espacios falsos · Italiano (Manzoni)": "quelramo dellag od icomo chevolg eamezz ogiorn otradue catene noni nter rotted imont itutteas eni eagolf ias econ dade llospor geree delri entrare diq uellivi enquas i auntr atto aristring ersie aprende rcors oefigu radif iumetrau npro montor ioadestr aeunam",
+  "T4 Orden revuelto en la línea · Italiano (Manzoni)": "che di quel del a ramo mezzogiorno lago volge como tra di e catene seni tutte interrotte a monti due a non dello golfi a seconda sporgere vien a quelli quasi un di rientrare del e e tratto corso ristringersi",
+  "T5 Nomenclátor con nulas · Italiano (Manzoni)": "chdy alaldy qokar kor shedy lshees kar ol rshed kar qokeedy sarol ykeedy kedy s sorol lsan sordy qokedy shekaiiin shedy qokeedy qochey olkaiin qokeedy sorain qoedy ota chedy qokeedy oteeos olkedy qachey qokeedy qoteedy dalor ydaiin shets ateeos qoteedy",
+  "T6 Una palabra por letra con homófonos · Italiano (Manzoni)": "dchokol cholpchd chedal lcheod chephdy she olyly sairy amam sho qoeees poraiin rchey chckh shok tadaiin okeshy tochsy qotedar qolkary opam chedyty qeedeey otol qolkey dairody ssheey shlches cheey chekaiin oldair tal otechys olshee lcheam qofchdal shain chpchy tshokeody tolshey",
+  "T7 Polialfabético tipo Alberti · Italiano (Manzoni)": "zvdn fpcu mdn gfin mq knrn pjh szvdh e okaabywbrlb zrj qvk apkdhd huh bhkdffukkd mq rnopq phppe e lhbm h j ybxuw j rdauhmp mdnnu rgufedfd e meg tqeoptfte gm auhvvm smhb hvjpw j vl kfpkku p fbrkfbhedfrb e",
+  "Texto original · Alemán (Fontane)": "in front des schon seit kurfurst georg wilhelm von der familie von briest bewohnten herrenhauses zu hohen cremmen fiel heller sonnenschein auf die mittagsstille dorfstrasse wahrend nach der park und gartenseite hin ein rechtwinklig angebauter seitenflugel einen breiten schatten erst",
+  "T1 Sin vocales · Alemán (Fontane)": "in frnt ds schn st krfrst grg wlhlm vn dr fml vn brst bwhntn hrrnhss z hhn crmmn fl hllr snnnschn af d mttgsstll drfstrss whrnd nch dr prk und grtnst hn en rchtwnklg angbtr stnflgl enn brtn schttn erst",
+  "T2 Abreviaturas · Alemán (Fontane)": "in frot des schn seit kurt geog wilm von der fame von brit bewn hers zu hohn cren fiel helr sonn auf die mite dore wahd nach der park und gare hin ein recg angr seil einn bren schn erst",
+  "T3 Espacios falsos · Alemán (Fontane)": "infro ntdess chonsei tkurfur stgeorg wilhel mvon derfam ilievo nbriest bewoh nt enherren haus eszuho henc remme nfielh ellers on nensc heinaufdi emit tagsst ille dorf st ra ssewa hren dnac hderpark undga rte nsei tehi neinr echtwink ligange baut",
+  "T4 Orden revuelto en la línea · Alemán (Fontane)": "seit georg kurfurst in des schon front der bewohnten familie von von wilhelm herrenhauses zu hohen briest auf dorfstrasse wahrend fiel cremmen mittagsstille sonnenschein die heller nach hin der gartenseite und park angebauter ein seitenflugel rechtwinklig schatten weiss erst einen",
+  "T5 Nomenclátor con nulas · Alemán (Fontane)": "qokeey eedy qakeey qateey lkeedy oteey qokear lohor otaldiin chelal chkeey shey aiin oteed shey shelal qokchdy qkeey kcheedchdy qar qokal sheedy dor cthey pchdar ety oedain qol shedy otoldaiin dodyd pchdar chody sheey aiin oeeed shedy chedy aiin qofcheol",
+  "T6 Una palabra por letra con homófonos · Alemán (Fontane)": "dalor yteody teeolain chdol chesy als lcheody chdalchdy qokol kaly sheefy sheockhy odaiir chedykar eees dchdar dl pcheody ais qedy shekody cthal saiisol ytedykor qokeoy shefchdy teo otaky sheeo olked fshedy oltchy cphdor qoeeey ykaiir lchg qokedar ohepaiin shokeshy chchty",
+  "T7 Polialfabético tipo Alberti · Alemán (Fontane)": "bh jfuhk mdr ukzno ueqp yhtchtup dhzod kmvjhvn szb qkr ujowxwk ibl xfbdrk xdwuohkdh odffdhopvrdr xh znzeo kterreo ymhv jhvvho lzbbhblpjhmb jvu qwk owzzjyppzwxxk mufjrkfprrd wpofdhm hpao met afty hom deorhblhmrh jmb hmb rksgzewlcxwy jlykdjvzkr pkwzkluxvykx dbhdh xfdbkdh raopkkdh etup",
+  "Texto original · Inglés (Austen)": "it is a truth universally acknowledged that a single man in possession of a good fortune must be in want of a wife however little known the feelings or views of such a man may be on his first entering",
+  "T1 Sin vocales · Inglés (Austen)": "it is a trth unvrslly acknwldgd tht a sngl mn in pssssn of a gd frtn mst b in wnt of a wf hwvr lttl knwn th flngs or vws of sch a mn my b on hs frst entrng",
+  "T2 Abreviaturas · Inglés (Austen)": "it is a truh uniy ackd that a sine man in posn of a good fore must be in want of a wife howr lite knon the fees or vies of such a man may be on his firt entg",
+  "T3 Espacios falsos · Inglés (Austen)": "iti satruth univers allyac knowled ge dtha tasing lem aninpo ssessio nofag o odfor tunem ustbe in wantofa wifeho weve rlittl eknown thefe elings or viewso fsuch amanm aybeon hisf irs te nterin ganeig hbou r hood this truth is",
+  "T4 Orden revuelto en la línea · Inglés (Austen)": "possession a is that a in single man acknowledged truth universally it in of a be fortune of want must a good of feelings the wife little or views known however such entering be may a first man on a",
+  "T5 Nomenclátor con nulas · Inglés (Austen)": "chey qoey shey qoeedy qoeey qoaiin qaeey yaiin y qaey yaey ey ey qoedy qool dey chaey qokeedy qoeedy oaey dey lain qoteedy chkeedy qokeedy loin qoloin qateedy loin qolshedy loiy ctheey chkaiin qokaiin qakaiin oloin qokeedy kshedy tshedy kchedy",
+  "T6 Una palabra por letra con homófonos · Inglés (Austen)": "tchdaiin ytchedy qoor qopcheedy ycheeo eees yshedair techy rchedy poly dyfchdy cheoky sl ldchey ror tshokeody dlar ro dykey opchekaiin ctechy lkam okedalor lcheckhey kchol okshy okeodof yshos al qofcheepy qotddyar rar chefal qokaldy olfchey cheeey octhy shcthey qotedaiin oleeedy",
+  "T7 Polialfabético tipo Alberti · Inglés (Austen)": "bk br p pthpz hoqdetufggj fkyonsgemiem rjer e lmbdvh ojl wl nbppkppwbl uj p euum cntphoe rhup we mb kebr zy j ewuk gbekikr nbkknd yhuwh kod ceegqoiu nt dqesu zy lupj e ojl ojm dk uh obr jbfrk eopetqoi",
+  "Texto original · Alemán temprano (Ackermann, h. 1400)": "in dem buchlein ist beschriben ein krieg wie einer dem sein weip gestorben ist schiltet den tot so verantwort sich der tot also setzt der clager ie ein capitel und der tot das ander bis an das ende der capitel",
+  "T1 Sin vocales · Alemán temprano (Ackermann, h. 1400)": "in dm bchln ist bschrbn en krg w enr dm sn wp gstrbn ist schltt dn tt s vrntwrt sch dr tt als stzt dr clgr i en cptl und dr tt ds andr bs an ds end dr cptl",
+  "T2 Abreviaturas · Alemán temprano (Ackermann, h. 1400)": "in dem bucn ist besn ein krig wie einr dem sein weip gesn ist scht den tot so vert sich der tot also sett der clar ie ein capl und der tot das andr bis an das ende der capl",
+  "T3 Espacios falsos · Alemán temprano (Ackermann, h. 1400)": "indembu chle in istb eschr ibenei nkriegw ieeinerd ems einwei pgestorb enis tschil tetde ntotsov erantw ortsich dertot alsose tztderc lageriee incapi telund dert otdas ander bis andas ended ercap it elsintv ierund drei ssigda rinnm anhubs che ssi nnesge",
+  "T4 Orden revuelto en la línea · Alemán temprano (Ackermann, h. 1400)": "beschriben buchlein dem einer wie krieg in ein dem ist sein gestorben den schiltet tot ist weip so ein der verantwort capitel setzt der also clager ie sich tot sint das capitel vierunddreissig ende der der und tot ander bis",
+  "T5 Nomenclátor con nulas · Alemán temprano (Ackermann, h. 1400)": "aiin chaiin aiin shaiin okaiin aiin dalchdy oiin or daiin qoaiin qoaiin lkeed or qokeody lchedy sor okaiin dain lteed aiiin sar qoteody oiiin aiiin ry daiin okeeol dar okar otedy raly oiiiol shckhy ol okar lchey qotedar ol shiiiol",
+  "T6 Una palabra por letra con homófonos · Alemán temprano (Ackermann, h. 1400)": "roiin dalchedy ykecthey rchedy qopdy tsheokeedy olkor ykor cholalaiin loees oteody okas ty tedaiin chcthhy ckhey chpchedy olol oithy sheokeol shochol ytchy otalor lshees otol dsheedy os alchey oteeo oted qotair fcheey pol sholfordaiin ysheeod dchol sheor cthey kedar oteeo",
+  "T7 Polialfabético tipo Alberti · Alemán temprano (Ackermann, h. 1400)": "bh mdc xvaondbh qup weukztqweo eqo xomhd kmh hmbho qko pkwl ekwn edrkufxdh brk raobnkdk meo pnp un shoebrkzor lmpj gho zbz jxpb pkzaz mdf anpedf bd eqo kfaqpeg hom gho rzr gel jlqkr dwp jl mpr dhmd mdf kfaqpeg",
+  "Texto original · Alemán medio (Nibelungos, h. 1200)": "uns ist in alten maeren wunders vil geseit von helden lobebaeren von grosser kuonheit von vreude und hohgeziten von weinen und von klagen von kuener recken striten muget ir nu wunder hoeren sagen es wuohs in burgunden ein edel magedin",
+  "T1 Sin vocales · Alemán medio (Nibelungos, h. 1200)": "uns ist in altn mrn wndrs vl gst vn hldn lbbrn vn grssr knht vn vrd und hhgztn vn wnn und vn klgn vn knr rckn strtn mgt ir n wndr hrn sgn es whs in brgndn en edl mgdn",
+  "T2 Abreviaturas · Alemán medio (Nibelungos, h. 1200)": "uns ist in altn maen wuns vil gest von heln lobn von gror kuot von vree und hohn von wein und von klan von kuer recn strn mugt ir nu wunr hoen sagn es wuos in burn ein edel magn",
+  "T3 Espacios falsos · Alemán medio (Nibelungos, h. 1200)": "unsist ina lte nmaere nwun ders vilges eitv onhe ldenlob ebaeren vong rosserku onhe itvonv reude undhoh gezi tenv onwei nenun dvonk lag envon kuenerre cken striten mugeti rnuwun derhoe rens agen eswuo hsi nbur gundenei ned elmaged inda ssinal",
+  "T4 Orden revuelto en la línea · Alemán medio (Nibelungos, h. 1200)": "helden vil von maeren von lobebaeren in grosser uns wunders ist alten geseit weinen von von hohgeziten und von vreude und kuonheit klagen ir recken sagen wunder nu kuener hoeren striten muget von edel in magedin ein dass es landen",
+  "T5 Nomenclátor con nulas · Alemán medio (Nibelungos, h. 1200)": "keedy qokey qokedy oltal qokechedy ador or aly oly shey okeeo sheey ofcheefar shey alar shdy ofcheefar alar chey ls ofchefar cheey ofchefar ykdy ofchefar shey qopchey chey opcholor shey sheey qofchedy chey shey chekeedy shey pair sheedy shor qeedy",
+  "T6 Una palabra por letra con homófonos · Alemán medio (Nibelungos, h. 1200)": "qokeg lkam chcphdy sheeey qolchy oair pchedaiin shaiin qokeedain qoldar poraiin arody chep cphedam chepakeo chodaiin qokeeodaiin chal okeedal chokal cheolkeepchy lkam chalkar tair qokeeodaiin cheekey opalshedy alkam chct qofshy chdam lpchdy shcthy qokechdy charam teeolain sheshy lteedy chckham otal",
+  "T7 Polialfabético tipo Alberti · Alemán medio (Nibelungos, h. 1200)": "vhr brk bh fgpeo rfeteo shometu smv dhlhmr szb gkxqkl xbdkdjkrkl ibl efurrdf yvuhodbk quh dtehme hom znziexqpeo szb khmbhb ubg ibl cxjykl ibl yvdhdf fdaydh rkfbkdh rhiep qt oh kubgho jzhohb ledhb kp evbgp wl xvfevhmdh dbh dmdn rfiemqo",
+  "Texto original · Occitano (trovadores, h. 1100-1290)": "guilhem comte de peitieu e dels majors trichadors de dompnas e bons cavalliers d armas e larcs de dompneiar e saup ben trobar e cantar et anet lonc temps per lo mon per enganar las domnas et ac un fill",
+  "T1 Sin vocales · Occitano (trovadores, h. 1100-1290)": "glhm cmt d pt e dls mjrs trchdrs d dmpns e bns cvllrs d arms e lrcs d dmpnr e sp bn trbr e cntr et ant lnc tmps pr l mn pr engnr ls dmns et ac un fll",
+  "T2 Abreviaturas · Occitano (trovadores, h. 1100-1290)": "guim come de peiu e dels majs tris de doms e bons cavs d arms e lars de domr e saup ben tror e canr et anet lonc tems per lo mon per engr las doms et ac un fill",
+  "T3 Espacios falsos · Occitano (trovadores, h. 1100-1290)": "guilh em comtedep eitieu edels majo rstric hador sd edompnas ebons cavallie rsdar masel arcsd edompneia resaup bentr obare cantare tanetl onct empsper lomonpe rengan arlas d omn aset acunfill queac permo i lle rladuqu essade norman diadon cacuna fillaque",
+  "T4 Orden revuelto en la línea · Occitano (trovadores, h. 1100-1290)": "comte peitieu de e dels guilhem d bons armas cavalliers larcs majors e e dompnas trichadors de e de trobar dompneiar et anet saup ben e cantar lonc un mon per domnas temps ac ac et lo que fill enganar",
+  "T5 Nomenclátor con nulas · Occitano (trovadores, h. 1100-1290)": "otodaiin otody shed qtody shedar shedy shedor olked chedy olkeey ytchy qoqokeey shedy sheeo chedy qokechy chckhd or ckhd olky tchy cthd chedy shedy qoy shedy dlshedy chedy cheedy yedy tshy chedy shal shdy shedy dlshs shaiin sain qokam ytshy",
+  "T6 Una palabra por letra con homófonos · Occitano (trovadores, h. 1100-1290)": "cphdor qokeear oteeam qofoikhdy chchty a alkeody okaldg chary chockhdy ador lkeeody fcheodal oral cheoseesey ldar otear ytodaiin ycheody oteeo lchg kol chdolaiin ldar darshed kshedy chet chedy cphar shtol dalchdy olpchedy faimy lkeed tchody ykesho toldal laiin oloeedy qolshey",
+  "T7 Polialfabético tipo Alberti · Occitano (trovadores, h. 1100-1290)": "evbnodc auckd md aeqpqeh e megu newzol rompjegzol gh qbonljp k dblp apqpnnbdfr m pfcpr e gftku me gznfbhmeo h leuf dkl zrbdjr k aphkpf dk phdk gnok perau aet vz nzb fho klyjljr xjp qboljp dk pa vh cqgg",
+  "Texto original · Italiano antiguo (Dante, h. 1310)": "nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura che la diritta via era smarrita ahi quanto a dir qual era e cosa dura esta selva selvaggia e aspra e forte che nel pensier rinova la",
+  "T1 Sin vocales · Italiano antiguo (Dante, h. 1310)": "nl mzz dl cmmn d nstr vt m rtrv pr un slv oscr ch l drtt v er smrrt ah qnt a dr ql er e cs dr est slv slvgg e aspr e frt ch nl pnsr rnv l",
+  "T2 Abreviaturas · Italiano antiguo (Dante, h. 1310)": "nel mezo del camn di nosa vita mi riti per una sela osca che la dira via era smaa ahi quao a dir qual era e cosa dura esta sela sela e aspa e fore che nel penr rina la",
+  "T3 Espacios falsos · Italiano antiguo (Dante, h. 1310)": "nelmez zodel cam mindi nostrav itam iritrov aipe runas elvaos c urach eladir ittavi aerasmar ritaa hiquan t oadirq ualer aecos adura est aselvas elvagg iaeas praef ortec hene lp ensierri noval apau ratante ama ra chepoc oep iumort ema",
+  "T4 Orden revuelto en la línea · Italiano antiguo (Dante, h. 1310)": "cammin di vita nel mezzo del nostra mi selva oscura una ritrovai per diritta che via la quanto a smarrita dir ahi era aspra cosa era e e esta qual selva selvaggia dura tant pensier e che forte e la",
+  "T5 Nomenclátor con nulas · Italiano antiguo (Dante, h. 1310)": "okal oldy lchedy oteo daiin rol shor al al sheetey ar qoteedy yal chos choaiin ol aiin salkchdy lol okar dytey tshedy qokchy lol qokeedy sheo qotain okar chedy qotchey yshedy chodain chos qatain shty shedy chodain chedy shedy shetey",
+  "T6 Una palabra por letra con homófonos · Italiano antiguo (Dante, h. 1310)": "qokoiin oty shodain shckhed tol psheedy yshealdy oikhy ykeesan qokeeey dlchd chcfhhy rchedy chedaiir opch ykchdy cheolchey arood dals qocthy qekchdy tadaiin chokeedy oked lcheedy salkeey cheoty otedain oteor shckheody kshdy oldaiin kechy otechy sary dalchdy solsheol tody roiin potchokor",
+  "T7 Polialfabético tipo Alberti · Italiano antiguo (Dante, h. 1310)": "hdn cdssu mdn kfrrqo mq onuptf smre nm omrozsem nkr vlj pkxij uravfp aod np mqtqppf dqf etf lneoomre ejm auebrz j qwr hvjx dfp d aurp mhtf eupf uegdf lhvseddme h elfoe k ubrzk sgk hdn gdhrbdf fbhuqp gf",
+  "Texto original · Italiano antiguo (Boccaccio, h. 1360)": "solone il cui petto un umano tempio di divina sapienzia fu reputato e le cui sacratissime leggi sono ancora alli presenti uomini chiara testimonianza dell antica giustizia era secondo che dicono alcuni spesse volte usato di dire ogni republica si",
+  "T1 Sin vocales · Italiano antiguo (Boccaccio, h. 1360)": "sln il c ptt un umn tmp d dvn spnz f rptt e l c scrtssm lgg sn ancr all prsnt umn chr tstmnnz dll antc gstz er scnd ch dcn alcn spss vlt ust d dr ogn rpblc s",
+  "T2 Abreviaturas · Italiano antiguo (Boccaccio, h. 1360)": "sole il cui peto un umao temo di diva sapa fu repo e le cui sace legi sono anca alli prei uomi chia tesa dell anta giua era seco che dico alci spee vole usao di dire ogni repa si",
+  "T3 Espacios falsos · Italiano antiguo (Boccaccio, h. 1360)": "solonei lcuip etto unuma note mpiodi divina sapie nziaf ur eputat oelecuis acrat issime leg giso noan cor aa llipre sentiuomin ichiar atestim onia nzadel lantica giu stizi aerase condoch edicon oalc unis pessevo lteusa todidir eognir epubli casi comeno",
+  "T4 Orden revuelto en la línea · Italiano antiguo (Boccaccio, h. 1360)": "solone il cui petto un reputato divina tempio umano e sapienzia di le fu uomini cui sono chiara presenti testimonianza leggi sacratissime alli dell ancora giustizia alcuni secondo dicono di spesse volte che dire antica usato era come republica si",
+  "T5 Nomenclátor con nulas · Italiano antiguo (Boccaccio, h. 1360)": "dchol daiin opchedy cheeos kaiin olchdy skaiin shedy daly ysheeyqorar qoky shedy oteedal chedy or opchedy olkeear qcthhy oly oty opar ockhedy raiin pdaiin opar qokshd qotal loiin qotedal saiin chcthy ol qotedal ysheedy cheal cheeol chcthy qotedal odaiin ysheedy",
+  "T6 Una palabra por letra con homófonos · Italiano antiguo (Boccaccio, h. 1360)": "olchckhy daiidy qolshedy fchdy psheoldy checthy par rcheky chckheody dairykodas qotor chekeos odar oeeeos aikhedy lshed cfhol olkol chcpheor chcfhdy soin qolal pchol qokod shedal tedar lpchees lteedy dalshedy tchodain lsheey otsh shckhedy fschedal chkar san qoal oekar cheodal dcheeky",
+  "T7 Polialfabético tipo Alberti · Italiano antiguo (Boccaccio, h. 1360)": "runuhd bn avb aeppn ho hrfon rhnfmz gm gmsmbe pjnwklawj uv rknvzjzb d nd avb ufktfpquuqre geiiq unon ebpzoe evvm fohlhbrm vbowlw sgwjrj zkpzwoblwjlaj mdnn phkbap ebvrkbsbp etf ueknomn kze gmpzbz evpubm lfhllh ibxzk vpjzb qw mbfd uehb fdgvxnbap uq",
+  "Texto original · Hebreo (Albo, 1425)": "lmh vhyth hhcljh hanwvyt ntlt boywn wbmovh kmw vbar hpylwswp bspr hnpv whyw hdowt hamtywt whmovym hmvwbjym ay apvr vywvgw ol nkwn mcd hvkl hanwvy lhywt vkl hadm lwah mhvyg hdbrym ol amttm kmw vyba jwyyb bhkrj vymca dbr hwa",
+  "T1 Sin vocales · Hebreo (Albo, 1425)": "lmh vhyth hhcljh hnwvyt ntlt bywn wbmvh kmw vbr hpylwswp bspr hnpv whyw hdwt hmtywt whmvym hmvwbjym ay apvr vywvgw ol nkwn mcd hvkl hnwvy lhywt vkl hdm lwh mhvyg hdbrym ol amttm kmw vyb jwyyb bhkrj vymc dbr hw",
+  "T2 Abreviaturas · Hebreo (Albo, 1425)": "lmh vhyh hhch hant ntlt boyn wbmh kmw vbar hpyp bspr hnpv whyw hdot hamt whmm hmvm ay apvr vyww ol nkwn mcd hvkl hany lhyt vkl hadm lwah mhvg hdbm ol amtm kmw vyba jwyb bhkj vyma dbr hwa",
+  "T3 Espacios falsos · Hebreo (Albo, 1425)": "lmhvhy thhhcljh ha nwvytnt ltboywn wbmo vhkm wvb arhpyl wswpb sprhnp vwhy whdowth amty wtw hmovym hmvwb jymaya pvrv yw vgwoln kwnmcdh vklh anwvy lhywtv klhadml wahmhv yghdb rymol amttm kmwvyba jwyy bbhkr jv ymcad brh walm olhmh vklha nwvyo",
+  "T4 Orden revuelto en la línea · Hebreo (Albo, 1425)": "ntlt vhyth vbar wbmovh boywn kmw lmh hanwvyt hhcljh whmovym hpylwswp whyw hdowt hamtywt ay hnpv hmvwbjym bspr vywvgw lwah vkl apvr hadm hvkl nkwn lhywt hanwvy mcd mhvyg ol amttm jwyyb mhvkl vyba vymca hdbrym dbr ol hwa kmw",
+  "T5 Nomenclátor con nulas · Hebreo (Albo, 1425)": "lkaiin ltaiin qlkaiin olam tal qlkeey alam olam opar ofar ltoiin olteedydar afar kechodshey kechodshey teoteey kechodshey dltoiin opdy dlkoiin kechodshs kechodshey keoteey apdy dlkoiiy qokedy afdy kary ykair qakedy ykoir ykar ycheo apeedy dor ykor qatedy qateedy ykaiiin ytoir",
+  "T6 Una palabra por letra con homófonos · Hebreo (Albo, 1425)": "qokaram ocheey chetain ofcheefar loiin cheeody opoly opchy qodar okear alory olkeeedy schees oldar tam pochedy chockhdy shecthy chtey shodaiin qoeeody otchdain qoeear chokeedy chcfhy deeol okeodof otchy olky oepchol qotal lfchdy qopy teodal oralody pair darin dcheedy oldy ofchtar",
+  "T7 Polialfabético tipo Alberti · Hebreo (Albo, 1425)": "nco qolko ooanio zfosdjp opgp wnjso kcnzsj xnk sceo gnmxepen dpnr glni wolw omuwk opcklwk szrndjr zrdswbjr fj efso stksdk zv lcel osq gicx ophwql nolwk qyn zfmr gsfz rzdji jgcotn zv enrrn coe imdj femmd xoyfi qlcap mxf zsf",
+  "Texto original · Hebreo (Nissim de Gerona, s. XIV)": "bravyt bra alqym wgw kl hmprvym hamtyym hskymw bpyrwv alw hktwbym vkwntm lwmr ky bravyt hbryah nbra jwmr mvwtp lkl mh vtjt glgl hyrj wam qctm sbrw vhkwnh bamrw at hvmym wat harc wkw vhyw vny jwmrym nbdlym vhm jwmr",
+  "T1 Sin vocales · Hebreo (Nissim de Gerona, s. XIV)": "brvyt br alqym wgw kl hmprvym hmtyym hskymw bpyrwv alw hktwbym vkwntm lwmr ky brvyt hbryh nbr jwmr mvwtp lkl mh vtjt glgl hyrj wm qctm sbrw vhkwnh bmrw at hvmym wt hrc wkw vhyw vny jwmrym nbdlym vhm jwmr",
+  "T2 Abreviaturas · Hebreo (Nissim de Gerona, s. XIV)": "brat bra alqm wgw kl hmpm hamm hskw bpyv alw hktm vkwm lwmr ky brat hbrh nbra jwmr mvwp lkl mh vtjt glgl hyrj wam qctm sbrw vhkh bamw at hvmm wat harc wkw vhyw vny jwmm nbdm vhm jwmr",
+  "T3 Espacios falsos · Hebreo (Nissim de Gerona, s. XIV)": "brav y tbraalqym wgwklh mprv ymhamt yym hsky mwbpyrw valwhkt wbymvk wntm lwm rkyb ravythb ryah nbrajw mrmvwtpl klmhvt jtglgl hyr jwamqc tmsbr wvhkwn hbamr wathvm ymw atha rc wkwvh ywvny jwmr ymnbdlym vhmj wmrh vmymwjw mrharck lmhskym wvzhhps wqhvnyk",
+  "T4 Orden revuelto en la línea · Hebreo (Nissim de Gerona, s. XIV)": "alqym kl bravyt wgw bra bpyrwv vkwntm alw hmprvym lwmr hbryah bravyt ky hktwbym nbra hamtyym hskymw mh lkl qctm hyrj mvwtp jwmr glgl vtjt wam vny nbdlym vhyw vhm at jwmrym vhkwnh wkw harc sbrw hvmym bamrw wat jwmr",
+  "T5 Nomenclátor con nulas · Hebreo (Nissim de Gerona, s. XIV)": "cheos shef sheos odaly otedy or or cholkaiin chopar qcthhy ro cthhy checkhy checkhy pdaiin fcheodal olkeedy chedy cheos tedo chedam chs sy ofy kedo cheedy chedam qokeeey chey qokshd qotedal chededy opy lpchedy keedy lpshedy qopchar qotir orcheol kal",
+  "T6 Una palabra por letra con homófonos · Hebreo (Nissim de Gerona, s. XIV)": "oleedy qotedaiin lchedar shese raly cphhofy cheokedy chod da lshety ckhey chedchey qotedal ycheedy shar kotaly aiir ypdy oldam cholkaiin tshey darchey okeechy yfody otaldy yty chckhal lod qofchedy chcfhhy qoted dag keol daram qoas oloeedy ydy qotor cheor alkeedy",
+  "T7 Polialfabético tipo Alberti · Hebreo (Nissim de Gerona, s. XIV)": "xfpqlk xfp pnzlc sis yg zratdjr jenrttn jlxtnk cftoks jxe gczedmo icelzo nwcf yl xfpqlk zwtjfz owtf bsrt nskrf vxv nj izfz yxyx gmrf wpc zakc rxfw dzysoz wfrts fp jsntn ker jeop ece igme ilm iwcflc hxmnlc qoc bsrt",
+  "Texto original · Árabe (Ibn Battuta, 1355)": "bsm alle alrhmn alrhim uyla alle ola sidna umulana mhmd uale uyhbe klam abn jzi qal alciw alfqie alkatb albaro alnapm abu obd alle mhmd abn alciw alfqie aloalm almtfnn abi alqasm mhmd abn jzi alklbi alvrnagi ofa alle one",
+  "T1 Sin vocales · Árabe (Ibn Battuta, 1355)": "bsm all alrhmn alrhm uyl all ol sdn umln mhmd ul uyhb klm abn jz ql alcw alfq alktb albr alnpm ab obd all mhmd abn alcw alfq allm almtfnn ab alqsm mhmd abn jz alklb alvrng of all on",
+  "T2 Abreviaturas · Árabe (Ibn Battuta, 1355)": "bsm alle alrn alrm uyla alle ola sida umua mhmd uale uyhe klam abn jzi qal alcw alfe alkb albo alnm abu obd alle mhmd abn alcw alfe alom almn abi alqm mhmd abn jzi alki alvi ofa alle one",
+  "T3 Espacios falsos · Árabe (Ibn Battuta, 1355)": "bsm alle alrh mnalr hi muyla alleolas idnaum ulan amhmdu aleuyh bekl amabn jziqala lciwal fqiealka tbalb aroa lnapm abuo bdal lemh mdabna lciwa lfqie alo almalm tfnnab ia lqasm mhmd abnjz ialklbi alvrn agiof aalle on ealhmdll ealdid ll",
+  "T4 Orden revuelto en la línea · Árabe (Ibn Battuta, 1355)": "bsm alrhim umulana alle alrhmn ola uyla sidna mhmd uyhbe alle uale qal abn jzi alfqie alciw alkatb klam mhmd alle alnapm abu albaro obd abn almtfnn mhmd abi alklbi alfqie aloalm alciw alqasm abn jzi alhmd aldi lobade alarp",
+  "T5 Nomenclátor con nulas · Árabe (Ibn Battuta, 1355)": "dcheol aiin okeol qokeeody qoar aiin qokeedy sa shck okeol otal xor chekhy olkeeody cheey oraiin akeol sheol akeol sheey otchdy otolkeechdy dalocthhy sheey ocheoithey lchedy sheey qokal aiin otal sheey cheey sheey otchdy ral qoctheody qol qol otshey otal",
+  "T6 Una palabra por letra con homófonos · Árabe (Ibn Battuta, 1355)": "ykeedar kcheeky olcheedy aiiin pchdair olkchedy oleeedy cheedy ypchdy ololdy opshdy qolaiin solkain qokan qodar shdydy okeshey chechey keo ysheeody qotary tey qokeeo otain chep olfchedy okalchedy qosheckhey m daiin daldeam olkchey fchody polched okchedy daiiral rsheedy otear a lshey",
+  "T7 Polialfabético tipo Alberti · Árabe (Ibn Battuta, 1355)": "xrc pnnd pnfoch fgtzqr hjgf fgge zve lmgbe unuvebe ogoq vjxk vmgdk ynpc pxh isb vfg fgkqs fgcvqe evxerc evceoz evbefn jdv bdq jxxk cocm pxh pnabw fgcvqe fgnfgr fgrpcoo ecm evaeln njng jdl faw jxcxdw pnqfhpeb ujp pnnd noe",
+  "Texto original · Árabe (Ibn al-Baytar, h. 1240)": "bsm alle alrhmn alrhim alhmd lle aldi wlq blgif hkmte bnie alansan uawtye bma olme mn bdio albian uswr le ma fi alarp mn jmad unbat uhiuan ujolea le asbaba lhfp alyhe uamage aldaa istomlea btyrife fi halti oafite umrpe",
+  "T1 Sin vocales · Árabe (Ibn al-Baytar, h. 1240)": "bsm all alrhmn alrhm alhmd ll ald wlq blgf hkmt bn alnsn uwty bm olm mn bd albn uswr l m f alrp mn jmd unbt uhn ujl l asbb lhfp alyh umg ald istml btyrf f hlt oft umrp",
+  "T2 Abreviaturas · Árabe (Ibn al-Baytar, h. 1240)": "bsm alle alrn alrm alhd lle aldi wlq blgf hkme bnie alan uawe bma olme mn bdio albn uswr le ma fi alap mn jmad unbt uhin ujoa le asba lhfp alye uame alda ista btye fi hali oafe umre",
+  "T3 Espacios falsos · Árabe (Ibn al-Baytar, h. 1240)": "bsmal lealrh mnalrhi malh mdll ealdiwlq blgif hkmteb nieal ansan uawty ebmaolm emn bdioal bi anuswrle mafi alarp mn jmad unb atu hi uanuj oleale asba balhfp alyheua magea ldaai stomlea btyri fefih altioa fiteu mrpebi nald uaaualv daanh mdehmd",
+  "T4 Orden revuelto en la línea · Árabe (Ibn al-Baytar, h. 1240)": "alrhmn wlq aldi alle bsm alrhim alhmd lle uawtye bdio alansan mn le blgif uswr albian olme bma ma hkmte bnie unbat ujolea jmad le alarp uhiuan fi asbaba mn alyhe aldaa uamage lhfp btyrife istomlea nhmde bin umrpe halti",
+  "T5 Nomenclátor con nulas · Árabe (Ibn al-Baytar, h. 1240)": "chetedar chetedar chetedar qetedar qor otardy qedy dchody fchodaiin qchody skchdy y sheyk pshedar cheyk cheyk stchdy qotches sheyt qeyk tshes sheeyk qokody pchedar shotshey qeykdy cheeky qokches dolkchy ol qakches lshee ytechypchy qotches yshdal al chey chedy yshdal qlshee",
+  "T6 Una palabra por letra con homófonos · Árabe (Ibn al-Baytar, h. 1240)": "dold shokeshy lchs shedain chckhhy qokcho pchdaiin tal dody pcheety darchey rcheky okalal shor tshdy checkhed lsh qokeal yched ain chekain okeolor yched qockhdy teody qotody chckhal oiiin eedy chcfhhy aim ckhain qopchol okyd fas lkeeey alory okan oedain sheeoldy",
+  "T7 Polialfabético tipo Alberti · Árabe (Ibn al-Baytar, h. 1240)": "xrc pnnd pnfoch fgtzqr fgzrm gge evgm kva cvdmy gcozk dlwk jxjlpjl vpwkld xcp uncd ro wmqn fgwqfo ulko vh ne uw jxjrn ol icpm vhxpk vobvph hbngef ge fuwfwf vjyf evtjh uenedh jxqjj wpzboxkj dzmrwuk jb opnkb upjbkd hrtae",
+  "Texto original · Catalán (Muntaner, h. 1325)": "en nom de nostre senyor ver deus jesu christ e de la sua beneyta mare madona santa maria e de tots los seus beneyts sancts e sanctes amen perco com es deute que cascu deja retre gracies e merces a",
+  "T1 Sin vocales · Catalán (Muntaner, h. 1325)": "en nm d nstr snyr vr ds js chrst e d l s bnyt mr mdn snt mr e d tts ls ss bnyts sncts e sncts amn prc cm es dt q csc dj rtr grcs e mrcs a",
+  "T2 Abreviaturas · Catalán (Muntaner, h. 1325)": "en nom de nose senr ver deus jesu chrt e de la sua bena mare mada sana mara e de tots los seus bens sans e sans amen pero com es deue que casu deja rete gras e mers a",
+  "T3 Espacios falsos · Catalán (Muntaner, h. 1325)": "enno m deno strese nyorve rdeusjesu chr isted elasuabe neytama re mad onasan tamar iaed etots loss eusb en eyts sancts esa nct esamenp er co come sdeu tequ ecas cudej aretregr acie semer cesa deuseala suabene ytama redel agrac",
+  "T4 Orden revuelto en la línea · Catalán (Muntaner, h. 1325)": "de nom jesu ver en senyor christ deus nostre sua la beneyta e de madona santa e mare de beneyts maria los tots seus amen cascu que deja sancts es e perco deute sanctes com gracies merces retre a e",
+  "T5 Nomenclátor con nulas · Catalán (Muntaner, h. 1325)": "aiin pchedy ol sheor ar dar ytain aiin oiin okain dor dairam qoar cheor or soin chedy ol qokeedy kaiin olsheey cheaiin qoeor qokshedy sheaiin dol yshedair olshain chckhey olchain chedy ol otar dar shedal aiicthy podaiin aiicthy chedy akaiin",
+  "T6 Una palabra por letra con homófonos · Catalán (Muntaner, h. 1325)": "she otalor qoteeo rary lohor yfcheky keody shcthhy qoeees k lfchedy chady shor chotal otchedy sheekeey lsheetal chokeedy ykey dchokol l dchdar chepchefy otain yken psheody cholo qofchedy roiin cs shckhed opalshedy ykchey otchdain qokdy dcheos lchdy ofchtar otor checphey",
+  "T7 Polialfabético tipo Alberti · Catalán (Muntaner, h. 1325)": "dh huc md onupte ueojnt det ghul whlu pjomlr k qk xj rvp xdhdlkp cpfd rfmnof ufopf rftqf h gh rzrl xbp pkvp dklkmzp rphakr d rphakdr freo aetkn knr hl ghurh auh sjpsv qkfj rkzrk efpabdr d cdfadr f",
+  "Texto original · Catalán (Curial e Güelfa, h. 1440)": "quant es gran lo perill quantes son les sollicituts e les congoxes a aquells quis treballen en amor car posat que alguns amats de la fortuna apres de infinits infortunis sien arribats al port per ells desitjat tants empero son",
+  "T1 Sin vocales · Catalán (Curial e Güelfa, h. 1440)": "qnt es grn l prll qnts sn ls sllctts e ls cngxs a aqlls qs trblln en amr cr pst q algns amts d l frtn aprs d infnts infrtns sn arrbts al prt pr ells dstjt tnts empr sn",
+  "T2 Abreviaturas · Catalán (Curial e Güelfa, h. 1440)": "quat es gran lo perl quas son les sols e les cons a aqus quis tren en amor car post que algs amas de la fora aprs de infs infs sien arrs al port per ells dest tans empo son",
+  "T3 Espacios falsos · Catalán (Curial e Güelfa, h. 1440)": "quantesgra nlop eri ll quante ssonl esso llic itut se lescongo xesa aq uells quist reball en ena morc arposat qu ealg un samat sdelaf ortu naap res deinfini tsinf ortun is sien arribats alportper el lsdesi tjatta ntsempe r",
+  "T4 Orden revuelto en la línea · Catalán (Curial e Güelfa, h. 1440)": "perill quantes sollicituts quant lo e les es son gran treballen posat quis amor congoxes que car a les en aquells infinits la apres fortuna de alguns amats de al sien ells per infortunis arribats port desitjat tants empero son",
+  "T5 Nomenclátor con nulas · Catalán (Curial e Güelfa, h. 1440)": "otchdy dal qol qokeedy qoteedy yl qal qokeedy qeedy qam chtal qokeedy olsheol okeedy qokal qam solkchy chedy qokal chtal ykal sham todalain solkshy qokedy soltshy qodaiin soltshy qotchd otchd ytal ariin todalain oriin daiin chear okedy shear ariin tchy",
+  "T6 Una palabra por letra con homófonos · Catalán (Curial e Güelfa, h. 1440)": "qolkchey fshy oram yksheol chesydaiin qokal dag otedeey aiinal keeody da otedam tchol shokshdy oaiin otcheey taros shcthhy chealy chpchedy tchkaiin chcphy cphy alys qokain pcheor deey qolshedy tedo qeey sheky oteo dshdy qotl yches ysheor sheockhy ithey dalocthhy oteedal",
+  "T7 Polialfabético tipo Alberti · Catalán (Curial e Güelfa, h. 1440)": "zvphk dr efph gn aetqgg vhfopeu lzb vhl lzvvmpmrurl k xkp sblybtkp p pzvdnnr zvbr ptewfggeo eo frnt peo fzler auh jxyvlp jojzp qk np jufkvhp pgfdr me qocqoqpu qocntphoqu lmhb eoomcerl ev nbrz nkr kxxp mdrbkipk kphkr dcgdfu uno",
+  "Texto original · Veneciano antiguo (Trattati, h. 1300)": "fradeli karissimi lo nostro signorjesu christo dise in lo vangelio si como lo biado misere san matheo manifesta digando ogna cosa che nui voienio che li honiini faca a nui quelo devemo nuj fare ad altrui e questa si e",
+  "T1 Sin vocales · Veneciano antiguo (Trattati, h. 1300)": "frdl krssm l nstr sgnrjs chrst ds in l vngl s cm l bd msr sn mth mnfst dgnd ogn cs ch n vn ch l hnn fc a n ql dvm nj fr ad altr e qst s e",
+  "T2 Abreviaturas · Veneciano antiguo (Trattati, h. 1300)": "frai kari lo noso sigu chro dise in lo vano si como lo biao mise san mato mana digo ogna cosa che nui voio che li honi faca a nui queo devo nuj fare ad alti e quea si e",
+  "T3 Espacios falsos · Veneciano antiguo (Trattati, h. 1300)": "fradel ikari ssim ilonost rosig norje s uch ristodise in lovan geliosicomolo biadomi seresan m atheo manife stadi gan doog naco sach enu ivoienio chelih oniini f acaa nuiqu elodeve mon ujf areada ltruie ques tasie lalece dedio el iprofe",
+  "T4 Orden revuelto en la línea · Veneciano antiguo (Trattati, h. 1300)": "lo karissimi nostro christo signorjesu in fradeli dise lo manifesta matheo lo san misere biado como si vangelio digando voienio che che li cosa honiini ogna nui faca ad devemo nui a fare altrui quelo nuj e lece de si",
+  "T5 Nomenclátor con nulas · Veneciano antiguo (Trattati, h. 1300)": "oteorom oteorom tedain ateorom tedain ol sheody oteod opchedy oteorom okeorom dar ateorom oteodey sheoar ar ol oteorom akeorom otey qokedy lshedy ol olkeeey otaiin olteeey opchey chckhedy qlshedy qoteo opcheey chety oteody tchedy qokain qokey darody qakain qokain aiin",
+  "T6 Una palabra por letra con homófonos · Veneciano antiguo (Trattati, h. 1300)": "sarolsheedy olk alchedy pdair chdam alched lcheo qotecry ykchdy alys qokalchdy alkeedy pcheos shl pchof dyty shet oees oteos ykeeody cheom kechodshey yshos cphedy oteedaiin olaiir darory ychees qotam oeeeos oltar ytedy olkees shokain oloeedy shealol ololdy lchor rary otedol",
+  "T7 Polialfabético tipo Alberti · Veneciano antiguo (Trattati, h. 1300)": "jfpmdnb ypfbrrbcb nu onuptn uqiontbeuh kztqupn gmlh mb vz ijlykxwb pw sbob nu xbpmu cbrdfd ufo rfpzen rfoqceupf gmdebgz zdbe pzle sgk lvw ibwklwb aod nb ouhbbhb cfkf f ohq auhvz ghshnz buw ujrk jq jxzrvw d zvdrkp rb e",
+  "Texto original · Milanés antiguo (Bonvesin, h. 1280)": "in nome de vesu cristo e de santa maria questa opera al so honore acomenzata sia ki vole udire contare parole de baronia si oda e si intenda per soa cortexia odire e non intendere nieate zovarave e ki ben",
+  "T1 Sin vocales · Milanés antiguo (Bonvesin, h. 1280)": "in nm d vs crst e d snt mr qst opr al s hnr acmnzt s k vl udr cntr prl d brn s od e s intnd pr s crtx odr e nn intndr nt zvrv e k bn",
+  "T2 Abreviaturas · Milanés antiguo (Bonvesin, h. 1280)": "in nome de vesu crio e de sana mara quea opea al so hone acoa sia ki vole udie cone pare de bara si oda e si inta per soa cora odie e non inte niee zove e ki ben",
+  "T3 Espacios falsos · Milanés antiguo (Bonvesin, h. 1280)": "innom ede vesucr isto edes an tamaria questa ope raal sohono reacomen zat asiaki voleu dire conta reparol edeba ronia siodae siintend apersoa c ortex iaod iree noninten derenie atezova r aveekibe nintendes seanco ranient efarav eken on m ettes",
+  "T4 Orden revuelto en la línea · Milanés antiguo (Bonvesin, h. 1280)": "de cristo maria in e vesu de santa nome vole sia opera udire contare ki honore so acomenzata al questa soa baronia intenda de si e per parole oda si ben ancora odire intendere e nieate cortexia ki intendesse non",
+  "T5 Nomenclátor con nulas · Milanés antiguo (Bonvesin, h. 1280)": "daiin otshdy ol ql daiindy otol chedy ol qoeeody otchdy yaiin opal sar opy shd otaiin shedy saiin sheeky otcheey sheedy shol qoteedy taiin dyteey oiir qotchey qol qoyteey ol shaiin kaiin otaram qokar lcheam shy l chedy qokar chep",
+  "T6 Una palabra por letra con homófonos · Milanés antiguo (Bonvesin, h. 1280)": "shet qekeey dychedy lkal alosam tal kees otaiin qotddyar tchdy otedain dara ykan pochedy tarar ksheeol ralos tey teey xol lo oair fchdy cholor cheked ykeol cheedls tedaiin qolar ksheody qopcheey taly qckhsy olkey lkaiir eee ydy keeody shekeefy pchedy",
+  "T7 Polialfabético tipo Alberti · Milanés antiguo (Bonvesin, h. 1280)": "bh hucd md deuh ktqupn e gh lebre neome hvkpzj bnkrj jx ru ouhufd paucdhspkp uqf yq dnge ugmoh pzbreoh feozvh qk djrblwj pw ump d rb qopeomf aet unf pzorhqme zgmoh h lbl wlzklqkrk lwkjzk suqpfpqd d yb weo",
+  "Texto original · Piamontés antiguo (Sermoni subalpini, h. 1200)": "les defmes e les prtmicies li xpe hen feel deu deuent doner a fkinte eglife e af preueires e pauperibus e deuez fauer por quei e per quel auctorite furent trouees tut premerement que deus feilt nule creature li fift",
+  "T1 Sin vocales · Piamontés antiguo (Sermoni subalpini, h. 1200)": "ls dfms e ls prtmcs l xp hn fl d dnt dnr a fknt eglf e af prrs e pprbs e dz fr pr q e pr ql actrt frnt trs tt prmrmnt q ds flt nl crtr l fft",
+  "T2 Abreviaturas · Piamontés antiguo (Sermoni subalpini, h. 1200)": "les defs e les prts li xpe hen feel deu deut donr a fkie egle e af pres e paus e deuz faur por quei e per quel auce furt tros tut pret que deus feit nule cree li fift",
+  "T3 Espacios falsos · Piamontés antiguo (Sermoni subalpini, h. 1200)": "lesdef mesele sprt m ici eslixpe henf eeldeu deu entdon erafk inteeg l if eeafpre ueire sepau perib us edeu ezfa uerpor queiep erq ue lauct ori tefur enttro ueest utprem ereme ntquede usfeil t n ulec reat urelif iftdez",
+  "T4 Orden revuelto en la línea · Piamontés antiguo (Sermoni subalpini, h. 1200)": "defmes les e doner les li xpe feel deu prtmicies hen deuent deuez e a eglife af preueires e fkinte pauperibus e e que fauer deus premerement quel auctorite tut trouees furent quei por per que creature ordines d fift",
+  "T5 Nomenclátor con nulas · Piamontés antiguo (Sermoni subalpini, h. 1200)": "chkain chtain chkoin shtain lokeedy chedy otain chkain daiidy qokeey shkoin dkoin olchy shet ockhedy cheol shkois qcthhy ckhy or alchy ckhedy olchain chorol ssheey chedy lshor chors okeeshy chedy cthedy tokain takain chedy lchal qotchy shors choreey ycheody otear",
+  "T6 Una palabra por letra con homófonos · Piamontés antiguo (Sermoni subalpini, h. 1200)": "oltey checkhy qokardy pcheodchy saiin parchdy ckhhhdy sheol dkar lkeey amg chckhedy opch qkor odaly dyfchdy cheeodam todaiin sols qop lkeedy ltsholy ytecheol okcho salchey poleedaran dol qolkeshdy tain ykol shdalo qokey lchedy qoteal kcheedchdy al qolshey lohor qokeeo opoly",
+  "T7 Polialfabético tipo Alberti · Piamontés antiguo (Sermoni subalpini, h. 1200)": "ndr mdjcdr d geu atprqkqeu gq qfh jhb yhhv qkv qkvklz qblkr p jybhkd denbjd e fc ateheqteu h feufhomcul h qkvka ujvkr nbr zvdb d gdf vheg fhkpntqpe chteop rozuhhl rur fohnhohnhbr hvk qkvp ukwxz hvnd afdpkvfd nb cqcp",
+  "Texto original · Alemánico (Justinger, h. 1420)": "der anefang dis buches in dem namen der heiligen drivaltikeit des vatters des suns und des heiligen geists amen als got himelrich und ertrich alle creaturen und den monschen geschaffen hat und wie die welt mit mengem underscheid harkommen ist",
+  "T1 Sin vocales · Alemánico (Justinger, h. 1420)": "dr anfng ds bchs in dm nmn dr hlgn drvltkt ds vttrs ds sns und ds hlgn gsts amn als gt hmlrch und ertrch all crtrn und dn mnschn gschffn ht und w d wlt mt mngm undrschd hrkmmn ist",
+  "T2 Abreviaturas · Alemánico (Justinger, h. 1420)": "der aneg dis bucs in dem namn der hein drit des vats des suns und des hein geis amen als got himh und erth alle cren und den monn gesn hat und wie die welt mit menm undd harn ist",
+  "T3 Espacios falsos · Alemánico (Justinger, h. 1420)": "deranef angd isbu chesind emn amend erh eili gendr ivalti keitde svattersd essun sundde shei ligen geis ts amena lsgoth imelr ichund ertri challecr eatu renund denmons cheng esch affenh atundwied iew eltmi tmeng emunde rsche idharkomm e nistun tzanda",
+  "T4 Orden revuelto en la línea · Alemánico (Justinger, h. 1420)": "anefang drivaltikeit buches namen in dem dis der heiligen der des vatters des des heiligen suns geists und creaturen als himelrich und amen monschen und ertrich alle den got mit geschaffen hat mengem und welt wie die underscheid ist gnaden",
+  "T5 Nomenclátor con nulas · Alemánico (Justinger, h. 1420)": "qokeedy qoteedy qokeedy qateedy taipar qakeedy olkedy lchedam daiin qaiin qatdy qokaiin aiir qokeedy doiin sheor orolkain dy orolkain alosam dy chy oiir opalke chedy ol dy sheor darin rches okedy chedaiin kechey chedy okeedy shear chedaiin cheokaiin sheol shotchdy",
+  "T6 Una palabra por letra con homófonos · Alemánico (Justinger, h. 1420)": "shechy araiin roiin lkeeol arar otchey sokol otedain okeal choal qoeeo alom odaly tolsheor fshy sheopam cholody lcheey airal qokshd kshdy olshed sal qolchhdy sheed chan qckhsy yshey ycheeo oltydy olchedy ytody shkakeedy ary ocheey chap qotedal amam okey chetain",
+  "T7 Polialfabético tipo Alberti · Alemánico (Justinger, h. 1420)": "mdf phdjphe mbr whkzeu qo mer benhb gho jhmvmdhb qrwijxzwckwz qkp ijzzkrp mdr rvhr vhm meu zeqgqieo iequpu enhb evl dzr gwokxrwsg vlq krzrwsg pnnd afdpkvfdh vhm meo rnoukzeo ieukzfcceo jer ubg kmh qwk ekxz owz cdhedc vhmdfraodbm opfyuccdh qup",
+  "Texto original · Romanche (Chiampel, 1562)": "vn cudesch da psalms chi suun fatts h niiss da chiantar in ladin ils quaus suun impart eir uyuaunt statte luguads da chiantar in tudaischk fed impart brichia proa quai alchiunas uschfelgoe sgingchias chiantzuns spirtualas impart trattas our da lg",
+  "T1 Sin vocales · Romanche (Chiampel, 1562)": "vn cdsch d pslms ch sn ftts h nss d chntr in ldn ils qs sn imprt er uynt sttt lgds d chntr in tdschk fd imprt brch pr q alchns uschflg sgngchs chntzns sprtls imprt trtts or d lg",
+  "T2 Abreviaturas · Romanche (Chiampel, 1562)": "vn cudh da psas chi suun fats h niis da chir in ladn ils quas suun impt eir uyut stae lugs da chir in tudk fed impt bria proa quai alcs usce sgis chis spis impt tras our da lg",
+  "T3 Espacios falsos · Romanche (Chiampel, 1562)": "vncudes c hdap salm schis uunfatts hniis sdachi anta rinla dini lsquaus suun impa rteiru yuau ntst att elugua dsdac hia ntarint udaisc hkfedim partb richi aproaq uaial ch iunasusc hfel goes ging chiasc hian tzunss pirtualasim parttr attas ou",
+  "T4 Orden revuelto en la línea · Romanche (Chiampel, 1562)": "chi cudesch vn psalms da chiantar ladin suun ils in fatts da h niiss uyuaunt quaus statte da luguads chiantar suun impart eir quai brichia tudaischk impart alchiunas in proa fed sgingchias uschfelgoe chiantzuns trattas our tudaischk impart d spirtualas",
+  "T5 Nomenclátor con nulas · Romanche (Chiampel, 1562)": "chodaiin teedy ol sheo qokaiin dshedy qokshey qokar qokar okaldg ol qotar aiin lchy qokey oldy dshedy tey dar qeedy tey qotar san ckhhhdy ol qotar aiin ty am y tey otam qotaiin chdy adair dcheckhey qoetchey qokam olal tey",
+  "T6 Una palabra por letra con homófonos · Romanche (Chiampel, 1562)": "saral cthhy shepy odam darody qotarain schedy aldydy arod tochsy oldy qctheed sy cheo choraiin oshepols okchd choetchy darchd pdaiin cphedy chcphedy koldy olchdaiin qoraiin oly rag rchy shod ykeedal do opcheedy pcheo chekedy cheeor tolkeol chdor shkakeedy taipar olcheol",
+  "T7 Polialfabético tipo Alberti · Romanche (Chiampel, 1562)": "qh avmdrao mp aufgru kzq uhho yerrl j bmmll qj sgwjlzjr wl npmbh bnr zvpvr uhho qraftp eqt utueubr lrerrh vuduegl qj sgwjlzjr wl kvmpbraoy jdm bcgpfk wtqkzqf atnf vhfq evpjmubel ulpjyhvdzh ldmbdpjmel sgwjlzavlp pnwrzvjxjp wonjrz kfpkkpr uvf mp gi",
+  "Texto original · Turco anatolio (Dede Korkut, s. XV)": "hanqm hey bir gun kamgan oglq can bayqndqr yerinden turmus qdq sami gunlugi yeryuzine dikdurmis idi ala sayvanq gokyuzine esenmis idi bin yerde ipek halicasq dosenmis idi hanlar hanq han bayqndqr yqlda bir kerre toy edup oguz beglerin konuklarqdq gene",
+  "T1 Sin vocales · Turco anatolio (Dede Korkut, s. XV)": "hnqm hy br gn kmgn oglq cn byqndqr yrndn trms qdq sm gnlg yryzn dkdrms id al syvnq gkyzn esnms id bn yrd ipk hlcsq dsnms id hnlr hnq hn byqndqr yqld br krr ty edp ogz bglrn knklrqdq gn",
+  "T2 Abreviaturas · Turco anatolio (Dede Korkut, s. XV)": "hanm hey bir gun kamn oglq can bayr yern turs qdq sami guni yere diks idi ala sayq goke eses idi bin yere ipek halq doss idi hanr hanq han bayr yqla bir kere toy edup oguz begn konq gene",
+  "T3 Espacios falsos · Turco anatolio (Dede Korkut, s. XV)": "hanqmh eybir gunk amg anoglq canbay qndq ryer ind en turmu sqdqsa migunl ugiyer yuzin edikdur mi sidia las ayvanqg okyu zinees enmis idibin yerdeip ek halica sqd osenmisi dihan lar hanqha nbayqn dqr yqld abirke rret oyedup oguz begler",
+  "T4 Orden revuelto en la línea · Turco anatolio (Dede Korkut, s. XV)": "hanqm can oglq gun kamgan bir hey dikdurmis sayvanq bayqndqr idi turmus ala yerinden sami yeryuzine gunlugi gokyuzine qdq idi yerde ipek bin esenmis dosenmis halicasq idi hanq han hanlar toy gene bayqndqr kerre bir oguz beglerin edup yqlda konuklarqdq",
+  "T5 Nomenclátor con nulas · Turco anatolio (Dede Korkut, s. XV)": "cheekeody otchedy otchedy shedy atchedy qoteedy qokeedy chady shs qokaiin otchey sheedy chedy shy lchdaiin char kaiin tchedal octhody sheos chor chor cheedy shar kchody sheey shey qokar yshear char cheokaiin charain sheey cheokaiin dair qotar qotain keed pcheo yeokaiin",
+  "T6 Una palabra por letra con homófonos · Turco anatolio (Dede Korkut, s. XV)": "anl tchedy pchdy tokain qoolkal tees shain dalcheeeky qokardy qokeain qorain cheoet dairam pchedar aiirchar okaly qokalchey shso qotal ykchedy qokeg sches san osain sokcheey r lkchey lshedary keedy oforam lfchy tor p podar dolor dairykodas alam okeor aiinal lar",
+  "T7 Polialfabético tipo Alberti · Turco anatolio (Dede Korkut, s. XV)": "ophzc odl xbf iho yfrifo nigv peb cetabgao thombghb zvrovp hqh pjow evhnveb ldflvsbhd mbymvfcbr qmq fgf ufjdfov dzxtuimbh hlhbnml mgm dwl mkrqk wnkc opnbaprz murdhcbr bmb zfogft zfov zfo cetabgao tavge cmo ckrrk zbm kqvn uevs xdendfbh yuhvynpfzmz ieoe",
+  "Texto original · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "zikr i bismillahi rahmani r rahim kamu nesne bizegidur iy hakim her kimun kim yoldasq tevfik ola her ne soz kim soyleye tahkik ola cunki tevfik oldq bize hem tarik durr i ma niye kulak tut iy refik andelibem nagmeler",
+  "T1 Sin vocales · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "zkr i bsmllh rhmn r rhm km nsn bzgdr iy hkm hr kmn km yldsq tvfk ol hr n sz km syly thkk ol cnk tvfk oldq bz hm trk drr i m ny klk tt iy rfk andlbm ngmlr",
+  "T2 Abreviaturas · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "zikr i bisi rahi r rahm kamu nese bizr iy hakm her kimn kim yolq tevk ola her ne soz kim soye tahk ola cuni tevk oldq bize hem tark durr i ma niye kulk tut iy refk andm nagr",
+  "T3 Espacios falsos · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "zikribi smilla hirah manir rahimk amunesn ebizeg idu riyha ki mh erkim unkimy oldasq tev fi kolahe rnesoz kimso yleye tahk iko lacun kitevf ikol dqbiz ehemt arikdur rimani yeku lak tutiyre fi ka ndelib em nagmel ersazi deyimtu tiyem",
+  "T4 Orden revuelto en la línea · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "iy bizegidur kamu zikr r rahim i nesne bismillahi rahmani her yoldasq kim tevfik hakim kimun soz ola soyleye kim ne ola tahkik cunki her bize tevfik i oldq ma hem tarik tut niye durr kulak refik tutiyem soz ideyim",
+  "T5 Nomenclátor con nulas · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "aldy aiin shepy aldy parchdy chepy tedam chepy qaldy shedain dain yepy shepy dain oldy teedam qokeodo shedoin yefy chedain okeey oldy qokeol qokain aldy chedl shedy ag chedl okedain chedl chey qokain otedain qokal cheedl chol shedy qotal chckheody",
+  "T6 Una palabra por letra con homófonos · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "sheolol kair chckheody sam fchedy ykchol key loees yckheody shdar lchdaiin olkeeedy okeeo okeedchsy ykain cheokeey sheeky pcheocphy checkhol chedar kedydy rchey ltal cheokeey ched darody olkal chedyfchy pardy oteey ychedal chedor pchedain soin chalky alchdy olal lolkeol ofchedy shcthedy",
+  "T7 Polialfabético tipo Alberti · Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)": "sbyf b xbrcbnnpob tfzrfoq t tfzqr xenu bhlbh cmihdmguo wm gjcwo gkr ybcvh ybc lunmprz pedcqy ngf zet bh lzi xmn pbmxkmk zjgcwc bxj avhyb kdqjby unmz wqxe zer pftqy guoo m ne lwmk cvxjc zvz bl fdjby phmdnbxdc ofireget"
+ }
+}

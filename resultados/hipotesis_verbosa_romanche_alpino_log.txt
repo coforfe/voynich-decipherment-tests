@@ -1,0 +1,35 @@
+[     1s] romanche_alpino Control: texto real cifrado    bpe= 0 unid= 20 u/pal=10.28 dicc=  1.8%  exactas=0.058333333333333334
+[     3s] romanche_alpino Control: texto real cifrado    bpe=20 unid= 40 u/pal=7.22 dicc=  8.2%  exactas=6.116666666666666
+[     6s] romanche_alpino Control: texto real cifrado    bpe=40 unid= 59 u/pal=5.32 dicc= 35.5%  exactas=45.775
+[    10s] romanche_alpino Control: texto real cifrado    bpe=60 unid= 79 u/pal=4.39 dicc= 64.6%  exactas=75.325
+[    15s] romanche_alpino Control: texto real cifrado    bpe=80 unid= 96 u/pal=4.16 dicc= 56.7%  exactas=60.8
+[    16s] romanche_alpino Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 21.5%  exactas=None
+[    17s] romanche_alpino Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 29.3%  exactas=None
+[    19s] romanche_alpino Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 29.1%  exactas=None
+[    21s] romanche_alpino Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 35.3%  exactas=None
+[    25s] romanche_alpino Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 38.2%  exactas=None
+[    25s] romanche_alpino Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 14.9%  exactas=None
+[    27s] romanche_alpino Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 27.0%  exactas=None
+[    29s] romanche_alpino Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 36.3%  exactas=None
+[    31s] romanche_alpino Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 40.1%  exactas=None
+[    34s] romanche_alpino Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 41.3%  exactas=None
+[    34s] romanche_alpino Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc=  7.0%  exactas=None
+[    35s] romanche_alpino Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 27.9%  exactas=None
+[    37s] romanche_alpino Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 37.5%  exactas=None
+[    40s] romanche_alpino Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 34.1%  exactas=None
+[    43s] romanche_alpino Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 35.4%  exactas=None
+[    43s] romanche_alpino Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 13.3%  exactas=None
+[    44s] romanche_alpino Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 27.3%  exactas=None
+[    46s] romanche_alpino Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 31.1%  exactas=None
+[    48s] romanche_alpino Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 38.3%  exactas=None
+[    51s] romanche_alpino Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 38.5%  exactas=None
+[    51s] romanche_alpino Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 11.8%  exactas=None
+[    53s] romanche_alpino Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 30.0%  exactas=None
+[    55s] romanche_alpino Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 36.7%  exactas=None
+[    57s] romanche_alpino Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 32.6%  exactas=None
+[    60s] romanche_alpino Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 31.8%  exactas=None
+[    60s] romanche_alpino Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 23.8%  exactas=None
+[    61s] romanche_alpino Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 37.0%  exactas=None
+[    63s] romanche_alpino Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 39.0%  exactas=None
+[    65s] romanche_alpino Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 40.1%  exactas=None
+[    68s] romanche_alpino Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 37.3%  exactas=None

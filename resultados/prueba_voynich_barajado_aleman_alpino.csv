@@ -1,0 +1,67 @@
+semilla,texto,diccionario,uniones_bpe,pct,pct_3,pct_4,pct_5mas,pct_pares_turcos,pares_largos_turcos
+20261210,Control: texto real cifrado,todas,60,72.03,32.63,13.23,26.17,28.42,295
+20261210,Control: texto real cifrado,estricto,60,69.47,32.14,13.04,24.29,28.42,295
+20261210,Voynich A,todas,80,38.12,33.87,4.13,0.12,0.72,1
+20261210,Voynich A,estricto,40,26.11,19.78,5.81,0.52,1.77,0
+20261210,Voynich B,todas,80,43.19,38.47,4.11,0.6,1.08,0
+20261210,Voynich B,estricto,80,27.9,24.35,2.94,0.6,1.08,0
+20261210,Voynich A barajado 1,todas,60,39.26,36.07,3.0,0.19,0.11,0
+20261210,Voynich A barajado 1,estricto,60,26.72,24.07,2.49,0.16,0.11,0
+20261210,Voynich A barajado 2,todas,60,36.31,32.07,4.01,0.22,0.89,0
+20261210,Voynich A barajado 2,estricto,60,25.51,22.32,3.03,0.16,0.89,0
+20261210,Voynich A barajado 3,todas,80,38.37,34.74,3.63,0.0,0.67,0
+20261210,Voynich A barajado 3,estricto,80,26.22,23.3,2.92,0.0,0.67,0
+20261210,Voynich A barajado 4,todas,60,36.24,32.2,3.82,0.22,0.92,0
+20261210,Voynich A barajado 4,estricto,40,25.66,20.55,4.74,0.37,0.62,0
+20261210,Voynich B barajado 1,todas,80,40.93,38.38,2.46,0.08,0.79,0
+20261210,Voynich B barajado 1,estricto,80,27.31,25.29,1.98,0.04,0.79,0
+20261210,Voynich B barajado 2,todas,80,43.15,38.42,4.12,0.61,2.51,0
+20261210,Voynich B barajado 2,estricto,80,27.96,24.4,2.95,0.61,2.51,0
+20261210,Voynich B barajado 3,todas,80,41.94,37.41,3.96,0.57,3.09,0
+20261210,Voynich B barajado 3,estricto,60,28.38,25.43,2.78,0.17,0.87,0
+20261210,Voynich B barajado 4,todas,80,40.53,36.73,3.35,0.44,0.77,0
+20261210,Voynich B barajado 4,estricto,80,26.46,23.96,2.06,0.44,0.77,0
+20261216,Control: texto real cifrado,todas,60,75.15,31.41,13.27,30.48,32.0,464
+20261216,Control: texto real cifrado,estricto,60,72.84,31.29,13.1,28.45,32.0,464
+20261216,Voynich A,todas,80,39.1,34.54,4.45,0.12,0.86,1
+20261216,Voynich A,estricto,80,24.78,20.81,3.93,0.04,0.86,1
+20261216,Voynich B,todas,80,41.98,37.46,3.95,0.56,1.08,0
+20261216,Voynich B,estricto,80,25.97,22.58,2.9,0.48,1.08,0
+20261216,Voynich A barajado 1,todas,80,36.68,32.64,3.89,0.16,0.52,0
+20261216,Voynich A barajado 1,estricto,40,24.64,20.45,3.79,0.4,0.98,0
+20261216,Voynich A barajado 2,todas,80,37.66,34.11,3.39,0.16,0.53,0
+20261216,Voynich A barajado 2,estricto,40,25.94,21.12,4.31,0.5,0.42,0
+20261216,Voynich A barajado 3,todas,80,37.38,33.53,3.73,0.12,0.18,0
+20261216,Voynich A barajado 3,estricto,80,23.9,20.53,3.33,0.04,0.18,0
+20261216,Voynich A barajado 4,todas,80,37.75,33.62,4.01,0.12,0.88,0
+20261216,Voynich A barajado 4,estricto,40,24.34,20.6,3.52,0.22,0.84,0
+20261216,Voynich B barajado 1,todas,80,40.44,35.97,3.95,0.52,2.22,0
+20261216,Voynich B barajado 1,estricto,20,26.26,23.2,2.76,0.3,1.63,0
+20261216,Voynich B barajado 2,todas,80,43.47,38.71,4.16,0.61,2.01,0
+20261216,Voynich B barajado 2,estricto,40,29.1,26.45,2.59,0.06,1.25,0
+20261216,Voynich B barajado 3,todas,80,41.17,36.53,4.08,0.57,1.4,0
+20261216,Voynich B barajado 3,estricto,60,30.64,26.5,4.07,0.07,0.29,0
+20261216,Voynich B barajado 4,todas,80,41.21,36.53,4.11,0.56,2.15,0
+20261216,Voynich B barajado 4,estricto,60,28.45,25.36,2.92,0.17,0.43,0
+20261217,Control: texto real cifrado,todas,60,74.46,36.09,13.09,25.28,31.26,328
+20261217,Control: texto real cifrado,estricto,60,71.63,35.67,12.88,23.08,31.26,328
+20261217,Voynich A,todas,60,37.19,33.55,3.44,0.19,0.79,0
+20261217,Voynich A,estricto,60,26.69,23.63,2.87,0.19,0.79,0
+20261217,Voynich B,todas,40,41.37,37.62,3.75,0.0,0.65,0
+20261217,Voynich B,estricto,40,25.61,23.21,2.4,0.0,0.65,0
+20261217,Voynich A barajado 1,todas,60,39.13,35.66,3.31,0.16,2.22,0
+20261217,Voynich A barajado 1,estricto,60,27.88,25.15,2.6,0.13,2.22,0
+20261217,Voynich A barajado 2,todas,80,38.33,35.04,3.25,0.04,0.18,0
+20261217,Voynich A barajado 2,estricto,60,27.24,24.12,2.89,0.22,0.23,0
+20261217,Voynich A barajado 3,todas,60,38.25,34.94,3.18,0.13,0.7,0
+20261217,Voynich A barajado 3,estricto,60,26.31,23.47,2.71,0.13,0.7,0
+20261217,Voynich A barajado 4,todas,80,38.25,33.93,4.16,0.16,0.72,0
+20261217,Voynich A barajado 4,estricto,40,25.71,21.52,3.99,0.2,1.23,0
+20261217,Voynich B barajado 1,todas,80,42.14,36.77,5.09,0.28,1.81,0
+20261217,Voynich B barajado 1,estricto,80,28.36,24.57,3.52,0.28,1.81,0
+20261217,Voynich B barajado 2,todas,80,41.13,38.55,2.51,0.08,0.4,0
+20261217,Voynich B barajado 2,estricto,80,27.35,25.33,1.98,0.04,0.4,0
+20261217,Voynich B barajado 3,todas,80,43.27,38.63,4.15,0.48,2.54,0
+20261217,Voynich B barajado 3,estricto,60,28.83,25.98,2.61,0.24,0.43,0
+20261217,Voynich B barajado 4,todas,80,39.84,37.54,2.22,0.08,0.59,0
+20261217,Voynich B barajado 4,estricto,80,27.78,25.89,1.85,0.04,0.59,0

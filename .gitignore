@@ -1,0 +1,17 @@
+# Solo se publica lo que está en esta lista blanca
+/*
+!/.gitignore
+!/README.md
+!/informe_voynich.md
+!/analisis/
+!/resultados/
+!/figuras/
+!/informes/
+!/docs/
+!/datos/
+/datos/*
+!/datos/PROCEDENCIA.md
+
+__pycache__/
+*.pyc
+.DS_Store

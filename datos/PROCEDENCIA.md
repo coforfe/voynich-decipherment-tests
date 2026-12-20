@@ -1,0 +1,249 @@
+# Procedencia de los datos
+
+Descargados el 2026-12-09 con `curl`. No sobrescribir: si se actualizan, guardar con otro nombre.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `raw/ZL3b-n.txt` | https://www.voynich.nu/data/ZL3b-n.txt | Transliteración completa Landini-Zandbergen (ZL), versión 3b de 13/05/2025, formato IVTFF 2.0, alfabeto EVA. Mantenida por René Zandbergen. | `bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc` |
+| `referencia/pg218_latin_caesar.txt` | https://www.gutenberg.org/cache/epub/218/pg218.txt | César, *De Bello Gallico* I-IV (latín) | `84ac8411841a4d8f5f4a49b6a2cd1f466917c6a5af72916d5e0b2b1ecb2f659c` |
+| `referencia/pg23306_latin_descartes.txt` | https://www.gutenberg.org/cache/epub/23306/pg23306.txt | Descartes, *Meditationes de prima philosophia* (latín) | `d6fea49898f02970a21e45bf7eebe3527272cd30418adf628e2b850f7d7ff0ad` |
+| `referencia/pg2000_es_quijote.txt` | https://www.gutenberg.org/cache/epub/2000/pg2000.txt | Cervantes, *Don Quijote* (español) | `8a3738c61aa507f2319fad526a886c2de74c17c7ba1d64726c53d3591fa62321` |
+| `referencia/pg1342_en_austen.txt` | https://www.gutenberg.org/cache/epub/1342/pg1342.txt | Austen, *Pride and Prejudice* (inglés) | `3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75` |
+
+La transliteración EVA no es una traducción: asigna letras latinas arbitrarias a cada glifo
+del manuscrito (Beinecke MS 408, Universidad de Yale) para poder procesarlo por ordenador.
+
+## Añadidos el 2026-12-10 (hipótesis del cifrado verboso)
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/pg45334_it_promessi_sposi.txt` | https://www.gutenberg.org/cache/epub/45334/pg45334.txt | Manzoni, *I promessi sposi* (italiano) | `4cdd962f1910a49091b945eff4233798b8c13f74b011cee75a8cccc7467d3612` |
+| `referencia/pg5323_de_effi_briest.txt` | https://www.gutenberg.org/cache/epub/5323/pg5323.txt | Fontane, *Effi Briest* (alemán) | `fc2cc841038004b845426452f808e6537045604d66d2878c7007a8909e9240df` |
+
+## Añadidos el 2026-12-10 (alemán medieval, a petición del usuario)
+
+Descargados de https://www.gutenberg.org/ebooks/NNNNN.txt.utf-8 (redirige a la caché de Gutenberg).
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/pg47465_gmh_ackermann.txt` | https://www.gutenberg.org/ebooks/47465.txt.utf-8 | Johannes von Tepl, *Der Ackermann aus Böhmen* (hacia 1400, Bohemia; prosa en alto alemán temprano), edición de J. Knieschek (Praga, 1877), con aparato crítico y estudio del editor | `150d586112495814a6c09fdad2b645d6e552ff8cc158aa8cad7abe8db1129619` |
+| `referencia/pg48888_gmh_nibelunge.txt` | https://www.gutenberg.org/ebooks/48888.txt.utf-8 | *Der Nibelunge liet* (hacia 1200, zona bávaro-austriaca; verso en alto alemán medio), edición de K. Simrock (Stuttgart, 1892), ortografía normalizada | `36da83bb4c2b022f73e82ad10e4a8256deaba150a709320892a3814fc11f3996` |
+
+Solo se usa el texto medieval: `analisis/preparar_aleman_medieval.py` lo separa del aparato crítico,
+el estudio y las notas del editor y lo escribe en `derivados/`.
+
+## Añadidos el 2026-12-10 (lenguas romances medievales, a petición del usuario)
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/pg9053_oc_peire_raimon.txt` | https://www.gutenberg.org/ebooks/9053.txt.utf-8 | *Poésies du troubadour Peire Raimon de Toulouse* (activo h. 1190-1222; verso en occitano antiguo), edición y traducción francesa de J. Anglade (1920) | `7762e9bb6004e3c4083aac781c10c5052d7d7bae7fe6963027dd099959d3abb6` |
+| `referencia/ia_oc_lommatzsch_liederbuch.txt` | https://archive.org/download/provenzalisches00lomm/provenzalisches00lomm_djvu.txt | E. Lommatzsch, *Provenzalisches Liederbuch* (Berlín, 1917): antología de trovadores (h. 1100-1290) con biografías en occitano y glosas en alemán. **Texto de OCR de Internet Archive** (ejemplar de la Universidad de Toronto), con errores de lectura | `d117579585a298523b48cf1c11c2ffc55e0f18b9664eaf2c07cadf771b18d41e` |
+| `referencia/pg1012_it_dante_commedia.txt` | https://www.gutenberg.org/ebooks/1012.txt.utf-8 | Dante Alighieri, *La Divina Commedia* (h. 1306-1321; verso florentino) | `568035b4af7bda4f69f8ed5dea160f59bcf5b9371c7f2a62a97f94b826c0c1c6` |
+| `referencia/pg21424_it_boccaccio_comento1.txt` | https://www.gutenberg.org/ebooks/21424.txt.utf-8 | G. Boccaccio, *Il Comento alla Divina Commedia e gli altri scritti intorno a Dante*, vol. 1 (h. 1351-1373; prosa florentina), edición de D. Guerri (Bari, Laterza, 1918) | `73e9f3de7bd6f0ccf5326e64815c9b1b7fdefede42751cc3d4547abeac5f73d5` |
+
+Solo se usa el texto medieval: `analisis/preparar_romance_medieval.py` quita traducciones, glosas,
+notas, títulos y citas latinas y lo escribe en `derivados/`. Gutenberg no tiene occitano medieval
+completo (solo de los siglos XVII y XIX) y no se encontraron textos libres de catalán antiguo de
+extensión suficiente.
+
+## Añadidos el 2026-12-10 (hebreo medieval, a petición del usuario)
+
+Exportación pública de la base de datos de Sefaria en Hugging Face (`Sefaria/database_export`, rama `main`), archivo
+`merged.txt` en hebreo de cada obra. Licencias según la API de Sefaria (`/api/texts/versions/...`) consultada el
+2026-12-10.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/sefaria_he_albo_ikkarim.txt` | https://huggingface.co/Sefaria/database_export/resolve/main/txt/Jewish%20Thought/Rishonim/Sefer%20HaIkkarim/Hebrew/merged.txt | Joseph Albo, *Sefer ha-Ikkarim* (1425, Castilla y Aragón; prosa filosófica escrita en hebreo), edición de I. Husik; versión «Sefer Ha-'ikkarim» de la Biblioteca Nacional de Israel. Licencia CC-BY | `32c5361232a12e4bf73e88b02cd64701014e78a39ce4050174967e63dfb4dca3` |
+| `referencia/sefaria_he_ran_derashot.txt` | https://huggingface.co/Sefaria/database_export/resolve/main/txt/Jewish%20Thought/Rishonim/Derashot%20HaRan/Hebrew/merged.txt | Nissim de Gerona, *Derashot ha-Ran* (siglo XIV, Cataluña; sermones en hebreo), texto de Wikisource hebrea. Licencia «unknown» en Sefaria; Wikisource publica con CC-BY-SA (NO VERIFICADO para esta página concreta) | `13845b331411b8849a9222e888b9076a889d90a172f33b0175837c70bf2ec27f` |
+
+`analisis/preparar_hebreo_medieval.py` quita la cabecera, las etiquetas HTML y las referencias del editor, y
+translitera cada letra hebrea a una letra latina fija (א a, ב b, ג g, ד d, ה h, ו w, ז z, ח j, ט f, י y, כ/ך k,
+ל l, מ/ם m, נ/ן n, ס s, ע o, פ/ף p, צ/ץ c, ק q, ר r, ש v, ת t) en `derivados/`.
+
+## Añadidos el 2026-12-10 (árabe medieval, a petición del usuario)
+
+Corpus OpenITI (Open Islamicate Texts Initiative), repositorios de GitHub por siglo de la hégira, rama `master`.
+Licencia del corpus: CC BY-NC-SA 4.0 (registro de Zenodo 17767721, versión 2025.1.9, consultado el 2026-12-10).
+Son versiones «limpias»: OpenITI quitó en 2023 las introducciones, notas e índices de los editores modernos.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/openiti_ar_ibnbattuta_rihla.txt` | https://raw.githubusercontent.com/OpenITI/0800AH/master/data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0011769-ara1.completed (repositorio `0800AH`, commit `5510794124fa` del 2026-11-13) | Ibn Battuta, *Rihla* (*Tuhfat al-nuzzar*, dictada en 1355 en Fez; prosa narrativa), edición de la Academia del Reino de Marruecos (Rabat, 1417 h.), vía al-Maktaba al-Shamila | `288bde2f7066f50cdf6d7bd111a5da93129de1f0e8a5db511407fe907596608e` |
+| `referencia/openiti_ar_ibnbaytar_jami.txt` | https://raw.githubusercontent.com/OpenITI/0650AH/master/data/0646IbnBaytarAndalusi/0646IbnBaytarAndalusi.JamicLiMufradat/0646IbnBaytarAndalusi.JamicLiMufradat.JK009278-ara1 (repositorio `0650AH`, commit `5bb0f1f2827d` del 2026-12-08) | Ibn al-Baytar (Málaga, m. 1248), *al-Jami' li-mufradat al-adwiya wa-l-aghdhiya* (h. 1240; diccionario de plantas medicinales, remedios y alimentos), edición de Dar al-Kutub al-'Ilmiyya (Beirut, 2001) | `7cd5618a5ee2c8a195fa552a46d46da333803671fe21227585981323ef371862` |
+
+`analisis/preparar_arabe_medieval.py` quita la cabecera `#META#`, las marcas de OpenITI (páginas, hitos,
+párrafos), los capítulos y títulos añadidos por los editores, las cifras y la puntuación, y translitera cada letra
+árabe a una letra latina fija (ا آ أ إ ء ى a, و ؤ u, ي ئ i, ع o, ه ة e, ب b, ت ث t, ج j, ح h, خ w, د ذ d, ر r,
+ز z, س s, ش c, ص y, ض ظ p, ط g, غ v, ف f, ق q, ك k, ل l, م m, ن n) en `derivados/`. Los textos no tienen
+vocales breves escritas (cero harakat).
+
+## Añadidos el 2026-12-10 (catalán medieval, a petición del usuario)
+
+Viquitexts (Wikisource en catalán), descargado el 2026-12-10 con la API de MediaWiki. Las obras son de dominio
+público; las transcripciones de Wikisource se publican con licencia CC BY-SA 4.0. Cada archivo une las páginas en
+orden de lectura, con una línea `<!-- PAGINA: título | revid N -->` antes de cada una.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/viquitexts_ca_curial_guelfa.html` | https://ca.wikisource.org/wiki/Curial_y_Guelfa (páginas «Llibre I», «Llibre II» y «Llibre III», revisiones 136015-136017; HTML de `action=parse`) | *Curial e Güelfa* (anónimo, h. 1435-1462; novela caballeresca en prosa), edición de A. Rubió y Lluch (Barcelona, 1901). Sin las «Observacions preliminars» ni las «Notes i errates» | `bb427e3bc1a18f4a75e7ada27f32ac793836c8363416fd56ea0fd9a1ab6daaa8` |
+| `referencia/viquitexts_ca_muntaner_cronica_pagines.txt` | https://ca.wikisource.org/wiki/Chronik_des_edlen_en_Ramon_Muntaner (wikitexto de las páginas 37-586 del facsímil «Pàgina:Chronik des edlen en Ramon Muntaner (1844).djvu/N», 550 páginas, revisión más reciente 177401) | Ramon Muntaner, *Crònica* (1325-1328; prosa histórica), edición de K. Lanz (Stuttgart, 1844): prólogo y capítulos I-CCXCVIII, sin la portada, el índice ni el prefacio en alemán | `5bb61e740fe17b7e22d61a90636acef677332c4b4bc911b5822a51b19440647d` |
+
+La primera descarga de Muntaner por capítulos chocó con el límite de peticiones de Wikimedia; se usaron entonces
+las páginas del facsímil en lotes de 50. `analisis/preparar_catalan_medieval.py` quita el marcado, las notas del
+editor, las tablas, los rótulos de capítulo y las cifras, y escribe el texto en `derivados/` con la ortografía de
+las ediciones (sin apóstrofos).
+
+## Añadidos el 2026-12-10 (dialectos medievales del norte de Italia, a petición del usuario)
+
+Texto de OCR (`_djvu.txt`) de Internet Archive, descargado el 2026-12-10. Ediciones de 1891-1901, de dominio
+público (las dos primeras figuran como NOT_IN_COPYRIGHT o sin restricción en los metadatos del archivo).
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/ia_vec_ulrich_trattati.txt` | https://archive.org/download/trattatireligios00ulriuoft/trattatireligios00ulriuoft_djvu.txt | J. Ulrich (ed.), *Trattati religiosi e Libro de li exempli in antico dialetto veneziano* (Bolonia, Romagnoli dall'Acqua, 1891; ejemplar de la Universidad de Toronto): sermones y ejemplos en veneciano antiguo, del ms. Add. 22557 del Museo Británico (fines del s. XIII o principios del XIV) | `b8aeef89cb2e32d43b02a7c8c61cf447349e7584ff7d7535148c94ac6a778c63` |
+| `referencia/ia_lmo_bonvesin_tre_scritture.txt` | https://archive.org/download/illibrodelletre00bonvgoog/illibrodelletre00bonvgoog_djvu.txt | Bonvesin da la Riva, *Il libro delle tre scritture* y *Il volgare delle vanità* (milanés antiguo, verso, h. 1270-1300), ed. V. De Bartholomaeis (Roma, Società Filologica Romana, 1901; escaneo de Google) | `7b2825f81d5d30a73180f197b1b7a9e3a4f6e5d2fca06fc704f8cd882ca0617c` |
+| `referencia/ia_vec_novati_brendano.txt` | https://archive.org/download/LaNavigatioSanctiBrendaniNovati/La_Navigatio_Sancti_Brendani_Novati_djvu.txt | F. Novati (ed.), *La «Navigatio Sancti Brendani» in antico veneziano* (Bérgamo, 1892). **Descargado pero no usado**: el OCR lee la «ſ» larga como «f» y «st» como «ll»/«lt» de forma irregular | `879d032b91b75eaa3d16f3e99353772b0fa69d43edf544e011bde1c2b859fd9d` |
+
+`analisis/preparar_norte_italia_medieval.py` toma solo el texto dialectal (sin introducción, erratas, notas,
+glosario ni índice; sin la «Scrittura rossa» de Bonvesin, que lleva variantes a pie de página mezcladas con el
+texto), quita números de página, verso y línea, une palabras partidas, restituye la «ç» que el OCR lee como «9» o
+«^» y escribe el resultado en `derivados/`. El texto conserva errores de OCR.
+
+## Añadidos el 2026-12-10 (arco alpino, a petición del usuario)
+
+Texto de OCR (`_djvu.txt`) de Internet Archive, descargado el 2026-12-10 a las 15:07 UTC. Ediciones de 1871-1906, de
+dominio público (la primera y la tercera, con la marca Public Domain Mark 1.0 en los metadatos del archivo).
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/ia_pms_romanische_studien4.txt` | https://archive.org/download/RomanischeStudienVol4A1879-80/Romanische_Studien_4_1879-80_djvu.txt | *Romanische Studien* 4 (1879-80; escaneo de Google subido por ARLIMA). Se usan solo las pp. 1-36: W. Foerster (ed.), «Galloitalische Predigten», los llamados *Sermoni subalpini* (22 sermones en piamontés antiguo, ms. D. VI. 10 de la Biblioteca Universitaria de Turín, fines del s. XII o principios del XIII) | `6e30bdb115167c731c315bf0b9acd2078570e6148661fe0d8ba36236949a3f6d` |
+| `referencia/ia_gsw_justinger_berner_chronik.txt` | https://archive.org/download/diebernerchronik00just/diebernerchronik00just_djvu.txt | G. Studer (ed.), *Die Berner-Chronik des Conrad Justinger* (Berna, 1871; ejemplar de la Universidad Brigham Young): crónica de Berna en alemánico, empezada en 1420. Los apéndices latinos (*Cronica de Berno*) solo se usan como léxico latino | `5bd0a64991cfc752b8f2932cdb39dbdf6e45079461f1fab0cc0815f4184c4b13` |
+| `referencia/ia_roh_chiampel_psalter.txt` | https://archive.org/download/DesEngadinischePsalterDesChiampel/Des_Engadinische_Psalter_Des_Chiampel_djvu.txt | J. Ulrich (ed.), *Der engadinische Psalter des Chiampel* (Dresde, 1906; escaneo de Google subido por ARLIMA): salmos y cantos en romanche de la Baja Engadina, Basilea, 1562. **No es medieval**: es de los textos romanches más antiguos de cierta extensión | `bd6a9ff4a5f5eeb1571dbedcacf72cd0d37d7710e90bfb42100391b3bc2bd31a` |
+
+`analisis/preparar_alpino_medieval.py` toma solo el texto vernáculo, quita las notas de variantes de Justinger, los
+títulos, íncipits latinos e indicaciones de melodía en alemán de Chiampel, y separa frase a frase las citas latinas
+de los sermones y de la crónica (con léxicos latino y vernáculo). Escribe el resultado en `derivados/`. El texto
+conserva errores de OCR; en los sermones, la «ſ» larga aparece siempre como «f».
+
+## Añadidos el 2026-12-18 (turco anatolio antiguo, a petición del usuario)
+
+Descargados el 2026-12-18 entre las 10:40 y las 10:43 UTC. Las páginas de Wikisource se pidieron una a una con
+`https://tr.wikisource.org/w/index.php?title=<página>&action=render` (HTML del cuerpo de la página, sin el marco del
+sitio) y se guardan juntas, en orden, cada una precedida de un comentario `<!-- PAGINA nn: <url> (action=render) -->`.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `referencia/ws_ota_dede_korkut_dresde.html` | https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân (índice) y sus 14 subpáginas | *Kitâb-ı Dedem Korkut alâ lisân-ı tâife-i Oğuzân*, transcripción del manuscrito de Dresde (copia del s. XVI de doce relatos oguces compuestos hacia el s. XV), hecha en Wikisource a partir del facsímil; la página la declara sin derechos propios (transcripción no científica de una obra de dominio público) | `898005cfc8e072cb2ca7cdfaad2266279b8ce9d0c8ad629b454b421c032964ea` |
+| `referencia/ws_ota_ahmedi_iskendername_1_700.html` | https://tr.wikisource.org/wiki/İskendernâme y sus subpáginas 1-100 a 601-700 | Ahmedî, *İskendernâme* (h. 1390), dísticos 1-700 (lo único publicado en Wikisource) | `7ae71e09f250aa7429d5edf26b52e13cb7286670fdd28e27ef66281eddde1c67` |
+| `referencia/ia_ota_timurtas_mevlid.txt` | https://archive.org/download/MevlidVeslet--n-Necet-S-leymanMelebi/Mevlid%2520%252F%2520S%25C3%25BCleyman%2520%25C3%2587elebi_djvu.txt | Süleyman Çelebi, *Vesîletü'n-necât* o *Mevlid* (1409), ed. Faruk K. Timurtaş, *Türk Klasikleri* 30 (Estambul, Millî Eğitim Bakanlığı, 1990; 1.ª ed. 1970). OCR de Internet Archive. Quien lo subió lo marca como Public Domain Mark 1.0, pero la edición es de 1970-1990 y **probablemente sigue protegida (NO VERIFICADO)**: se usa solo en local para contar letras y palabras, y no se redistribuye | `9a91bc533c2a5aaa9dd4ad3d0b50be76d8d2d8be7aea9da7cd31c66dc5169cd9` |
+
+`analisis/preparar_turco_anatolio.py` toma de Dede Korkut solo los doce relatos (sin la página «Giriş», que lleva
+notas árabes y persas de las guardas, ni la última), quita la cabecera de navegación y las marcas de página; del
+*İskendernâme*, los dísticos sin su número; del *Mevlid*, solo los dísticos del «texto antiguo y original» (sin la
+versión posterior que la edición añade, ni títulos, traducciones modernas de aleyas y hadices, notas o glosario).
+Pasa a minúsculas con las reglas del turco y escribe la «ı» sin punto como «q», letra que el turco no usa. Escribe
+`derivados/dede_korkut_texto.txt` (31.475 palabras) y `derivados/turco_verso_texto.txt` (16.245 palabras:
+*İskendernâme* 8.836 y *Mevlid* 7.409). El *Mevlid* conserva errores de OCR.
+
+## Añadidos el 2026-12-20 (pruebas 21-24, a petición del usuario)
+
+Descargados el 2026-12-20 entre las 12:22 y las 12:39 (hora de Madrid). Las páginas de Wikisource en persa se pidieron
+con la API (`https://fa.wikisource.org/w/api.php`, agente «voynich-research-script/1.0»): el *Golestán* como texto
+visible de cada página (`action=parse`, se guarda el texto sin etiquetas HTML ni notas) y el *Diván* de Hafez como
+wikitexto de las páginas del libro escaneado (`prop=revisions`, espacio «برگه», páginas 22-533 del PDF «حافظ قزوینی
+غنی.pdf»), porque las páginas de cada poema solo enlazan a ellas. Cada página va precedida de una línea
+`=== PÁGINA ... | revid nnn ===` con su título y su número de revisión.
+
+| Archivo | Fuente | Contenido | SHA-256 |
+|---|---|---|---|
+| `raw/alternativas/IT2a-n.txt` | https://www.voynich.nu/data/IT2a-n.txt | Transliteración de Takahashi (1999) en EVA, formato IVTFF 2.0, versión 2a de 02/02/2023 modificada el 25/06/2025 (R. Zandbergen) | `7f27a8b0feed8f6de0a99900df6bf912dd1d295c38e5f830bac8b41c3f536fb5` |
+| `raw/alternativas/GC2a-n.txt` | https://www.voynich.nu/data/GC2a-n.txt | Transliteración de Glen Claston en el alfabeto v101, IVTFF 2.0, versión 2a de 05/02/2023 modificada el 25/06/2025 | `b09570cb6c993bc2d87134d115e60a978650a8a6495483ddbb1f6005a586096f` |
+| `referencia/ws_fa_golestan_saadi.txt` | https://fa.wikisource.org/wiki/کلیات_سعدی/گلستان (prefacio «دیباچه» y capítulos «باب اول» a «باب هشتم») | Saadi, *Golestán* (1258), ed. M. A. Forughi | `707875540c412af1e8fe32fc3930fe7b5f952af965ecd153dd828578650bf56c` |
+| `referencia/ws_fa_divan_hafez_paginas_poema.txt` | https://fa.wikisource.org/wiki/دیوان_حافظ (597 subpáginas, wikitexto) | Páginas de cada poema del *Diván*: solo cabecera y enlace a las páginas del libro escaneado; se usan para saber qué páginas del libro contienen poemas | `2cf718222787a07e792fb64856c91245a7e9365b050b20d67915f8f5bc8b22ff` |
+| `referencia/ws_fa_divan_hafez.txt` | https://fa.wikisource.org/wiki/برگه:حافظ_قزوینی_غنی.pdf/22 a /533 (511 páginas, wikitexto) | Hafez, *Diván* (h. 1340-1390), ed. M. Qazvini y Q. Ghani (Teherán, 1941), transcrito en Wikisource | `87a2d159db0edcf00acc97e83ee3315f5cbf2847bc4deb1bfa9e0015fe9ec091` |
+| `referencia/ia_chg_sayfi_saroyi_guliston.txt` | https://archive.org/download/GulistonBit-Turkiy-SayfiSaroyi/Sayfi%20Saroyi.%20Gulistoni%20bit-turkiy_djvu.txt | Sayf Sarayi, *Gulistan bit-Turki* (1391), ed. N. Davron (Taskent, 1989), en cirílico uzbeko; OCR de Internet Archive. La edición está abreviada y adapta la ortografía al uzbeko moderno | `ba0d8cdc66f697792e4770c907a1163ef2f58015f73729a80b7ac52578b628df` |
+| `referencia/ia_chg_atayi_gazelleri.txt` | https://archive.org/download/AaatayYIriAtayAninGazelleri/Chaghatay%20Shairi%20Atayinin%20Qazelleri_djvu.txt | K. Eraslan, *Çağatay şâirî Atayî'nin gazelleri* (s. XV), transcripción turca con traducción y glosario; OCR de Internet Archive. Su texto da solo 1.469 palabras y no se usa en las medidas | `ab8ff2e960de70c44826404ef5bdbe96ad101cb9465df21e0ab80d52dfd6c0cf` |
+| `raw/beinecke/manifest_2002046.json` | https://collections.library.yale.edu/manifests/2002046 | Manifiesto IIIF de la digitalización de Beinecke MS 408 («Cipher manuscript», Yale University Library) | `317d58fd9ea90392a83d9858a91eada3d0b41416a3c835857dc0154bd123a309` |
+| `raw/beinecke/herbario_500/f*.jpg` | `https://collections.library.yale.edu/iiif/2/<id>/full/500,/0/default.jpg` (un id por página, del manifiesto) | 120 páginas del herbario ($I=H en ZL) a 500 px de ancho; faltan los paneles desplegables del f90 y del f95 y el f94v, que no tienen imagen propia en el manifiesto. Folio, URL y SHA-256 de cada imagen en `inventario.tsv` | `3c95fac1db9cbb5f1cb27c5c64b6dd1c77d720b2294e34776ca8506f1f58b599` (inventario) |
+
+`analisis/preparar_persa_chagatai.py` quita de Saadi la barra de navegación; de Hafez toma solo los dísticos y
+hemistiquios (plantillas `{{ب|...}}` y `{{م|...}}`) de las páginas 110-515 del libro; de Sayf Sarayi, el texto desde el
+prólogo del autor hasta el final del *Gulistan*, sin el prefacio del editor, encabezados, notas, números de página ni
+marcas de agua, y sin el poema *Suhayl y Guldursun* que la edición añade; de Atayî, los versos del apartado «METİN».
+El persa se translitera con el esquema del árabe más ی→i, ک→k, ۀ→e, پ→b, چ→j, ژ→z y گ→k (como en los manuscritos que
+no distinguían esas letras); el chagatai, con el alfabeto latino uzbeko (sin «x»). Escribe en `derivados/`:
+`golestan_saadi_texto.txt` (36.308 palabras), `hafez_divan_texto.txt` (65.107), `sayfi_gulistan_texto.txt` (30.353)
+y `atayi_gazeller_texto.txt` (1.469).
+
+El generador de la prueba 24 no usa ningún archivo de Alex Bouchard: su repositorio no declara licencia, así que solo
+se leyó su descripción (informe `fab_RAPPORT.md`) y el generador se reimplementó desde cero.
+
+## Añadidos el 2026-12-20 (pruebas 25-30, a petición del usuario)
+
+Descargados el 2026-12-20 con `git clone --depth 1` (hora de Madrid). Las pruebas 25, 26, 27 y 30 no usan datos nuevos.
+
+| Carpeta | Fuente | Contenido y licencia | Versión |
+|---|---|---|---|
+| `raw/naibbe/repo/` (14:56) | https://github.com/greshko/naibbe-cipher | Código y datos del artículo de M. A. Greshko, «The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext», *Cryptologia* (2025), https://doi.org/10.1080/01611194.2025.2566408. Licencia MIT modificada: permite usar y modificar el código y los datos si se conserva el aviso de copyright y se cita el artículo. | commit `5145f526b52741a6dca14201147f687e62c7162e` (04/11/2026) |
+| `raw/cremma/repo/` (15:02) | https://github.com/HTR-United/CREMMA-Medieval-LAT | CREMMA Medii Aevi: transcripción grafemática (con abreviaturas) de 18 manuscritos latinos de los siglos XII-XVI, en ALTO XML, línea a línea. Licencia CC BY 4.0 (`htr-united.yml`). | commit `292525969ad98380b398e6606a9c2a36d51913ae` (12/07/2024) |
+
+Archivos usados del repositorio de Greshko (SHA-256):
+
+| Archivo | Uso | SHA-256 |
+|---|---|---|
+| `references/naibbe_tables.csv` | Tablas del cifrado (414 entradas), sin cambios | `4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec` |
+| `naibbe.py` | Leído para reimplementar el procedimiento; no se ejecuta | `3f5e353d2c50f4e6a6b81567ca31cee4f0537a490b6346d054d26661648a6003` |
+| `figure_utils/entropy/data/naibbe_reference_ciphertexts.csv` | Tres de sus 20 textos cifrados de referencia (columnas 52_01-52_03) | `6d1b21bb6ccf4c422ced30e4559cc23dff25d301330a7c695614950739deae14` |
+| `encrypted/nathist_output_ciphertext.txt` | Su cifrado de Plinio | `9cdf2de12f371ac7efdb2e78713f229ada508286c1717758184238a59cd64326` |
+| `input/examples/nathist_book16.txt` | Plinio, *Historia natural*, libro 16 (texto llano) | `957909f4982f7ff723dfaaf456678f0a131b844a5c2a8130d8ec75a8740397db` |
+
+Del repositorio CREMMA se usan los 121 archivos `data/*/*.xml` (sin las copias `*.chocomufin.xml`) y
+`data-registry.csv` (`f59381511f38b3eef79a843f86a423d4c264fdf7357013a6fc6887c2e1fa443e`). Sus SHA-256 están en
+`raw/cremma/inventario.tsv` (`7617289b3150fdc86d2d5c1d24b09c90b3aecb2ac184d9a972489f2f405772e0`). No se ha copiado ni
+modificado ningún archivo de los dos repositorios.
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 31-43)
+
+Las pruebas 31-43 no descargan nada. Usan los textos de las pruebas anteriores, las tablas de Greshko y CREMMA (arriba)
+y las 120 imágenes del herbario de la prueba 23. Del repositorio de Naibbe se usan además los datos de:
+
+| Carpeta | Contenido | Licencia y cita | Huella |
+|---|---|---|---|
+| `raw/naibbe/repo/figure_utils/gaskell_bowern_2022/data/gibberish_transcriptions/` | 38 transcripciones anónimas de texto sin sentido escrito a mano por voluntarios (prueba 35) | Licencia MIT modificada del repositorio, que obliga a citar: Gaskell, D. E. y Bowern, C. L. (2022). Gibberish after all? Voynichese is statistically similar to human-produced samples of meaningless text. *CEUR Workshop Proceedings*, International Conference on the Voynich Manuscript 2022, Universidad de Malta. | SHA-256 de los 38 archivos concatenados en orden alfabético: `a5dc1ee27fb34f94b383aca4d18277cc4d83924f1622511c6e94fe1cf13ae6de` |
+
+Las tablas de la prueba 42 (efemérides) y los registros latinos de la prueba 40 son sintéticos y se generan en el
+propio script. No se ha copiado ni modificado ningún archivo de los repositorios.
+
+## Añadidos el 2026-12-20 (pruebas 44-46, a petición del usuario)
+
+Descargados el 2026-12-20 a las 16:49 (hora de Madrid) con `curl`, cada uno en su carpeta nueva. No se modifican.
+
+| Archivo | Origen | Contenido y derechos | Bytes | SHA-256 |
+|---|---|---|---|---|
+| `raw/ars_notoria/turner_1657_djvu.txt` | https://archive.org/download/bim_early-english-books-1641-1700_ars-notoria-the-notory-_turner-robert_1657/bim_early-english-books-1641-1700_ars-notoria-the-notory-_turner-robert_1657_djvu.txt | OCR del Internet Archive de *Ars notoria: the notory art of Solomon*, trad. Robert Turner (Londres, 1657); obra de dominio público | 174.855 | `ce68145e5601bdad7aa78a8f59c9120acb1f2a44a192d7146ad5b2d76c8db135` |
+| `raw/lingua_ignota/diealthochdeutsc03steiuoft_djvu.txt` | https://archive.org/download/diealthochdeutsc03steiuoft/diealthochdeutsc03steiuoft_djvu.txt | OCR del Internet Archive (ejemplar de la Universidad de Toronto) de E. Steinmeyer y E. Sievers, *Die althochdeutschen Glossen*, vol. III; las *Glossae Hildegardis* empiezan en la línea «GLOSSAE HILDEGARDIS»; obra del siglo XIX, de dominio público | 2.365.378 | `cc0556912c39a8be483d8c48a8a9c25397b6e8dcfb684b8f02f151b7130b4e08` |
+| `raw/chino/pg23839.txt` | https://www.gutenberg.org/ebooks/23839.txt.utf-8 | *Lunyu* (論語), Project Gutenberg n.º 23839 (dominio público en EE. UU.; licencia de Project Gutenberg en el propio archivo) | 88.528 | `dd2385d1e6bc3a5cde6d4d5efdf16d1bab0bff40a0209a7dc9c4909b80bf3035` |
+| `raw/pypinyin/pypinyin-0.56.0-py2.py3-none-any.whl` | https://files.pythonhosted.org/packages/56/b3/22faa9366922669d356cb01edf1daae4d7bc8cdbe9738c4e3c8d6eb6bc03/pypinyin-0.56.0-py2.py3-none-any.whl | Biblioteca pypinyin 0.56.0 (mozillazg), licencia MIT (`METADATA`). La huella coincide con la que publica PyPI. Se descomprimió en `raw/pypinyin/extraido/` sin instalarla; antes de usarla se revisó que solo importa la biblioteca estándar y solo lee sus diccionarios JSON (sin red, procesos ni `eval`) | 855.311 | `6b7d286e06e362ad8a099112e0b53ab0159fb9e6239940f50b27b2873eba24fa` |
+
+Derivados (`datos/derivados/`): `ars_notoria_voces.txt` (392 voces extraídas del OCR) y `lingua_ignota_palabras.txt`
+(812 palabras del glosario), escritos por `analisis/prueba_lenguas_inventadas.py`.
+
+## Añadidos el 2026-12-20 (prueba 49 y vídeos, a petición del usuario)
+
+Descargados el 2026-12-20 a las 17:44 (hora de Madrid) con `curl`, del mismo servidor IIIF de la Universidad de Yale
+que las imágenes de la prueba 23 (Beinecke MS 408, manifiesto `raw/beinecke/manifest_2002046.json`), en dos carpetas
+nuevas. No se modifican. El manifiesto declara acceso «Public», proveedor «Yale University Library» y esta advertencia de
+derechos: el uso de la imagen puede estar sujeto a la ley de copyright de EE. UU. o a otras condiciones, y quien la usa
+responde de ello. En los vídeos se citan como «Beinecke MS 408, Yale University Library».
+
+| Archivos | Origen | Contenido | Bytes en total | SHA-256 del inventario |
+|---|---|---|---|---|
+| `raw/beinecke/herbario_2000/f*.jpg` | `https://collections.library.yale.edu/iiif/2/<id>/full/2000,/0/default.jpg`, con los mismos ids de `herbario_500/inventario.tsv` | Las mismas 120 páginas del herbario, a 2000 px de ancho (prueba 49). Folio, URL, bytes y SHA-256 de cada imagen en `inventario.tsv` | 144.826.699 | `d5cbc196b6db42064872a823821ca03c24c67b7b32aaa223f3cbe26c488d30b0` |
+| `raw/beinecke/secciones_2000/f*.jpg` | La misma URL con los ids del manifiesto para 1r, 67r, 70v (dos paneles), 71r, 75r, 78r, 88r, 103r y 116v | Diez páginas de otras secciones a 2000 px, para ilustrar los vídeos | 11.054.874 | `de1918fe2b05d88d018c9b66cd475d4ca0e0bcc1057ef1b6049d38f05c20b508` |
+
+## Usados el 2026-12-20 sin descargas nuevas (pruebas 50 y 51)
+
+Las pruebas 50 (`analisis/prueba_alternancia_iniciales.py`) y 51 (`analisis/prueba_sustitutos_comunes.py`; esta además
+el occitano, el catalán de Muntaner, los Nibelungos y el veneciano de las pruebas anteriores) usan la transliteración ZL3b, los textos de César y Dante de la
+prueba 17 y los parámetros de `resultados/prueba_busqueda_comprobacion.csv`; no descargan nada.

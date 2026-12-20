@@ -1,0 +1,66 @@
+[   15s] 20261210 persa_medieval   Control: texto real cifrado  todas  72.0% estricto  65.3%
+[   24s] 20261210 persa_medieval   Voynich A                    todas  48.9% estricto  41.8%
+[   32s] 20261210 persa_medieval   Voynich B                    todas  42.9% estricto  37.9%
+[   41s] 20261210 persa_medieval   Voynich falso 1              todas  40.6% estricto  33.0%
+[   50s] 20261210 persa_medieval   Voynich falso 2              todas  38.9% estricto  32.7%
+[   59s] 20261210 persa_medieval   Voynich falso 3              todas  38.4% estricto  32.0%
+[   68s] 20261210 persa_medieval   Voynich falso 4              todas  40.3% estricto  33.9%
+[   77s] 20261210 persa_medieval   Autocopia G4 1               todas  46.0% estricto  39.6%
+[   86s] 20261210 persa_medieval   Autocopia G4 2               todas  48.1% estricto  42.5%
+[   95s] 20261210 persa_medieval   Autocopia G4 3               todas  48.4% estricto  41.0%
+[  104s] 20261210 persa_medieval   Autocopia G4 4               todas  47.5% estricto  41.3%
+[  122s] 20261210 chagatai         Control: texto real cifrado  todas  57.5% estricto  48.8%
+[  131s] 20261210 chagatai         Voynich A                    todas  18.8% estricto  15.7%
+[  138s] 20261210 chagatai         Voynich B                    todas  19.7% estricto  14.6%
+[  147s] 20261210 chagatai         Voynich falso 1              todas  17.3% estricto  13.1%
+[  156s] 20261210 chagatai         Voynich falso 2              todas  17.3% estricto  12.4%
+[  165s] 20261210 chagatai         Voynich falso 3              todas  15.1% estricto  10.2%
+[  173s] 20261210 chagatai         Voynich falso 4              todas  16.6% estricto  10.7%
+[  182s] 20261210 chagatai         Autocopia G4 1               todas  12.1% estricto   9.3%
+[  191s] 20261210 chagatai         Autocopia G4 2               todas  12.2% estricto   8.1%
+[  200s] 20261210 chagatai         Autocopia G4 3               todas  14.7% estricto  11.0%
+[  209s] 20261210 chagatai         Autocopia G4 4               todas  17.2% estricto  11.5%
+[  225s] 20261216 persa_medieval   Control: texto real cifrado  todas  76.4% estricto  69.5%
+[  233s] 20261216 persa_medieval   Voynich A                    todas  46.6% estricto  41.0%
+[  241s] 20261216 persa_medieval   Voynich B                    todas  42.9% estricto  37.9%
+[  250s] 20261216 persa_medieval   Voynich falso 1              todas  38.9% estricto  32.5%
+[  259s] 20261216 persa_medieval   Voynich falso 2              todas  40.8% estricto  34.3%
+[  267s] 20261216 persa_medieval   Voynich falso 3              todas  39.9% estricto  34.6%
+[  276s] 20261216 persa_medieval   Voynich falso 4              todas  39.2% estricto  33.2%
+[  285s] 20261216 persa_medieval   Autocopia G4 1               todas  48.8% estricto  41.4%
+[  294s] 20261216 persa_medieval   Autocopia G4 2               todas  48.4% estricto  41.9%
+[  303s] 20261216 persa_medieval   Autocopia G4 3               todas  47.4% estricto  40.0%
+[  311s] 20261216 persa_medieval   Autocopia G4 4               todas  48.8% estricto  41.7%
+[  328s] 20261216 chagatai         Control: texto real cifrado  todas  62.7% estricto  53.7%
+[  337s] 20261216 chagatai         Voynich A                    todas  16.7% estricto  14.3%
+[  344s] 20261216 chagatai         Voynich B                    todas  20.1% estricto  13.1%
+[  353s] 20261216 chagatai         Voynich falso 1              todas  13.4% estricto   9.0%
+[  362s] 20261216 chagatai         Voynich falso 2              todas  14.4% estricto  10.7%
+[  371s] 20261216 chagatai         Voynich falso 3              todas  15.2% estricto  11.3%
+[  380s] 20261216 chagatai         Voynich falso 4              todas  14.1% estricto  10.5%
+[  389s] 20261216 chagatai         Autocopia G4 1               todas  12.4% estricto   9.0%
+[  397s] 20261216 chagatai         Autocopia G4 2               todas  16.7% estricto  11.4%
+[  406s] 20261216 chagatai         Autocopia G4 3               todas  14.4% estricto  11.6%
+[  415s] 20261216 chagatai         Autocopia G4 4               todas  13.4% estricto  10.6%
+[  431s] 20261217 persa_medieval   Control: texto real cifrado  todas  74.2% estricto  68.0%
+[  440s] 20261217 persa_medieval   Voynich A                    todas  48.5% estricto  41.4%
+[  448s] 20261217 persa_medieval   Voynich B                    todas  45.0% estricto  38.1%
+[  457s] 20261217 persa_medieval   Voynich falso 1              todas  41.0% estricto  35.1%
+[  466s] 20261217 persa_medieval   Voynich falso 2              todas  40.8% estricto  33.2%
+[  475s] 20261217 persa_medieval   Voynich falso 3              todas  40.1% estricto  32.7%
+[  484s] 20261217 persa_medieval   Voynich falso 4              todas  40.9% estricto  34.9%
+[  493s] 20261217 persa_medieval   Autocopia G4 1               todas  46.6% estricto  40.6%
+[  502s] 20261217 persa_medieval   Autocopia G4 2               todas  47.9% estricto  40.8%
+[  511s] 20261217 persa_medieval   Autocopia G4 3               todas  49.6% estricto  41.6%
+[  519s] 20261217 persa_medieval   Autocopia G4 4               todas  51.7% estricto  43.4%
+[  536s] 20261217 chagatai         Control: texto real cifrado  todas  62.6% estricto  53.9%
+[  545s] 20261217 chagatai         Voynich A                    todas  18.1% estricto  14.8%
+[  553s] 20261217 chagatai         Voynich B                    todas  19.1% estricto  12.3%
+[  563s] 20261217 chagatai         Voynich falso 1              todas  15.1% estricto  10.7%
+[  572s] 20261217 chagatai         Voynich falso 2              todas  17.9% estricto  12.1%
+[  581s] 20261217 chagatai         Voynich falso 3              todas  17.6% estricto  14.3%
+[  590s] 20261217 chagatai         Voynich falso 4              todas  17.6% estricto  12.4%
+[  601s] 20261217 chagatai         Autocopia G4 1               todas  12.7% estricto   9.9%
+[  610s] 20261217 chagatai         Autocopia G4 2               todas  10.6% estricto   6.8%
+[  619s] 20261217 chagatai         Autocopia G4 3               todas  14.5% estricto  11.0%
+[  629s] 20261217 chagatai         Autocopia G4 4               todas  14.4% estricto  11.7%

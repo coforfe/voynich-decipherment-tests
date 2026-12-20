@@ -1,0 +1,1773 @@
+# Manuscrito Voynich: copia local y primer intento de lectura
+
+> **El informe principal está ahora en HTML**, en español e inglés:
+> [informes/informe_voynich_es.html](informes/informe_voynich_es.html) ·
+> [informes/informe_voynich_en.html](informes/informe_voynich_en.html). Se regeneran con
+> `python3 -I analisis/generar_informes.py .` tras cada prueba.
+
+Fechas: 2026-12-09 a 2026-12-20 · Script: [analisis/voynich_analisis.py](analisis/voynich_analisis.py) · Datos y procedencia: [datos/PROCEDENCIA.md](datos/PROCEDENCIA.md)
+
+## Conclusión
+
+**No he podido traducir el manuscrito, y ninguna traducción publicada hasta hoy cuenta con aceptación general.**
+Lo que sí está hecho y comprobado:
+
+1. **Copia local completa del texto** (no solo una parte): la transliteración Landini-Zandbergen v3b
+   (voynich.nu, 13/05/2025), con 227 cabeceras de página y 5.385 líneas. De las imágenes se han descargado las de 120 páginas del herbario, a 500 px (prueba 23) y a 2000 px (prueba 49), y diez páginas de otras secciones a 2000 px para los vídeos.
+2. **Un fragmento legible** de los folios 1r-3v en [datos/derivados/fragmento_f1r_f3v.txt](datos/derivados/fragmento_f1r_f3v.txt)
+   y el corpus limpio, línea a línea, en [datos/derivados/voynich_eva_limpio.tsv](datos/derivados/voynich_eva_limpio.tsv).
+3. **Dos experimentos de descifrado con control**, ambos negativos. El primero, la sustitución simple: el mismo programa que descifra sin ayuda un texto latino o español
+   cifrado por sustitución (99,8 % y 100 % de palabras exactas) no produce latín ni español con el Voynich.
+   El manuscrito no es una sustitución letra a letra de ninguna de esas dos lenguas. El segundo, el cifrado
+   verboso con homófonos, probado en latín, español, italiano y alemán: el Voynich no da más palabras reales que
+   un texto falso hecho al azar (ver más abajo).
+4. **Una prueba de texto sin significado**, no concluyente pero la que mejor encaja. Las palabras parecidas se
+   agrupan como en un proceso de copia. La prueba 3 concluyó que el orden de las palabras no lleva información;
+   la prueba 17 corrigió esa medida: el orden es débil, no nulo (ver punto 18).
+5. **Una prueba de código silábico**, con resultado muy improbable. Puede imitar la falta de orden, pero no las
+   repeticiones seguidas del Voynich, y el código de palabras completas queda descartado.
+6. **Una autocopia mejorada**, que tampoco reproduce el Voynich: si gana vocabulario, pierde la agrupación de
+   palabras parecidas, y nunca genera el efecto de principio de línea.
+7. **Etiquetas y dibujos**, con relación débil: las etiquetas no aparecen en el texto de su página más que en otra
+   y las del zodíaco son variantes unas de otras; solo la primera palabra de cada página del herbario parece un
+   encabezado (única en el 55 % de los casos).
+8. **Cifrados de la época**, casi todos descartados; solo un nomenclátor con palabras nulas copiadas se acerca,
+   sin llegar a encajar.
+9. **Alemán medieval** (hacia 1200 y hacia 1400), sin indicios: se parece en la forma, pero conserva el orden de la
+   lengua y su descifrado no produce texto legible.
+10. **Occitano e italiano antiguo** (trovadores h. 1100-1290, Dante, Boccaccio), sin indicios: el mismo patrón que el
+    alemán medieval; descifrar con modelos de estas lenguas solo da palabras cortas sueltas.
+11. **Hebreo medieval** (Albo, 1425; Nissim de Gerona, s. XIV), sin indicios: agrupa palabras parecidas como el
+    Voynich, pero por sus prefijos de una letra; conserva el orden y su descifrado es ilegible.
+12. **Árabe medieval** (Ibn al-Baytar, h. 1240; Ibn Battuta, 1355), sin indicios: agrupa palabras parecidas por sus
+    prefijos y palabras cortas, pero en mucha menor cantidad que el Voynich, y conserva el orden. El descifrado da el
+    mayor exceso sobre el Voynich falso, pero un texto sin significado que repite como el Voynich saca casi lo mismo.
+13. **Catalán medieval** (Muntaner, 1325-1328; *Curial e Güelfa*, h. 1435-1462), sin indicios: se comporta como las
+    demás lenguas europeas (conserva el orden, no agrupa ni repite palabras) y su descifrado es ilegible.
+14. **Veneciano y milanés antiguos** (sermones venecianos de h. 1300; Bonvesin da la Riva, h. 1270-1300), sin
+    indicios: el mismo patrón que las demás lenguas europeas; un texto sin significado que repite como el Voynich
+    saca más en el descifrado que el propio Voynich.
+15. **Arco alpino** (sermones subalpinos en piamontés, h. 1200; Justinger, Berna, 1420; Chiampel, romanche, 1562),
+    sin indicios: el mismo patrón que las demás lenguas europeas. Con el alemánico, el Voynich B superó por primera
+    vez a la autocopia sin significado, pero el exceso desaparece al quitar del diccionario los restos de OCR.
+16. **Turco anatolio antiguo** (*Libro de Dede Korkut*, s. XV; Ahmedî, h. 1390; Süleyman Çelebi, 1409), sin
+    indicios: es la lengua que más se acerca al Voynich en repeticiones y agrupación de palabras parecidas (por la
+    épica y los sufijos), pero conserva el orden y la entropía de lengua. En el descifrado, el Voynich supera por
+    primera vez a la autocopia sin significado en todas las semillas, pero solo con cadenas de tres letras.
+17. **Voynich barajado** (control con las mismas palabras en orden aleatorio): el orden no aporta nada. Con el
+    modelo turco, el Voynich barajado acierta lo mismo que el real; el exceso de la prueba 15 viene de la forma de
+    las palabras, y ningún descifrado forma pares de palabras turcas seguidas.
+18. **Orden por escriba y sección** (prueba 17): orden débil, no nulo. La medida de la prueba 3 la anulaba la
+    última palabra de cada línea. Corregida, el Voynich tiene 0,06-0,14 bits de orden, en el extremo bajo de las
+    lenguas (0,09-0,54) y muy por encima de la autocopia sin significado (0,01). Esa dependencia está sobre todo en
+    las letras de contacto entre palabras, más que en ninguna lengua. Los cinco escribas comparten el perfil.
+19. **Copiadora con reglas de línea** (prueba 18): reproduce el efecto de línea, pero no el orden, salvo cuando
+    degenera y repite palabras 76-94 veces por mil.
+20. **Clave en páginas apartadas** (prueba 19), sin indicios: la clave del Voynich se mantiene en la mitad apartada,
+    pero igual que la de los textos sin significado; solo el control acierta palabras de 5+ letras.
+21. **Voynich barajado con árabe, alemánico y catalán** (prueba 20): el orden no aporta nada, como con el turco.
+22. **Otras transliteraciones** (prueba 21): la huella se mantiene con las de Takahashi y Claston (v101).
+23. **Persa y chagatai** (prueba 22; Saadi, 1258; Hafez, h. 1340-1390; Sayf Sarayi, 1391), sin indicios: se
+    comportan como lenguas. El persa es la lengua con menos orden y en eso se solapa con el Voynich, pero no en
+    lo demás; en el descifrado, el Voynich no supera a la autocopia sin significado con el persa.
+24. **Dibujos del herbario** (prueba 23), sin relación detectable: con las imágenes de la Beinecke, las páginas con
+    plantas parecidas no comparten más vocabulario una vez descontados el cuadernillo y la lengua.
+25. **Generador al estilo de Bouchard** (prueba 24): imita el orden copiando tramos de dos o tres palabras, pero
+    repite parejas de palabras en la página tres veces más que el Voynich, y palabras seguidas cuatro veces más.
+    Ningún generador probado reproduce todo a la vez.
+26. **Espacios falsos** (prueba 25): explican el reparto entre orden y letras de contacto del Voynich, pero no su
+    entropía, sus repeticiones ni su efecto de línea.
+27. **Generador combinado** (prueba 26): no hay un punto que encaje; el orden solo sale de copiar parejas exactas, y
+    entonces se repiten demasiadas.
+28. **La línea como unidad** (prueba 27): dentro de la línea, el Voynich tiene la dependencia entre palabras vecinas
+    más fuerte de todos los textos; entre una línea y la siguiente, ninguna. En las lenguas, la dependencia cruza.
+29. **Cifrado Naibbe** (prueba 28; Greshko, 2025): reproduce la forma de las palabras, no su secuencia.
+30. **Latín medieval con abreviaturas** (prueba 29; 18 manuscritos con sus líneas reales), sin indicios: abreviar no
+    acerca el latín al Voynich, pero las líneas reales explican parte del efecto de línea.
+31. **Zodíaco** (prueba 30): 27-30 figuras por signo, como días de un mes, pero sus etiquetas no forman un calendario
+    numerado.
+32. **Clave reiniciada en cada línea** (prueba 31): el Naibbe con una autoclave que vuelve a empezar en cada línea da a
+    la vez la forma de las palabras, las letras de contacto y su corte en el salto de línea, pero no las repeticiones,
+    la agrupación, el final de línea ni el orden débil del Voynich.
+33. **Autoclave con nulas copiadas** (prueba 32): con un 40 % de nulas copiadas de lo ya escrito, la entropía, las
+    repeticiones, el orden y el corte de las letras entre líneas quedan a la vez cerca del Voynich; pero el contacto se
+    diluye, no hay agrupación de palabras parecidas ni final de línea marcado.
+34. **Gestos del escriba y ajuste conjunto** (pruebas 33, 34 y 36): abreviar al final de línea, nulas que obedecen a la
+    autoclave y copia de lo inmediato arreglan cada uno su rasgo; con los parámetros ajustados, el escriba deja 9 de 12
+    rasgos dentro de las bandas del Voynich en textos que el ajuste no vio, pero con ocho parámetros libres. Un texto
+    llano de entradas cortas e independientes quita el cruce de palabras entre líneas.
+35. **Galimatías humano** (prueba 35): el texto sin sentido escrito por voluntarios no tiene efecto de línea ni letras de
+    contacto, y su entropía es la de una lengua.
+36. **A y B** (prueba 37): difieren en la ortografía interna de las palabras más de lo que cambia este cifrado con otra
+    clave o con otra lengua.
+37. **Otras estructuras descartadas** (pruebas 38, 40, 41 y 42): una palabra del texto por línea, registros de tabla con
+    campos fijos, un nomenclátor de códigos y tablas de números no reproducen el texto.
+38. **Iniciales de línea enlazadas** (prueba 39, hallazgo nuevo): el primer signo de cada línea depende del de la línea
+    anterior, algo que no pasa en ninguna lengua medida; no llega a dos líneas y es más débil que un acróstico: parece
+    una regla de alternancia del escriba. La tinta, a 500 px, no muestra recargas de pluma al empezar la línea (prueba 43).
+39. **Lenguas inventadas y chino** (pruebas 44-46): las voces mágicas del *Ars notoria* y la *Lingua ignota* de
+    Hildegarda tienen la entropía de una lengua y pocas palabras parecidas entre sí (la segunda solo coincide en lo
+    repetidos que son sus finales); el chino clásico en pinyin, una sílaba por palabra, iguala la entropía y las
+    repeticiones, pero tiene un vocabulario de cuatro a cinco veces menor, mucho orden entre palabras y ningún efecto
+    de línea.
+40. **El escriba a examen** (pruebas 47-49): el enlace de las iniciales de línea lo comparten tres escribas en cuatro
+    secciones, siempre evitando repetir la inicial. El escriba ajustado de la prueba 36 se parece a cada sección casi
+    tanto como las secciones entre sí, pero enlaza las iniciales repitiéndolas, al revés que el Voynich. La tinta, a
+    2000 px, da un indicio débil y no significativo de recarga de pluma al empezar línea.
+41. **Alternancia de iniciales** (prueba 50): el enlace del Voynich combina evitar repetir la inicial con parejas
+    preferidas. Evitar la repetición no basta; cambiar la letra repetida por un sustituto fijo reproduce las dos partes y
+    mantiene 9 de 12 rasgos, con un enlace algo más fuerte que el del manuscrito (regla pensada a posteriori).
+42. **Sustitutos comunes** (prueba 51): los cinco escribas prefieren las mismas parejas de iniciales (r medio 0,44,
+    z 6,6), también entre Currier A y B; una tabla del escriba 1 predice a los escribas 2 y 3 en una comprobación
+    registrada de antemano, pero la preferencia afecta a todas las líneas, no solo a las que repetirían.
+
+## Qué es lo que se ha guardado
+
+El texto no está en ningún alfabeto conocido. La transliteración **EVA** asigna letras latinas arbitrarias a cada
+glifo (`daiin`, `chol`, `qokeedy`…) para poder procesarlo. Leer `daiin` no significa nada en sí: es solo una etiqueta.
+Así empieza el libro (folio 1r):
+
+```
+fachys ykal ar ataiin shol shory cthres y kor sholdy
+sory ckhar or y kair chtaiin shar ase cthar cthar dan
+syaiir sheky or ykaiin shod cthoary cthes daraiin sy
+```
+
+Para el análisis se usaron solo las líneas de párrafo (no las etiquetas de los dibujos) y las palabras sin glifos
+dudosos: 34.774 palabras, de las cuales 11.194 están en la «lengua A» de Currier y 23.033 en la «lengua B».
+
+## Lo que dice la estadística
+
+Se comparó una muestra de 20.219 palabras de cada texto: el Voynich frente a latín (César y Descartes),
+español (*Quijote*) e inglés (Austen).
+
+| Texto | Vocabulario | % palabras únicas | Longitud media | h1 (bits) | h2 condicional (bits) | Repeticiones seguidas por 1.000 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (EVA) | 4.548 | 67,9 | 4,86 | 3,87 | **2,11** | **9,3** |
+| Latín (César) | 5.639 | 61,0 | 6,01 | 4,01 | 3,30 | 0,0 |
+| Latín (Descartes) | 4.567 | 59,7 | 5,35 | 4,01 | 3,30 | 0,3 |
+| Español (Quijote) | 3.960 | 61,8 | 4,35 | 3,97 | 3,04 | 0,5 |
+| Inglés (Austen) | 2.999 | 53,4 | 4,37 | 4,10 | 3,32 | 0,5 |
+
+*h1 mide la variedad de letras; h2 condicional mide cuánto se puede adivinar la letra siguiente conocida la anterior.*
+
+Lo que parece lengua:
+
+- Cumple la **ley de Zipf** casi igual que los textos reales ([figuras/zipf.png](figuras/zipf.png)).
+- El tamaño del vocabulario está dentro del rango de las lenguas europeas.
+- Las palabras cambian según la sección. `daiin`, `chol` y `chor` dominan en el herbario; `shedy`, `qokain` y `qokedy`
+  en la sección balneológica, la de las figuras en baños. Las lenguas A y B de Currier tienen listas de palabras
+  frecuentes casi distintas: `daiin`, `chol` y `chor` en A; `chedy`, `shedy` y `qokeedy` en B.
+
+Lo que no parece lengua europea, ni cifrado simple:
+
+- **Entropía h2 muy baja (2,1 bits frente a 3,0-3,3).** La letra siguiente es demasiado predecible. Una sustitución
+  simple conserva h2, así que no puede convertir latín o español en algo así.
+- **Palabras con estructura rígida.** La longitud se concentra en 4-6 letras, con pocas palabras cortas o largas
+  ([figuras/longitud_palabras.png](figuras/longitud_palabras.png)). Además, cada glifo tiene un sitio fijo:
+  `q` va al principio en el 99 % de los casos; `n` (99 %), `m` (96 %) e `y` (87 %) van al final
+  ([resultados/posicion_glifos.csv](resultados/posicion_glifos.csv)).
+- **Repeticiones seguidas unas 20 veces más frecuentes** que en los textos de control (9,3 por mil frente a 0-0,5: `chol chol`, `cthar cthar`,
+  `qokedy qokedy`…).
+- **Efecto de línea.** La primera palabra de cada línea empieza por `p` en el 9,1 % de los casos, frente a un 0,5 %
+  en el resto de posiciones. Con `t` pasa lo mismo (9,4 % frente a 1,9 %) y con `y` (14,7 % frente a 3,7 %).
+  La línea funciona como una unidad, cosa poco habitual en prosa normal.
+- El algoritmo de Sukhotin separa unas posibles «vocales» (`o`, `a`, `e`, `y`). Es compatible con un sistema
+  silábico o de afijos, pero no lo demuestra.
+
+## El intento de descifrado
+
+**Método.** Un programa de ascenso de colina busca la sustitución letra a letra que hace el texto más parecido al
+latín o al español según la frecuencia de pares de letras. Antes, los glifos `ch`, `sh` y las «gallows» con
+pedestal se unificaron en un solo signo. Se probó con 4.000 palabras.
+
+| Prueba | Latín | Español |
+|:--|:--:|:--:|
+| Texto real **cifrado** y descifrado por el programa: palabras exactas | 99,8 % | 100 % |
+| Ese mismo texto: palabras de 3 o más letras que están en el diccionario | 50,0 % | 90,5 % |
+| **Voynich** descifrado: palabras en el diccionario | **1,5 %** | **7,2 %** |
+| Voynich con claves al azar | 0,1 % | 0,2 % |
+
+*El diccionario sale de otro texto de la misma lengua. En latín el techo es más bajo porque César y Descartes
+comparten poco vocabulario.*
+
+El folio 1r con la mejor clave en español da `jiuay acin is imillo ten tesa psry a ces tenda yesa bis es…`.
+Los aciertos son coincidencias de palabras cortas (`ten`, `dilo`, `des`, `den`), las mismas que aparecen al forzar
+cualquier secuencia. **Resultado: se descarta la sustitución simple de latín y de español.** No se han probado
+nada más que estas dos lenguas y este tipo de cifra.
+
+## Segunda hipótesis: cifrado verboso con homófonos (2026-12-10)
+
+**La idea.** Cada letra del original se escribiría con un grupo de 1-3 glifos (`qo`, `aiin`, `dy`…), y las letras
+frecuentes tendrían varias formas posibles. Esto explicaría la entropía baja y la estructura rígida de las palabras,
+que una sustitución simple no explica. Script: [analisis/hipotesis_verbosa.py](analisis/hipotesis_verbosa.py).
+
+**El método**, igual para todos los textos:
+
+1. Se cortan las palabras en unidades uniendo los pares de signos más frecuentes (BPE), sin saber dónde están los
+   grupos reales. Se prueban 5 niveles de corte, de 0 a 80 uniones.
+2. Se busca qué letra corresponde a cada unidad, permitiendo que varias unidades den la misma letra. El criterio es
+   que el resultado se parezca a la lengua según un modelo de trigramas y tenga sus mismas frecuencias de letras.
+3. Se mide qué % de las palabras descifradas, de 3 o más letras, existe en un diccionario de esa lengua sacado de
+   otro libro.
+
+**Los controles.** El positivo es un texto real de la lengua cifrado con un código verboso inventado: si el método no
+lo descifra, la prueba no vale. El nulo son cuatro «Voynich falsos», generados al azar con la misma estadística de
+letras que el manuscrito pero sin ningún significado. Marcan cuántos aciertos salen por pura casualidad.
+
+Se usaron 12.000 palabras por texto. Para cada texto se toma su mejor nivel de corte, con la misma regla para todos
+([resultados/hipotesis_verbosa_resumen.csv](resultados/hipotesis_verbosa_resumen.csv)).
+
+| Lengua | Control cifrado: palabras exactas | Control cifrado: en diccionario | Voynich falso (4 réplicas) | Voynich A | Voynich B |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Latín | 73,9 % | 38,8 % | 8,5-9,4 % | 10,8 % | 10,2 % |
+| Español | 81,9 % | 74,2 % | 15,7-19,7 % | 18,6 % | 19,5 % |
+| Italiano | 77,1 % | 73,0 % | 15,8-17,8 % | 21,3 % | 23,5 % |
+| Alemán | 71,1 % | 65,8 % | 15,9-19,5 % | 16,6 % | 18,1 % |
+
+*El techo, el mismo texto sin cifrar, es 52 % en latín y 89-92 % en las demás lenguas.*
+
+**Qué sale.** El control se descifra solo, sin ayuda. El texto de Descartes vuelve como «sapientissimis clarissimiste
+viris sacrae facultatis theologiae parisiensis…» y el del *Quijote* como «bachiller de ellas son tan buenas tan
+iardas…». Con el Voynich, en cambio, sale «snse iluon pe instil ceste ese a cini tsto lte uliiio eriorte…».
+
+**Por qué se descarta la hipótesis.**
+
+- **No hay más aciertos que con el texto falso.** En latín, español y alemán el Voynich queda dentro o muy cerca del
+  margen del texto sin significado.
+- **En italiano queda algo por encima, pero no es una señal estable.**
+  - Al repetir la prueba solo en italiano con otro azar, las cifras del Voynich y del texto falso se solapan
+    ([resultados/hipotesis_verbosa_italiano.csv](resultados/hipotesis_verbosa_italiano.csv)).
+  - Si se cuentan palabras distintas, en vez de apariciones, el Voynich acierta un 6-9 % y el texto falso un 5-8 %,
+    frente a un 43-60 % del control en las segmentaciones en que funciona. El exceso venía de unas pocas palabras cortas muy repetidas («dia», «ora»,
+    «era», «sia»).
+- **Las palabras serían demasiado cortas.** Con los cortes en que el control funciona, cada palabra del Voynich
+  queda en unas 2 unidades. Eso equivaldría a palabras de 2 letras, cuando la media es de 4,3 a 5,4 letras en
+  estas lenguas.
+
+**Conclusión.** El Voynich no es latín, español, italiano ni alemán escrito con un cifrado verboso de este tipo, con
+grupos de 1-3 signos por letra, homófonos y espacios reales entre palabras. Quedan abiertas otras explicaciones:
+otras lenguas, un código de palabras o sílabas completas, abreviaturas, espacios que no separan palabras o un texto
+sin significado.
+
+## Tercera hipótesis: texto sin significado (2026-12-10)
+
+Script: [analisis/hipotesis_sin_significado.py](analisis/hipotesis_sin_significado.py). Resultados:
+[resultados/hipotesis_sin_significado.csv](resultados/hipotesis_sin_significado.csv). El detalle, con figura, está
+en los informes HTML.
+
+> **Corrección (prueba 17, 2026-12-20).** La medida de orden de esta prueba sale cercana a cero en el Voynich porque
+> incluye la última palabra de cada línea, muy distinta de las demás. Con una medida controlada, el Voynich tiene un
+> orden débil (0,06-0,14 bits), en el extremo bajo de las lenguas y muy por encima de los generadores. Las cifras de
+> abajo se mantienen como se midieron.
+
+**Veredicto: no demostrada, pero es la que mejor encaja.** Se comparó el Voynich con cinco lenguas reales y con tres
+generadores de galimatías alimentados con el propio Voynich: Markov de letras, tablas y rejilla, y autocopia.
+
+- **Dentro de una línea, el orden de las palabras no lleva información.** El Voynich da 0,011 bits (B) y −0,008 (A),
+  igual que los generadores (de −0,009 a 0,016). Las lenguas reales dan entre 0,17 y 0,46.
+- **Las palabras casi iguales aparecen juntas.** En el Voynich, 1,32-1,40 veces más que al azar; en las lenguas
+  europeas, 0,96-1,04. Es la huella de un proceso de copia. (Añadido en la décima prueba: el hebreo también da
+  1,32-1,41, pero por sus prefijos de una letra; sin contarlos baja a 1,13-1,14 y el Voynich sigue en 1,36-1,42.
+  El árabe de la undécima prueba da 1,26-1,50, por sus prefijos y sus palabras gramaticales cortas.)
+- **Qué reproduce cada generador:**
+  - Markov y la rejilla no reproducen los temas ni la agrupación.
+  - La autocopia, calibrada solo con vocabulario, longitud y repeticiones, reproduce la agrupación (1,44-1,61), los
+    temas y la falta de orden. Falla en la riqueza de vocabulario: 34-36 % de palabras únicas frente al 69 %.
+- **Límite.** Un texto con significado que no esté escrito como prosa (listas, etiquetas) o cuyos espacios no
+  separen palabras también podría dar un orden sin información. Un código de palabras completas no lo explica,
+  porque conserva el orden (prueba 4).
+
+## Cuarta hipótesis: código silábico (2026-12-10)
+
+Script: [analisis/hipotesis_silabas.py](analisis/hipotesis_silabas.py). Resultados en
+`resultados/hipotesis_silabas_huella.csv` y `resultados/hipotesis_silabas_descifrado.csv`.
+
+**Veredicto: muy improbable.** La hipótesis es que cada palabra del Voynich sea una sílaba del original, en latín,
+español o italiano, de modo que los espacios separen sílabas y no palabras.
+
+- **Sin homófonos no encaja.** Esas lenguas tienen 606-775 sílabas distintas en 10.000, y el Voynich B tiene 2.307
+  palabras distintas.
+- **Con homófonos se iguala el vocabulario, pero no las repeticiones.** Con varias formas por sílaba, calibradas
+  para igualar el vocabulario, desaparece la información de orden, como en el Voynich. Pero el resultado casi nunca
+  repite la misma palabra seguida (0-0,4 por mil frente a 8,4-9,9) y no agrupa palabras parecidas. Esto se cumple
+  incluso con homófonos que difieren en un solo glifo.
+- **El código de palabras completas queda descartado.** Conserva el orden de la lengua: 0,16-0,25 bits frente a
+  0,06-0,10 del Voynich con el mismo tratamiento. Esto corrige el límite que se había escrito en la prueba 3.
+- **El intento de descifrado sílaba a sílaba no permite concluir nada.** El solver no supera ni sus controles:
+  acierta un 0,2-7,6 % de las sílabas incluso sin homófonos, en torno a lo que da decir siempre la
+  más frecuente (4-6 %).
+
+## Quinta prueba: autocopia mejorada (2026-12-10)
+
+Script: [analisis/hipotesis_autocopia.py](analisis/hipotesis_autocopia.py). Resultados en
+`resultados/hipotesis_autocopia*.csv`.
+
+**Veredicto: no reproduce el Voynich.** Al copista de la prueba 3 se le añadieron tres mecanismos:
+
+- inventar palabras nuevas con la «gramática» del Voynich;
+- copiar de las últimas 300 palabras;
+- copiar la primera palabra de la línea anterior.
+
+Se calibró solo con rasgos de forma (vocabulario, longitud, repeticiones y % de palabras únicas). Se evaluó con cinco
+rasgos estructurales que no entraron en la calibración.
+
+- **El vocabulario mejora, pero no llega.** Las palabras únicas pasan del 34-36 % al 45-46 %, frente al 69 % del
+  Voynich.
+- **Hay un compromiso de fondo.** Cuantas más palabras inventa, menos se agrupan las palabras parecidas: con un
+  90 % de palabras nuevas llega al 62 % de palabras únicas, pero la agrupación cae a 0,95-1,03, como en un texto al
+  azar. Ningún punto de la frontera alcanza a la vez el 69 % y la agrupación de 1,33-1,40.
+- **El efecto de principio de línea no aparece nunca.** Los generadores dan 0,04-0,08 y el Voynich 0,29-0,37.
+- **La ventana de copia solo cambia los temas.** Con 300 palabras, los temas suben demasiado (0,86-0,91 frente a
+  0,28). Con cualquier ventana, el vocabulario y el efecto de línea siguen sin corregirse.
+- **Consecuencia.** La autocopia sencilla no basta para explicar el Voynich. El manuscrito combina rasgos que no
+  aparecen juntos ni en las lenguas ni en los generadores probados.
+- **Corrección.** La función que retoca palabras podía dejar una palabra vacía. Se corrigió y se repitieron las
+  pruebas 3 y 4; los cambios fueron pequeños y no alteran ninguna conclusión.
+
+## Sexta prueba: etiquetas y dibujos (2026-12-10)
+
+Script: [analisis/prueba_etiquetas.py](analisis/prueba_etiquetas.py) (semilla 20261214, 2.000 permutaciones). Resultados
+en `resultados/prueba_etiquetas_A.csv` y `resultados/prueba_etiquetas.json`.
+
+**Veredicto: relación débil con los dibujos.** Sin imágenes, se comprueba con la transliteración si las palabras
+escritas junto a los dibujos se comportan como nombres.
+
+- **Etiquetas y texto de su página.** En la sección farmacéutica, las etiquetas de frascos y raíces aparecen en el
+  texto de su página igual que en el de otra (5,7 % frente a 4,7 %, p = 0,25). En la balneológica tampoco hay
+  diferencia (p = 0,22). El pequeño vínculo global (7,9 % frente a 5,7 %, p = 0,002) viene en más de la mitad de
+  solo 4 páginas cosmológicas. Solo la mitad de las etiquetas existe en algún lugar del texto del libro.
+- **Etiquetas del zodíaco.** Las de una misma página se parecen entre sí más que a las de otras páginas (distancia
+  0,32 frente a 0,41, p = 0,005), tanto como palabras corrientes del texto (0,33). Una lista de palabras distintas
+  de un texto latino es mucho más variada (0,55). El 29 % se repite en otra página y el 53 % empieza por `ot`, `ok`,
+  `op` u `of` (12 % en el texto). No parecen una lista de nombres propios.
+- **Primera palabra de cada página del herbario.** Es única en el libro en el 55 % de los casos, frente al 14 % del
+  resto de palabras y al 18 % de las palabras que también empiezan por «gallow». Al quitar la «gallow», solo el 63 %
+  se convierte en una palabra conocida (84 % en el control). Encaja con el nombre de la planta, aunque un copista
+  que empieza página sin nada que copiar también produciría palabras nuevas.
+- **Límite.** Sin las imágenes no se comprueba si una etiqueta corresponde a lo que señala. No se han usado las
+  identificaciones de plantas que trae la transliteración (son propuestas de investigadores).
+
+## Séptima prueba: cifrados y disfraces de la época (2026-12-10)
+
+Script: [analisis/prueba_alternativas.py](analisis/prueba_alternativas.py) (semilla 20261215, unos 30 segundos).
+Resultados en `resultados/prueba_alternativas*.csv/json`.
+
+**Veredicto: casi todos descartados.** El pergamino se ha datado en 1404-1438 (NO VERIFICADO aquí). Las pruebas 1, 2
+y 4 ya cubrían la sustitución simple, los homófonos y los códigos de sílabas y palabras. Se aplicaron siete
+procedimientos más a cinco lenguas (latín, español, italiano, alemán e inglés):
+
+- **Sin vocales y abreviaturas** conservan el orden de la lengua (0,16-0,49 bits), que el Voynich no tiene.
+- **Espacios falsos** dispara el vocabulario (90 % de palabras únicas).
+- **Orden revuelto en la línea** borra el orden por construcción, pero no agrupa palabras parecidas (0,99-1,05).
+  (Con el hebreo y el árabe de las pruebas 10 y 11 sí la conserva, porque ya la tenían por sus prefijos, pero falla
+  en la entropía.)
+- **Una palabra por letra con homófonos** (como la cifra de Mantua de 1401) deja solo un 5 % de palabras únicas.
+- **Polialfabético tipo Alberti** (1467) da una entropía muy alta (3,8-4,0 bits frente a 1,9-2,1).
+- **Nomenclátor con nulas** (código de palabras más relleno copiado de las palabras anteriores) es el único que se
+  acerca. Con un 20 % de nulas se parece al Voynich B en orden y agrupación. Para llegar al orden casi nulo del
+  Voynich A hacen falta muchas más, y entonces las palabras parecidas se agrupan demasiado (hasta 3,3 frente a
+  1,3-1,4). Las palabras únicas se quedan en 56-66 % (Voynich, 69 %). No queda descartado, pero no encaja del todo.
+- **Límite.** Las fechas y usos de estos cifrados proceden de la historia de la criptografía (NO VERIFICADO). Cada
+  procedimiento se probó en una versión concreta.
+
+## Octava prueba: alemán medieval (2026-12-10)
+
+Datos: dos textos nuevos de Project Gutenberg, con procedencia y SHA-256 en `datos/PROCEDENCIA.md`.
+[analisis/preparar_aleman_medieval.py](analisis/preparar_aleman_medieval.py) separa el texto medieval del aparato
+crítico y las notas del editor. Se añadieron al final de las pruebas 3 y 7, sin alterar las filas anteriores
+(comprobado), y se pasó el descifrado verboso de la prueba 2 con tres semillas.
+
+**Veredicto: sin indicios de alemán medieval.**
+
+- ***Der Ackermann aus Böhmen*** (Johannes von Tepl, hacia 1400, prosa) se parece al Voynich en la forma: longitud
+  media 4,93 y 69 % de palabras únicas, como el Voynich. Pero conserva el orden de la lengua (0,17 bits frente a
+  −0,01-0,01) y no agrupa palabras parecidas (1,05 frente a 1,32-1,40). Tiene unas 9.900 palabras.
+- **El *Cantar de los Nibelungos*** (hacia 1200, verso) se comporta como las demás lenguas (orden 0,30 bits).
+- **Descifrado verboso** (modelo y diccionario: Nibelungos más medio *Ackermann*). El control se descifra (72-74 %
+  de palabras exactas). El Voynich B da algo más de palabras de diccionario que el Voynich falso en las 3 semillas
+  (39,6 / 35,1 / 34,5 % frente a un máximo de 33,4-33,5 %), pero son palabras cortas muy repetidas (`ine`, `ere`,
+  `die`) dentro de un texto ilegible. El Voynich A no supera al falso en ninguna semilla.
+- **Cifrados de la época** (prueba 7): con estos textos dan lo mismo que con las demás lenguas.
+- **Límite.** Ediciones del siglo XIX con ortografía en parte normalizada. El origen alemán es solo una propuesta
+  (los nombres de meses del zodíaco parecen romances); el occitano y el italiano antiguo se prueban en la novena prueba.
+
+## Novena prueba: occitano e italiano antiguo (2026-12-10)
+
+Datos: cuatro textos nuevos, con procedencia y SHA-256 en `datos/PROCEDENCIA.md`: las poesías de Peire Raimon de
+Toulouse (Gutenberg 9053), la antología de trovadores de Lommatzsch (1917, **OCR** de Internet Archive), la *Divina
+Commedia* (Gutenberg 1012) y el primer volumen del *Comento* de Boccaccio (Gutenberg 21424).
+[analisis/preparar_romance_medieval.py](analisis/preparar_romance_medieval.py) separa el texto medieval de la
+traducción francesa, las glosas en alemán, las notas y las citas latinas. Se añadieron al final de las pruebas 3 y 7,
+sin alterar las filas anteriores (comprobado), y se pasó el descifrado verboso con tres semillas por lengua.
+
+**Veredicto: sin indicios de occitano ni de italiano antiguo.**
+
+| Texto | Longitud media | % palabras únicas | Repeticiones por mil | Palabras parecidas cerca | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 4,95 | 69 | 9,9 | 1,32 | 0,011 |
+| Voynich A | 4,78 | 69 | 8,4 | 1,40 | −0,008 |
+| Occitano (trovadores) | 3,54 | 67 | 0,1 | 1,03 | 0,279 |
+| Dante (h. 1310) | 3,96 | 66 | 0,4 | 1,00 | 0,271 |
+| Boccaccio (h. 1360) | 4,76 | 66 | 0,3 | 1,00 | 0,235 |
+
+- Se parecen al Voynich en riqueza de vocabulario, pero conservan el orden de la lengua, no agrupan palabras
+  parecidas y casi no repiten la misma palabra seguida. La longitud del occitano es baja porque las elisiones
+  (*qu'*, *l'*, *m'*) se separan como palabras.
+- **Descifrado verboso.** Los controles se descifran (78-82 % de palabras exactas). Occitano: el Voynich B supera al
+  Voynich falso en 3 de 3 semillas y el A en 2 de 3; italiano: el B en 2 de 3 y el A en 1 de 3; como mucho por unos
+  4 puntos. Son excesos pequeños e inestables, como con el alemán medieval, y el resultado es ilegible (por ejemplo,
+  `odes auza cs iola nos son n lioi lors as rara…`).
+- **Nomenclátor con nulas** (prueba 7): con el italiano se acerca al Voynich B (1,18-1,22 y 0,14 bits frente a 1,31 y
+  0,11); con el occitano agrupa demasiado (2,97).
+- **Límite.** La antología occitana es un OCR con errores de lectura. Dante y Boccaccio son florentino literario, no
+  dialectos del norte de Italia ni alpinos. El catalán se probó después (duodécima prueba); el veneciano y el milanés antiguos, en la decimotercera, y el arco
+  alpino, en la decimocuarta.
+
+## Décima prueba: hebreo medieval (2026-12-10)
+
+Datos: dos obras escritas en hebreo en la península ibérica, de la exportación de Sefaria en Hugging Face, con
+procedencia, licencia y SHA-256 en `datos/PROCEDENCIA.md`: el *Sefer ha-Ikkarim* de Joseph Albo (1425) y las
+*Derashot ha-Ran* de Nissim de Gerona (siglo XIV).
+[analisis/preparar_hebreo_medieval.py](analisis/preparar_hebreo_medieval.py) quita cabeceras, etiquetas y referencias
+del editor y escribe cada letra hebrea con una letra latina fija (formas finales unificadas, sin puntos vocálicos).
+Se añadieron al final de las pruebas 3 y 7, sin alterar las filas anteriores (comprobado), y se pasó el descifrado
+verboso con tres semillas.
+
+**Veredicto: sin indicios de hebreo medieval.**
+
+| Texto | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Sin pares de prefijo | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 69 | 9,9 | 1,94 | 1,32 | 1,36 | 0,011 |
+| Voynich A | 69 | 8,4 | 2,14 | 1,40 | 1,42 | −0,008 |
+| Hebreo (Albo, 1425) | 59 | 0,3 | 3,57 | 1,41 | 1,13 | 0,447 |
+| Hebreo (Nissim de Gerona) | 68 | 0,5 | 3,61 | 1,32 | 1,14 | 0,225 |
+
+- **Agrupación de palabras parecidas.** El hebreo la tiene (el árabe también, prueba 11), porque pega a la palabra
+  prefijos de una letra (`hwa` / `whwa`, «él» / «y él»). Sin contar esos pares
+  ([analisis/prueba_hebreo_prefijos.py](analisis/prueba_hebreo_prefijos.py), semilla 20261218), baja a 1,13-1,14,
+  mientras el Voynich se queda en 1,36-1,42. Además, en el Voynich tiene una palabra parecida cerca el 23-27 % de las
+  palabras; en hebreo, el 9-10 %.
+- **Orden.** El hebreo conserva el orden de la lengua (0,22-0,45 bits), como todas las demás.
+- **Descifrado verboso** (modelo: Albo y las *Derashot* salvo sus últimas 12.000 palabras, que son el control). El
+  control se descifra (87-93 % de palabras exactas). El Voynich A supera al Voynich falso en las 3 semillas, por
+  0,9-4,5 puntos, y el B en 1 de 3 (el árabe de la prueba 11 también lo supera siempre, y allí se ve que un texto sin
+  significado que repite como el Voynich supera al Voynich con el modelo hebreo). El resultado son palabras
+  cortas sueltas (`nyhh vy y yvh h amw aryh…`, ניהה שי י ישה ה אמו אריה), y en hebreo sin vocales casi cualquier
+  grupo de 2-3 consonantes es palabra: el Voynich falso ya da 37-43 % (con el árabe, 44-49 %).
+- **Prueba 7.** Revolver el orden de la línea en el hebreo es lo que más se acerca al Voynich (agrupación 1,31-1,38,
+  orden ≈0, 59-68 % de palabras únicas), pero falla en la entropía (3,6 bits frente a 1,9-2,1) y en las
+  repeticiones (4,6-6,5 frente a 8,4-9,9). Quitar vocales apenas cambia el hebreo, que ya no las escribe.
+- **Límite.** Ediciones modernas; la transliteración letra a letra es una decisión de método; la licencia de las
+  *Derashot* en Sefaria figura como desconocida; que el «descifrado» no tenga sentido es una valoración de este
+  análisis, no de un hebraísta.
+
+## Undécima prueba: árabe medieval (2026-12-10)
+
+Datos: dos obras del corpus OpenITI (licencia CC BY-NC-SA 4.0), con procedencia, commits y SHA-256 en
+`datos/PROCEDENCIA.md`: el *Kitab al-Jami'* de Ibn al-Baytar (hacia 1240; diccionario andalusí de plantas
+medicinales, temático como el herbario del Voynich) y la *Rihla* de Ibn Battuta (dictada en 1355; relato de viajes).
+[analisis/preparar_arabe_medieval.py](analisis/preparar_arabe_medieval.py) quita la cabecera, las marcas de OpenITI y
+los títulos de los editores, y escribe cada letra árabe con una letra latina fija (sin vocales breves, que estos
+textos no escriben; tres pares de consonantes unidos para caber en 25 letras). Se añadieron al final de las pruebas 3
+y 7 y de la comprobación de prefijos, sin alterar las filas anteriores (comprobado), y se pasó el descifrado verboso
+con tres semillas.
+
+**Veredicto: sin indicios de árabe medieval.**
+
+| Texto | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Sin pares de prefijo | Solo 4+ letras: % de palabras | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 69 | 9,9 | 1,94 | 1,32 | 1,36 | 16,0 | 0,011 |
+| Voynich A | 69 | 8,4 | 2,14 | 1,40 | 1,42 | 12,5 | −0,008 |
+| Árabe (Ibn Battuta, 1355) | 74 | 0,8 | 3,53 | 1,49 | 1,40 | 1,2 | 0,206 |
+| Árabe (Ibn al-Baytar, h. 1240) | 68 | 0,8 | 3,54 | 1,26 | 1,12 | 0,8 | 0,265 |
+| Hebreo (Albo, 1425) | 59 | 0,3 | 3,57 | 1,41 | 1,13 | 1,1 | 0,447 |
+
+- **Agrupación de palabras parecidas.** El árabe la tiene por sus prefijos (*wa-* «y», *bi-* «con», *li-* «para») y
+  porque muchas palabras gramaticales cortas se diferencian en una letra (`mn` / `an` / `on`, «de» / «que» /
+  «sobre»); por eso Ibn Battuta sigue en 1,40 sin los pares de prefijo. La medida nueva cuenta solo palabras de 4 o
+  más letras: en el Voynich el 12,5-16,0 % de las palabras son palabras largas con otra casi igual cerca; en árabe y
+  hebreo, el 0,8-1,3 %. La razón frente al barajado sube en las lenguas (1,9-3,0) solo porque el barajado casi no
+  tiene coincidencias.
+- **Orden.** El árabe conserva el orden de la lengua (0,21-0,26 bits).
+- **Descifrado verboso** (modelo: Ibn al-Baytar y la *Rihla* salvo sus últimas 12.000 palabras, que son el
+  control). El control se descifra (53-65 % de palabras exactas); su % de diccionario es bajo (42-48 %) porque el
+  propio texto sin cifrar solo tiene un 64 % de palabras en el diccionario (muchos nombres propios). El Voynich A
+  supera al Voynich falso en las 3 semillas (A 50-51 % frente a un máximo de 48-49 %) y el B también (54-56 %): de
+  1 a 8 puntos, el mayor exceso de todas las lenguas. El resultado son palabras de una a tres letras
+  (`lmla alktr oa almal mala ala e mala…`).
+- **¿Viene de las repeticiones?**
+  ([analisis/prueba_verbosa_nulo_autocopia.py](analisis/prueba_verbosa_nulo_autocopia.py)). El Voynich falso imita
+  las letras, pero no repite palabras enteras. Con la autocopia mejorada de la prueba 5 como nulo (sin significado,
+  calibrada con el vocabulario, longitud, repeticiones y palabras únicas del Voynich; 4 réplicas, tres semillas):
+
+  | Modelo | Semilla | Autocopia (%) | Voynich A (%) | Voynich B (%) |
+  |:--|:--:|:--:|:--:|:--:|
+  | Árabe | 20261210 | 44,7-48,1 | 50,4 | 49,5 |
+  | Árabe | 20261216 | 43,4-48,3 | 49,9 | 56,5 |
+  | Árabe | 20261217 | 46,0-51,3 | 50,0 | 47,4 |
+  | Hebreo | 20261210 | 44,7-47,5 | 44,1 | 42,7 |
+  | Hebreo | 20261216 | 47,0-48,6 | 44,1 | 41,0 |
+  | Hebreo | 20261217 | 45,8-47,8 | 42,6 | 44,2 |
+
+  Con el hebreo, la autocopia supera al Voynich en todas las semillas: el exceso de la prueba 10 se explica por las
+  repeticiones. Con el árabe, el Voynich A queda por encima en 2 de 3 semillas y el B en 2 de 3, por 1,4-8,2 puntos; y
+  el B de una misma semilla cambia hasta 7 puntos de una ejecución a otra (56,0 frente a 49,5). No es una señal
+  estable.
+- **Prueba 7.** Revolver el orden de la línea en árabe vuelve a acercarse en orden (0,006-0,011 bits) y agrupación
+  (1,25-1,39), pero falla en la entropía (3,5 bits frente a 1,9-2,1) y en las repeticiones (4,2-6,1 frente a 8,4-9,9).
+- **Límite.** Ediciones modernas de bibliotecas digitales (una de ellas, marcada «JK», sin identificar), no
+  cotejadas con manuscritos; la transliteración letra a letra es una decisión de método; que el «descifrado» no
+  tenga sentido es una valoración de este análisis, no de un arabista.
+
+## Duodécima prueba: catalán medieval (2026-12-10)
+
+Datos: dos obras en prosa de Viquitexts (Wikisource en catalán; obras de dominio público, transcripción CC BY-SA
+4.0), con procedencia, revisiones y SHA-256 en `datos/PROCEDENCIA.md`: la *Crònica* de Ramon Muntaner (1325-1328;
+edición de Lanz, 1844) y la novela anónima *Curial e Güelfa* (h. 1435-1462, contemporánea del pergamino; edición de
+Rubió y Lluch, 1901). [analisis/preparar_catalan_medieval.py](analisis/preparar_catalan_medieval.py) quita el
+marcado, las notas del editor, los rótulos de capítulo y las cifras. Se añadieron al final de las pruebas 3 y 7 y de
+la comprobación con autocopia, sin alterar las filas anteriores (comprobado), y se pasó el descifrado verboso con
+tres semillas.
+
+**Veredicto: sin indicios de catalán medieval.**
+
+| Texto | Longitud media | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 4,95 | 69 | 9,9 | 1,94 | 1,32 | 0,011 |
+| Voynich A | 4,78 | 69 | 8,4 | 2,14 | 1,40 | −0,008 |
+| Catalán (Muntaner, h. 1325) | 4,01 | 59 | 0,1 | 3,06 | 1,01 | 0,566 |
+| Catalán (*Curial e Güelfa*, h. 1440) | 4,18 | 59 | 0,1 | 3,08 | 1,04 | 0,347 |
+
+- **Huella.** El catalán se comporta como las demás lenguas europeas: conserva el orden, no agrupa palabras
+  parecidas, casi no repite palabras seguidas y tiene menos palabras únicas que el Voynich.
+- **Descifrado verboso** (modelo: Muntaner y *Curial* salvo sus últimas 12.000 palabras, que son el control). El
+  control se descifra (77-82 % de palabras exactas). El Voynich A y el B superan al Voynich falso (27-31 %) en las 3
+  semillas, por 1,6-5,1 puntos (A 33-35 %, B 34-35 %), como con el occitano. Pero la autocopia sin significado de la
+  prueba 5 saca 32-40 % y supera al Voynich A y al B en todas las semillas
+  ([analisis/prueba_verbosa_nulo_autocopia.py](analisis/prueba_verbosa_nulo_autocopia.py)): el exceso viene de las
+  repeticiones. El resultado son palabras sueltas (`rlda alens ga aulal lare are e laua lrra le eliia…`).
+- **Prueba 7.** Los procedimientos de la época dan lo mismo que con las demás lenguas: quitar vocales o abreviar
+  conserva el orden (0,30-0,58 bits); el nomenclátor con nulas agrupa demasiado (1,78-3,14).
+- **Límite.** Ediciones de 1844 y 1901, cada una de una fuente concreta; son prosa narrativa, no textos de
+  medicina o de plantas. Los meses del zodíaco («abril», «mars») encajan con varias lenguas romances, el catalán
+  entre ellas; estas pruebas no permiten atribuirlos a una sola.
+
+## Decimotercera prueba: veneciano y milanés antiguos (2026-12-10)
+
+Datos: texto de OCR de dos ediciones de Internet Archive, con procedencia y SHA-256 en `datos/PROCEDENCIA.md`:
+sermones y ejemplos en veneciano antiguo (ms. Add. 22557 del Museo Británico, h. 1300; edición de J. Ulrich, 1891)
+y *Il libro delle tre scritture* y *Il volgare delle vanità* de Bonvesin da la Riva, en milanés antiguo (verso,
+h. 1270-1300; edición de De Bartholomaeis, 1901).
+[analisis/preparar_norte_italia_medieval.py](analisis/preparar_norte_italia_medieval.py) toma solo el texto
+dialectal (sin introducción, erratas, notas, glosario ni índice) y quita números de página, verso y línea; de
+Bonvesin deja fuera la «Scrittura rossa», la única parte con variantes del editor mezcladas con el texto. Quedan
+31.543 y 18.833 palabras. Una tercera edición (la *Navigatio Sancti Brendani* veneciana de Novati, 1892) se descargó
+pero no se usó, porque su OCR confunde la «ſ» larga con la «f» de forma irregular. Se añadieron al final de las
+pruebas 3 y 7 y de la comprobación con autocopia, sin alterar las filas anteriores (comprobado), y se pasó el
+descifrado verboso con tres semillas. El norte de Italia es una de las procedencias propuestas para el manuscrito
+(NO VERIFICADO aquí).
+
+**Veredicto: sin indicios de dialectos del norte de Italia.**
+
+| Texto | Longitud media | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 4,95 | 69 | 9,9 | 1,94 | 1,32 | 0,011 |
+| Voynich A | 4,78 | 69 | 8,4 | 2,14 | 1,40 | −0,008 |
+| Veneciano antiguo (*Trattati*, h. 1300) | 3,93 | 67 | 1,1 | 3,04 | 1,00 | 0,468 |
+| Milanés antiguo (Bonvesin, h. 1280) | 4,12 | 62 | 0,2 | 3,03 | 1,01 | 0,384 |
+
+- **Huella.** Los dos dialectos se comportan como las demás lenguas europeas: conservan el orden, no agrupan
+  palabras parecidas, casi no repiten palabras seguidas y tienen una entropía de pares de letras de lengua europea.
+- **Descifrado verboso** (modelo: Bonvesin y los sermones salvo sus últimas 12.000 palabras, que son el control). El
+  control se descifra (81-85 % de palabras exactas; 55-58 % en el diccionario, con un techo del 70 % porque los
+  textos son cortos y tienen errores de OCR). Frente al Voynich falso (21-27 %), el Voynich A queda por encima en 2
+  de 3 semillas y el B en 3 de 3, por 3,5 puntos como mucho (A 23-28 %, B 26-28 %). La autocopia sin significado de
+  la prueba 5 saca 26-34 %, y su mejor réplica supera al Voynich A y al B en todas las semillas. El resultado son
+  palabras sueltas (`rmlo iios po irli ere ore o ciri trno ie…`).
+- **Prueba 7.** Lo mismo que con las demás lenguas: quitar vocales conserva el orden (0,33-0,36 bits); el
+  nomenclátor con nulas agrupa demasiado (1,79-2,20).
+- **Límite.** OCR de ediciones de 1891 y 1901, con errores de lectura (por ejemplo, «honiini» por «homini») que
+  entran en el diccionario. Textos más cortos que los de otras lenguas; Bonvesin es verso; los dos son religiosos, no
+  de medicina o de plantas. El arco alpino se probó en la decimocuarta prueba.
+
+## Decimocuarta prueba: arco alpino (2026-12-10)
+
+Datos: texto de OCR de tres ediciones de Internet Archive, con procedencia y SHA-256 en `datos/PROCEDENCIA.md`, una
+por cada familia de lenguas de los Alpes: los *Sermoni subalpini* en piamontés antiguo (fines del s. XII o
+principios del XIII; ed. Foerster, 1879-80), la crónica de Berna de Conrad Justinger en alemánico (empezada en 1420,
+contemporánea del pergamino; ed. Studer, 1871) y los salmos de Durich Chiampel en romanche de la Baja Engadina
+(Basilea, 1562; ed. Ulrich, 1906). El romanche **no es medieval**: no hay textos romanches extensos anteriores.
+[analisis/preparar_alpino_medieval.py](analisis/preparar_alpino_medieval.py) toma solo el texto vernáculo, quita
+notas de variantes, títulos, íncipits latinos e indicaciones de melodía en alemán, y separa frase a frase las citas
+latinas de los sermones y la crónica con un léxico latino (César, Descartes y la *Cronica de Berno* latina). Quedan
+18.415, 88.402 y 82.769 palabras. Se añadieron al final de las pruebas 3 y 7 y de la comprobación con autocopia, sin
+alterar las filas anteriores (comprobado), y se pasó el descifrado verboso con dos modelos (alemánico y romanche;
+los sermones son demasiado cortos para entrenar uno), con tres semillas.
+
+**Veredicto: sin indicios de lenguas alpinas.**
+
+| Texto | Longitud media | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 4,95 | 69 | 9,9 | 1,94 | 1,32 | 0,011 |
+| Voynich A | 4,78 | 69 | 8,4 | 2,14 | 1,40 | −0,008 |
+| Piamontés antiguo (*Sermoni subalpini*, h. 1200) | 3,75 | 66 | 1,8 | 3,16 | 1,04 | 0,346 |
+| Alemánico (Justinger, h. 1420) | 4,56 | 62 | 0,8 | 3,07 | 1,02 | 0,338 |
+| Romanche (Chiampel, 1562) | 4,51 | 67 | 0,7 | 3,22 | 1,01 | 0,346 |
+
+- **Huella.** Los tres se comportan como las demás lenguas europeas: conservan el orden, no agrupan palabras
+  parecidas, casi no repiten palabras seguidas y tienen una entropía de pares de letras de lengua europea.
+- **Descifrado verboso.** Los dos modelos descifran el control (71-81 % de palabras exactas). Con el romanche, la
+  autocopia sin significado saca más que el Voynich A y el B en las 3 semillas, como con las demás lenguas.
+- **Anomalía con el alemánico.** En la comprobación con autocopia, el Voynich B la superó en las 3 semillas, por
+  2,8-5,9 puntos: es la primera vez que pasa. Sus «aciertos» son fragmentos de tres letras (*den*, *ire*, *ine*,
+  *een*, *ern*), varios de ellos restos de OCR que aparecen una sola vez en la crónica, y el diccionario del método
+  admite cualquier palabra vista una vez. Se repitió todo en una sola ejecución con un diccionario estricto (solo
+  palabras que aparecen al menos dos veces;
+  [analisis/prueba_alpino_diccionario_estricto.py](analisis/prueba_alpino_diccionario_estricto.py)): el control
+  sigue descifrándose (69-73 % en el diccionario), y el Voynich B ya no supera a la autocopia en ninguna semilla
+  (−0,1, −2,4 y −0,1 puntos; el A, en una de tres, por 1,0). Con el romanche estricto, el B la supera en una
+  semilla por 2,0 puntos. El mismo Voynich B cambia hasta 3,4 puntos de una ejecución a otra: el exceso venía de los
+  restos de OCR y de esa variación. El resultado son palabras sueltas (`edin esse gn iele nen nen n diei dert…`).
+- **Prueba 7.** Lo mismo que con las demás lenguas: quitar vocales conserva el orden (0,29-0,36 bits); el
+  nomenclátor con nulas agrupa 1,02-1,91 con un orden de 0,064-0,264 bits.
+- **Límite.** OCR de ediciones de 1871 a 1906, con errores de lectura. En los sermones, la «ſ» larga sale siempre
+  como «f» y «est» como «ejl» (errores constantes); tras quitar el latín, alrededor de un 4 % de sus palabras
+  siguen pareciendo latinas. De la crónica quedan algunos restos de notas del editor. El romanche es de 1562 y en
+  verso. No se encontraron textos extensos en ladino, friulano o franco-provenzal medievales, ni ediciones
+  descargables de Oswald von Wolkenstein (Tirol, h. 1400-1445).
+
+## Decimoquinta prueba: turco anatolio antiguo (2026-12-18)
+
+Pregunta: el turco forma las palabras con sufijos sobre una raíz, así que podría agrupar palabras casi iguales sin
+depender de prefijos (a diferencia del hebreo y el árabe), y el Voynich se ha comparado con lenguas así. Se pidieron
+variantes próximas a la datación del pergamino (1404-1438).
+
+Datos, con procedencia y SHA-256 en `datos/PROCEDENCIA.md`: el *Libro de Dede Korkut* (relatos épicos oguces
+compuestos hacia el s. XV; transcripción de Wikisource del manuscrito de Dresde, del s. XVI), los primeros 700
+dísticos del *İskendernâme* de Ahmedî (h. 1390; Wikisource) y el *Mevlid* de Süleyman Çelebi (1409; OCR de la
+edición de Timurtaş, 1990, solo el texto antiguo). [analisis/preparar_turco_anatolio.py](analisis/preparar_turco_anatolio.py)
+deja 31.475 palabras de *Dede Korkut* y una muestra en verso de 16.245 (Ahmedî y Çelebi juntos). La «ı» sin punto se
+escribe «q». Se añadieron al final de las pruebas 3 y 7, de la comprobación de prefijos y de la comprobación con
+autocopia, sin alterar las filas anteriores (comprobado), y se pasó el descifrado verboso con tres semillas
+(entrenamiento: el verso y *Dede Korkut* salvo sus últimas 12.000 palabras; control: esas 12.000).
+
+**Veredicto: sin indicios de turco anatolio.**
+
+| Texto | Longitud media | % palabras únicas | Repeticiones por mil | h2 (bits) | Palabras parecidas cerca | Orden en la línea (bits) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 4,95 | 69 | 9,9 | 1,94 | 1,32 | 0,011 |
+| Voynich A | 4,78 | 69 | 8,4 | 2,14 | 1,40 | −0,008 |
+| Turco anatolio (*Dede Korkut*, s. XV) | 5,41 | 62 | 6,5 | 3,24 | 1,61 | 0,396 |
+| Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409) | 4,19 | 65 | 1,5 | 3,35 | 1,24 | 0,173 |
+
+- **Huella.** Es la lengua más cercana al Voynich en dos rasgos: *Dede Korkut* repite palabras seguidas 6,5 veces
+  por mil (las reduplicaciones de la épica: *tavla tavla*, *katar katar*, *ogul ogul*) y agrupa palabras parecidas
+  1,61 veces más de lo esperado. Pero conserva el orden de las palabras (0,17-0,40 bits) y su entropía de pares de
+  letras es de lengua (3,24-3,35 bits frente a 1,94-2,14).
+- **¿De dónde sale la agrupación?** La comprobación de prefijos de las pruebas 10 y 11
+  ([analisis/prueba_hebreo_prefijos.py](analisis/prueba_hebreo_prefijos.py)) se amplió con una medida que tampoco
+  cuenta los pares que solo cambian o añaden la última letra. En números absolutos, solo el 3,5-13,1 % de las
+  palabras turcas tiene otra casi igual entre las diez anteriores (Voynich: 23,4-27,5 %); con palabras de 4+ letras
+  y sin variantes de principio ni de final, 1,1-1,3 % frente a 9,0-14,7 %.
+- **Descifrado verboso.** El modelo descifra el control (80-87 % de palabras exactas; el texto sin cifrar solo
+  tiene un 75 % de palabras en el diccionario, por los sufijos). El Voynich B supera al Voynich falso en las 3
+  semillas (por 1,1-5,7 puntos; el A, en 1). Por primera vez, el Voynich A y el B superan a la autocopia sin
+  significado en las 3 semillas, también con un diccionario estricto (solo palabras vistas al menos dos veces;
+  `prueba_alpino_diccionario_estricto.py . turco_anatolio`): en la comprobación con autocopia, por 2,8-12,1 puntos;
+  con el diccionario estricto, por 2,2-7,7. Es el mayor exceso sobre la
+  autocopia de todas las lenguas (sobre el Voynich falso, el árabe dio más).
+- **¿Qué acierta?** [analisis/prueba_turco_aciertos.py](analisis/prueba_turco_aciertos.py) separa los aciertos por
+  longitud: el Voynich acierta casi solo palabras de tres letras (26-31 % de sus palabras), con 0,0-0,2 % en
+  palabras de cinco o más letras, frente a 36-40 % del control. Sus «aciertos» son las mismas cadenas cortas que
+  salen del Voynich falso (*dan*, *den*, *ali*, *alq*), varias de ellas sufijos turcos. El turco tiene muchas
+  palabras y sufijos de tres letras, y las palabras del Voynich se cortan en unidades que dan palabras de unas tres
+  letras. El resultado son cadenas sueltas (`edar agca dr meda nen rek n smem behl an…`). Contadas por palabras
+  distintas en vez de apariciones (una semilla, comprobación rápida no guardada), el B sigue unos puntos por
+  encima de los nulos con las mismas cadenas cortas: queda un pequeño exceso estructural sin explicación completa,
+  pero no forma palabras largas ni frases.
+- **Prueba 7.** Lo mismo que con las demás lenguas: quitar vocales conserva el orden y el nomenclátor con nulas
+  agrupa demasiado.
+- **Límite.** Transcripción latina moderna, no la escritura árabe original (que no escribe la mayoría de las
+  vocales). El manuscrito de *Dede Korkut* es del s. XVI y la transcripción de Wikisource no tiene revisión
+  filológica. El *Mevlid* es OCR de una edición de 1990, probablemente protegida (NO VERIFICADO): se usa solo en
+  local. Del *İskendernâme* solo hay 700 dísticos. Al leer, «ş», «ç», «ğ», «ö» y «ü» pierden el signo, y en la prueba
+  7 la «ı» no cuenta como vocal. Quedan sin probar el persa del s. XV y el chagatai.
+
+## Decimosexta prueba: el Voynich barajado (2026-12-18)
+
+Idea tomada del trabajo de Alex Bouchard (github.com/alxbouchard/voynich-research), que compara cada resultado con
+secuencias fabricadas sin mensaje. En la prueba 15, el Voynich superó con el modelo turco a todos los textos sin
+significado, pero esos textos se inventan sus palabras. Aquí el testigo es el propio Voynich con sus palabras
+barajadas (4 réplicas por semilla): mismas palabras y mismas frecuencias, sin orden.
+[analisis/prueba_voynich_barajado.py](analisis/prueba_voynich_barajado.py) usa el mismo código, textos, semillas y
+regla de mejor segmentación que la prueba 15; el control y el Voynich real salen idénticos a los de entonces
+(comprobado), y una segunda ejecución dio un CSV idéntico byte a byte.
+
+**Veredicto: el orden de las palabras no aporta nada.**
+
+| Semilla | Control | A real | A barajado | B real | B barajado | A real (estricto) | A barajado (estricto) | B real (estricto) | B barajado (estricto) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 20261210 | 62,5 | 29,0 | 26,9-28,5 | 34,7 | 32,6-33,6 | 21,5 | 19,1-22,4 | 27,0 | 24,9-28,0 |
+| 20261216 | 65,9 | 28,0 | 25,9-31,3 | 31,4 | 30,2-32,0 | 22,0 | 20,6-23,5 | 23,6 | 22,7-23,6 |
+| 20261217 | 63,8 | 26,3 | 25,8-27,2 | 30,2 | 31,1-33,3 | 20,8 | 18,6-22,4 | 23,6 | 23,0-26,1 |
+
+(% de palabras de 3+ letras en el diccionario turco.)
+
+- **Aciertos.** En 3 de 6 comparaciones el real queda dentro del rango de sus versiones barajadas; por encima en 2
+  (por 0,5-1,1 puntos) y por debajo en 1 (por 0,9). De media, real menos barajado: +0,4 puntos en el A y −0,1 en
+  el B. El exceso sobre la autocopia de la prueba 15 lo reproduce igual el Voynich barajado: viene de cómo están
+  hechas sus palabras, no de su secuencia.
+- **Frases.** Medida que depende del orden directamente: de los pares de palabras seguidas del descifrado (ambas
+  de 3+ letras), qué parte aparece tal cual en el texto turco de entrenamiento. Control: 14,6-16,6 % (el texto sin
+  cifrar, 21,4 %); Voynich real o barajado: 0,0-0,3 %.
+- **Límite.** El descifrado solo ve el orden a través de las letras que cruzan el espacio entre palabras; por eso
+  se añadió la medida de pares. Una réplica barajada dio un 4 % de aciertos en palabras de 5+ letras porque una
+  palabra frecuente del Voynich se descifró como *eydur* («dice») 182 veces (comprobado repitiendo esa semilla).
+  Solo se probó con el modelo turco, el de mayor exceso.
+
+## Decimoséptima prueba: el orden de las palabras, por escriba y sección (2026-12-20)
+
+Script: [analisis/prueba_escribas.py](analisis/prueba_escribas.py). Semilla 20261220.
+
+Al repetir la prueba 3 por escriba, la medida de orden salía negativa, algo imposible en una dependencia real. Era un
+artefacto de la última palabra de cada línea, que en el Voynich es muy distinta de las demás. Se definió una medida
+corregida, el **orden controlado**: la información mutua entre palabras vecinas del interior de la línea (sin la
+primera ni la última), menos la que queda al intercambiar palabras solo entre líneas de la misma página, en la misma
+posición y con el mismo papel en el párrafo. Los textos reales y la autocopia se cortan en páginas de 25 líneas.
+
+| Texto (10.000 palabras) | Orden de la prueba 3 (bits) | Orden controlado (bits) | Sin parejas parecidas (bits) | Letras de contacto (bits) | Efecto de línea |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich A | −0,007 | 0,061 | 0,068 | 0,117 | 0,29 |
+| Voynich B (2 ventanas) | −0,081 a 0,021 | 0,100-0,143 | 0,116-0,119 | 0,225-0,248 | 0,37-0,54 |
+| Lenguas reales (25 textos) | 0,066-0,569 | 0,088-0,536 | 0,018-0,390 | 0,033-0,144 | 0,04-0,07 |
+| Autocopia G4 (3 réplicas) | 0,007-0,020 | 0,009-0,013 | 0,010-0,015 | −0,002 a 0,001 | 0,06 |
+
+- **Orden débil, no nulo.** El Voynich tiene algo de orden, en el extremo bajo de las lenguas (el mínimo es el persa
+  de Hafez, 0,088) y muy por encima de la autocopia.
+- **Dónde está.** En la última letra de una palabra y la primera de la siguiente. En las lenguas, el orden pesa
+  1,8-7,9 veces lo que las letras de contacto; en el Voynich, 0,4-0,6 veces.
+- **Escribas.** Los cinco escribas de Davis comparten el perfil (a 2.500 palabras la medida es ruidosa: 0,014-0,105).
+- **Corrección.** La afirmación de la prueba 3 («el orden no lleva información») queda corregida en los informes.
+
+## Decimoctava prueba: una copiadora con reglas de línea (2026-12-20)
+
+Script: [analisis/prueba_copiadora_linea.py](analisis/prueba_copiadora_linea.py). Semilla 20261221.
+
+A la autocopia G4 se le añadió una regla sin significado: para cada hueco escribe K candidatas y se queda con la que
+mejor encaja por su primera letra (al principio de línea o tras la última letra de la palabra anterior) y por la
+última (al final de la línea). Las tablas de letras salen de Voynich B.
+
+| Texto | Repeticiones por mil | Inicio de línea | Final de línea | Orden controlado (bits) | Letras de contacto (bits) |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 8,0-9,9 | 0,37-0,54 | 0,14-0,25 | 0,096-0,139 | 0,223-0,249 |
+| G4 | 11,5-12,4 | 0,03-0,08 | 0,03 | 0,009-0,015 | −0,001 a 0,002 |
+| G4 + encaje, K = 4 | 10,1-13,0 | 0,41-0,45 | 0,12-0,15 | 0,014-0,019 | 0,122-0,141 |
+| G4 + encaje, K = 6 | 12,2-14,0 | 0,48-0,51 | 0,13-0,16 | 0,021-0,027 | 0,143-0,170 |
+| G4 + encaje, K = 8 | 76,0-94,4 | 0,55-0,57 | 0,19-0,32 | 0,152-0,356 | 0,251-0,347 |
+
+Con K = 4-6 aparecen el efecto de línea y parte de las letras de contacto, pero no el orden. K = 8 alcanza el orden
+porque degenera en repeticiones. La variante con un «núcleo» de 40 palabras favoritas no cambia el resultado.
+
+## Decimonovena prueba: la clave en páginas apartadas (2026-12-20)
+
+Script: [analisis/prueba_clave_apartada.py](analisis/prueba_clave_apartada.py). Semillas 20261210, 20261216 y 20261217.
+
+Cada texto se parte en bloques alternos de 400 palabras: los pares sirven para ajustar la segmentación y la clave, y
+los impares quedan apartados. Modelos turco (prueba 15) y alemánico (prueba 14). Medias por semilla.
+
+| Modelo | Texto | Ajuste (%) | Apartada (%) | Apartada, estricto (%) | Apartada, 5+ letras (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Turco | Control cifrado | 57,2-62,9 | 59,7-64,2 | 52,9-57,8 | 33,7-38,8 |
+| Turco | Voynich A | 24,9-26,4 | 24,1-27,7 | 17,6-18,4 | 0,0-0,3 |
+| Turco | Voynich B | 26,0-32,1 | 25,7-31,9 | 17,9-25,0 | 0,2 |
+| Turco | Voynich falso | 25,3-27,0 | 24,0-27,2 | 18,0-19,5 | 0,2-0,3 |
+| Turco | Autocopia G4 | 19,2-23,6 | 17,4-21,0 | 13,1-15,6 | 0,1 |
+| Alemánico | Control cifrado | 69,3-75,3 | 69,8-75,3 | 67,4-73,1 | 22,1-29,2 |
+| Alemánico | Voynich A | 36,4-38,0 | 34,4-38,5 | 19,5-20,9 | 0,1-0,3 |
+| Alemánico | Voynich B | 40,4-46,6 | 39,4-42,2 | 26,6-30,8 | 0,6-4,0 |
+| Alemánico | Voynich falso | 36,3-37,3 | 35,1-37,0 | 23,0-26,8 | 0,2-0,9 |
+| Alemánico | Autocopia G4 | 37,6-38,3 | 33,0-35,1 | 18,9-20,9 | 0,2-0,4 |
+
+Sin indicios. La clave del Voynich se mantiene en la mitad apartada, pero igual que la de los textos sin
+significado: el método acierta sobre todo cadenas cortas que existen en cualquier mitad. Solo el control acierta
+palabras de cinco o más letras.
+
+## Vigésima prueba: el Voynich barajado con otras lenguas (2026-12-20)
+
+Script: [analisis/prueba_voynich_barajado.py](analisis/prueba_voynich_barajado.py), con la lengua como parámetro.
+
+| Modelo | Control cifrado (%) | Voynich A (%) | A barajado (%) | Voynich B (%) | B barajado (%) | Pares en la lengua: control / Voynich (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Árabe medieval | 42,2-47,6 | 48,6-52,8 | 45,5-50,3 | 47,2-53,2 | 45,6-56,5 | 3,0-4,5 / 1,1-4,7 |
+| Alemánico | 72,0-75,2 | 37,2-39,1 | 36,2-39,3 | 41,4-43,2 | 39,8-43,5 | 28,4-32,0 / 0,1-3,1 |
+| Catalán medieval | 75,7-80,3 | 31,8-34,6 | 30,8-34,9 | 32,9-35,6 | 30,2-35,7 | 28,3-32,3 / 0,2-1,1 |
+
+El orden no aporta nada. En 10 de 18 comparaciones el Voynich real queda dentro del rango de sus cuatro barajados;
+por encima en 5 (0,1-3,8 puntos) y por debajo en 3 (0,2-1,1). De media, el real acierta 0,6 puntos más, menos de lo
+que difieren entre sí los barajados (hasta 10,9). Con el árabe la medida de pares no distingue: el propio texto
+árabe sin cifrar solo llega al 10,2 %.
+
+## Vigesimoprimera prueba: otras transliteraciones (2026-12-20)
+
+Script: [analisis/prueba_transliteraciones.py](analisis/prueba_transliteraciones.py). Semilla 20261222. Archivos
+IT2a (Takahashi, EVA) y GC2a (Glen Claston, v101) de voynich.nu.
+
+| Transliteración | Lengua | h2 (bits) | Repeticiones por mil | Palabras parecidas cerca | Orden controlado | Letras de contacto | Efecto de línea |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| ZL (EVA) | A | 2,14 | 8,4 | 1,39 | 0,061 | 0,116 | 0,29 |
+| ZL (EVA) | B | 1,94-2,00 | 8,0-9,9 | 1,30-1,32 | 0,100-0,144 | 0,223-0,248 | 0,37-0,54 |
+| Takahashi (EVA) | A | 2,13 | 9,6 | 1,41 | 0,042 | 0,090 | 0,29 |
+| Takahashi (EVA) | B | 1,95-2,01 | 7,7-10,0 | 1,32-1,39 | 0,089-0,133 | 0,204-0,232 | 0,37-0,55 |
+| Claston (v101) | A | 2,59 | 7,7 | 1,28 | 0,070 | 0,149 | 0,34 |
+| Claston (v101) | B | 2,31-2,42 | 4,5-7,3 | 1,27-1,30 | 0,102-0,112 | 0,260-0,326 | 0,47-0,55 |
+
+La huella se mantiene. Con v101 (unos 140 signos distintos por ventana, frente a 24 en EVA) la entropía sube,
+pero sigue muy por debajo de las lenguas (3,0-3,6). El orden de la prueba 3 sale cercano a cero en las tres.
+
+## Vigesimosegunda prueba: persa y chagatai (2026-12-20)
+
+Scripts: [analisis/preparar_persa_chagatai.py](analisis/preparar_persa_chagatai.py),
+[analisis/hipotesis_verbosa.py](analisis/hipotesis_verbosa.py) (`persa_medieval`, `chagatai`),
+[analisis/prueba_alpino_diccionario_estricto.py](analisis/prueba_alpino_diccionario_estricto.py).
+
+Textos: el *Golestán* de Saadi (1258) y el *Diván* de Hafez (h. 1340-1390), de Wikisource en persa; el *Gulistan
+bit-Turki* de Sayf Sarayi (1391), en la edición de Davron (cirílico uzbeko, OCR de Internet Archive). El persa se
+translitera con el esquema del árabe (پ→b, چ→j, ژ→z, گ→k, como en los manuscritos que no las distinguían). Los gazales
+de Atayî se descargaron, pero dan solo 1.469 palabras y no se usan.
+
+| Texto | h2 (bits) | Repeticiones por mil | Palabras parecidas cerca | Orden controlado | Letras de contacto | Efecto de línea |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Persa (Saadi) | 3,48 | 0,7 | 1,11 | 0,130 | 0,059 | 0,07 |
+| Persa (Hafez) | 3,48 | 1,1 | 1,06 | 0,088 | 0,040 | 0,06 |
+| Chagatai (Sayf Sarayi) | 3,32 | 0,3 | 1,64 | 0,202 | 0,049 | 0,06 |
+| Voynich (A y B) | 1,94-2,14 | 8,4-9,9 | 1,32-1,40 | 0,061-0,143 | 0,117-0,248 | 0,29-0,54 |
+
+| Modelo | Control (%) | Voynich A (%) | Voynich B (%) | Voynich falso (%) | Autocopia G4 (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Persa, todas | 72,0-76,4 | 46,6-48,9 | 42,9-45,0 | 38,4-41,0 | 46,0-51,7 |
+| Persa, estricto | 65,3-69,5 | 41,0-41,8 | 37,9-38,1 | 32,0-35,1 | 39,6-43,4 |
+| Chagatai, todas | 57,5-62,7 | 16,7-18,8 | 19,1-20,1 | 13,4-17,9 | 10,6-17,2 |
+| Chagatai, estricto | 48,8-53,9 | 14,3-15,7 | 12,3-14,6 | 9,0-14,3 | 6,8-11,7 |
+
+Sin indicios. El persa es la lengua con menos orden controlado y en eso se solapa con el Voynich, pero tiene entropía
+alta, pocas repeticiones y letras de contacto débiles. Con el persa, el Voynich no supera a la autocopia; con el
+chagatai, supera algo a los textos sin significado, como con otras lenguas, lejos del control. Límites: la edición de
+Sayf Sarayi está abreviada y modernizada, y el texto es de OCR; las decisiones de transliteración del persa están
+SIN VERIFICAR con especialistas.
+
+## Vigesimotercera prueba: los dibujos del herbario y su texto (2026-12-20)
+
+Script: [analisis/prueba_dibujos.py](analisis/prueba_dibujos.py). Semilla 20261223. Imágenes IIIF de Yale (Beinecke
+MS 408) a 500 px en `datos/raw/beinecke/herbario_500/`, con inventario y SHA-256.
+
+Rasgos de cada dibujo: histograma de tono de los píxeles pintados (relativo al pergamino de la página), fracción
+pintada y mapas de 6 × 6 del verde y del resto de colores. Texto: tf-idf de las palabras de la página. Correlación de
+Spearman entre las dos matrices de parecido, con 2.000 permutaciones.
+
+| Contraste | Parejas | rho | Nulo: media | Nulo: p95 | p |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Todas las parejas | 7.021 | 0,065 | 0,000 | 0,019 | < 0,001 |
+| Todas; nulo dentro de la lengua de Currier | 7.021 | 0,065 | 0,040 | 0,056 | 0,010 |
+| Misma lengua, distinto cuadernillo; nulo dentro de la lengua | 3.866 | 0,028 | 0,017 | 0,043 | 0,252 |
+| Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba | 3.866 | 0,028 | 0,019 | 0,045 | 0,303 |
+
+Sin relación detectable. La correlación bruta se explica porque las páginas del mismo cuadernillo se parecen en el
+dibujo y en el texto (ambas comprobaciones, p < 0,001). Control positivo: si el 2, 5 o 10 % de las palabras dependiera
+de grupos de dibujos, se detecta en 5 de 5 réplicas (rho 0,057, 0,108 y 0,166). Límite: los rasgos son toscos y el
+control positivo supone que el texto depende de esos mismos rasgos.
+
+## Vigesimocuarta prueba: un generador al estilo de Bouchard (2026-12-20)
+
+Script: [analisis/prueba_generador_bouchard.py](analisis/prueba_generador_bouchard.py). Semilla 20261224.
+
+Reimplementación desde la descripción publicada de Alex Bouchard (seis gestos: copiar de la página o de una reserva,
+retocar, seguir copiando la palabra siguiente, concordar con la anterior, cortar y marcar la línea). Su repositorio no
+declara licencia, así que no se usó ni se copió su código; la equivalencia con su generador está SIN VERIFICAR. Misma
+maqueta de páginas y líneas que Voynich B.
+
+| Texto | Repeticiones por mil | Palabras parecidas cerca | Inicio de línea | Orden controlado | Letras de contacto | Parejas repetidas en la página (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 8,0-9,9 | 1,33 | 0,37-0,54 | 0,097-0,149 | 0,223-0,249 | 1,6-2,4 |
+| Autocopia G4 | 10,4-13,3 | 1,06-1,20 | 0,05-0,10 | 0,009-0,016 | −0,002 a 0,003 | 1,2-1,4 |
+| Seis gestos | 33,3-40,4 | 3,14-3,83 | 0,25-0,35 | 0,082-0,097 | 0,088-0,122 | 5,7-7,2 |
+| v3 (cadena de letras) | 31,2-33,5 | 2,21-2,86 | 0,24-0,33 | 0,083-0,110 | 0,107-0,137 | 5,3-6,1 |
+| Seis gestos, vecina 0,8 % | 17,6-20,7 | 2,65-3,54 | 0,22-0,31 | 0,068-0,076 | 0,090-0,113 | 6,3-7,5 |
+| … y sin copiar tramos | 14,2-20,7 | 2,57-3,46 | 0,23-0,33 | 0,009-0,037 | 0,069-0,096 | 3,3-5,3 |
+
+Imita el orden, pero deja huella. Es el primer generador sin significado que alcanza el orden controlado del Voynich,
+y lo hace copiando tramos de dos o tres palabras: sin ese gesto, el orden cae. Pero repite en la página tres veces
+más parejas de palabras que el Voynich B (en el Voynich A, 0,57 %; en 24 textos reales, 1,2-10,1 %, con el latín
+de César y el persa en el extremo bajo, según [analisis/prueba_pares_repetidos.py](analisis/prueba_pares_repetidos.py)),
+repite palabras seguidas cuatro veces más y sus letras son menos previsibles (h2 = 2,44-2,55 frente a 1,94-2,00).
+
+## Vigesimoquinta prueba: ¿espacios falsos? (2026-12-20)
+
+Script: [analisis/prueba_espacios_falsos.py](analisis/prueba_espacios_falsos.py). Semilla 20261225.
+
+Si los espacios del Voynich cortaran unidades más largas por dentro, la dependencia entre letras de una misma palabra
+quedaría a los dos lados del espacio. Se cambiaron de sitio los espacios de nueve lenguas reales: E1, todos al azar
+con las longitudes de Voynich B; E2, la mitad de los espacios quitados y cortes al azar dentro de las palabras; E3,
+grupos de una a tres sílabas aproximadas.
+
+| Texto (9 lenguas) | h2 (bits) | Repeticiones por mil | Efecto de línea | Orden controlado | Letras de contacto |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (A y B) | 1,94-2,14 | 8,0-9,9 | 0,29-0,54 | 0,062-0,142 | 0,116-0,249 |
+| Texto original | 2,98-3,57 | 0,0-6,5 | 0,05-0,07 | 0,124-0,577 | 0,036-0,142 |
+| E1: espacios al azar | 3,44-3,87 | 0,0-0,1 | 0,05-0,08 | 0,000-0,003 | 0,262-0,699 |
+| E2: la mitad de los espacios | 3,32-3,71 | 1,6-5,2 | 0,03-0,07 | 0,173-0,352 | 0,158-0,476 |
+| E3: grupos de sílabas | 3,24-3,88 | 0,0-0,8 | 0,04-0,07 | 0,002-0,048 | 0,286-0,511 |
+
+**Explica las letras de contacto, no la forma.** Con espacios falsos, las letras de contacto suben y el orden entre
+«palabras» cae, como en el Voynich; una mezcla de espacios verdaderos y falsos podría dar su perfil. Pero la entropía
+sigue siendo de lengua y no aparecen repeticiones, agrupación ni efecto de línea.
+
+## Vigesimosexta prueba: un generador combinado (2026-12-20)
+
+Script: [analisis/prueba_generador_combinado.py](analisis/prueba_generador_combinado.py). Semilla 20261226.
+
+Autocopia G4 + regla de encaje de la prueba 18 + el gesto de Bouchard de seguir copiando la palabra siguiente de la
+fuente, retocada con cierta probabilidad. Tres réplicas por variante (exploración declarada, no ajuste).
+
+| Texto | Repeticiones por mil | h2 (bits) | Efecto de línea | Orden controlado | Letras de contacto | Parejas repetidas en la página (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 8,0-9,9 | 1,94-2,00 | 0,37-0,54 | 0,100-0,149 | 0,225-0,249 | 1,6-2,4 |
+| Voynich A | 8,4 | 2,14 | 0,29 | 0,059 | 0,116 | 0,6 |
+| Seguir 0,30, copia exacta | 11,3-28,0 | 2,31-2,47 | 0,26-0,34 | 0,272-0,281 | 0,099-0,127 | 10,5-13,4 |
+| Seguir 0,30, retocada la mitad | 9,4-12,3 | 2,44-2,48 | 0,31-0,33 | 0,129-0,139 | 0,115-0,120 | 5,6-5,8 |
+| Seguir 0,45, retocada el 75 % | 6,7-8,6 | 2,48-2,50 | 0,23-0,24 | 0,088-0,099 | 0,090-0,102 | 3,8-4,1 |
+| Seguir 0,17, retocada la mitad | 11,1-11,3 | 2,43-2,48 | 0,34-0,38 | 0,073-0,081 | 0,119-0,128 | 3,6-4,0 |
+| Seguir 0,30, siempre retocada | 8,2-9,6 | 2,45-2,47 | 0,30-0,32 | 0,020-0,028 | 0,098-0,111 | 1,2-1,6 |
+
+**No hay un punto que encaje.** El orden solo sale de copiar parejas exactas: con orden como el del Voynich B (0,10
+bits o más), el generador repite al menos el 3,8 % de las parejas en la página (Voynich B, 1,6-2,4 %); si se retoca
+siempre, las parejas quedan como en el Voynich, pero el orden desaparece. La entropía no baja de 2,3-2,5 bits y las
+letras de contacto se quedan en la mitad de las del Voynich B. Una réplica de G4 + encaje degeneró en repeticiones,
+como en la prueba 18. Al añadir las variantes intermedias, las filas anteriores solo cambiaron en el decimoquinto
+decimal.
+
+## Vigesimoséptima prueba: la línea como unidad (2026-12-20)
+
+Script: [analisis/prueba_lineas.py](analisis/prueba_lineas.py). Semilla 20261227.
+
+Para líneas seguidas de la misma página y párrafo: dependencia entre el final de una línea y el principio de la
+siguiente («cruce»), con un barajado de las primeras palabras dentro de la página, y como control las letras de
+contacto de la primera y la última pareja de cada línea.
+
+| Texto | Contacto dentro de la línea | Primera pareja | Última pareja | Cruce, letras | Cruce, palabras | Parecido de líneas vecinas |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich A | 0,117 | 0,121 | 0,120 | −0,004 | −0,009 | 1,11 |
+| Voynich B | 0,223-0,248 | 0,244-0,296 | 0,248-0,264 | −0,012 a −0,008 | 0,005-0,011 | 1,34 |
+| Lenguas reales (25) | 0,033-0,140 | 0,013-0,141 | 0,006-0,115 | −0,011 a 0,150 | 0,004-0,199 | 0,98-2,05 |
+| Autocopia G4 | −0,003 a 0,000 | −0,009 a 0,003 | −0,018 a −0,005 | 0,011-0,035 | 0,055-0,079 | 4,75-5,37 |
+| G4 + encaje (prueba 18) | 0,118-0,130 | 0,112-0,160 | 0,063-0,115 | −0,013 a 0,002 | 0,058-0,070 | 4,91-5,38 |
+| Seis gestos (prueba 24) | 0,094-0,113 | 0,079-0,105 | 0,071-0,136 | −0,011 a −0,002 | −0,002 a 0,000 | 1,36-1,42 |
+
+**Cada línea es una unidad.** En el Voynich, la dependencia entre palabras vecinas es la más fuerte de todos los textos
+dentro de la línea, también en sus extremos, pero no cruza el salto de línea. En las 25 lenguas cruza, en letras o
+en palabras (las excepciones parciales, el árabe de Ibn Battuta en letras y el persa en palabras, tienen poca
+dependencia también dentro de la línea). Las líneas vecinas se parecen en vocabulario como en las lenguas, no como en
+G4. Límite: la regla de encaje y el generador de seis gestos también tienen cruce nulo, así que este rasgo no
+distingue un texto sin significado de un cifrado que trate cada línea por separado.
+
+## Vigesimoctava prueba: el cifrado Naibbe (2026-12-20)
+
+Script: [analisis/prueba_naibbe.py](analisis/prueba_naibbe.py). Semilla 20261228. Fuente: Greshko, M. A. (2025). *The
+Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext*.
+Cryptologia. https://doi.org/10.1080/01611194.2025.2566408. El artículo no se pudo leer (la editorial bloquea el
+acceso automático, HTTP 403); el procedimiento se reimplementó desde el código publicado por el autor
+(`greshko/naibbe-cipher`, licencia MIT modificada) y se usan sus tablas sin cambios.
+
+| Texto | Vocabulario | h2 | Repeticiones por mil | Palabras parecidas | Efecto de línea | Orden controlado | Contacto |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 1,94-2,00 | 8,0-9,9 | 1,31 | 0,37-0,54 | 0,097-0,141 | 0,223-0,249 |
+| Voynich A | 2.966 | 2,14 | 8,4 | 1,39 | 0,29 | 0,063 | 0,118 |
+| Cifrados del autor (4) | 2.979-3.043 | 2,06-2,09 | 1,2-1,5 | 0,96-1,02 | 0,03-0,05 | 0,025-0,039 | −0,001 a 0,006 |
+| Naibbe, latín (César, Plinio) | 3.000-3.089 | 2,08-2,10 | 1,0-2,3 | 0,96-1,01 | 0,02-0,05 | 0,029-0,046 | 0,002-0,005 |
+| Naibbe, italiano (Dante, Boccaccio) | 2.906-3.003 | 2,10-2,11 | 0,9-2,8 | 0,92-1,03 | 0,03-0,05 | 0,027-0,047 | 0,000-0,004 |
+| Naibbe reespaciado | 3.157-3.326 | 2,11-2,14 | 0,9-2,4 | 0,90-1,01 | 0,03-0,06 | 0,021-0,051 | −0,001 a 0,006 |
+
+**Reproduce la forma, no la secuencia.** La reimplementación da las mismas cifras que los cifrados del propio autor.
+Vocabulario, longitud y entropía como las del Voynich; pero pocas repeticiones, sin agrupación de palabras parecidas,
+sin efecto de línea ni letras de contacto, y un orden menor que desaparece sin las parejas parecidas.
+
+## Vigesimonovena prueba: latín medieval con sus abreviaturas (2026-12-20)
+
+Script: [analisis/prueba_latin_abreviado.py](analisis/prueba_latin_abreviado.py). Semilla 20261229. Datos: CREMMA
+Medii Aevi (HTR-United, CC BY 4.0), 121 páginas de 18 manuscritos latinos de los siglos XII-XVI, transcripción
+grafemática con abreviaturas y líneas originales.
+
+| Texto | Signos | h2 | Repeticiones por mil | Inicio de línea | Final de línea | Contacto | Cruce de línea |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 22-24 | 1,94-2,00 | 8,0-9,9 | 0,37-0,54 | 0,14-0,25 | 0,22-0,25 | −0,007 a −0,006 |
+| Voynich A | 24 | 2,14 | 8,4 | 0,29 | 0,24 | 0,12 | −0,007 |
+| Latín abreviado, líneas reales (5 ventanas) | 180-269 | 3,66-3,85 | 0,7-1,0 | 0,15-0,24 | 0,16-0,21 | 0,08-0,35 | 0,039-0,095 |
+| Mismas palabras, líneas recortadas | 178-267 | 3,66-3,84 | 0,7-1,0 | 0,08-0,11 | 0,08-0,11 | 0,08-0,32 | 0,046-0,167 |
+| Solo médicos, líneas reales | 207 | 3,85 | 1,1 | 0,18 | 0,22 | 0,14 | 0,115 |
+| César, edición moderna | 23 | 3,29 | 0,0 | 0,07 | 0,05 | 0,03 | 0,011 |
+
+**Sin indicios, pero explica parte del efecto de línea.** Abreviar no acerca el latín al Voynich: con tantos signos
+la entropía sube y casi no hay repeticiones. Pero las líneas reales de un manuscrito sí tienen efecto de línea (0,15-0,24
+frente a 0,08-0,11 recortadas): parte del efecto del Voynich es normal en un manuscrito. Lo que no es normal es que no
+cruce el salto: en el latín medieval la dependencia sí cruza (0,04-0,12 bits). Límite: 18 manuscritos con pocas
+páginas cada uno; el efecto de línea del latín incluye palabras partidas que la transcripción no siempre marca.
+
+## Trigésima prueba: ¿son las etiquetas del zodíaco un calendario? (2026-12-20)
+
+Script: [analisis/prueba_zodiaco.py](analisis/prueba_zodiaco.py). Semilla 20261230.
+
+| Signo | Piscis | Aries | Tauro | Géminis | Cáncer | Leo | Virgo | Libra | Escorpio | Sagitario |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Figuras con etiqueta | 29 | 30 | 30 | 29 | 29 | 29 | 30 | 27 | 30 | 29 |
+
+| Medida | Real | Nulo: media | Nulo: extremo | p | Detectado |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Etiquetas con una igual o casi igual en otro mes (%) | 55,5 | 73,5 | 78,1 (p95) | 1,00 | — |
+| Desfase de posición entre parejas parecidas | 0,337 | 0,344 | 0,318 (p5) | 0,35 | — |
+| Control: calendario en el 100 % de los días | 0,092 | 0,345 | 0,332 | < 0,01 | 5 / 5 |
+| Control: calendario en el 50 % de los días | 0,168 | 0,345 | 0,327 | < 0,01 | 5 / 5 |
+| Control: calendario en el 25 % de los días | 0,205 | 0,345 | 0,322 | < 0,01 | 5 / 5 |
+
+**No es un calendario numerado.** Las 27-30 figuras por signo encajan con los días de un mes, pero las etiquetas no
+se repiten entre meses más que palabras al azar del texto de los anillos, ni las parecidas ocupan la misma posición.
+La prueba detecta un calendario aunque solo una cuarta parte de los días lleve la misma etiqueta. Límite: no descarta
+un calendario de santos (cada día con un nombre distinto), y el orden de la transliteración puede no ser el de los días.
+
+## Trigésima primera prueba: un cifrado que reinicia la clave en cada línea (2026-12-20)
+
+Script: [analisis/prueba_clave_por_linea.py](analisis/prueba_clave_por_linea.py). Semilla 20261231. Datos:
+`resultados/prueba_clave_por_linea.csv`.
+
+La prueba 27 mostró que la dependencia entre palabras vecinas se corta en cada salto de línea. Un cifrado lo produciría
+si cada palabra se cifrara según la anterior (autoclave) y la clave volviera al principio en cada línea. Todos estos
+cifrados reinician la clave al empezar la línea; el texto llano (César y Dante) sigue de una línea a la siguiente.
+
+- C1, alfabeto por posición: tres alfabetos de sustitución según el lugar de la palabra en la línea (clave progresiva).
+- C2, autoclave palabra a palabra: el alfabeto lo decide la última letra de la palabra cifrada anterior.
+- N0, Naibbe original con naipes (referencia, prueba 28).
+- N1, Naibbe con autoclave: la tabla de cada trozo la decide el último signo de la palabra cifrada anterior; tabla alfa al
+  empezar la línea.
+- N2, Naibbe con clave por posición: seis tablas según el lugar en la línea.
+- N3, autoclave solo al principio de la palabra (letra suelta o prefijo); el sufijo sale de un naipe. Se añadió después
+  de ver N1, que tenía poco vocabulario: exploración declarada, no ajuste.
+
+| Texto (3 réplicas) | Vocabulario | h2 | Repeticiones por mil | Palabras parecidas | Orden controlado | Contacto |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (A y B) | 2.307-2.966 | 1,94-2,14 | 8,0-9,9 | 1,32-1,38 | 0,06-0,14 | 0,12-0,25 |
+| Texto llano | 2.723-3.393 | 3,10-3,29 | 0,0-0,4 | 0,97-1,00 | 0,18-0,26 | 0,03-0,14 |
+| C1 alfabeto por posición | 3.754-4.760 | 3,68-3,83 | 0,0-1,7 | 0,96-1,05 | 0,07-0,16 | 0,04-0,15 |
+| C2 autoclave palabra a palabra | 3.353-4.692 | 3,48-3,81 | 0,0-2,3 | 0,96-1,10 | 0,09-0,22 | 0,24-0,37 |
+| N0 Naibbe con naipes | 2.926-3.060 | 2,07-2,10 | 1,8-2,2 | 0,96-1,02 | 0,03-0,05 | 0,00-0,01 |
+| N1 Naibbe con autoclave | 702-1.440 | 1,83-1,99 | 2,9-6,9 | 0,96-1,04 | 0,50-0,62 | 0,19-0,34 |
+| N2 Naibbe, clave por posición | 1.069-1.381 | 2,06-2,16 | 0,2-2,4 | 0,97-1,00 | 0,18-0,25 | 0,00-0,03 |
+| N3 autoclave al principio de la palabra | 2.143-2.582 | 1,96-2,10 | 1,8-3,8 | 0,95-1,00 | 0,32-0,36 | 0,30-0,40 |
+
+| Texto (3 réplicas) | Inicio de línea | Final de línea | Cruce de línea, letras | Cruce de línea, palabras |
+|:--:|:--:|:--:|:--:|:--:|
+| Voynich (A y B) | 0,29-0,54 | 0,14-0,25 | −0,010 a −0,003 | −0,008 a 0,006 |
+| Texto llano | 0,04 | 0,04 | 0,018-0,108 | 0,024-0,078 |
+| C1 alfabeto por posición | 0,20-0,29 | 0,05-0,09 | 0,008-0,071 | 0,007-0,025 |
+| C2 autoclave palabra a palabra | 0,16-0,32 | 0,05-0,11 | −0,001 a 0,128 | 0,011-0,052 |
+| N0 Naibbe con naipes | 0,03-0,06 | 0,03-0,04 | −0,010 a 0,017 | 0,001-0,028 |
+| N1 Naibbe con autoclave | 0,11-0,31 | 0,02-0,05 | −0,006 a 0,014 | 0,075-0,131 |
+| N2 Naibbe, clave por posición | 0,18-0,53 | 0,02-0,06 | −0,003 a 0,025 | 0,034-0,081 |
+| N3 autoclave al principio de la palabra | 0,17-0,40 | 0,01-0,05 | −0,017 a 0,033 | 0,017-0,040 |
+
+**Explica la línea como unidad, no el resto.** N3 es el primer cifrado probado que da a la vez la forma de las palabras
+(vocabulario y entropía), letras de contacto fuertes dentro de la línea y casi ninguna dependencia en el salto de línea
+(en letras). Pero repite poco las palabras, no agrupa palabras parecidas, no marca el final de la línea y tiene
+demasiado orden entre palabras (0,32-0,36 bits, frente a 0,06-0,14); como el texto llano sigue de una línea a otra,
+algo cruza aún el salto en palabras completas. Las claves por posición o por lo ya cifrado están documentadas después
+del pergamino (Alberti 1467, Tritemio 1508, Cardano 1550: fechas de referencia general, NO VERIFICADAS en esta sesión).
+La regla de autoclave y el reparto de signos entre tablas son nuestros; otra regla podría dar otras cifras.
+
+## Trigésima segunda prueba: autoclave por línea con autocopia (2026-12-20)
+
+Script: [analisis/prueba_autoclave_autocopia.py](analisis/prueba_autoclave_autocopia.py). Semilla 20261232. Datos:
+`resultados/prueba_autoclave_autocopia.csv`.
+
+El cifrado N3 de la prueba 31 y la autocopia fallan en rasgos opuestos. Se combinan como lo haría un escriba que
+intercala nulas (palabras sin valor) copiadas de lo ya escrito: antes de cada palabra, con probabilidad «nulas», escribe
+una copia con las reglas de G4 (prueba 5) en lugar de la palabra cifrada siguiente. La autoclave sigue con lo escrito,
+nulas incluidas, y vuelve a la tabla alfa al empezar la línea. Se prueban 0, 25, 40 y 55 % de nulas (en G4 se copia el
+55 %; exploración declarada, no ajuste). César y Dante, tres réplicas.
+
+| Texto | Vocabulario | h2 | Repeticiones por mil | Palabras parecidas | Parejas repetidas (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (A y B) | 2.307-2.966 | 1,94-2,14 | 8,0-9,9 | 1,31-1,36 | 0,6-2,4 |
+| Autocopia G4, sin cifrado | 2.722-2.845 | 2,39-2,41 | 9,6-10,4 | 1,13-1,19 | 1,1-1,4 |
+| Nulas 0 % (N3) | 1.751-2.749 | 1,91-2,09 | 1,9-5,8 | 0,97-1,03 | 1,3-2,8 |
+| Nulas 25 % | 1.738-2.513 | 1,96-2,12 | 5,2-10,4 | 0,98-1,07 | 1,1-2,2 |
+| Nulas 40 % | 1.668-2.429 | 1,97-2,14 | 8,2-13,5 | 0,99-1,04 | 1,1-2,3 |
+| Nulas 55 % | 1.692-2.130 | 2,04-2,16 | 12,8-19,5 | 1,02-1,14 | 1,7-2,5 |
+
+| Texto | Orden controlado | Contacto | Inicio de línea | Final de línea | Cruce, letras | Cruce, palabras |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (A y B) | 0,06-0,14 | 0,12-0,25 | 0,29-0,54 | 0,14-0,25 | −0,011 a −0,002 | −0,009 a 0,006 |
+| Autocopia G4, sin cifrado | 0,01 | 0,00 | 0,05-0,09 | 0,03-0,05 | −0,010 a 0,008 | 0,062-0,070 |
+| Nulas 0 % (N3) | 0,31-0,37 | 0,16-0,33 | 0,06-0,43 | 0,03-0,05 | −0,006 a 0,018 | 0,026-0,049 |
+| Nulas 25 % | 0,13-0,18 | 0,07-0,17 | 0,06-0,37 | 0,02-0,05 | −0,003 a 0,016 | −0,002 a 0,041 |
+| Nulas 40 % | 0,09-0,12 | 0,05-0,11 | 0,07-0,32 | 0,02-0,05 | −0,007 a 0,013 | 0,010-0,057 |
+| Nulas 55 % | 0,05-0,08 | 0,02-0,06 | 0,10-0,29 | 0,02-0,05 | −0,007 a 0,010 | 0,031-0,058 |
+
+**Se acerca más, pero las nulas diluyen las letras de contacto.** Con un 40 % de nulas, la entropía, las repeticiones,
+el orden entre palabras, las parejas repetidas y el corte de las letras en el salto de línea caen a la vez cerca de los
+del Voynich, algo que no lograba ningún sistema anterior. Pero las nulas diluyen igual el contacto que el orden (0,05-0,11
+bits, frente a 0,22-0,25 en Voynich B; en el Voynich el contacto vale entre 1,5 y 2,5 veces el orden), las palabras
+parecidas no se agrupan, el final de línea no se marca y algo del texto llano cruza todavía el salto en palabras
+completas. Límite: el lector tendría que reconocer las nulas, y aquí nada las distingue; hacerlas encajar con la palabra
+anterior (como en la prueba 18) subiría el contacto, pero sería ya un ajuste a las cifras del Voynich.
+
+## Trigésima tercera prueba: texto llano de entradas cortas (2026-12-20)
+
+Script: [analisis/prueba_entradas_cortas.py](analisis/prueba_entradas_cortas.py). Semilla 20261233. Datos: `resultados/prueba_entradas_cortas.csv`.
+
+En las pruebas 31 y 32 algo del texto llano cruzaba todavía el salto de línea. Si el texto llano fuera una lista de
+entradas cortas e independientes (recetas, nombres de plantas), cada una en su línea, ese cruce desaparecería. Texto
+llano: los cinco manuscritos médicos de CREMMA (prueba 29), con sus abreviaturas, sin las marcas y con los signos
+especiales escritos con letras (⁊ et, ꝑ per, ꝓ pro, ꝯ con, ꝰ us, ꝵ rum...). Los puntos del copista (. : ¶) lo cortan en
+3.061 segmentos (mediana, cuatro palabras). Se cifra con el motor común de las pruebas 33-38
+([analisis/escriba_cifrador.py](analisis/escriba_cifrador.py)): N3 + 40 % de nulas copiadas (prueba 32). Ocho cortes de
+línea: V0 texto seguido; V1 corte solo entre palabras; V2 cada segmento en línea nueva; V3 un segmento por línea; V4 como
+V3 con los segmentos barajados; V5 solo los 1.185 segmentos de 12 letras o menos, en orden; V6 como V5, barajados; V7 como
+V6 sin nulas (con dos copias de los segmentos para llegar al tamaño). Ventanas de 6.000 palabras, también en el Voynich
+(los segmentos cortos no dan para 10.000); cinco réplicas.
+
+| Texto (5 réplicas) | Palabras por línea | Inicio de línea | Final de línea | Contacto | Orden controlado | Cruce, palabras |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B (ventanas de 6.000) | 8,5-9,9 | 0,36-0,55 | 0,16-0,24 | 0,21-0,24 | 0,08-0,12 | −0,002 a 0,006 |
+| Voynich A | 6,6 | 0,33 | 0,25 | 0,12 | 0,06 | −0,011 |
+| V0 | 9,3-9,5 | 0,05-0,25 | 0,03-0,06 | 0,06-0,14 | 0,07-0,11 | 0,016-0,064 |
+| V1 | 12,4-12,5 | 0,20-0,37 | 0,06-0,09 | 0,07-0,13 | 0,10-0,13 | −0,034 a 0,037 |
+| V2 | 7,8-7,9 | 0,09-0,31 | 0,03-0,05 | 0,06-0,10 | 0,07-0,10 | 0,004-0,083 |
+| V3 | 24,5-25,5 | 0,17-0,36 | 0,07-0,15 | 0,08-0,12 | 0,07-0,11 | −0,018 a 0,111 |
+| V4 | 25,0-32,6 | 0,24-0,34 | 0,07-0,10 | 0,08-0,12 | 0,07-0,11 | −0,010 a 0,008 |
+| V5 | 6,5-6,7 | 0,11-0,29 | 0,06-0,10 | 0,02-0,12 | 0,06-0,10 | −0,004 a 0,059 |
+| V6 | 6,3-6,4 | 0,17-0,33 | 0,05-0,07 | 0,06-0,09 | 0,06-0,11 | 0,005-0,048 |
+| V7 | 3,7 | 0,21-0,47 | 0,06-0,09 | 0,24-0,34 | 0,21-0,23 | −0,033 a 0,010 |
+
+**El cruce entre líneas desaparece; el resto no cambia.** Con los segmentos barajados, el cruce en palabras completas baja
+al nivel del Voynich, y sin nulas desaparece del todo: parte del cruce venía de las nulas copiadas de la línea de arriba.
+Un segmento por línea sube algo el efecto de inicio de línea, pero no hasta el del Voynich, y el final de línea sigue sin
+marcarse. Los segmentos medios dan líneas de 25 palabras: hacen falta entradas de dos o tres palabras.
+
+## Trigésima cuarta prueba: tres gestos del escriba (2026-12-20)
+
+Script: [analisis/prueba_mecanismos_escriba.py](analisis/prueba_mecanismos_escriba.py). Semilla 20261234. Datos: `resultados/prueba_mecanismos_escriba.csv`.
+
+A la prueba 32 le faltaban el final de línea marcado, letras de contacto sin diluir y la agrupación de palabras
+parecidas. Un gesto para cada una: **abreviar** (la mitad de las veces, la última palabra de la línea pierde su último
+signo y lleva una marca fija de la clave, como hacían los copistas al llegar al margen); **encaje** (las nulas también
+obedecen a la autoclave: de hasta cuatro copias, el escriba se queda con la primera que empieza por un signo que la tabla
+vigente podría producir; la regla sale del cifrado, no del Voynich); **local** (nulas copiadas de las 8 palabras
+anteriores, retocadas la mitad de las veces); **todo** (los tres). César y Dante, tres réplicas.
+
+| Texto (César y Dante, 3 réplicas) | Vocabulario | h2 | Repeticiones por mil | Palabras parecidas | Final de línea | Contacto | Orden controlado |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 1,94-2,00 | 8,0-9,9 | 1,30-1,33 | 0,14-0,25 | 0,22-0,25 | 0,10-0,14 |
+| Voynich A | 2.966 | 2,14 | 8,4 | 1,39 | 0,24 | 0,12 | 0,06 |
+| base | 2.149-2.503 | 2,07-2,19 | 6,9-9,7 | 1,00-1,10 | 0,02-0,04 | 0,09-0,13 | 0,08 |
+| abreviar | 2.417-2.746 | 2,15-2,21 | 6,4-8,5 | 0,98-1,11 | 0,41-0,49 | 0,10-0,13 | 0,08-0,11 |
+| encaje | 2.135-2.423 | 2,07-2,15 | 7,5-10,5 | 0,99-1,06 | 0,02-0,04 | 0,15-0,20 | 0,08-0,10 |
+| local | 2.804-3.124 | 2,16-2,24 | 32,3-37,5 | 1,71-2,37 | 0,02-0,05 | 0,10-0,14 | 0,10-0,12 |
+| todo | 3.036-3.331 | 2,19-2,26 | 30,3-35,2 | 1,83-2,47 | 0,37-0,47 | 0,16-0,21 | 0,11-0,13 |
+
+**Cada gesto arregla su rasgo, pero se pasa.** Abreviar marca el final de línea (0,41-0,49, más que el Voynich); el
+encaje devuelve las letras de contacto (0,15-0,20); la copia local agrupa las palabras parecidas (1,7-2,4), pero dispara
+las repeticiones (32-38 por mil). Las cantidades hay que ajustarlas (prueba 36).
+
+## Trigésima quinta prueba: galimatías escrito por personas (2026-12-20)
+
+Script: [analisis/prueba_galimatias_humano.py](analisis/prueba_galimatias_humano.py). Semilla 20261235. Datos: `resultados/prueba_galimatias_humano.csv`.
+
+Gaskell y Bowern (2022) pidieron a voluntarios que escribieran a mano texto sin sentido. Sus 38 transcripciones (79-640
+palabras cada una, con sus líneas; vienen en el repositorio de Naibbe) se miden como el Voynich. Cada texto es una
+página, para que los barajados solo mezclen palabras de la misma persona; juntos forman una ventana de unas 10.000
+palabras de 38 manos. Con 20-40 líneas por texto, el efecto de línea sale alto por azar, así que texto a texto se da el
+exceso sobre el mismo cálculo con las palabras barajadas dentro de cada línea (media de 20), y el Voynich se mide igual
+en trozos del mismo tamaño.
+
+| Texto | Vocabulario | h2 | Repeticiones por mil | Palabras parecidas | Orden controlado | Contacto |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 1,94-2,00 | 8,0-9,9 | 1,30-1,32 | 0,10-0,14 | 0,22-0,25 |
+| Voynich A | 2.966 | 2,14 | 8,4 | 1,38 | 0,06 | 0,12 |
+| Galimatías humano (38 textos juntos) | 6.848 | 3,98 | 5,0 | 1,89 | 0,04 | 0,01 |
+
+| Muestra | Trozos | Inicio de línea (ajustado) | Final de línea (ajustado) |
+|:--:|:--:|:--:|:--:|
+| Voynich B, trozos de unas 270 palabras | 84 | 0,30 | 0,10 |
+| Voynich A, trozos de unas 270 palabras | 41 | 0,21 | 0,14 |
+| Galimatías humano, mediana texto a texto | 36 | 0,03 | 0,04 |
+
+**No tiene los rasgos de línea del Voynich.** Descontado el azar, el galimatías humano no tiene efecto de inicio ni de
+final de línea, tampoco letras de contacto (mediana 0,06 bits por texto), y su entropía es la de una lengua (h2 mediana
+3,09 por texto). Si el Voynich fuera galimatías, no sería uno espontáneo como estos: haría falta un procedimiento.
+Fuente: Gaskell, D. E. y Bowern, C. L. (2022). Gibberish after all? Voynichese is statistically similar to
+human-produced samples of meaningless text. *CEUR Workshop Proceedings*, International Conference on the Voynich
+Manuscript 2022, Universidad de Malta (los datos se usan bajo la licencia MIT modificada, que obliga a citarlo). Límite:
+voluntarios de hoy y textos cortos.
+
+## Trigésima sexta prueba: tablero conjunto y búsqueda de parámetros (2026-12-20)
+
+Script: [analisis/prueba_tablero_busqueda.py](analisis/prueba_tablero_busqueda.py). Semilla 20261236. Datos: `resultados/prueba_tablero_bandas.csv`, `prueba_tablero_sistemas.csv`, `prueba_busqueda_sorteos.csv` y `prueba_busqueda_comprobacion.csv`.
+
+Para doce rasgos a la vez, la banda del Voynich va de la ventana más baja a la más alta de A y B (10.000 palabras),
+ampliada en dos desviaciones típicas del ruido de muestreo (40 muestras de Voynich B con páginas al azar). El tablero
+cuenta cuántos rasgos caen dentro para cada sistema ya medido (pruebas 26, 28, 31, 32 y 34). Después, una búsqueda: 300
+sorteos de los ocho parámetros del escriba de las pruebas 32-34 sobre César y 100 variaciones de las diez mejores;
+distancia, cuánto se sale cada rasgo en anchos de banda. Comprobación: las cinco mejores, tres réplicas con César y tres
+con Dante, con semillas nuevas. (Una primera versión, con bandas sacadas solo de las muestras al azar de B, daba bandas
+tan estrechas que Voynich A quedaba fuera en 8 de 12 rasgos; se cambió antes de la búsqueda.)
+
+| Rasgo | Límite inferior | Mediana | Límite superior |
+|:--:|:--:|:--:|:--:|
+| Vocabulario | 2.140,6 | 2.822,0 | 3.132,4 |
+| Longitud media | 4,716 | 4,955 | 5,238 |
+| h2 | 1,897 | 2,002 | 2,179 |
+| Repeticiones por mil | 6,56 | 8,40 | 11,34 |
+| Palabras parecidas | 1,275 | 1,340 | 1,404 |
+| Inicio de línea | 0,243 | 0,374 | 0,584 |
+| Final de línea | 0,105 | 0,243 | 0,284 |
+| Orden controlado | 0,040 | 0,096 | 0,169 |
+| Contacto | 0,094 | 0,223 | 0,271 |
+| Parejas repetidas (%) | 0,14 | 1,61 | 2,81 |
+| Cruce, letras | −0,0323 | −0,0053 | 0,0214 |
+| Cruce, palabras | −0,0251 | 0,0050 | 0,0224 |
+
+| Prueba | Sistema | Rasgos dentro (media) | Máximo | Siempre fuera |
+|:--:|:--:|:--:|:--:|:--:|
+| 34 | encaje | 8,5 / 12 | 10 | Palabras parecidas, Final de línea |
+| 34 | abreviar | 8,2 / 12 | 10 | Palabras parecidas, Final de línea |
+| 34 | base | 7,8 / 12 | 9 | Palabras parecidas, Final de línea, Cruce, palabras |
+| 26 | Combinado: seguir 0,17, siempre retocada | 7,3 / 10 | 8 | h2, Orden controlado |
+| 26 | Combinado: seguir 0,17, retocada la mitad | 7,3 / 10 | 8 | h2, Parejas repetidas (%) |
+| 26 | Combinado: seguir 0,30, retocada la mitad | 7,3 / 10 | 8 | h2, Parejas repetidas (%) |
+| 34 | local | 7,3 / 12 | 9 | Repeticiones por mil, Palabras parecidas, Final de línea |
+| 32 | p_copia 0.25 | 7,0 / 12 | 8 | Palabras parecidas, Final de línea |
+| 31 | N3 | 5,5 / 12 | 6 | Repeticiones por mil, Palabras parecidas, Final de línea, Orden controlado, Contacto |
+| 32 | G4 | 5,0 / 12 | 5 | h2, Palabras parecidas, Inicio de línea, Final de línea, Orden controlado, Contacto, Cruce, palabras |
+| 31 | C0 | 2,5 / 12 | 3 | Longitud media, h2, Repeticiones por mil, Palabras parecidas, Inicio de línea, Final de línea, Orden controlado, Cruce, palabras |
+
+| Rasgo | Fuera de la banda en la comprobación (de 30) |
+|:--:|:--:|
+| Inicio de línea | 17 |
+| Longitud media | 16 |
+| Palabras parecidas | 16 |
+| h2 | 13 |
+| Repeticiones por mil | 11 |
+| Orden controlado | 5 |
+| Cruce, palabras | 4 |
+| Vocabulario | 3 |
+| Contacto | 2 |
+| Final de línea | 1 |
+| Cruce, letras | 1 |
+
+**Ajustado, el escriba llega a 9 de 12 rasgos en textos nuevos.** Ningún sistema medido antes pasa de 8,5 de media (el
+mejor, el escriba con nulas que obedecen a la autoclave). La búsqueda encuentra combinaciones con 12 de 12 sobre César;
+en la comprobación, las cinco mejores dan 9,0 de media (6-12). Lo que más falla es el inicio de línea, la longitud de las
+palabras, la agrupación de palabras parecidas y la entropía. Las bandas son anchas (el texto llano sin cifrar ya cae
+dentro en 2,5 de 12) y ajustar ocho parámetros a doce rasgos no demuestra nada por sí solo.
+
+## Trigésima séptima prueba: ¿A y B, el mismo cifrado con dos claves? (2026-12-20)
+
+Script: [analisis/prueba_dos_claves.py](analisis/prueba_dos_claves.py). Semilla 20261237. Datos: `resultados/prueba_dos_claves.csv`.
+
+Distancia de Jensen-Shannon (bits) entre dos muestras de 10.000 palabras (9.000 en los cifrados) en cuatro
+distribuciones. Cifrado: N3 + 40 % de nulas (prueba 32); la clave es el reparto de signos entre tablas, la marca de
+abreviatura y los pesos de la baraja. Tres réplicas.
+
+| Comparación | Palabras | Parejas de signos | Primer signo | Último signo |
+|:--:|:--:|:--:|:--:|:--:|
+| Voynich A frente a B | 0,501-0,517 | 0,091-0,104 | 0,053-0,082 | 0,019-0,039 |
+| Voynich B frente a B | 0,285 | 0,023 | 0,017 | 0,014 |
+| mismo texto, misma clave | 0,248-0,282 | 0,003 | 0,001-0,002 | 0,001 |
+| mismo texto, dos claves | 0,411-0,523 | 0,019-0,028 | 0,016-0,044 | 0,002-0,010 |
+| dos lenguas, misma clave | 0,298-0,324 | 0,006 | 0,003-0,006 | 0,002-0,005 |
+| dos lenguas, dos claves | 0,441-0,542 | 0,025-0,032 | 0,008-0,038 | 0,005-0,014 |
+
+**A y B difieren más que dos claves de este cifrado.** En palabras, la distancia entre A y B es del tamaño de un cambio
+de clave; en las parejas de signos dentro de la palabra es de tres a cinco veces mayor que cualquier cambio de clave o
+de lengua del cifrado. A y B se distinguen en cómo se escriben las palabras por dentro. Límite: aquí la clave no cambia
+las tablas de Greshko; un cifrado cuya clave cambiara las propias tablas sí podría hacerlo.
+
+## Trigésima octava prueba: una palabra del texto por línea (2026-12-20)
+
+Script: [analisis/prueba_linea_por_palabra.py](analisis/prueba_linea_por_palabra.py). Semilla 20261238. Datos: `resultados/prueba_linea_por_palabra.csv`.
+
+Cada palabra (P1) o pareja de palabras (P2) del texto llano se cifra en su propia línea con N3 y nulas copiadas;
+P1-60 lleva un 60 % de nulas y P1-0 ninguna. César y Dante, tres réplicas.
+
+| Texto (César y Dante, 3 réplicas) | Palabras por línea | Repeticiones por mil | Inicio de línea | Final de línea | Orden controlado | Contacto | Cruce, palabras |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 8,8-9,7 | 8,0-9,9 | 0,37-0,54 | 0,14-0,25 | 0,10-0,15 | 0,22-0,25 | 0,004-0,006 |
+| Voynich A | 6,9 | 8,4 | 0,29 | 0,24 | 0,06 | 0,12 | −0,008 |
+| P1 | 4,5-6,9 | 12,7-24,5 | 0,09-0,31 | 0,07-0,14 | 0,07-0,10 | 0,02-0,11 | −0,017 a 0,091 |
+| P1-60 | 6,9-10,3 | 20,8-34,2 | 0,06-0,27 | 0,04-0,13 | 0,04-0,08 | 0,00-0,04 | −0,020 a 0,046 |
+| P2 | 8,7-13,4 | 9,4-16,5 | 0,08-0,33 | 0,05-0,11 | 0,08-0,12 | 0,03-0,12 | −0,013 a 0,033 |
+| P1-0 | 2,8-4,1 | 1,6-8,2 | 0,13-0,46 | 0,06-0,14 | 0,30-0,44 | 0,12-0,47 | 0,013-0,096 |
+
+**Líneas demasiado cortas o demasiadas nulas.** Una palabra latina o italiana da líneas de 4,5-6,9 palabras; para
+alargarlas hacen falta más nulas, y entonces se repite demasiado y desaparecen las letras de contacto. En ningún caso el
+efecto de línea llega al del Voynich.
+
+## Trigésima novena prueba: ¿un acróstico? (2026-12-20)
+
+Script: [analisis/prueba_acrostico.py](analisis/prueba_acrostico.py). Semilla 20261239. Datos: `resultados/prueba_acrostico.csv`.
+
+Información mutua entre el primer signo de una línea y el de la siguiente (misma página y párrafo), menos la media de
+20 barajados de las líneas siguientes dentro de la página (con un barajado que respeta el papel de la línea en el
+párrafo sale lo mismo); a dos y tres líneas; entre los últimos signos; y entre las iniciales de palabras seguidas (como
+el orden controlado). Controles positivos: la autocopia G4 con el texto de César, letra a letra, en el primer signo de
+cada línea o de cada palabra (sustitución fija por iniciales del Voynich). Lenguas: las 25 de la prueba 17.
+
+| Texto | Iniciales de líneas seguidas | A dos líneas | A tres líneas | Finales de líneas seguidas | Iniciales de palabras seguidas | Misma primera palabra, % (esperado) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 0,083-0,099 | −0,006 a 0,033 | −0,004 a 0,002 | −0,001 a 0,005 | 0,047-0,051 | 0,6-0,9 (0,8) |
+| Voynich A | 0,146 | 0,002 | −0,009 | −0,045 | 0,024 | 0,2 (0,5) |
+| Lenguas reales (25) | −0,043 a 0,008 | −0,055 a 0,020 | −0,065 a 0,044 | −0,052 a 0,027 | 0,018-0,154 | 0,2-2,3 (0,3-2,1) |
+| Autocopia G4 | 0,747-0,869 | 0,194-0,257 | 0,031-0,096 | 0,013-0,024 | 0,000 a 0,001 | 48,5-50,7 (5,9-6,6) |
+| G4 + acróstico en las líneas | 0,443-0,523 | 0,115-0,163 | 0,033-0,049 | 0,011-0,017 | 0,001 | 1,3-2,2 (0,3-0,5) |
+| G4 + acróstico en las palabras | −0,049 a −0,011 | −0,022 a −0,016 | −0,053 a −0,005 | 0,011-0,017 | 0,497-0,512 | 3,6-4,1 (0,4-0,6) |
+
+**Hallazgo: la inicial de cada línea depende de la de la línea anterior.** Pasa en el Voynich (0,08-0,15 bits por encima
+del azar) y en ninguna lengua medida. Pero desaparece a dos y tres líneas: es un enlace de cada línea con la anterior, no
+una deriva a lo largo de la página; y es de un tercio a un quinto de lo que da un acróstico. Las líneas no empiezan con
+la misma palabra más de lo esperado, y la misma inicial seguida es menos frecuente de lo esperado (en Voynich B #1, 9 %
+frente a 14 %): cada línea tiende a empezar con un signo distinto de la anterior, y algunas parejas se repiten (q→s, d→q,
+o→q). Parece más una regla de alternancia del escriba que un mensaje. Límite: no distingue un acróstico débil (en algunas
+líneas) de esa regla; las parejas se dan como orientación, sin corrección por comparaciones múltiples.
+
+## Cuadragésima prueba: ¿cada línea, un registro de tabla? (2026-12-20)
+
+Script: [analisis/prueba_registros.py](analisis/prueba_registros.py). Semilla 20261240. Datos: `resultados/prueba_registros.csv`.
+
+Información mutua entre la posición de la palabra en el interior de la línea (2.ª a 6.ª) y su primer signo, su último
+signo o la propia palabra (entre las 200 más frecuentes), menos un barajado de las palabras interiores de cada línea.
+Solo líneas de 7 palabras o más. Controles: registros latinos sintéticos de 9-11 palabras («absinthium est calida in
+gradu secundo et valet contra dolorem capitis»), en claro, con una sustitución palabra a palabra y cifrados con el
+escriba (un registro por línea).
+
+| Texto (líneas de 7 palabras o más) | Primer signo | Último signo | Palabra |
+|:--:|:--:|:--:|:--:|
+| Voynich B | 0,013-0,015 | 0,003-0,004 | 0,021-0,024 |
+| Voynich A | 0,020 | 0,007 | 0,026 |
+| Lenguas reales (25) | −0,002 a 0,002 | −0,002 a 0,002 | −0,009 a 0,006 |
+| Registros en claro | 1,422-1,427 | 1,448-1,450 | 1,983-1,987 |
+| Registros, sustitución palabra a palabra | 1,421-1,427 | 1,448-1,450 | 1,983-1,986 |
+| Registros cifrados con el escriba | 0,000 a 0,001 | 0,001 | 0,001-0,006 |
+
+**No hay campos fijos visibles.** La posición dice algo de la palabra en el Voynich (0,02-0,03 bits), más que en las
+lenguas, pero cien veces menos que en unos registros en claro o sustituidos. Límite: el escriba con nulas borra los
+campos del todo, así que la prueba no descarta registros cifrados así.
+
+## Cuadragésima primera prueba: nomenclátor con palabras de casillas (2026-12-20)
+
+Script: [analisis/prueba_nomenclator.py](analisis/prueba_nomenclator.py). Semilla 20261241. Datos: `resultados/prueba_nomenclator.csv`.
+
+Cada palabra distinta de César o Dante recibe un código inventado: inicio opcional + una a tres sílabas (menos cuanto
+más frecuente es la palabra) + final opcional. K1: un código por palabra. K3: de una a tres variantes por palabra que solo
+cambian el final (homófonos), elegidas al azar. K3L: entre las variantes, una cuyo final esté entre los tres que una tabla
+fija y arbitraria admite ante la inicial del código siguiente. Líneas como Voynich B; tres réplicas.
+
+| Texto (César y Dante, 3 réplicas) | Vocabulario | h2 | Repeticiones por mil | Inicio de línea | Final de línea | Orden controlado | Contacto | Cruce, palabras |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 1,94-2,00 | 8,0-9,9 | 0,37-0,54 | 0,14-0,25 | 0,10-0,14 | 0,22-0,25 | 0,004-0,007 |
+| Voynich A | 2.966 | 2,14 | 8,4 | 0,29 | 0,24 | 0,06 | 0,12 | −0,006 |
+| K1 | 2.723-3.393 | 2,89-2,97 | 0,0-0,4 | 0,03-0,06 | 0,03 | 0,16-0,26 | 0,00 | 0,020-0,098 |
+| K3 | 3.276-4.152 | 2,90-2,96 | 0,0-0,4 | 0,04-0,06 | 0,03-0,06 | 0,07-0,17 | 0,00 | 0,010-0,037 |
+| K3L | 3.248-4.111 | 2,89-2,95 | 0,0-0,3 | 0,03-0,07 | 0,02-0,04 | 0,10-0,22 | 0,08-0,15 | 0,017-0,066 |
+
+**Conserva la entropía y la secuencia de la lengua.** h2 de 2,9 (lengua), casi sin repeticiones, sin efecto de línea y
+con texto que cruza las líneas. Elegir el homófono que encaja crea letras de contacto, pero nada más.
+
+## Cuadragésima segunda prueba: ¿palabras que son números? (2026-12-20)
+
+Script: [analisis/prueba_numeros.py](analisis/prueba_numeros.py). Semilla 20261242. Datos: `resultados/prueba_numeros.csv`.
+
+Tablas sintéticas de 1.000 días: el día del año y, para el Sol, la Luna, Mercurio, Venus y Marte, grados y minutos
+con su velocidad media. R1: cifras romanas (cero, «n»); R2: números alfabéticos de casillas (unidades, decenas,
+centenas, como el sistema griego o hebreo); R3: R1 con el día al final. Sin descargas.
+
+| Texto (3 réplicas) | Vocabulario | Longitud media | h2 | Repeticiones por mil | Inicio de línea | Final de línea | Orden controlado | Contacto |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 4,95-5,18 | 1,94-2,00 | 8,0-9,9 | 0,37-0,54 | 0,14-0,25 | 0,10-0,14 | 0,22-0,25 |
+| Voynich A | 2.966 | 4,78 | 2,14 | 8,4 | 0,29 | 0,24 | 0,06 | 0,12 |
+| R1 | 366 | 3,41-3,46 | 1,73 | 11,6-16,9 | 0,72 | 0,01-0,02 | 0,13-0,16 | 0,00 |
+| R2 | 365 | 1,75-1,77 | 2,27 | 11,8-16,8 | 0,76-0,79 | 0,08-0,10 | 0,14-0,16 | 0,02 |
+| R3 | 366 | 3,43-3,46 | 1,73 | 12,3-16,7 | 0,17 | 0,03 | 0,25-0,27 | 0,00 |
+
+**Vocabulario diez veces menor.** Una tabla de números tiene repetición y, si la primera columna es el día, un efecto de
+inicio de línea enorme, pero solo unas 365 palabras distintas y ninguna letra de contacto. El texto del Voynich no es una
+tabla numérica, aunque alguna página pudiera serlo.
+
+## Cuadragésima tercera prueba: la tinta al principio y al final de la línea (2026-12-20)
+
+Script: [analisis/prueba_tinta.py](analisis/prueba_tinta.py). Semilla 20261243 (remuestreo). Datos: `resultados/prueba_tinta.csv`, `prueba_tinta_lineas.csv` y las imágenes de comprobación `prueba_tinta_f10r.png` y `prueba_tinta_f20v.png`.
+
+Si el escriba mojara la pluma al empezar cada línea, la tinta sería más oscura al principio. En las 120 imágenes del
+herbario (prueba 23, 500 px de ancho): tinta, píxeles al menos 40 niveles más oscuros que el fondo y de color pardo
+(rojo > verde ≥ azul, lo que deja fuera hojas verdes, flores azules y casi toda la pintura ocre); líneas, filas con al
+menos 18 trazos separados, agrupadas, dentro de la página; oscuridad, fondo local menos gris medio de la tinta en el
+primer y el último 20 % de la línea. La sombra del lomo cae a la izquierda en los rectos y a la derecha en los versos;
+la media de los dos lados separa la escritura de la sombra. Intervalos por remuestreo de páginas (2.000 veces).
+
+| Líneas | Número | Inicio menos final | Inicio más oscuro (%) | IC 95 % |
+|:--:|:--:|:--:|:--:|:--:|
+| recto | 442 | 2,46 | 54,5 | — |
+| verso | 363 | −2,98 | 32,5 | — |
+| todas | 805 | 0,01 | 44,6 | — |
+| escritura (recto y verso) | 805 | −0,26 | — | [−1,84; 1,35] |
+| lomo (recto menos verso) | 805 | 2,72 | — | [1,24; 4,38] |
+
+**Sin señal a esta resolución.** La diferencia entre principio y final de línea cambia de signo entre rectos y versos:
+es la sombra del lomo (2,7 niveles de gris, IC 95 % 1,2-4,4). Quitada la sombra, la escritura no deja diferencia (−0,3,
+IC −1,8 a 1,4). Como la prueba sí detecta un efecto del tamaño de la sombra, la pluma no se recargaba al empezar cada
+línea de una forma visible a 500 px. Límite: unos 12 px por línea y compresión JPEG; la detección de líneas encuentra
+casi todo el texto y algún falso positivo en los dibujos.
+
+## Cuadragésima cuarta prueba: las «voces mágicas» del *Ars notoria* (2026-12-20)
+
+Script: [analisis/prueba_lenguas_inventadas.py](analisis/prueba_lenguas_inventadas.py) (pruebas 44 y 45). Semilla 20261244.
+Datos: `resultados/prueba_lenguas_inventadas.csv` y `prueba_lenguas_inventadas_repeticion.csv`; listas extraídas en
+`datos/derivados/ars_notoria_voces.txt` y `lingua_ignota_palabras.txt`.
+
+El *Ars notoria* (magia salomónica, desde el siglo XIII) intercala en sus oraciones series de nombres sin sentido. Del OCR
+de la traducción de Turner (1657) se sacan los tramos de palabras que no están ni en el diccionario inglés del sistema
+(con terminaciones antiguas) ni en el vocabulario de César: de 6 o más palabras, o de 3 o más con al menos la mitad en
+mayúscula inicial. Salen 392 palabras. Como es una lista, se compara en el nivel del vocabulario: 50 muestras
+al azar del mismo número de palabras distintas del Voynich y de cada lengua de la prueba 17.
+
+| Muestra | Longitud media | h2 | Con otra a una letra (%) | Entropía 1.ª letra | Entropía última letra | Cinco finales más comunes (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voces del Ars notoria | 6,88 | 3,38 | 11,8 | 3,99 | 3,68 | 26,0 |
+| Voynich B | 6,27 | 2,41 | 38,2 | 3,41 | 2,66 | 52,8 |
+| Voynich A | 6,01 | 2,44 | 45,1 | 3,22 | 2,90 | 45,3 |
+| Lenguas reales (25) | 5,03-8,92 | 3,08-3,56 | 3,3-21,5 | 3,37-4,16 | 2,20-3,75 | 18,1-48,6 |
+
+| Texto | Palabras | Distintas por palabra |
+|:--:|:--:|:--:|
+| Voces del Ars notoria | 392 | 0,99 |
+| Voynich A y B, trozos seguidos | 392 | 0,63 |
+| Lenguas reales, trozos seguidos | 392 | 0,51-0,75 |
+
+**Parecen nombres de una lengua, no Voynich.** Casi nunca se repiten, tienen la entropía de una lengua y pocas palabras a
+una letra de otra. Límite: traducción inglesa de 1657 con errores de OCR y pocas palabras.
+
+## Cuadragésima quinta prueba: la *Lingua ignota* de Hildegarda (2026-12-20)
+
+Del OCR de Steinmeyer y Sievers, *Die althochdeutschen Glossen*, vol. III (*Glossae Hildegardis*, códice de Wiesbaden),
+se toman las líneas «palabra [marcas] glosa latina ab...», corrigiendo cb → ch e ii → ü: 812 palabras distintas, unas
+cuatro de cada cinco del glosario. Misma comparación que en la prueba 44.
+
+| Muestra | Longitud media | h2 | Con otra a una letra (%) | Entropía 1.ª letra | Entropía última letra | Cinco finales más comunes (%) |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Lingua ignota | 7,24 | 3,00 | 19,5 | 3,93 | 2,54 | 54,8 |
+| Voynich B | 6,30 | 2,43 | 57,2 | 3,43 | 2,67 | 53,0 |
+| Voynich A | 6,00 | 2,48 | 64,3 | 3,25 | 2,93 | 44,6 |
+| Lenguas reales (25) | 5,05-8,89 | 3,12-3,63 | 6,8-34,1 | 3,39-4,18 | 2,20-3,78 | 17,1-48,2 |
+
+**Solo coincide en los finales.** Sus finales se repiten tanto como los del Voynich (-iz, -nz, -ia), más que en cualquier
+lengua, pero la entropía es casi la de una lengua y pocas palabras tienen otra a una letra de distancia. Límite: es un
+glosario; no se puede medir la secuencia ni la línea.
+
+## Cuadragésima sexta prueba: chino clásico con tonos (2026-12-20)
+
+Script: [analisis/prueba_chino_tonos.py](analisis/prueba_chino_tonos.py). Semilla 20261246. Datos:
+`resultados/prueba_chino_tonos.csv`.
+
+Las *Analectas* (論語, Project Gutenberg), primeras 10.000 sílabas, en pinyin con tono (pypinyin 0.56.0, frase a frase),
+una sílaba por palabra: Z1 tono al final, Z2 sin tono, Z3 tono al principio, Z4 inicial, final y tono como un signo cada
+uno. Líneas como Voynich B; tres cortes de línea.
+
+| Texto (3 cortes de línea) | Vocabulario | Longitud media | h2 | Repeticiones por mil | Inicio de línea | Orden controlado | Contacto | Parejas repetidas (%) | Cruce, palabras |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich B | 2.307-2.822 | 4,95-5,18 | 1,94-2,00 | 8,0-9,9 | 0,37-0,54 | 0,10-0,14 | 0,22-0,25 | 1,6-2,4 | 0,000-0,007 |
+| Voynich A | 2.966 | 4,78 | 2,14 | 8,4 | 0,29 | 0,06 | 0,12 | 0,6 | −0,008 |
+| Z1 | 592 | 3,74 | 2,11 | 10,1 | 0,05-0,06 | 0,55-0,57 | 0,04 | 14,6-15,0 | 0,253-0,313 |
+| Z2 | 306 | 2,74 | 2,14 | 14,0 | 0,05-0,08 | 0,43 | 0,03 | 16,1-16,6 | 0,168-0,258 |
+| Z3 | 592 | 3,74 | 2,04 | 10,1 | 0,02 | 0,55-0,56 | 0,01 | 14,7-15,2 | 0,227-0,264 |
+| Z4 | 592 | 2,97 | 2,08 | 10,1 | 0,06-0,07 | 0,54-0,57 | 0,05 | 14,5-14,7 | 0,253-0,284 |
+
+**Iguala la entropía y las repeticiones, pero no el resto.** Solo 592 sílabas distintas con tono, palabras cortas, sin
+efecto de línea y con muchísimo orden entre palabras (compuestos y frases hechas), de donde salen las parejas repetidas y
+el texto que cruza las líneas. Límite: el pinyin es el mandarín actual, no el chino del siglo XV.
+
+## Cuadragésima séptima prueba: el enlace de las iniciales, por escriba y sección (2026-12-20)
+
+Script: [analisis/prueba_iniciales_secciones.py](analisis/prueba_iniciales_secciones.py). Semilla 20261247. Datos:
+`resultados/prueba_iniciales_secciones.csv`.
+
+Se separa el enlace de la prueba 39 por grupos de ZL3b con el mismo escriba de Davis, la misma sección y la misma lengua
+de Currier (150 parejas de líneas seguidas o más). Enlace: información mutua entre la primera letra de una línea y la de
+la siguiente, menos la de 200 barajados dentro de la página; z en desviaciones típicas del barajado. Control: las 25
+lenguas en trozos del mismo tamaño.
+
+| Escriba, sección, lengua | Parejas | Enlace (bits) | z | A dos líneas (bits) | Misma inicial % (esperado) | Pareja más por encima |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Escriba 1, herbario, Currier A | 1022 | 0,155 | 10,4 | 0,003 | 5,7 (20,3) | o→q (66, esperado 31.9) |
+| Escriba 3, estrellas, Currier B | 767 | 0,090 | 5,9 | 0,004 | 11,2 (15,6) | q→c (9, esperado 1.9) |
+| Escriba 2, balneológica, Currier B | 650 | 0,106 | 6,4 | 0,030 | 9,2 (20,2) | q→c (15, esperado 5.6) |
+| Escriba 2, herbario, Currier B | 211 | 0,054 | 1,2 | −0,079 | 9,5 (21,9) | l→t (5, esperado 1.6) |
+| Escriba 1, farmacia, Currier A | 180 | 0,138 | 3,3 | −0,026 | 5,6 (19,3) | o→q (7, esperado 2.5) |
+| Lenguas reales (25) | 250-700 | −0,132 a 0,110 | −2,7 a 2,3 | — | — | — |
+
+**Lo hacen tres escribas en cuatro secciones**, siempre con menos iniciales repetidas de las esperadas y sin llegar a dos
+líneas; las parejas o → q y q → c se repiten en varios escribas. Es una regla compartida del sistema de escritura. El
+grupo herbario B del escriba 2 es demasiado pequeño para decidir.
+
+## Cuadragésima octava prueba: el escriba ajustado, frente a cada sección y con rasgos nuevos (2026-12-20)
+
+Script: [analisis/prueba_escriba_secciones.py](analisis/prueba_escriba_secciones.py). Semilla 20261248. Datos:
+`resultados/prueba_escriba_secciones.csv`, `prueba_escriba_secciones_valores.csv` y `prueba_escriba_rasgos_nuevos.csv`.
+
+A: los 5 escribas ajustados en la prueba 36, cifrando César y Dante, frente a las tres secciones grandes (primeras 6.000
+palabras de cada una; banda = valor de la sección ± 2 desviaciones típicas del ruido de muestreo). Rasgos dentro, de 12:
+
+| Sección (6.000 palabras) | Escribas ajustados (10) | César sin cifrar | Otras dos secciones |
+|:--:|:--:|:--:|:--:|
+| Herbario A (escriba 1) | 5,6 (2-8) | 2 | 4,5 (4-5) |
+| Estrellas B (escriba 3) | 5,9 (4-8) | 2 | 5,0 (5-5) |
+| Balneológica B (escriba 2) | 3,1 (1-5) | 2 | 4,5 (4-5) |
+
+B: rasgos que no se usaron para ajustar (ventanas de 10.000 palabras):
+
+| Rasgo | Voynich (3 ventanas) | Escribas ajustados (10) | Lenguas (25) |
+|:--:|:--:|:--:|:--:|
+| Enlace de iniciales (bits) | 0,086-0,140 | 0,026-0,297 | −0,052 a 0,019 |
+| A dos líneas (bits) | −0,007 a 0,026 | −0,021 a 0,026 | −0,067 a 0,020 |
+| Misma inicial, puntos sobre lo esperado | −13,9 a −5,7 | 4,4-17,2 | −5,4 a −1,3 |
+| Orden sin parecidas (bits) | 0,068-0,116 | 0,063-0,186 | 0,005-0,410 |
+| Primera pareja de letras (bits) | 0,126-0,296 | 0,093-0,195 | 0,001-0,133 |
+| Última pareja de letras (bits) | 0,125-0,264 | 0,053-0,178 | 0,011-0,124 |
+
+**Pasa el examen de las secciones y falla el de las iniciales.** Se parece a cada sección casi tanto como las secciones
+entre sí, pero enlaza las iniciales repitiendo la misma, justo al revés que el Voynich, que la evita.
+
+## Cuadragésima novena prueba: la tinta palabra a palabra, a 2000 px (2026-12-20)
+
+Script: [analisis/prueba_tinta_palabras.py](analisis/prueba_tinta_palabras.py). Semilla 20261249. Datos:
+`resultados/prueba_tinta_palabras.csv` y `prueba_tinta_palabras_detalle.csv`; imágenes de comprobación
+`resultados/prueba_tinta_palabras_f10r.jpg`, `_f20v.jpg` y `_recorte.jpg`.
+
+Las 120 páginas del herbario a 2000 px (unos 50 px por línea). Líneas de la prueba 43 pasadas a esta escala; palabras:
+tramos de tinta separados por huecos de 14 px o más; oscuridad: fondo local menos tinta. 5122 palabras en
+910 líneas. Subida o bajada brusca: más de 2 desviaciones típicas de los cambios dentro de la línea.
+
+| Medida | Escritura [IC 95 %] | Lomo [IC 95 %] |
+|:--:|:--:|:--:|
+| Subidas bruscas dentro de la línea (%) | 1,4 [1,1; 1,9] | −0,0 [−0,4; 0,4] |
+| Subidas bruscas al cambiar de línea (%) | 5,9 [4,2; 7,5] | 0,6 [−1,1; 2,2] |
+| Bajadas bruscas dentro de la línea (%) | 2,3 [1,9; 2,7] | 0,1 [−0,2; 0,6] |
+| Bajadas bruscas al cambiar de línea (%) | 3,2 [1,7; 5,7] | −1,2 [−3,3; 0,7] |
+| Exceso de subidas sobre bajadas al cambiar de línea (puntos) | 3,5 [−0,3; 6,0] | 2,0 [−1,0; 5,2] |
+| Correlación entre palabras seguidas | 0,37 [0,29; 0,44] | −0,05 [−0,12; 0,02] |
+| Correlación a dos palabras | 0,11 [0,02; 0,19] | 0,02 [−0,06; 0,10] |
+| Correlación última → primera de la línea siguiente | −0,04 [−0,13; 0,05] | −0,02 [−0,11; 0,07] |
+| Primera palabra frente a la media de la línea | −0,4 [−1,2; 0,5] | 1,7 [0,9; 2,5] |
+| Última palabra frente a la media de la línea | −2,3 [−4,1; −0,7] | −0,3 [−1,9; 1,5] |
+
+**Indicio débil de recarga al empezar línea.** La tinta cambia cada pocas palabras. Al cambiar de línea hay unas cuatro
+veces más subidas bruscas, pero también más bajadas (las palabras están lejos); el exceso neto de subidas es positivo,
+sobre todo en los rectos, con un intervalo que roza el cero. La foto mide lo oscura que se ve la tinta, no su cantidad.
+
+## Quincuagésima prueba: el escriba con una regla de alternancia en la inicial (2026-12-20)
+
+Script: [analisis/prueba_alternancia_iniciales.py](analisis/prueba_alternancia_iniciales.py). Semilla 20261250. Datos:
+`resultados/prueba_alternancia_iniciales.csv`.
+
+A los 5 escribas de la prueba 36 (cifrando César y Dante) se les añaden reglas al empezar línea. Nueva medida: el enlace
+que queda al quitar las parejas de líneas con la misma inicial (si solo se evitara repetir, sería cero).
+
+| Variante | Enlace (bits) | A dos líneas | Misma inicial (puntos) | Sin parejas iguales, bits (z) | Rasgos dentro, de 12 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Voynich (3 ventanas) | 0,085-0,143 | 0,006 | −13,6 a −5,7 | 0,101 (7,9) | 12,0 (12-12) |
+| E0: escriba de la prueba 36 | 0,019-0,266 | −0,008 | 3,0-17,7 | 0,006 (0,6) | 9,5 (8-11) |
+| E1: sin copiar la primera palabra | −0,006 a 0,040 | −0,016 | −1,5 a 5,2 | 0,001 (0,0) | 9,2 (7-11) |
+| E2a: relleno si repetiría (p = 0,5) | −0,014 a 0,096 | −0,007 | −6,2 a 3,9 | 0,018 (1,4) | 8,9 (8-11) |
+| E2c: relleno (p = 0,75) | 0,020-0,096 | −0,012 | −12,8 a −6,5 | 0,025 (2,0) | 9,1 (7-11) |
+| E2b: relleno (siempre) | 0,176-0,251 | 0,001 | −16,1 a −14,9 | 0,010 (0,9) | 9,0 (8-10) |
+| E3: E1 + E2b | 0,153-0,210 | 0,003 | −16,7 a −14,7 | 0,000 (0,0) | 9,3 (8-10) |
+| E4: clave encadenada | 0,197-0,455 | 0,025 | 0,3-19,8 | 0,244 (19,0) | 8,9 (7-10) |
+| E5: E4 sin copiar | 0,097-0,282 | −0,005 | 0,7-6,4 | 0,210 (15,8) | 8,5 (7-10) |
+| E6: E5 a medias + E2c | 0,047-0,142 | −0,001 | −12,7 a −9,6 | 0,027 (2,2) | 9,3 (8-10) |
+| E7a: sustituto fijo (siempre) | 0,312-0,473 | 0,021 | −16,3 a −14,1 | 0,223 (17,8) | 8,8 (6-11) |
+| E7b: sustituto fijo (p = 0,75) | 0,112-0,269 | 0,000 | −11,5 a −8,7 | 0,172 (13,9) | 9,1 (7-11) |
+
+**Una regla sencilla da el signo; la fuerza, no del todo.** En el Voynich el enlace tiene dos partes: evitar repetir la
+inicial y preferir ciertas parejas (el resto sin parejas iguales es de 0,10-0,11 bits, z 6,6-8,6). Solo evitar la
+repetición con relleno (E2, E3) deja ese resto en cero; la clave encadenada (E4, E5) lo crea demasiado fuerte y no evita
+repetir. Lo más cercano (E7b): si la línea iba a empezar con la misma letra que la anterior, en tres de cada cuatro
+casos el escriba la cambia por un sustituto fijo; mantiene 9 de 12 rasgos, pero con un enlace 1,5-2 veces más fuerte.
+E6 y E7 se pensaron después de ver E0-E5: son una pista, no una predicción.
+
+## Quincuagésima primera prueba: ¿comparten los escribas los sustitutos de la inicial? (2026-12-20)
+
+Script: [analisis/prueba_sustitutos_comunes.py](analisis/prueba_sustitutos_comunes.py) (fases `compartir`, `calibrar`,
+`comprobar`). Semilla 20261251. Datos: `resultados/prueba_sustitutos_*.csv`; predicción registrada en
+`resultados/prueba_sustitutos_prediccion.json` (2026-12-20 19:26 CET) y copia del script en ese momento,
+`resultados/prueba_sustitutos_comunes_al_registrar.py.txt` (su SHA-256 coincide con el de la predicción).
+
+**A. Sí se comparten.** Solo con parejas de líneas de inicial distinta y descontando la repetición, los residuos de qué
+inicial sigue a cuál se parecen entre los cinco grupos de la prueba 47.
+
+| Medida | Todas las parejas | Sin inicio ni fin de párrafo |
+|:--|:--:|:--:|
+| Correlación media entre los 10 pares de grupos | 0,44 (z 6,6; 0 de 200 barajados) | 0,42 (z 4,5) |
+| Mismo escriba | 0,42-0,67 | — |
+| Otro escriba y otra lengua de Currier | 0,33-0,61 | — |
+
+Las parejas preferidas se repiten: o → q, d → q, s → q, q → c, y → o / y → d.
+
+**B. Una tabla común predice a otros escribas, pero no toda la fuerza.** Tablas sacadas solo del escriba 1: C1 (un
+sustituto por inicial) y C2 (con pesos). Calibradas con César y Dante (p = 0,75 en ambas) y comprobadas después con
+occitano, catalán, alemán medio y veneciano.
+
+| Predicción | C1 | C2 |
+|:--|:--:|:--:|
+| P1: 80 % de textos en el intervalo de calibración (3 medidas) | sí | sí |
+| P2: enlace en el rango del Voynich | no (0,149) | sí (0,106) |
+| P2: misma inicial en el rango | sí (−12,8) | sí (−12,0) |
+| P2: enlace sin parejas iguales en el rango (0,095-0,113) | no (0,088) | no (0,051) |
+| P3: a dos líneas ≈ 0 | sí | sí |
+| P4: preferencias de los escribas 2 y 3 (r > 0, z > 2) | no por poco (r 0,34-0,44; un z 1,96) | sí (r 0,35-0,46) |
+| P5: 8 de 12 rasgos o más | sí (8,8) | sí (9,1) |
+| Control: E7b con sustitutos al azar, sin parecido | sí (r 0,06-0,09) | |
+
+Las preferencias de iniciales son del sistema, no de cada mano, y una tabla de un escriba sirve para otro. Pero cambiar la
+letra solo cuando se repetiría no alcanza la fuerza de esas preferencias sin pasarse en el enlace total: en el Voynich
+afectan a todas las líneas, no solo a las que repetirían.
+
+## Lo único que sí se puede leer
+
+Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
+el texto principal:
+
+- **Nombres de meses en las páginas del zodíaco**: «abril» junto a Aries (f70v1) y «mars» junto a Piscis (f70v2).
+  Parecen de una lengua romance, francesa u occitana según quien los estudie, y pudieron añadirse después.
+- **f116v**, la última página: unas líneas mezcladas, con palabras como «maria», «porta» o «valsch vbren so nim gaf
+  mich», con aspecto de alemán.
+- **f1r**: una secuencia parecida a un alfabeto (a, b, c… r) en el margen, añadida después del texto.
+
+## Contexto (no verificado en esta sesión)
+
+Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
+
+- La datación por radiocarbono del pergamino (Universidad de Arizona, 2009) lo sitúa en 1404-1438.
+- Currier (1976) describió las lenguas A y B. Davis (2020) distinguió cinco escribas.
+- Ha habido propuestas de lectura parcial (Bax, 2014), lengua natural sin cifrar, galimatías construido con una
+  rejilla (Rugg, 2004) y «protorromance» (Cheshire, 2019). La última fue rechazada por los especialistas.
+
+## Siguientes pasos posibles
+
+- Probar otras hipótesis con los mismos controles:
+  - un código en el que cada palabra del Voynich sea una sílaba;
+  - otras lenguas (ladino, friulano o franco-provenzal medievales, si aparecen textos libres);
+  - endurecer el diccionario del descifrado verboso (por ejemplo, solo palabras que aparecen al menos dos veces) en
+    todas las lenguas, para que los textos de OCR no inflen los aciertos;
+  - un generador sin significado que reúna a la vez el orden débil, las letras de contacto, el efecto de línea y
+    las repeticiones del Voynich sin repetir parejas de palabras (las pruebas 5, 18 y 24 consiguen cada una solo
+    una parte).
+- Probar una regla que elija la inicial de cada línea según la anterior con la tabla común (en todas las líneas, no solo
+  al repetir), registrando antes la predicción como en la prueba 51.
+- Repetir la prueba 49 con imágenes a resolución completa (unos 2800 px) y separando las palabras por su forma, para
+  quitar el efecto de las palabras finales cortas.
+- Con las imágenes, rasgos más finos que el color y la forma general (tipo de hoja, flor o raíz) para la prueba 23,
+  y relacionar las etiquetas con plantas identificadas o nombres de estrellas.
+
+## Reproducir
+
+```bash
+python3 -I analisis/voynich_analisis.py .
+```
+
+Semilla fija 20261209. Tarda unos 3 segundos.
+
+```bash
+python3 -I analisis/hipotesis_verbosa.py .
+python3 -I analisis/resumen_verbosa.py .
+```
+
+```bash
+python3 -I analisis/preparar_aleman_medieval.py .
+python3 -I analisis/preparar_romance_medieval.py .
+python3 -I analisis/preparar_hebreo_medieval.py .
+python3 -I analisis/preparar_arabe_medieval.py .
+python3 -I analisis/preparar_catalan_medieval.py .
+python3 -I analisis/preparar_norte_italia_medieval.py .
+python3 -I analisis/preparar_alpino_medieval.py .
+python3 -I analisis/hipotesis_sin_significado.py .
+python3 -I analisis/hipotesis_silabas.py .
+python3 -I analisis/hipotesis_autocopia.py .
+python3 -I analisis/prueba_etiquetas.py .
+python3 -I analisis/prueba_alternativas.py .
+python3 -I analisis/hipotesis_verbosa.py . alemán_medieval
+python3 -I analisis/hipotesis_verbosa.py . occitano_medieval
+python3 -I analisis/hipotesis_verbosa.py . italiano_medieval
+python3 -I analisis/hipotesis_verbosa.py . hebreo_medieval
+python3 -I analisis/hipotesis_verbosa.py . arabe_medieval
+python3 -I analisis/hipotesis_verbosa.py . catalan_medieval
+python3 -I analisis/hipotesis_verbosa.py . norte_italia_medieval
+python3 -I analisis/hipotesis_verbosa.py . aleman_alpino
+python3 -I analisis/hipotesis_verbosa.py . romanche_alpino
+python3 -I analisis/prueba_hebreo_prefijos.py .
+python3 -I analisis/prueba_verbosa_nulo_autocopia.py .
+python3 -I analisis/prueba_alpino_diccionario_estricto.py .
+python3 -I analisis/preparar_turco_anatolio.py .
+python3 -I analisis/hipotesis_verbosa.py . turco_anatolio
+python3 -I analisis/prueba_alpino_diccionario_estricto.py . turco_anatolio
+python3 -I analisis/prueba_turco_aciertos.py .
+python3 -I analisis/prueba_voynich_barajado.py .
+python3 -I analisis/preparar_persa_chagatai.py .
+python3 -I analisis/hipotesis_verbosa.py . persa_medieval
+python3 -I analisis/hipotesis_verbosa.py . chagatai
+python3 -I analisis/prueba_alpino_diccionario_estricto.py . persa_medieval,chagatai
+python3 -I analisis/hipotesis_sin_significado.py .
+python3 -I analisis/prueba_escribas.py .
+python3 -I analisis/prueba_copiadora_linea.py .
+python3 -I analisis/prueba_clave_apartada.py .
+python3 -I analisis/prueba_voynich_barajado.py . arabe_medieval
+python3 -I analisis/prueba_voynich_barajado.py . aleman_alpino
+python3 -I analisis/prueba_voynich_barajado.py . catalan_medieval
+python3 -I analisis/prueba_transliteraciones.py .
+python3 -I analisis/prueba_dibujos.py .
+python3 -I analisis/prueba_generador_bouchard.py .
+python3 -I analisis/prueba_pares_repetidos.py .
+python3 -I analisis/prueba_espacios_falsos.py .
+python3 -I analisis/prueba_generador_combinado.py .
+python3 -I analisis/prueba_lineas.py .
+python3 -I analisis/prueba_naibbe.py .
+python3 -I analisis/prueba_latin_abreviado.py .
+python3 -I analisis/prueba_zodiaco.py .
+python3 -I analisis/prueba_clave_por_linea.py .
+python3 -I analisis/prueba_autoclave_autocopia.py .
+python3 -I analisis/prueba_entradas_cortas.py .
+python3 -I analisis/prueba_mecanismos_escriba.py .
+python3 -I analisis/prueba_galimatias_humano.py .
+python3 -I analisis/prueba_tablero_busqueda.py .
+python3 -I analisis/prueba_dos_claves.py .
+python3 -I analisis/prueba_linea_por_palabra.py .
+python3 -I analisis/prueba_acrostico.py .
+python3 -I analisis/prueba_registros.py .
+python3 -I analisis/prueba_nomenclator.py .
+python3 -I analisis/prueba_numeros.py .
+python3 -I analisis/prueba_tinta.py .
+python3 -I analisis/prueba_lenguas_inventadas.py .
+python3 -I analisis/prueba_chino_tonos.py .   # usa pypinyin desde datos/raw/pypinyin/extraido
+python3 -I analisis/prueba_iniciales_secciones.py .
+python3 -I analisis/prueba_escriba_secciones.py .
+python3 -I analisis/prueba_tinta_palabras.py .   # necesita datos/raw/beinecke/herbario_2000
+python3 -I analisis/prueba_alternancia_iniciales.py .   # unos 3 minutos
+python3 -I analisis/prueba_sustitutos_comunes.py . compartir   # segundos
+python3 -I analisis/prueba_sustitutos_comunes.py . comprobar   # 2 minutos; usa la predicción ya registrada
+# (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
+python3 -I analisis/generar_video.py .      # vídeo de las 49 pruebas en inglés (voz Samantha de macOS): video/voynich_49_tests_en.mp4
+python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_49_pruebas_es.mp4
+# Ambos empiezan con la introducción de video/index.html (en inglés, video/intro_en.html), capturada con Google Chrome
+# sin ventana, y usan las imágenes de datos/raw/beinecke/*_2000 (ver analisis/video_49.py). Con --diapositivas solo
+# dibujan las diapositivas. Los vídeos anteriores de quince pruebas (video/voynich_15_*) se conservan.
+python3 -I analisis/generar_informes.py .
+```
+
+Segunda hipótesis: semilla 20261210, unos 5 minutos. Tercera: semilla 20261211, unos 10 segundos. Cuarta: semilla 20261212, unos 12 minutos. Quinta: semilla 20261213, unos 5 minutos. Sexta: semilla 20261214, unos 15 segundos. Séptima: semilla 20261215, unos 2 minutos con los veintiún textos de la prueba 14 (algo más con los veintitrés actuales). Octava: el descifrado en alemán medieval tarda 1 minuto; las semillas 20261216 y 20261217 se obtuvieron cambiando `SEED` en una copia del script y se guardan como `resultados/hipotesis_verbosa_alemán_medieval_semilla*.csv`. Novena: cada descifrado romance tarda unos 2 minutos; las semillas extra se obtuvieron igual y se guardan como `resultados/hipotesis_verbosa_{occitano,italiano}_medieval_semilla*.csv`. Décima: el descifrado en hebreo tarda unos 2 minutos (semillas extra igual que antes) y la comprobación de prefijos, unos 3 segundos (repetida con resultado idéntico). Undécima: el descifrado en árabe tarda unos 2 minutos (semillas extra igual que antes); la comprobación de prefijos se amplió con el árabe y con la medida de palabras de 4+ letras sin cambiar las filas anteriores (comprobado), y la comprobación con el nulo de autocopia tarda unos 5 minutos. Duodécima: el descifrado en catalán tarda unos 2 minutos (semillas extra igual que antes) y la comprobación con autocopia, ampliada con el catalán al final, unos 8 minutos. Decimotercera: el descifrado en veneciano y milanés tarda poco más de 1 minuto (semillas extra igual que antes) y la comprobación con autocopia, ampliada con estos dialectos al final, unos 16 minutos. Decimocuarta: cada descifrado alpino tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el alemánico y el romanche al final, unos 21 minutos, y la del diccionario estricto, unos 25. Decimoquinta: el descifrado en turco tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el turco al final, unos 18 minutos; la del diccionario estricto con el turco, unos 5, y el desglose de aciertos, unos 6. Decimosexta: el Voynich barajado tarda unos 5 minutos. Pruebas 17-24 (2026-12-20): `prueba_escribas.py` unos 50 segundos; `prueba_clave_apartada.py` y cada `prueba_voynich_barajado.py` con otra lengua, unos 4-5 minutos; `prueba_transliteraciones.py` 10 segundos; `prueba_dibujos.py` 15 segundos; `prueba_generador_bouchard.py` unos 12 segundos; `prueba_pares_repetidos.py` 2 segundos; el diccionario estricto con persa y chagatai, unos 10,5 minutos. Pruebas 25-32: entre 10 y 80 segundos cada una (la del zodíaco es la más lenta). Pruebas 33-51: entre 10 segundos y 3 minutos cada una, salvo la búsqueda de la prueba 36 (unos 9 minutos); las pruebas 33-38 comparten el motor `analisis/escriba_cifrador.py`. `hipotesis_sin_significado.py` y `prueba_escribas.py` se volvieron a ejecutar con el persa y el chagatai al final: las filas anteriores de la primera salieron idénticas; en la segunda, también las de lenguas y del Voynich, y las de la autocopia cambiaron ligeramente porque comparten el generador aleatorio. La prueba 4 se repitió en una carpeta aparte el 2026-12-10 y sus cuatro archivos de resultados salieron idénticos byte a byte. La comprobación solo en italiano se repite con
+`python3 -I analisis/hipotesis_verbosa.py . italiano`. Escribe en `datos/derivados/`, `resultados/` y `figuras/`, y no toca
+`datos/raw/` ni `datos/referencia/`.

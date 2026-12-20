@@ -1,0 +1,80 @@
+{
+ "semilla": 20261221,
+ "N": 10000,
+ "variantes": [
+  [
+   "G4 (prueba 5)",
+   1,
+   0.0
+  ],
+  [
+   "G4 + encaje K=2",
+   2,
+   0.0
+  ],
+  [
+   "G4 + encaje K=4",
+   4,
+   0.0
+  ],
+  [
+   "G4 + encaje K=6",
+   6,
+   0.0
+  ],
+  [
+   "G4 + encaje K=8",
+   8,
+   0.0
+  ],
+  [
+   "G4 + encaje K=4 + núcleo",
+   4,
+   0.1
+  ]
+ ],
+ "muestras": {
+  "G4 (prueba 5)": [
+   "kdy qokar cht qota eolaiin r shts ainy yedyn",
+   "kdy ol ot chlodar shkdy spey yaredy qaiineey qocthaiin yedyn",
+   "shkdy yeds qkeey chlodar deear yal chkeedy qoey chkal lchoaiin",
+   "shkdy ky teoain chlodar"
+  ],
+  "G4 + encaje K=2": [
+   "qeedyeedy qokch ot echal qokeeoddy dlchey oody okaiin odoor oedy qoeckh echal",
+   "qeedyeedy opairal kedal dtcheedy echal oy shty opchor qoeedy qoky",
+   "yeyedy qeedyeedy oaiiny dlcheeos echal shky maiin opchor qoeedy otchol shk chal",
+   "yeyedy dedr chlk qokch okeed edydy qoksh maiin kol eyey ot"
+  ],
+  "G4 + encaje K=4": [
+   "cham oyey oeedy rdy chaiin oteytyqok sl qokam qoar chkdy yeedyar ay",
+   "tcheey qoisain lam rdy qoecthor sl sl shckhddeedy dtaiin chkdy",
+   "tcheey dsheey chk olal chk sl chiiiaiin qolkaiin ytch yeedyar chkdy",
+   "tcheeey shcheoar keech yaiin odaiir sl ry qolkam qolkaiin"
+  ],
+  "G4 + encaje K=6": [
+   "yt deolkar oey rain dshey dkeeeoaiin okolar checthedy",
+   "yt dtchaiin ocheedy oeey qoaiinam dkeeeoaiin chytar checthedy",
+   "yt yols okolar yal checkhdy",
+   "yt shkeedy qoeoedy skeeeey oedydy qocthy eckhy"
+  ],
+  "G4 + encaje K=8": [
+   "pchol eeyeey qotok lchedy ol chofo sokchy",
+   "dchey eeyeey qokain chlcheey qop al checthedy sokshy dkaiin darchyt chkm",
+   "dcheey qotch fch tch otch ekoii eckhar checthedy chephdy tchar chkm",
+   "dcheey qoamy qotch oaiiny fch oeey"
+  ],
+  "G4 + encaje K=4 + núcleo": [
+   "arey qotaiin cheedyar chal eotch dchey chkeeodaiin oeseain ok oedy eoaiin yckhddy",
+   "qoalcham qoeeda sht eotch keedy okch scth qolksheey",
+   "qoalcham yaaiin qoyy qokaiin scth keedy ry qoeek ty osedy qolksheey",
+   "chkdy dkain yraiin scth otey qoalcham"
+  ]
+ },
+ "muestras_voynich_B": [
+  "pcheeody qop chedal checfhy chefchol or cheef alaiin opal sheo otar",
+  "olkeedam ches chol keeol checkhy okeol okal oky cheokar okor ary",
+  "ykaiin chee ksheey ychekeeor cheor o r checthy okechoked lchey okam",
+  "ytecheol sheoeky okeos aiin aikhedy chkaiin chetchey ctheey okear"
+ ]
+}

@@ -1,0 +1,43 @@
+lengua,semilla,texto,uniones_bpe,ent_todas,ent_todas_5mas,apa_todas,apa_todas_5mas,ent_estricto,ent_estricto_5mas,apa_estricto,apa_estricto_5mas,unidades_nuevas_apartada
+turco_anatolio,20261210,Control: texto real cifrado,60,61.27,35.05,63.15,37.13,54.65,30.26,56.81,32.36,0
+turco_anatolio,20261210,Voynich A,80,26.41,0.0,27.71,0.0,17.2,0.0,17.64,0.0,1
+turco_anatolio,20261210,Voynich B,80,27.55,0.17,27.95,0.23,21.54,0.08,23.21,0.16,1
+turco_anatolio,20261210,Voynich falso 1,60,26.14,0.26,24.95,0.13,19.64,0.2,18.76,0.13,3
+turco_anatolio,20261210,Voynich falso 2,40,26.8,0.42,26.37,0.26,20.86,0.26,20.18,0.2,0
+turco_anatolio,20261210,Autocopia G4 1,20,23.1,0.11,19.87,0.1,17.32,0.11,14.64,0.08,0
+turco_anatolio,20261210,Autocopia G4 2,80,24.0,0.05,22.14,0.04,18.83,0.0,16.59,0.0,0
+turco_anatolio,20261216,Control: texto real cifrado,60,62.9,37.4,64.23,38.83,56.18,32.37,57.81,33.77,1
+turco_anatolio,20261216,Voynich A,80,25.19,0.08,24.07,0.08,17.66,0.08,18.02,0.0,1
+turco_anatolio,20261216,Voynich B,20,32.09,0.27,31.86,0.22,26.4,0.23,25.03,0.16,1
+turco_anatolio,20261216,Voynich falso 1,80,25.9,0.15,25.13,0.14,19.09,0.15,18.81,0.14,0
+turco_anatolio,20261216,Voynich falso 2,20,28.16,0.31,29.27,0.51,17.83,0.28,17.27,0.44,0
+turco_anatolio,20261216,Autocopia G4 1,60,25.53,0.5,19.13,0.12,19.2,0.0,13.83,0.04,0
+turco_anatolio,20261216,Autocopia G4 2,80,18.28,0.42,16.65,0.09,12.09,0.0,12.3,0.0,0
+turco_anatolio,20261217,Control: texto real cifrado,60,57.25,31.34,59.68,33.74,49.9,26.86,52.9,29.21,0
+turco_anatolio,20261217,Voynich A,20,24.86,0.13,25.13,0.3,19.02,0.03,18.44,0.2,1
+turco_anatolio,20261217,Voynich B,80,25.96,0.08,25.7,0.16,19.2,0.0,17.86,0.08,1
+turco_anatolio,20261217,Voynich falso 1,60,27.8,0.13,24.16,0.0,22.17,0.07,18.56,0.0,2
+turco_anatolio,20261217,Voynich falso 2,60,22.77,0.0,23.93,0.43,18.05,0.0,19.22,0.19,0
+turco_anatolio,20261217,Autocopia G4 1,80,19.77,0.37,18.22,0.13,14.28,0.0,13.82,0.0,0
+turco_anatolio,20261217,Autocopia G4 2,80,18.63,0.05,16.56,0.09,15.02,0.05,13.1,0.09,0
+aleman_alpino,20261210,Control: texto real cifrado,60,73.35,26.67,74.6,26.75,70.31,24.56,72.12,24.82,1
+aleman_alpino,20261210,Voynich A,80,37.6,0.15,37.47,0.3,21.39,0.0,20.89,0.23,1
+aleman_alpino,20261210,Voynich B,20,43.22,1.5,39.36,1.16,32.85,1.44,30.82,1.16,1
+aleman_alpino,20261210,Voynich falso 1,40,37.51,0.26,38.98,0.41,21.67,0.26,23.48,0.36,2
+aleman_alpino,20261210,Voynich falso 2,40,36.2,0.36,34.95,0.36,31.35,0.31,30.2,0.36,1
+aleman_alpino,20261210,Autocopia G4 1,60,37.81,0.0,30.71,0.0,21.59,0.0,14.95,0.0,0
+aleman_alpino,20261210,Autocopia G4 2,40,37.38,0.71,35.22,0.61,22.8,0.71,22.9,0.58,0
+aleman_alpino,20261216,Control: texto real cifrado,60,75.32,29.93,75.28,29.16,72.68,27.94,73.07,27.31,1
+aleman_alpino,20261216,Voynich A,80,38.05,0.23,38.53,0.3,21.08,0.0,19.53,0.23,1
+aleman_alpino,20261216,Voynich B,80,40.4,0.33,40.53,0.62,26.13,0.33,26.63,0.62,1
+aleman_alpino,20261216,Voynich falso 1,80,36.54,0.22,33.73,0.35,28.51,0.22,25.18,0.35,0
+aleman_alpino,20261216,Voynich falso 2,20,36.02,0.9,36.4,1.37,20.88,0.55,20.77,1.03,0
+aleman_alpino,20261216,Autocopia G4 1,80,38.21,0.24,32.6,0.49,24.69,0.24,20.95,0.44,0
+aleman_alpino,20261216,Autocopia G4 2,60,38.44,0.44,35.3,0.31,23.12,0.44,20.78,0.31,0
+aleman_alpino,20261217,Control: texto real cifrado,60,69.29,22.07,69.83,22.08,65.9,19.98,67.39,20.3,0
+aleman_alpino,20261217,Voynich A,80,36.38,0.08,34.44,0.15,21.61,0.08,20.89,0.15,1
+aleman_alpino,20261217,Voynich B,20,46.62,3.84,42.19,4.0,31.42,1.37,28.21,1.16,1
+aleman_alpino,20261217,Voynich falso 1,80,39.37,0.29,38.68,0.14,28.53,0.29,27.1,0.14,1
+aleman_alpino,20261217,Voynich falso 2,60,35.27,0.26,32.8,0.25,23.77,0.26,22.61,0.19,1
+aleman_alpino,20261217,Autocopia G4 1,60,38.44,0.44,35.3,0.31,23.12,0.44,20.78,0.31,0
+aleman_alpino,20261217,Autocopia G4 2,80,38.01,0.0,34.94,0.0,22.27,0.0,19.83,0.0,0

@@ -1,0 +1,23 @@
+—        Voynich B (real)                   voc= 2307 h2=1.94 ordL=0.095 vec=1.32 rep=9.9 tem=0.277
+—        Voynich A (real)                   voc= 2966 h2=2.14 ordL=0.063 vec=1.38 rep=8.4 tem=0.244
+latín    Sílabas sin cifrar                 voc=  775 h2=2.94 ordL=0.881 vec=1.00 rep=2.5 tem=0.097
+latín    Código silábico con homófonos      voc= 2325 h2=2.26 ordL=0.046 vec=1.00 rep=0.4 tem=-0.089
+latín    Código silábico, homófonos parecidos voc= 2307 h2=2.37 ordL=0.054 vec=0.91 rep=0.1 tem=0.001
+latín    Código de palabras con homófonos   voc= 3393 h2=2.12 ordL=0.156 vec=0.94 rep=0.0 tem=0.235
+   Control sin homófonos                    real=-3.504 barajado=-3.486 ganancia=-0.018 correctas=0.19663204598164769
+   Control: texto real con código silábico  real=-3.598 barajado=-3.596 ganancia=-0.001 correctas=0.3630130079661188
+   Voynich B                                real=-3.469 barajado=-3.465 ganancia=-0.005 correctas=None
+español  Sílabas sin cifrar                 voc=  606 h2=2.63 ordL=0.829 vec=1.01 rep=1.7 tem=0.083
+español  Código silábico con homófonos      voc= 2295 h2=2.25 ordL=0.018 vec=1.09 rep=0.1 tem=0.100
+español  Código silábico, homófonos parecidos voc= 2296 h2=2.39 ordL=0.030 vec=1.07 rep=0.0 tem=0.257
+español  Código de palabras con homófonos   voc= 2332 h2=1.93 ordL=0.252 vec=1.02 rep=0.7 tem=0.121
+   Control sin homófonos                    real=-3.859 barajado=-4.008 ganancia=0.149 correctas=7.58
+   Control: texto real con código silábico  real=-3.782 barajado=-3.804 ganancia=0.022 correctas=3.08
+   Voynich B                                real=-3.708 barajado=-3.721 ganancia=0.013 correctas=None
+italiano Sílabas sin cifrar                 voc=  747 h2=2.79 ordL=0.691 vec=0.99 rep=2.3 tem=0.090
+italiano Código silábico con homófonos      voc= 2323 h2=2.25 ordL=0.021 vec=0.90 rep=0.2 tem=-0.390
+italiano Código silábico, homófonos parecidos voc= 2326 h2=2.38 ordL=0.030 vec=1.03 rep=0.3 tem=-0.106
+italiano Código de palabras con homófonos   voc= 2888 h2=2.02 ordL=0.233 vec=1.02 rep=2.5 tem=0.221
+   Control sin homófonos                    real=-3.806 barajado=-3.848 ganancia=0.043 correctas=5.2
+   Control: texto real con código silábico  real=-3.715 barajado=-3.737 ganancia=0.022 correctas=0.96
+   Voynich B                                real=-3.588 barajado=-3.658 ganancia=0.070 correctas=None

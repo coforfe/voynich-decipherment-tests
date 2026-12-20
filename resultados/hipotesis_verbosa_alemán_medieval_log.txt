@@ -1,0 +1,36 @@
+[     1s] alemán_medieval Control: texto real cifrado    bpe= 0 unid= 20 u/pal=10.24 dicc=  1.1%  exactas=0.0
+[     2s] alemán_medieval Control: texto real cifrado    bpe=20 unid= 40 u/pal=7.03 dicc=  4.4%  exactas=0.9833333333333333
+[     5s] alemán_medieval Control: texto real cifrado    bpe=40 unid= 58 u/pal=5.22 dicc= 44.7%  exactas=46.608333333333334
+[     9s] alemán_medieval Control: texto real cifrado    bpe=60 unid= 78 u/pal=4.29 dicc= 75.0%  exactas=72.425
+[    14s] alemán_medieval Control: texto real cifrado    bpe=80 unid= 95 u/pal=3.97 dicc= 65.7%  exactas=53.391666666666666
+[    14s] alemán_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 11.1%  exactas=None
+[    15s] alemán_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 19.3%  exactas=None
+[    17s] alemán_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 30.3%  exactas=None
+[    20s] alemán_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 27.3%  exactas=None
+[    22s] alemán_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 30.8%  exactas=None
+[    23s] alemán_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 10.2%  exactas=None
+[    24s] alemán_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 20.2%  exactas=None
+[    26s] alemán_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 33.5%  exactas=None
+[    28s] alemán_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 27.2%  exactas=None
+[    31s] alemán_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 30.6%  exactas=None
+[    32s] alemán_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 10.3%  exactas=None
+[    33s] alemán_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 21.5%  exactas=None
+[    35s] alemán_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 27.9%  exactas=None
+[    37s] alemán_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 26.1%  exactas=None
+[    40s] alemán_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 25.6%  exactas=None
+[    40s] alemán_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 10.7%  exactas=None
+[    41s] alemán_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 18.6%  exactas=None
+[    43s] alemán_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 29.0%  exactas=None
+[    45s] alemán_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 29.1%  exactas=None
+[    48s] alemán_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 29.9%  exactas=None
+[    49s] alemán_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 19.1%  exactas=None
+[    50s] alemán_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 26.3%  exactas=None
+[    52s] alemán_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 31.8%  exactas=None
+[    54s] alemán_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 30.9%  exactas=None
+[    57s] alemán_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 28.2%  exactas=None
+[    57s] alemán_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 16.8%  exactas=None
+[    58s] alemán_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 39.6%  exactas=None
+[    60s] alemán_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 32.5%  exactas=None
+[    62s] alemán_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 26.5%  exactas=None
+[    64s] alemán_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 31.0%  exactas=None
+python3 -I analisis/hipotesis_verbosa.py . alemán_medieval  60.27s user 4.84s system 99% cpu 1:05.20 total

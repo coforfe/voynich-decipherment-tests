@@ -1,0 +1,35 @@
+objetivo (vocab, long, repes, hapax): (2307, 4.9548, 9.9, 68.74729085392285)
+mejores (error, p_nueva, p_exacta, p_local, p_linea, vocab, long, repes, hapax):
+   (0.667, 0.45, 0.85, 0.3, 0.0, 2839, 5.16, 10.6, 46.4)
+   (0.787, 0.3, 0.55, 0.3, 0.0, 3208, 5.2, 9.4, 48.4)
+   (0.856, 0.0, 0.4, 0.3, 0.0, 2287, 5.65, 11.9, 34.0)
+   (0.859, 0.45, 0.7, 0.3, 0.0, 3227, 5.16, 8.5, 49.7)
+   (0.863, 0.2, 0.55, 0.3, 0.0, 3202, 5.43, 9.5, 45.4)
+Voynich B (real)                 voc= 2307 L=4.95 rep= 9.9 hap=68.7 h2=1.94 vec=1.33 ordL=0.016 tem=0.277 lin=0.373
+Voynich A (real)                 voc= 2966 L=4.78 rep= 8.4 hap=69.2 h2=2.14 vec=1.40 ordL=-0.006 tem=0.255 lin=0.288
+G3 Autocopia (prueba 3) #1       voc= 1821 L=5.69 rep=10.6 hap=36.4 h2=2.22 vec=1.58 ordL=0.011 tem=0.191 lin=0.049
+G4 Autocopia mejorada #1         voc= 2787 L=5.16 rep=11.6 hap=44.8 h2=2.42 vec=1.27 ordL=0.016 tem=0.905 lin=0.054
+G3 Autocopia (prueba 3) #2       voc= 1778 L=5.99 rep=12.6 hap=34.5 h2=2.33 vec=1.63 ordL=0.018 tem=0.161 lin=0.058
+G4 Autocopia mejorada #2         voc= 2809 L=5.07 rep=11.5 hap=46.0 h2=2.43 vec=1.06 ordL=0.012 tem=0.860 lin=0.062
+G3 Autocopia (prueba 3) #3       voc= 1853 L=5.56 rep=10.9 hap=36.3 h2=2.33 vec=1.69 ordL=0.018 tem=0.225 lin=0.043
+G4 Autocopia mejorada #3         voc= 2821 L=5.10 rep=12.0 hap=45.3 h2=2.43 vec=1.05 ordL=-0.001 tem=0.907 lin=0.081
+Latín (César)                    voc= 3393 L=5.94 rep= 0.0 hap=64.8 h2=3.29 vec=0.97 ordL=0.169 tem=0.226 lin=0.046
+Español (Quijote)                voc= 2332 L=4.36 rep= 0.7 hap=62.9 h2=3.02 vec=0.97 ordL=0.309 tem=0.133 lin=0.059
+ventana=300   err=0.67 p=(0.45,0.85,0.3,0.0) voc=2755 hap=44.8 vec=1.08 tem=0.862 lin=0.061 ordL=0.010
+ventana=1000  err=0.65 p=(0.45,0.85,0.3,0.0) voc=2830 hap=45.7 vec=1.11 tem=0.476 lin=0.075 ordL=-0.006
+ventana=3000  err=0.59 p=(0.45,0.85,0.3,0.0) voc=2882 hap=47.5 vec=1.04 tem=0.382 lin=0.046 ordL=0.017
+ventana=None  err=0.62 p=(0.45,0.85,0.3,0.0) voc=2865 hap=47.4 vec=1.07 tem=0.332 lin=0.056 ordL=0.013
+p_nueva=0.00 err=0.41 voc=1371 L=6.16 rep=10.5 hap=31.3 vec=1.47 tem=0.204
+p_nueva=0.00 err=0.41 voc=1814 L=5.74 rep=10.8 hap=35.1 vec=1.71 tem=0.259
+p_nueva=0.15 err=0.38 voc=2665 L=5.30 rep=11.7 hap=45.3 vec=1.85 tem=0.332
+p_nueva=0.15 err=0.38 voc=2892 L=5.43 rep=9.6 hap=45.7 vec=1.92 tem=0.281
+p_nueva=0.30 err=0.35 voc=2875 L=5.42 rep=10.2 hap=47.2 vec=1.44 tem=0.330
+p_nueva=0.30 err=0.35 voc=2817 L=5.27 rep=11.6 hap=47.0 vec=1.33 tem=0.358
+p_nueva=0.45 err=0.33 voc=2801 L=5.17 rep=9.5 hap=46.7 vec=1.22 tem=0.351
+p_nueva=0.45 err=0.33 voc=2827 L=5.13 rep=10.1 hap=47.2 vec=1.06 tem=0.318
+p_nueva=0.60 err=0.52 voc=3216 L=5.08 rep=10.1 hap=51.9 vec=1.08 tem=0.242
+p_nueva=0.60 err=0.52 voc=3246 L=5.12 rep=10.1 hap=51.6 vec=1.10 tem=0.228
+p_nueva=0.75 err=0.64 voc=3642 L=5.13 rep=11.7 hap=54.6 vec=1.07 tem=0.224
+p_nueva=0.75 err=0.64 voc=3659 L=5.13 rep=10.1 hap=55.2 vec=1.09 tem=0.244
+p_nueva=0.90 err=0.79 voc=3945 L=5.13 rep=9.3 hap=62.5 vec=1.03 tem=0.117
+p_nueva=0.90 err=0.79 voc=3962 L=5.07 rep=8.3 hap=61.4 vec=0.95 tem=0.204

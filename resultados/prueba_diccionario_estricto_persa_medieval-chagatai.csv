@@ -1,0 +1,67 @@
+semilla,lengua,texto,pct_dicc_todas,bpe_todas,pct_dicc_estricto,bpe_estricto
+20261210,persa_medieval,Control: texto real cifrado,72.0,60,65.3,60
+20261210,persa_medieval,Voynich A,48.85,40,41.77,40
+20261210,persa_medieval,Voynich B,42.91,20,37.88,20
+20261210,persa_medieval,Voynich falso 1,40.59,80,33.05,80
+20261210,persa_medieval,Voynich falso 2,38.88,20,32.7,40
+20261210,persa_medieval,Voynich falso 3,38.4,80,32.01,20
+20261210,persa_medieval,Voynich falso 4,40.29,80,33.89,80
+20261210,persa_medieval,Autocopia G4 1,46.02,40,39.61,40
+20261210,persa_medieval,Autocopia G4 2,48.13,60,42.54,60
+20261210,persa_medieval,Autocopia G4 3,48.43,80,40.95,80
+20261210,persa_medieval,Autocopia G4 4,47.49,80,41.34,60
+20261210,chagatai,Control: texto real cifrado,57.51,60,48.84,60
+20261210,chagatai,Voynich A,18.78,40,15.74,40
+20261210,chagatai,Voynich B,19.72,60,14.57,60
+20261210,chagatai,Voynich falso 1,17.33,40,13.11,40
+20261210,chagatai,Voynich falso 2,17.33,40,12.35,40
+20261210,chagatai,Voynich falso 3,15.08,80,10.23,80
+20261210,chagatai,Voynich falso 4,16.65,60,10.68,40
+20261210,chagatai,Autocopia G4 1,12.13,80,9.28,80
+20261210,chagatai,Autocopia G4 2,12.25,80,8.09,80
+20261210,chagatai,Autocopia G4 3,14.65,60,10.95,80
+20261210,chagatai,Autocopia G4 4,17.18,40,11.45,40
+20261216,persa_medieval,Control: texto real cifrado,76.44,60,69.49,60
+20261216,persa_medieval,Voynich A,46.64,20,40.98,20
+20261216,persa_medieval,Voynich B,42.91,20,37.88,20
+20261216,persa_medieval,Voynich falso 1,38.91,80,32.54,40
+20261216,persa_medieval,Voynich falso 2,40.82,60,34.29,60
+20261216,persa_medieval,Voynich falso 3,39.85,60,34.61,20
+20261216,persa_medieval,Voynich falso 4,39.24,60,33.18,20
+20261216,persa_medieval,Autocopia G4 1,48.84,80,41.41,80
+20261216,persa_medieval,Autocopia G4 2,48.37,80,41.86,80
+20261216,persa_medieval,Autocopia G4 3,47.4,80,40.04,60
+20261216,persa_medieval,Autocopia G4 4,48.8,60,41.73,60
+20261216,chagatai,Control: texto real cifrado,62.7,60,53.73,60
+20261216,chagatai,Voynich A,16.68,40,14.31,40
+20261216,chagatai,Voynich B,20.12,80,13.15,80
+20261216,chagatai,Voynich falso 1,13.41,80,8.96,80
+20261216,chagatai,Voynich falso 2,14.41,20,10.75,60
+20261216,chagatai,Voynich falso 3,15.2,80,11.26,80
+20261216,chagatai,Voynich falso 4,14.05,60,10.51,40
+20261216,chagatai,Autocopia G4 1,12.38,60,8.98,80
+20261216,chagatai,Autocopia G4 2,16.71,80,11.35,80
+20261216,chagatai,Autocopia G4 3,14.42,80,11.62,80
+20261216,chagatai,Autocopia G4 4,13.42,60,10.58,60
+20261217,persa_medieval,Control: texto real cifrado,74.18,60,67.97,60
+20261217,persa_medieval,Voynich A,48.5,40,41.37,40
+20261217,persa_medieval,Voynich B,45.0,80,38.12,20
+20261217,persa_medieval,Voynich falso 1,40.97,20,35.09,20
+20261217,persa_medieval,Voynich falso 2,40.8,80,33.17,80
+20261217,persa_medieval,Voynich falso 3,40.13,80,32.73,80
+20261217,persa_medieval,Voynich falso 4,40.95,60,34.9,60
+20261217,persa_medieval,Autocopia G4 1,46.64,60,40.64,80
+20261217,persa_medieval,Autocopia G4 2,47.92,60,40.78,80
+20261217,persa_medieval,Autocopia G4 3,49.62,60,41.59,60
+20261217,persa_medieval,Autocopia G4 4,51.71,60,43.41,80
+20261217,chagatai,Control: texto real cifrado,62.55,60,53.9,60
+20261217,chagatai,Voynich A,18.06,0,14.8,0
+20261217,chagatai,Voynich B,19.11,80,12.3,80
+20261217,chagatai,Voynich falso 1,15.15,60,10.7,80
+20261217,chagatai,Voynich falso 2,17.9,40,12.15,40
+20261217,chagatai,Voynich falso 3,17.62,40,14.34,60
+20261217,chagatai,Voynich falso 4,17.61,40,12.45,60
+20261217,chagatai,Autocopia G4 1,12.67,80,9.88,80
+20261217,chagatai,Autocopia G4 2,10.62,60,6.77,60
+20261217,chagatai,Autocopia G4 3,14.52,60,11.02,60
+20261217,chagatai,Autocopia G4 4,14.37,80,11.71,80

@@ -1,0 +1,664 @@
+{
+ "fuente": "ZL3b-n.txt (voynich.nu, v3b 13/05/2025)",
+ "paginas": 227,
+ "lineas": 5385,
+ "lineas_parrafo": 4130,
+ "palabras_parrafo_legibles": 34774,
+ "palabras_A": 11194,
+ "palabras_B": 23033,
+ "muestra_comparacion": 20219,
+ "semilla": 20261209,
+ "top": {
+  "todo": [
+   [
+    "daiin",
+    815
+   ],
+   [
+    "ol",
+    530
+   ],
+   [
+    "chedy",
+    493
+   ],
+   [
+    "aiin",
+    459
+   ],
+   [
+    "shedy",
+    424
+   ],
+   [
+    "chol",
+    378
+   ],
+   [
+    "or",
+    365
+   ],
+   [
+    "chey",
+    336
+   ],
+   [
+    "ar",
+    330
+   ],
+   [
+    "s",
+    310
+   ],
+   [
+    "qokeedy",
+    307
+   ],
+   [
+    "qokeey",
+    303
+   ],
+   [
+    "dar",
+    286
+   ],
+   [
+    "qokain",
+    279
+   ],
+   [
+    "qokedy",
+    276
+   ],
+   [
+    "shey",
+    269
+   ],
+   [
+    "qokaiin",
+    265
+   ],
+   [
+    "y",
+    257
+   ],
+   [
+    "dy",
+    244
+   ],
+   [
+    "al",
+    216
+   ],
+   [
+    "dal",
+    214
+   ],
+   [
+    "dain",
+    211
+   ],
+   [
+    "chor",
+    208
+   ],
+   [
+    "okaiin",
+    204
+   ],
+   [
+    "qokal",
+    191
+   ]
+  ],
+  "lengua_A": [
+   [
+    "daiin",
+    498
+   ],
+   [
+    "chol",
+    275
+   ],
+   [
+    "s",
+    199
+   ],
+   [
+    "chor",
+    177
+   ],
+   [
+    "dy",
+    124
+   ],
+   [
+    "shol",
+    117
+   ],
+   [
+    "chy",
+    110
+   ],
+   [
+    "ol",
+    106
+   ],
+   [
+    "or",
+    104
+   ],
+   [
+    "sho",
+    103
+   ],
+   [
+    "dain",
+    99
+   ],
+   [
+    "dar",
+    98
+   ],
+   [
+    "cthy",
+    94
+   ],
+   [
+    "y",
+    88
+   ],
+   [
+    "chey",
+    87
+   ]
+  ],
+  "lengua_B": [
+   [
+    "chedy",
+    491
+   ],
+   [
+    "ol",
+    422
+   ],
+   [
+    "shedy",
+    421
+   ],
+   [
+    "aiin",
+    367
+   ],
+   [
+    "qokeedy",
+    307
+   ],
+   [
+    "daiin",
+    305
+   ],
+   [
+    "qokedy",
+    275
+   ],
+   [
+    "qokain",
+    275
+   ],
+   [
+    "ar",
+    264
+   ],
+   [
+    "qokeey",
+    262
+   ],
+   [
+    "or",
+    258
+   ],
+   [
+    "chey",
+    247
+   ],
+   [
+    "qokaiin",
+    243
+   ],
+   [
+    "shey",
+    201
+   ],
+   [
+    "al",
+    185
+   ]
+  ],
+  "por_seccion": {
+   "texto": [
+    [
+     "or",
+     44
+    ],
+    [
+     "shedy",
+     43
+    ],
+    [
+     "ol",
+     42
+    ],
+    [
+     "chedy",
+     40
+    ],
+    [
+     "aiin",
+     39
+    ],
+    [
+     "ar",
+     38
+    ],
+    [
+     "dar",
+     32
+    ],
+    [
+     "daiin",
+     30
+    ]
+   ],
+   "herbario": [
+    [
+     "daiin",
+     459
+    ],
+    [
+     "chol",
+     227
+    ],
+    [
+     "s",
+     186
+    ],
+    [
+     "chor",
+     155
+    ],
+    [
+     "dy",
+     146
+    ],
+    [
+     "or",
+     126
+    ],
+    [
+     "dar",
+     117
+    ],
+    [
+     "shol",
+     115
+    ]
+   ],
+   "recetas (estrellas)": [
+    [
+     "aiin",
+     216
+    ],
+    [
+     "chedy",
+     198
+    ],
+    [
+     "ar",
+     170
+    ],
+    [
+     "qokeey",
+     165
+    ],
+    [
+     "al",
+     145
+    ],
+    [
+     "qokeedy",
+     136
+    ],
+    [
+     "daiin",
+     129
+    ],
+    [
+     "chey",
+     127
+    ]
+   ],
+   "astronómico": [
+    [
+     "ar",
+     9
+    ],
+    [
+     "aiin",
+     7
+    ],
+    [
+     "shey",
+     5
+    ],
+    [
+     "s",
+     5
+    ],
+    [
+     "dy",
+     4
+    ],
+    [
+     "o",
+     3
+    ],
+    [
+     "am",
+     3
+    ],
+    [
+     "air",
+     3
+    ]
+   ],
+   "cosmológico": [
+    [
+     "aiin",
+     18
+    ],
+    [
+     "or",
+     17
+    ],
+    [
+     "daiin",
+     17
+    ],
+    [
+     "ol",
+     13
+    ],
+    [
+     "ar",
+     11
+    ],
+    [
+     "am",
+     9
+    ],
+    [
+     "qokal",
+     9
+    ],
+    [
+     "sheey",
+     8
+    ]
+   ],
+   "balneológico": [
+    [
+     "ol",
+     220
+    ],
+    [
+     "shedy",
+     218
+    ],
+    [
+     "chedy",
+     183
+    ],
+    [
+     "qokain",
+     160
+    ],
+    [
+     "qokedy",
+     158
+    ],
+    [
+     "qokeedy",
+     148
+    ],
+    [
+     "qol",
+     104
+    ],
+    [
+     "qokal",
+     102
+    ]
+   ],
+   "farmacéutico": [
+    [
+     "daiin",
+     96
+    ],
+    [
+     "s",
+     45
+    ],
+    [
+     "chol",
+     43
+    ],
+    [
+     "ol",
+     42
+    ],
+    [
+     "cheol",
+     37
+    ],
+    [
+     "aiin",
+     35
+    ],
+    [
+     "or",
+     35
+    ],
+    [
+     "okeol",
+     31
+    ]
+   ]
+  },
+  "tam_seccion": {
+   "texto": 2282,
+   "herbario": 11430,
+   "recetas (estrellas)": 11567,
+   "astronómico": 279,
+   "cosmológico": 688,
+   "balneológico": 6226,
+   "farmacéutico": 2302
+  }
+ },
+ "sukhotin_vocales": {
+  "Voynich (glifos)": [
+   "a",
+   "c",
+   "e",
+   "n",
+   "o",
+   "y"
+  ],
+  "Latín (César)": [
+   "a",
+   "e",
+   "i",
+   "o",
+   "u",
+   "y"
+  ],
+  "Español (Quijote)": [
+   "a",
+   "e",
+   "i",
+   "o",
+   "u"
+  ]
+ },
+ "inicio_linea_top": [
+  [
+   "d",
+   640
+  ],
+  [
+   "y",
+   606
+  ],
+  [
+   "o",
+   564
+  ],
+  [
+   "q",
+   534
+  ],
+  [
+   "s",
+   425
+  ],
+  [
+   "t",
+   390
+  ],
+  [
+   "p",
+   375
+  ],
+  [
+   "S",
+   195
+  ]
+ ],
+ "resto_top": [
+  [
+   "o",
+   6595
+  ],
+  [
+   "C",
+   5454
+  ],
+  [
+   "q",
+   4763
+  ],
+  [
+   "S",
+   2857
+  ],
+  [
+   "d",
+   2638
+  ],
+  [
+   "a",
+   1791
+  ],
+  [
+   "l",
+   1336
+  ],
+  [
+   "y",
+   1125
+  ]
+ ],
+ "inicio_linea_total": 4129,
+ "resto_total": 30645,
+ "experimentos": [
+  {
+   "lengua": "latín",
+   "techo_texto_real_sin_cifrar_pct": 50.04354136429608,
+   "control_cifrado_aciertos_vocab_pct": 50.04354136429608,
+   "control_palabras_exactas_pct": 99.85,
+   "control_logverosimilitud_media": -2.3622902143600872,
+   "voynich_aciertos_vocab_pct": 1.536144578313253,
+   "voynich_logverosimilitud_media": -2.47214550514047,
+   "voynich_azar_aciertos_media_pct": 0.1265060240963855,
+   "clave_voynich": {
+    "o": "i",
+    "y": "e",
+    "C": "r",
+    "i": "l",
+    "a": "a",
+    "d": "c",
+    "l": "s",
+    "r": "m",
+    "e": "u",
+    "k": "t",
+    "n": "o",
+    "t": "b",
+    "S": "f",
+    "q": "v",
+    "s": "d",
+    "T": "p",
+    "m": "n",
+    "p": "g",
+    "K": "h",
+    "P": "x",
+    "f": "y",
+    "g": "q",
+    "c": "k",
+    "h": "j"
+   },
+   "ejemplo_control": "sapientissimis clarissimisque viris sacrae facultatis theologiae parisiensis decano et doctoribus renatus des cartes s d tam justa causa me impellit ad hoc scriptum vobis offerendum"
+  },
+  {
+   "lengua": "español",
+   "techo_texto_real_sin_cifrar_pct": 90.46382189239333,
+   "control_cifrado_aciertos_vocab_pct": 90.46382189239333,
+   "control_palabras_exactas_pct": 100.0,
+   "control_logverosimilitud_media": -2.1124902624888295,
+   "voynich_aciertos_vocab_pct": 7.198795180722891,
+   "voynich_logverosimilitud_media": -2.4961721037669995,
+   "voynich_azar_aciertos_media_pct": 0.20933734939759036,
+   "clave_voynich": {
+    "o": "e",
+    "y": "a",
+    "C": "u",
+    "i": "l",
+    "a": "i",
+    "d": "d",
+    "l": "n",
+    "r": "s",
+    "e": "r",
+    "k": "c",
+    "n": "o",
+    "t": "m",
+    "S": "t",
+    "q": "v",
+    "s": "y",
+    "T": "p",
+    "m": "z",
+    "p": "g",
+    "K": "b",
+    "P": "f",
+    "f": "j",
+    "g": "x",
+    "c": "w",
+    "h": "h"
+   },
+   "ejemplo_control": "luz del mundo eso no es de maravillar dijo don quijote porque muchos teologos hay que no son buenos para el pulpito y son bonisimos"
+  }
+ ],
+ "f1r_glifos": "faCys ykal ar ataiin Sol Sory Tres y kor Soldy sory Kar or y kair Ctaiin Sar ase Tar Tar dan syaiir Seky or ykaiin Sod Toary Tes daraiin sy soiin oteey oteos roloty Tiar daiin okaiin or okan sair",
+ "f1r_descifrado": {
+  "latín": "yared etas am aballo fis fime pmud e tim fisce dime ham im e talm rballo fam adu pam pam cao deallm fute im etallo fic piame pud camallo de dillo ibuue ibuid misibe plam callo itallo im itao dalm",
+  "español": "jiuay acin is imillo ten tesa psry a ces tenda yesa bis es a cils umillo tis iyr pis pis dio yaills trca es acillo ted peisa pry disillo ya yello emrra emrey senema plis dillo ecillo es ecio yils"
+ }
+}

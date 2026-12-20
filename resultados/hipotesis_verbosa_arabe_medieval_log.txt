@@ -1,0 +1,35 @@
+[     1s] arabe_medieval Control: texto real cifrado    bpe= 0 unid= 20 u/pal=11.02 dicc=  1.9%  exactas=0.0
+[     4s] arabe_medieval Control: texto real cifrado    bpe=20 unid= 40 u/pal=7.65 dicc=  6.6%  exactas=4.983333333333333
+[     9s] arabe_medieval Control: texto real cifrado    bpe=40 unid= 60 u/pal=5.80 dicc= 28.5%  exactas=34.233333333333334
+[    17s] arabe_medieval Control: texto real cifrado    bpe=60 unid= 80 u/pal=4.74 dicc= 42.9%  exactas=56.55
+[    26s] arabe_medieval Control: texto real cifrado    bpe=80 unid= 97 u/pal=4.39 dicc= 39.8%  exactas=42.875
+[    26s] arabe_medieval Control nulo: Voynich falso 1  bpe= 0 unid= 23 u/pal=5.06 dicc= 20.7%  exactas=None
+[    27s] arabe_medieval Control nulo: Voynich falso 1  bpe=20 unid= 43 u/pal=2.73 dicc= 44.5%  exactas=None
+[    29s] arabe_medieval Control nulo: Voynich falso 1  bpe=40 unid= 63 u/pal=2.29 dicc= 40.8%  exactas=None
+[    32s] arabe_medieval Control nulo: Voynich falso 1  bpe=60 unid= 83 u/pal=2.09 dicc= 41.0%  exactas=None
+[    35s] arabe_medieval Control nulo: Voynich falso 1  bpe=80 unid=103 u/pal=1.97 dicc= 38.5%  exactas=None
+[    35s] arabe_medieval Control nulo: Voynich falso 2  bpe= 0 unid= 23 u/pal=5.14 dicc= 27.7%  exactas=None
+[    36s] arabe_medieval Control nulo: Voynich falso 2  bpe=20 unid= 43 u/pal=2.76 dicc= 41.8%  exactas=None
+[    38s] arabe_medieval Control nulo: Voynich falso 2  bpe=40 unid= 63 u/pal=2.30 dicc= 47.4%  exactas=None
+[    41s] arabe_medieval Control nulo: Voynich falso 2  bpe=60 unid= 83 u/pal=2.09 dicc= 44.7%  exactas=None
+[    44s] arabe_medieval Control nulo: Voynich falso 2  bpe=80 unid=103 u/pal=1.96 dicc= 49.2%  exactas=None
+[    44s] arabe_medieval Control nulo: Voynich falso 3  bpe= 0 unid= 23 u/pal=5.10 dicc= 29.6%  exactas=None
+[    45s] arabe_medieval Control nulo: Voynich falso 3  bpe=20 unid= 43 u/pal=2.74 dicc= 42.3%  exactas=None
+[    47s] arabe_medieval Control nulo: Voynich falso 3  bpe=40 unid= 63 u/pal=2.29 dicc= 41.5%  exactas=None
+[    49s] arabe_medieval Control nulo: Voynich falso 3  bpe=60 unid= 83 u/pal=2.09 dicc= 45.6%  exactas=None
+[    52s] arabe_medieval Control nulo: Voynich falso 3  bpe=80 unid=102 u/pal=1.96 dicc= 45.0%  exactas=None
+[    53s] arabe_medieval Control nulo: Voynich falso 4  bpe= 0 unid= 23 u/pal=5.08 dicc= 31.4%  exactas=None
+[    54s] arabe_medieval Control nulo: Voynich falso 4  bpe=20 unid= 43 u/pal=2.72 dicc= 42.4%  exactas=None
+[    56s] arabe_medieval Control nulo: Voynich falso 4  bpe=40 unid= 63 u/pal=2.28 dicc= 45.1%  exactas=None
+[    58s] arabe_medieval Control nulo: Voynich falso 4  bpe=60 unid= 83 u/pal=2.07 dicc= 44.5%  exactas=None
+[    62s] arabe_medieval Control nulo: Voynich falso 4  bpe=80 unid=103 u/pal=1.95 dicc= 47.2%  exactas=None
+[    62s] arabe_medieval Voynich A                      bpe= 0 unid= 24 u/pal=4.79 dicc= 32.9%  exactas=None
+[    63s] arabe_medieval Voynich A                      bpe=20 unid= 44 u/pal=2.78 dicc= 40.6%  exactas=None
+[    66s] arabe_medieval Voynich A                      bpe=40 unid= 64 u/pal=2.29 dicc= 50.2%  exactas=None
+[    68s] arabe_medieval Voynich A                      bpe=60 unid= 84 u/pal=2.09 dicc= 44.7%  exactas=None
+[    71s] arabe_medieval Voynich A                      bpe=80 unid=104 u/pal=1.96 dicc= 47.2%  exactas=None
+[    71s] arabe_medieval Voynich B                      bpe= 0 unid= 23 u/pal=4.96 dicc= 16.7%  exactas=None
+[    72s] arabe_medieval Voynich B                      bpe=20 unid= 43 u/pal=2.70 dicc= 45.5%  exactas=None
+[    74s] arabe_medieval Voynich B                      bpe=40 unid= 63 u/pal=2.20 dicc= 56.0%  exactas=None
+[    76s] arabe_medieval Voynich B                      bpe=60 unid= 83 u/pal=1.99 dicc= 41.5%  exactas=None
+[    79s] arabe_medieval Voynich B                      bpe=80 unid=103 u/pal=1.88 dicc= 47.3%  exactas=None

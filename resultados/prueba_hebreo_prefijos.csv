@@ -1,0 +1,10 @@
+texto,prop_todos,razon_todos,prop_sin_prefijos,razon_sin_prefijos,prop_largas,razon_largas,prop_sin_extremos,razon_sin_extremos
+Voynich B (real),0.2749,1.333,0.2141,1.36,0.1598,1.347,0.1467,1.357
+Voynich A (real),0.2336,1.391,0.1918,1.42,0.125,1.516,0.0902,1.52
+"Hebreo (Albo, 1425)",0.0975,1.349,0.0587,1.132,0.0114,2.178,0.0086,2.263
+"Hebreo (Nissim de Gerona, s. XIV)",0.0902,1.312,0.0623,1.14,0.0127,3.0,0.0096,2.618
+Italiano (Manzoni),0.1509,1.017,0.1271,1.043,0.0055,1.46,0.0016,1.297
+"Árabe (Ibn Battuta, 1355)",0.0685,1.425,0.0535,1.396,0.0124,3.0,0.0091,3.74
+"Árabe (Ibn al-Baytar, h. 1240)",0.0758,1.254,0.0554,1.125,0.0081,1.869,0.0056,2.211
+"Turco anatolio (Dede Korkut, s. XV)",0.0353,1.733,0.0323,1.498,0.021,2.086,0.0107,1.814
+"Turco anatolio en verso (Ahmedî y S. Çelebi, 1390-1409)",0.1312,1.262,0.1074,1.246,0.0174,5.437,0.0126,6.0

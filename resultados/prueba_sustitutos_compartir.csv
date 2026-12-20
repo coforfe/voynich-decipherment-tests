@@ -1,0 +1,12 @@
+grupo_1,grupo_2,relacion,casillas,r,r_nulo_media,r_nulo_sd,z,sucesor_igual,iniciales_comparadas,sucesor_igual_nulo,parejas_usadas
+"Escriba 1, herbario, Currier A","Escriba 1, farmacia, Currier A",mismo escriba,31,0.6737121878871319,0.003305918215648452,0.21828951454188394,3.071179442945027,4,8,1.36,todas
+"Escriba 1, herbario, Currier A","Escriba 3, estrellas, Currier B",escriba y lengua distintos,53,0.3644759659768994,0.008869332211466796,0.14094234708278058,2.5230645091824098,2,10,1.44,todas
+"Escriba 1, herbario, Currier A","Escriba 2, balneológica, Currier B",escriba y lengua distintos,43,0.4654105302509939,0.01892094616060496,0.18067156535461898,2.4712775539085357,4,8,1.38,todas
+"Escriba 1, herbario, Currier A","Escriba 2, herbario, Currier B",escriba y lengua distintos,29,0.4166326297916629,-0.027474421255118002,0.21965328117150112,2.0218548463204176,2,7,1.04,todas
+"Escriba 1, farmacia, Currier A","Escriba 3, estrellas, Currier B",escriba y lengua distintos,31,0.33040552522239797,0.00646850853523599,0.18982268790154072,1.7065242319989964,2,8,1.43,todas
+"Escriba 1, farmacia, Currier A","Escriba 2, balneológica, Currier B",escriba y lengua distintos,29,0.605441133918798,0.020487671520491316,0.2180404665258534,2.6827747698335975,2,7,1.06,todas
+"Escriba 1, farmacia, Currier A","Escriba 2, herbario, Currier B",escriba y lengua distintos,25,0.4784248958592712,-0.026722197695767207,0.2393046801991278,2.1108951698508385,3,7,1.78,todas
+"Escriba 3, estrellas, Currier B","Escriba 2, balneológica, Currier B",misma lengua de Currier,44,0.369697462371583,0.009244959769496169,0.1746647000643672,2.0636826014028786,3,9,0.92,todas
+"Escriba 3, estrellas, Currier B","Escriba 2, herbario, Currier B",misma lengua de Currier,31,0.2346222133008413,-0.016706026046097118,0.19578065987595847,1.2837235276772152,4,7,1.17,todas
+"Escriba 2, balneológica, Currier B","Escriba 2, herbario, Currier B",mismo escriba,31,0.42332746098015234,0.018885194882854128,0.19210823271414762,2.1052833623174205,2,7,1.13,todas
+MEDIA DE LAS 10 PAREJAS,,global,,0.4362150005559732,-0.004466344720449719,0.0671154827009239,6.566016179011352,,,0,todas

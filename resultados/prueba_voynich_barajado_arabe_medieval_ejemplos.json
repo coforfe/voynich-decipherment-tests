@@ -1,0 +1,621 @@
+{
+ "_referencia": {
+  "pct_pares_turcos_texto_sin_cifrar": 10.19
+ },
+ "20261210 | Control: texto real cifrado": {
+  "inicio_descifrado": "balqden msafate uamaer unyahun fi laiagte alnyaih umaaer umrauh mnem umalwadi uumoadi umrauh uaomlua fie nbat uulali alwaiye alwuy uadean alad mn alalsmne ufatqe rtuq albian trsl laiugea asro mn lbriq utalwadr uanaml ukanea afras rean tbart fi la sbq",
+  "pares_turcos_mas_frecuentes": [
+   "abu obd (10)",
+   "abi onan (6)",
+   "obd alle (4)",
+   "tati ola (3)",
+   "onan fars (3)",
+   "abu ashaq (3)",
+   "ule olie (3)",
+   "abu onan (3)",
+   "rsul alle (3)",
+   "ule ola (3)",
+   "abn mulana (3)",
+   "ola idie (2)",
+   "alslgan abi (2)",
+   "ili nqla (2)",
+   "bin idi (2)"
+  ]
+ },
+ "20261210 | Voynich A": {
+  "inicio_descifrado": "lwad ue e wue s maa bdid a la sa daa me a a lqd aue me wdi be be uwr daqid mla a ue mn baea bid uee da dair le liad dala bie a le a lwr dqd",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (14)",
+   "alae ala (4)",
+   "ama ala (3)",
+   "alan ala (3)",
+   "mne ula (2)",
+   "ula ala (2)",
+   "ala ane (2)",
+   "ane aua (2)",
+   "ala ola (1)",
+   "ala abn (1)",
+   "uama ala (1)",
+   "ala uqd (1)",
+   "ala baba (1)",
+   "ala lma (1)",
+   "oliea uqd (1)"
+  ]
+ },
+ "20261210 | Voynich B": {
+  "inicio_descifrado": "lmla alsir oa almal mala ala e mala ulqa la kliin finea a ala a unea ul ae mne nea aaa fe aa a a mt l e l a ual ala a ala uda a ala l ea le",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (12)",
+   "ala ola (5)",
+   "ola maa (2)",
+   "maa ala (2)",
+   "ola ola (2)",
+   "mne ala (2)",
+   "mnea ala (2)",
+   "lea bea (1)",
+   "ale ukl (1)",
+   "umal ala (1)",
+   "ala maa (1)",
+   "ala ada (1)",
+   "ala din (1)",
+   "lma ula (1)",
+   "ale ala (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 1": {
+  "inicio_descifrado": "aa la alea a aae qd a ma laa aa uer ue tuie lade a a aeue a ae a alaa da ue aa le a le a ba a le ue s le m ba e ba uia ue",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (7)",
+   "ala ane (2)",
+   "ale ala (2)",
+   "bin ala (2)",
+   "mne ama (2)",
+   "maa ala (2)",
+   "line ala (2)",
+   "mila ala (1)",
+   "anea ala (1)",
+   "ada ujd (1)",
+   "lila ala (1)",
+   "lis ala (1)",
+   "ala anea (1)",
+   "mnea ala (1)",
+   "ane mne (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 2": {
+  "inicio_descifrado": "lana fia e liad aba a ae ae a aas be ma u d la bia bat a ula aj la a a ane ma be a uada ala ba la a a daiir une afa d uqir la le",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (9)",
+   "ama ala (3)",
+   "lea ala (3)",
+   "bin ala (3)",
+   "ala bin (1)",
+   "ula ala (1)",
+   "lea uqd (1)",
+   "ala ane (1)",
+   "bem ala (1)",
+   "anea ala (1)",
+   "moa ula (1)",
+   "ala ueu (1)",
+   "akla abn (1)",
+   "uama ala (1)",
+   "bin ane (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 3": {
+  "inicio_descifrado": "j dba da ua ufa a ui alt be a le uda a a ue mna us laa le le a did a a le ba tau a ma be uqid a ma be aliu n aa aa le la",
+  "pares_turcos_mas_frecuentes": [
+   "ala mna (1)",
+   "maa abn (1)",
+   "ala ala (1)",
+   "ala ola (1)",
+   "mna ala (1)",
+   "ula ala (1)",
+   "ule ola (1)",
+   "aliea ala (1)"
+  ]
+ },
+ "20261210 | Voynich A barajado 4": {
+  "inicio_descifrado": "umnn fe a lae a biqd la ad iea a ala a aa ar d aj e ba ue a ue la ae a e le a us lie aeaa ialga a ualas almad ba ma ue ma ul a",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (7)",
+   "ama ala (6)",
+   "mne bin (2)",
+   "ane ama (2)",
+   "ala ane (2)",
+   "mne ala (2)",
+   "maa ala (2)",
+   "ana ala (1)",
+   "ala auan (1)",
+   "olie umn (1)",
+   "lea uma (1)",
+   "alque umn (1)",
+   "ala ban (1)",
+   "ane mne (1)",
+   "ala lmn (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 1": {
+  "inicio_descifrado": "ma ue ala le le lin mue s ba taa ma la ale bia a ala le maa a jle la a baa aa ud a ms la a e ae uia ue lma le ma alea ma a ama",
+  "pares_turcos_mas_frecuentes": [
+   "ula ala (4)",
+   "fie ula (2)",
+   "mila ala (2)",
+   "ala lma (2)",
+   "umne ala (1)",
+   "lea ala (1)",
+   "ale ala (1)",
+   "ala jla (1)",
+   "bea mne (1)",
+   "ala bin (1)",
+   "moe ala (1)",
+   "ala ala (1)",
+   "lma ula (1)",
+   "bea mmn (1)",
+   "mna ala (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 2": {
+  "inicio_descifrado": "e liil ale aa ba mn a a ma le a le ma ma ba be ua lamu mila la mma mn uas ma j uma ua a be a uan a uima alml la ma mla le olal os",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (6)",
+   "ula ala (5)",
+   "mne ala (3)",
+   "lma ula (2)",
+   "ala mnea (2)",
+   "ala uad (2)",
+   "lea ala (2)",
+   "mne ula (2)",
+   "bea ula (2)",
+   "mne umn (1)",
+   "anea ala (1)",
+   "ala maa (1)",
+   "mnea ula (1)",
+   "ula lea (1)",
+   "ala ola (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 3": {
+  "inicio_descifrado": "ml le le alma e fa lfan fa ma ue miip la a a taqir almaale le baaolia adle fa mn lkr ale ks fe uie lald alua uma fa dma b alie umn molaa ue a a ar ma",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (12)",
+   "ale ala (10)",
+   "ala lmn (5)",
+   "alie ala (4)",
+   "alie umn (2)",
+   "almn ala (2)",
+   "ala alan (1)",
+   "fie fmn (1)",
+   "aua ada (1)",
+   "alie ula (1)",
+   "ama ala (1)",
+   "uan fie (1)",
+   "fie ala (1)",
+   "alie ule (1)",
+   "ala ada (1)"
+  ]
+ },
+ "20261210 | Voynich B barajado 4": {
+  "inicio_descifrado": "fa atr a fa ule fe le ale ue laltla aln ue salk a fie ua ale la a ala fma ualda laan ue alt ula ae aa ua lmn ala alma ule ua ala a alaua la le mn",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (14)",
+   "ale ala (9)",
+   "alie ala (6)",
+   "fie ala (5)",
+   "ula ala (4)",
+   "ala ola (2)",
+   "ala maa (2)",
+   "maa ala (2)",
+   "alie ula (2)",
+   "alie umn (2)",
+   "alie fie (2)",
+   "fie ula (2)",
+   "mil ala (1)",
+   "ala aola (1)",
+   "fie fmn (1)"
+  ]
+ },
+ "20261216 | Control: texto real cifrado": {
+  "inicio_descifrado": "allqde msafate uaper alnmahun fi alaiagte alnamaih upaer umrauh mnean almalmadi uumoadi umrauh uaomlua fie nbat uualaala almaiye almuy aladean aalad mn aluinae ufatqe rtuq albian trsl alaiugea asro mn ubrcir ulalmadr uanaml ukanea afras rean tbart fi la sbq",
+  "pares_turcos_mas_frecuentes": [
+   "alle toala (10)",
+   "obd alle (8)",
+   "abu obd (7)",
+   "rsul alle (7)",
+   "abi onan (6)",
+   "mulana aide (6)",
+   "ala anea (5)",
+   "ola hsb (4)",
+   "alle mhmd (4)",
+   "aldi kad (3)",
+   "ule olie (3)",
+   "tati ola (3)",
+   "onan fars (3)",
+   "abu ashaq (3)",
+   "alfqie alqapi (3)"
+  ]
+ },
+ "20261216 | Voynich A": {
+  "inicio_descifrado": "lhab ul e hme a an ltib n la aa ban le a n lr ame ae hbi le le us bnqt le a ue ai laen lib ae bn ba ua uie taun lle a ue a us br",
+  "pares_turcos_mas_frecuentes": [
+   "urq ula (2)",
+   "lan urq (1)",
+   "maa ala (1)",
+   "ala ala (1)",
+   "maa ola (1)",
+   "ula ala (1)",
+   "aba nma (1)",
+   "ala urd (1)",
+   "olie ala (1)"
+  ]
+ },
+ "20261216 | Voynich B": {
+  "inicio_descifrado": "lmua alqit aa albaal malua ala e mala ulan lua kliian aliolia a ale n uolin lb ae baolaa olin aaa alie aa la a me b e b ue uab ale ue ale ule le alkr b an be",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (24)",
+   "ale ala (13)",
+   "almn ala (4)",
+   "alie ala (4)",
+   "ala lmn (3)",
+   "fie ala (3)",
+   "ala ban (2)",
+   "alie uan (2)",
+   "alie ule (2)",
+   "ala lma (2)",
+   "alie fie (2)",
+   "fie alie (2)",
+   "malua ala (1)",
+   "alan ala (1)",
+   "fie ban (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 1": {
+  "inicio_descifrado": "bun a ale ne ala ams a ba balk ue ta aa ua diue uaid lea d a biar a dalk lie alae be la la la a ae m maa ue le a a aua a aln afa aa",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (6)",
+   "ala maa (3)",
+   "ala lma (2)",
+   "ane ala (2)",
+   "ula ala (2)",
+   "ane maa (2)",
+   "line ala (1)",
+   "lan mne (1)",
+   "ale ala (1)",
+   "lea ama (1)",
+   "moa ama (1)",
+   "alan olie (1)",
+   "one ule (1)",
+   "ala bin (1)",
+   "ona uma (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 2": {
+  "inicio_descifrado": "ala lma me a olia ue ls ua ba lma mn ma ba ua laa a ba uia me me le uqia lia be d ie e ua a a urid olie u be lira ua ada un un ula",
+  "pares_turcos_mas_frecuentes": [
+   "ula ala (4)",
+   "ala lma (2)",
+   "fie ala (2)",
+   "ala ala (2)",
+   "mat fie (1)",
+   "olie ala (1)",
+   "fie ula (1)",
+   "ala maa (1)",
+   "ala amraa (1)",
+   "lea ala (1)",
+   "ala ola (1)",
+   "mre uqd (1)",
+   "ala mna (1)",
+   "ali lma (1)",
+   "ale ala (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 3": {
+  "inicio_descifrado": "lae ulin f mbn olia bt llana ala aln be ubn blhse mdan bie an ale biia a la a lan da lalie e blt albn a la a ba ae fe olie un aae aeba ale a bl n",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (10)",
+   "ale ala (9)",
+   "ala maa (3)",
+   "ula mdr (3)",
+   "fie ala (2)",
+   "ama ala (2)",
+   "lea ala (2)",
+   "ala abn (2)",
+   "ala lin (2)",
+   "lan fie (1)",
+   "ala lbn (1)",
+   "ala aul (1)",
+   "alan ala (1)",
+   "uan bin (1)",
+   "bea ala (1)"
+  ]
+ },
+ "20261216 | Voynich A barajado 4": {
+  "inicio_descifrado": "an uala uit d us mie uie ule le ua un lula aa maa d la da a la e ua be bma ma ua me luie ua ma mn mla tlma uaa lla uaa a lma ula ua ue",
+  "pares_turcos_mas_frecuentes": [
+   "ala lma (4)",
+   "lma ula (3)",
+   "ala ala (3)",
+   "ula ala (2)",
+   "olia ula (1)",
+   "lea ala (1)",
+   "ale ala (1)",
+   "uane ada (1)",
+   "maa ala (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 1": {
+  "inicio_descifrado": "a n ue ala lktr ma lmale aya laue al ue la da ula uie dlie rma ale ma mn ule maa alila la alie ue molia molia ala aua ue olin uab dua ra iie uie fia adle aul",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (15)",
+   "ale ala (13)",
+   "alie umn (2)",
+   "fie umn (2)",
+   "ala maa (2)",
+   "ula ala (1)",
+   "bea ula (1)",
+   "alan ala (1)",
+   "ule fie (1)",
+   "lan aktr (1)",
+   "ama ala (1)",
+   "ula fie (1)",
+   "fie lile (1)",
+   "fie fmn (1)",
+   "ala ban (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 2": {
+  "inicio_descifrado": "d d la la uaa ale e ulie lale ua uamn fe a ua ue ula a uie a ua a uiil lban mude la lulae uie a e lmn a lilqt ald la aolia nle mn laa lala ue",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (20)",
+   "ale ala (9)",
+   "fie ala (5)",
+   "alie ala (4)",
+   "ula ala (4)",
+   "alie ula (3)",
+   "ama ala (2)",
+   "ala ban (2)",
+   "ala lmn (2)",
+   "ula alle (1)",
+   "amn umn (1)",
+   "lila ula (1)",
+   "ala uqt (1)",
+   "fie alie (1)",
+   "lma ula (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 3": {
+  "inicio_descifrado": "ite a us a n a a mua a ma e mn aa ea uta uma a mma ala mn lamn aua a a a a m ea lktb mua mor ma a ab ma lr a c mn a",
+  "pares_turcos_mas_frecuentes": [
+   "ula ala (1)",
+   "dar ala (1)",
+   "maa ala (1)",
+   "nia ula (1)",
+   "ala mtle (1)",
+   "mne mta (1)",
+   "lea mna (1)",
+   "ula lea (1)"
+  ]
+ },
+ "20261216 | Voynich B barajado 4": {
+  "inicio_descifrado": "ue abe lauij ba alin sa le me se a ue a le aa a a uia oraa ua a a ae ua mn da la ma a le a a ba de le a la ale be ta me",
+  "pares_turcos_mas_frecuentes": [
+   "ale ala (2)",
+   "ola urq (1)",
+   "fie lin (1)",
+   "fie urq (1)",
+   "ula ala (1)",
+   "ala ala (1)",
+   "lma raa (1)",
+   "lea ala (1)",
+   "ala uad (1)",
+   "alin ule (1)",
+   "bea maa (1)",
+   "maa uma (1)",
+   "ala ola (1)",
+   "urq ula (1)",
+   "raa ula (1)"
+  ]
+ },
+ "20261217 | Control: texto real cifrado": {
+  "inicio_descifrado": "blqde msafate uaper lnyahun fi aliaalte lnyaih upaer umrauh mgiem umwaadi ulmoadi almrauh uaomlur fie nbat uualada waaiye wauy uadean aald mn uusne ufatqe rtuq ubian trsl aliualea asro mn ubriq utwaadr alanaml uaanea afras rean tbart fi la sbq",
+  "pares_turcos_mas_frecuentes": [
+   "abu obd (10)",
+   "abi onan (6)",
+   "mulana aide (6)",
+   "ola hsb (4)",
+   "tati ola (3)",
+   "onan fars (3)",
+   "obd alle (3)",
+   "mhmd obd (3)",
+   "abu ashaq (3)",
+   "abu onan (3)",
+   "lle toala (3)",
+   "lle ola (3)",
+   "ola dar (2)",
+   "ola idie (2)",
+   "ili nqla (2)"
+  ]
+ },
+ "20261217 | Voynich A": {
+  "inicio_descifrado": "lhab ul e hme a an ldib n la aa ban le a n lq ame ae hbi le le un bnqd ld a ue ai laen lib ae bn ba ue uie daun lie a le a ln bq",
+  "pares_turcos_mas_frecuentes": [
+   "maa ala (1)",
+   "maa ola (1)",
+   "ula ala (1)",
+   "ala ala (1)",
+   "ale ala (1)",
+   "aba nma (1)",
+   "olie ala (1)",
+   "maa uma (1)"
+  ]
+ },
+ "20261217 | Voynich B": {
+  "inicio_descifrado": "lmfa adkrr aa albaad malua ala e mala ulan dua idiian alitlea a ale n utlen lb aa batlaa tlen aaa alie aa da a me b a b ue uab ale ue ale ule da adin b an ba",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (31)",
+   "ale ala (9)",
+   "ala ada (8)",
+   "alie ala (6)",
+   "almn ala (5)",
+   "ada ala (4)",
+   "alie fie (4)",
+   "ala ban (2)",
+   "alie uan (2)",
+   "uan fie (2)",
+   "ala lmn (2)",
+   "malua ala (1)",
+   "fie ula (1)",
+   "alan ala (1)",
+   "ula maa (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 1": {
+  "inicio_descifrado": "ama mla le j olia ue ms ua ba ala le la ba ua maa a ba bia le le ae uara ana bn d ne e ua a a biid olie u mn lnia ua ida ue ue ula",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (5)",
+   "ala mne (2)",
+   "mne ala (2)",
+   "ama ula (2)",
+   "ala lin (2)",
+   "ane ama (2)",
+   "mne que (1)",
+   "ala ane (1)",
+   "lea uma (1)",
+   "almn ala (1)",
+   "bea olie (1)",
+   "lea uan (1)",
+   "one ama (1)",
+   "lan mne (1)",
+   "lea kma (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 2": {
+  "inicio_descifrado": "la alk b uma ma me alaa ua ua ma lma mare uadk be da ale bid a la a la as aue a mue uma a la a t ae be olin ma ade dat fe a ma a",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (4)",
+   "ama ala (4)",
+   "uma bin (2)",
+   "ala one (2)",
+   "one ala (2)",
+   "alan ala (1)",
+   "uan bea (1)",
+   "ala baba (1)",
+   "bea lan (1)",
+   "ola mna (1)",
+   "ala ada (1)",
+   "ula maa (1)",
+   "eda ala (1)",
+   "fie ala (1)",
+   "mne ama (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 3": {
+  "inicio_descifrado": "le adua ala a aj air air aue ul al an uaue da ala a ul al l ul l ad bn bam ad am ae uaie ad al an aul auam all uad ala d uam uam ab al",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (8)",
+   "ale ala (3)",
+   "ala abn (2)",
+   "ala uad (1)",
+   "ala lun (1)",
+   "ala aul (1)",
+   "alti fie (1)",
+   "ada ala (1)",
+   "aula ula (1)",
+   "ala jla (1)"
+  ]
+ },
+ "20261217 | Voynich A barajado 4": {
+  "inicio_descifrado": "uli mbe a alaa a i ba ma ai ad d a mai a uaa a a ma mri a uamn mn aa ma i ba a ala un a ute a ia a ma te mn a isla ma",
+  "pares_turcos_mas_frecuentes": [
+   "lma ula (2)",
+   "atre maa (1)",
+   "ula lin (1)",
+   "lema ala (1)",
+   "maa ada (1)",
+   "ula maa (1)",
+   "ala lma (1)",
+   "ale ala (1)",
+   "urq ule (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 1": {
+  "inicio_descifrado": "t t da la uaa ale a llie lada ua uamn fe a ua ue lda a uie a ua a uiid lban muta da dllae uie a a dmn a lidus adt la aolia nle mn daa dala ua",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (27)",
+   "ale ala (8)",
+   "alie ala (7)",
+   "fie ula (4)",
+   "fie ala (4)",
+   "ula ala (3)",
+   "ala ban (3)",
+   "fie ada (2)",
+   "ada ala (2)",
+   "ama ala (2)",
+   "urs ada (2)",
+   "ala ada (2)",
+   "ula ada (1)",
+   "ala dkr (1)",
+   "ala dur (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 2": {
+  "inicio_descifrado": "lian e molaa aa a a a umle a umn n ala uaa de mia mfa ua ualkr ala le luale lama uie le ma ue u de lqib almla alkla ukr a ab alua lla ue ba ala le",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (11)",
+   "alie ala (8)",
+   "ale ala (6)",
+   "fie ala (5)",
+   "ala maa (2)",
+   "fie ula (2)",
+   "ula ala (2)",
+   "ala lma (1)",
+   "fie lan (1)",
+   "alle ulma (1)",
+   "alie uan (1)",
+   "alan ala (1)",
+   "ala ban (1)",
+   "ala lmn (1)",
+   "alie lan (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 3": {
+  "inicio_descifrado": "be afe lauir ala asqt laa le le lakr a me e ue aua d mn biua aolia ba a a aa bun ut ma ala ud mn le a a ala ma lie a la ala alie alua ukr",
+  "pares_turcos_mas_frecuentes": [
+   "alie ala (7)",
+   "ala ala (6)",
+   "ale ala (5)",
+   "ula ala (4)",
+   "ala lun (3)",
+   "ala maa (3)",
+   "maa ala (3)",
+   "alie lan (2)",
+   "fie ala (2)",
+   "ala lmn (2)",
+   "ama ala (2)",
+   "alie ule (2)",
+   "alie ula (2)",
+   "alie uan (1)",
+   "alie ban (1)"
+  ]
+ },
+ "20261217 | Voynich B barajado 4": {
+  "inicio_descifrado": "baa ma la alie da ue man da libaa uie umn la tfa a ba adqir a la lmn a ua fe uie ua alie a mala la daldla da ma lia la ue la ua baa aa ue le",
+  "pares_turcos_mas_frecuentes": [
+   "ala ala (14)",
+   "ale ala (9)",
+   "alie ala (6)",
+   "ala ada (4)",
+   "ada ala (3)",
+   "alie lan (2)",
+   "ula ala (2)",
+   "aule ala (2)",
+   "alie fie (2)",
+   "alie ula (2)",
+   "lila ala (2)",
+   "fie ada (2)",
+   "ala lmn (2)",
+   "almn ala (2)",
+   "ala ban (2)"
+  ]
+ }
+}
