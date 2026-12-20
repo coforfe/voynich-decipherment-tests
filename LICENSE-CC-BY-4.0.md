@@ -1,6 +1,6 @@
 # Licence for the reports, text, figures and results
 
-Copyright (c) 2026 coforfe (https://github.com/coforfe)
+Copyright (c) 2026 Carlos Ortega
 
 Everything in this repository that is not code is licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**. This covers:
@@ -16,7 +16,7 @@ Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 You may share and adapt this material for any purpose, including commercially, as long as you give appropriate
 credit, link to the licence and indicate if changes were made. Suggested credit:
 
-> coforfe, *Voynich Manuscript: 51 reproducible decipherment tests*,
+> Carlos Ortega, *Voynich Manuscript: 51 reproducible decipherment tests*,
 > https://github.com/coforfe/voynich-decipherment-tests, CC BY 4.0.
 
 ## Not covered by this licence
