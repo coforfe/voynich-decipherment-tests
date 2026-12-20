@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El enigma Voynich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE reportaje de divulgación: sobrio, preciso, con un objeto protagonista
+   IDEA una página de herbario medieval en la mesa de un laboratorio de análisis
+   PICTURE un folio del manuscrito dibujado (planta con raíces, pigmentos verde y azul, glifos inventados)
+   COLOUR fondo vitela, tinta ferrogálica, verde cardenillo dominante, azul azurita de acento; de noche, tinta profunda
+   TYPE Newsreader para titulares + Inter para el texto
+   LAYOUT titular a lo ancho; debajo folio grande y ficha de datos al lado; en móvil, titular, folio, datos */
+:root{color-scheme:light dark;--bg:light-dark(#f3ecdc,#16130f);--ink:light-dark(#22180f,#efe6d2);--soft:light-dark(#5d4c3b,#bcae95);--rule:light-dark(#cdbd9c,#3c342a);--green:light-dark(#2f6b4f,#5fae86);--blue:light-dark(#1f4f9a,#7aa4ea);--red:light-dark(#9a3b26,#e0866e);--band:light-dark(#e6dcc4,#1f1b16);--deep:#1f3d30;--deepink:#eef3ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6.2vw,72px)}
+h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dek{font-size:clamp(18px,1.8vw,21px);color:var(--soft);max-width:60ch;margin-top:16px}
+.by{font-size:14px;color:var(--soft);margin-top:10px}
+nav.scroll{display:flex;gap:4px 18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:15px;background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:6px 0}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--green);text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:stretch}
+.folio{position:relative;min-height:440px;border-radius:4px;overflow:hidden;background:#e8dbbd;box-shadow:0 1px 0 #b9a47a,0 10px 30px -18px #3a2a14}
+.folio svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;gap:0;align-content:start}
+.fact{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.fact:first-child{border-top:3px solid var(--ink)}
+.fact b{font-family:Newsreader,Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1;white-space:nowrap;color:var(--green)}
+.fact span{font-size:15px}
+.cap{font-size:13.5px;color:var(--soft);margin-top:8px}
+.green{background:var(--deep);color:var(--deepink)}
+.green h2,.green h3{color:#fff}
+.green .soft{color:#bcd2c4}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,40px)}
+.tl{position:relative;height:56px;margin:22px 0 8px}
+.tl .axis{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--rule)}
+.tl .seg{position:absolute;top:20px;height:16px;background:var(--green);border-radius:2px}
+.tl .dot{position:absolute;top:21px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl .dot.now{border-color:var(--red)}
+.tl .yr{position:absolute;top:40px;font-size:13px;color:var(--soft);transform:translateX(-50%)}
+.events{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.events li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.events time{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:20px;white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:20px;background:var(--green);border-radius:2px}
+.bar:first-child i{background:var(--blue)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.word{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px;font:700 clamp(26px,4vw,40px)/1 Newsreader,Georgia,serif}
+.word span{padding:6px 12px 10px;border-radius:3px;color:#fff}
+.word .p{background:var(--blue)}.word .c{background:var(--green)}.word .s{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.eva{font-style:italic;font-family:Newsreader,Georgia,serif;font-size:19px}
+.hyp{border-top:6px solid var(--c);padding-top:14px}
+.hyp .tag{font-weight:700;color:var(--c);font-size:15px}
+.hyp dl{margin:12px 0 0}
+.hyp dt{font-weight:700;font-size:14px;margin-top:10px}
+.hyp dd{margin:2px 0 0;font-size:15.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--rule)}
+thead th{border-top:3px solid var(--ink);font-size:14px}
+td:first-child{white-space:nowrap;font-family:Newsreader,Georgia,serif;font-weight:700;font-size:19px}
+.verdict{color:var(--red);font-weight:600}
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.new article{padding:16px 0;border-top:1px solid #ffffff40}
+.new time{font-weight:700;color:#9fd8b8;font-size:14px}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:#ffffff1f;margin-top:4px}
+.sources{font-size:14px;columns:2 300px;column-gap:40px;padding-left:18px}
+.sources li{margin-bottom:6px;break-inside:avoid}
+.chip{display:inline-block;font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:20px;white-space:nowrap;color:#fff;background:var(--c)}
+.ai td:first-child{font-size:17px}
+.ai .tool{display:block;font-size:14px;color:var(--soft)}
+.keys{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.verdict-box{border-left:4px solid var(--green);padding:4px 0 4px 16px;margin:18px 0;font-size:18px;max-width:70ch}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.folio{min-height:380px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font:600 13px Inter,sans-serif;color:var(--soft)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em;font-size:14px}.tl .yr.m{display:none}}
+@media(prefers-reduced-motion:no-preference){.folio .ink{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:write 2.4s ease-out .3s forwards}}
+@keyframes write{to{stroke-dashoffset:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:28px">
+ <div class="wrap">
+  <h1>El libro que nadie ha sabido leer en 600 años</h1>
+  <p class="dek">El Manuscrito Voynich es un códice del siglo XV escrito en un alfabeto que no se ha encontrado en ningún otro lugar. Ha resistido a criptógrafos militares, lingüistas y algoritmos de inteligencia artificial. Esto es lo que sabemos, lo que se sospecha y hacia dónde mira hoy la investigación.</p>
+  <p class="by">Infografía · actualizada en diciembre de 2026</p>
+  <div class="hero">
+   <figure class="folio" style="margin:0" aria-label="Dibujo de un folio del herbario del manuscrito: una planta con raíces y hojas, rodeada de líneas de escritura en un alfabeto desconocido">
+    <svg id="folio" role="img"></svg>
+   </figure>
+   <div class="facts">
+    <div class="fact"><b>1404–1438</b><span>Fecha del pergamino según el radiocarbono (Universidad de Arizona, 2009). Descarta una falsificación moderna.</span></div>
+    <div class="fact"><b>~240</b><span>páginas conservadas de unas 272. Faltan al menos 14 folios. Mide 23,5 × 16,2 cm.</span></div>
+    <div class="fact"><b>5</b><span>manos de escriba distintas, según el análisis paleográfico de Lisa Fagin Davis (2020).</span></div>
+    <div class="fact"><b>2</b><span>“dialectos” estadísticos en el texto, llamados Currier A y Currier B.</span></div>
+    <div class="fact"><b>0</b><span>desciframientos aceptados por la comunidad académica a finales de 2026.</span></div>
+    <p class="cap">Se conserva en la Biblioteca Beinecke de la Universidad de Yale con la signatura MS 408. Yale ha digitalizado el códice completo y cualquiera puede consultarlo en línea.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#historia">Su historia</a><a href="#texto">Qué tiene el texto</a><a href="#hipotesis">Tres hipótesis</a><a href="#fallidas">Soluciones fallidas</a><a href="#frontera">Lo último</a><a href="#ia">Inteligencia artificial</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band" id="historia">
+ <div class="wrap">
+  <h2>Seis siglos de dueños, cartas y conjeturas</h2>
+  <p>El códice pasó por la corte de Praga, por alquimistas, por los jesuitas de Roma y por un librero anticuario antes de llegar a Yale. Su recorrido es casi tan discutido como su contenido.</p>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <ol class="events" id="events"></ol>
+ </div>
+</section>
+
+<section class="band" id="texto" style="background:var(--band)">
+ <div class="wrap cols">
+  <div>
+   <h2>Parece un idioma, pero no se comporta como ninguno</h2>
+   <p>El texto, llamado <i>voynichés</i>, suma unos 170.000 caracteres. Para estudiarlo, los investigadores lo transcriben a letras latinas con el sistema convencional EVA. Ese texto transcrito muestra rasgos propios de un lenguaje real: la frecuencia de las palabras sigue la ley de Zipf y hay palabras que se agrupan según el tema de cada sección.</p>
+   <p>Pero también tiene rarezas que ningún idioma europeo conocido presenta. La entropía es muy baja, lo que indica que cada carácter es muy predecible a partir del anterior. Además, las palabras se repiten dos y tres veces seguidas, como en <span class="eva">qokedy qokedy dal qokedy qokedy</span>. Casi todas se construyen con el mismo molde rígido.</p>
+   <div class="word" aria-label="La palabra qokedy dividida en prefijo qo, núcleo ked y sufijo y"><span class="p">qo</span><span class="c">ked</span><span class="s">y</span></div>
+   <div class="legend"><span><b style="background:var(--blue)"></b>prefijo</span><span><b style="background:var(--green)"></b>núcleo</span><span><b style="background:var(--red)"></b>sufijo</span></div>
+   <p class="cap">Palabras muy frecuentes en la transcripción EVA: <span class="eva">daiin, ol, chedy, aiin, shedy, chol</span>.</p>
+  </div>
+  <div>
+   <h3>Un herbario ocupa más de la mitad del libro</h3>
+   <p style="font-size:15px;color:var(--soft)">Páginas por sección, según sus ilustraciones. Las plantas dibujadas no se han identificado de forma concluyente.</p>
+   <div class="bars" id="bars"></div>
+   <p class="cap">Además, ocho páginas solo tienen texto. Fuente: descripción del códice en Wikipedia a partir del catálogo de Yale.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hipotesis">
+ <div class="wrap">
+  <h2>Tres explicaciones compiten, y ninguna ha ganado</h2>
+  <p>Casi toda la investigación seria se agrupa en tres hipótesis. Cada una explica bien unos rasgos del texto y choca con otros.</p>
+  <div class="cols" id="hyps" style="margin-top:22px"></div>
+ </div>
+</section>
+
+<section class="band" id="fallidas" style="background:var(--band)">
+ <div class="wrap">
+  <h2>Los titulares de «descifrado» no han resistido la revisión</h2>
+  <p>Cada pocos años, una propuesta salta a la prensa como la solución definitiva. Los especialistas las rechazan por el mismo motivo: no permiten leer pasajes largos con un texto coherente ni el método produce los mismos resultados cuando lo aplica otra persona.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Año</th><th>Autor</th><th>Qué afirmaba</th><th>Por qué no convenció</th></tr></thead>
+   <tbody id="fails"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band green" id="frontera">
+ <div class="wrap">
+  <h2>Dónde está hoy la investigación</h2>
+  <p class="soft">El trabajo reciente no busca una traducción de golpe. Examina el objeto físico, mide el texto con más precisión y pone a prueba qué métodos del siglo XV podrían haberlo producido.</p>
+  <div class="new" id="news" style="margin-top:18px"></div>
+ </div>
+</section>
+
+<section class="band" id="ia">
+ <div class="wrap">
+  <h2>La inteligencia artificial tampoco lo ha leído</h2>
+  <p>Desde 2016 se han aplicado al voynichés detectores automáticos de idioma, redes neuronales y, más recientemente, grandes modelos de lenguaje como ChatGPT y Claude. Ninguno ha producido una traducción verificable. Su aportación real es otra: probar a gran escala hipótesis que antes se discutían a ojo y descartar las que no se sostienen.</p>
+  <p class="verdict-box">Un modelo de lenguaje no puede “traducir” un idioma del que no existe ningún texto paralelo. Lo que sí hace bien es medir patrones, simular cómo se habría escrito el texto y comprobar si una hipótesis encaja con los datos.</p>
+  <div class="keys"><span><span class="chip" style="--c:var(--green)">Revisado por pares</span> publicado en revista o congreso</span><span><span class="chip" style="--c:var(--blue)">Preprint</span> publicado sin revisión externa</span><span><span class="chip" style="--c:#7a6a55">Informal</span> foro o blog</span><span><span class="chip" style="--c:var(--red)">Sin pruebas</span> afirmación sin datos verificables</span></div>
+  <div class="scroll"><table class="stack ai">
+   <thead><tr><th>Fecha</th><th>Quién y con qué</th><th>Qué hicieron</th><th>Conclusión</th><th>Estado</th></tr></thead>
+   <tbody id="aitab"></tbody>
+  </table></div>
+  <p class="cap">Los preprints de 2026 citados aquí no habían superado una revisión por pares a principios de diciembre de 2026.</p>
+ </div>
+</section>
+
+<section class="band" id="fuentes">
+ <div class="wrap">
+  <h2>Fuentes</h2>
+  <ol class="sources">
+   <li><a href="https://en.wikipedia.org/wiki/Voynich_manuscript">Voynich manuscript</a>, Wikipedia (procedencia, secciones y resumen de propuestas).</li>
+   <li><a href="https://www.livescience.com/archaeology/undeciphered-voynich-manuscript-may-have-been-bound-out-of-order-study-finds">Live Science: el manuscrito pudo encuadernarse en desorden</a> (Davis y Layfield, 2026).</li>
+   <li><a href="https://archaeologymag.com/2026/10/voynich-manuscript-was-bound-in-the-wrong-order/">Archaeology Magazine, octubre de 2026</a>.</li>
+   <li><a href="https://www.iflscience.com/is-this-how-the-voynich-manuscript-was-made-a-new-cipher-offers-fascinating-clues-81786">IFLScience sobre el cifrado Naibbe</a> (Greshko, <i>Cryptologia</i>, 2025).</li>
+   <li><a href="https://tandfonline.com/doi/full/10.1080/01611194.2025.2566408">Greshko, artículo en <i>Cryptologia</i></a>.</li>
+   <li><a href="https://www.pageandprovenance.com/blog/voynich-manuscript-latest-research-what-we-know-in-2026">Page &amp; Provenance: investigación en 2026</a> (incluye el preprint de Parisel).</li>
+   <li><a href="https://www.medievalists.net/2024/09/hidden-secrets-of-the-voynich-manuscript-revealed-through-cutting-edge-scans/">Medievalists.net: imágenes multiespectrales</a> (septiembre de 2024).</li>
+   <li><a href="https://www.theartnewspaper.com/2024/09/25/voynich-manuscript-scans-reveal-early-decoding-attempt">The Art Newspaper: un intento temprano de descifrado</a>.</li>
+   <li><a href="https://www.smithsonianmag.com/smart-news/artificial-intelligence-takes-crack-mysterious-voynich-manuscript-180967983/">Smithsonian: la IA de Alberta y el hebreo</a> (Hauer y Kondrak).</li>
+   <li><a href="https://www.voynich.ninja/archive/index.php/thread-4785.html">Voynich Ninja: modelos GPT pequeños entrenados con el texto</a> (febrero de 2025).</li>
+   <li><a href="https://arxiv.org/abs/2609.20835">Turenne, preprint arXiv 2609.20835</a> (2026, uso de ChatGPT).</li>
+   <li><a href="https://arxiv.org/abs/2610.34499">Zhang y Sheng, preprint arXiv 2610.34499</a> (octubre de 2026).</li>
+   <li><a href="https://arxiv.org/abs/2610.02286">Schwartz, BootLoops, preprint arXiv 2610.02286</a> (octubre de 2026).</li>
+   <li><a href="https://www.lesswrong.com/posts/Adxnsud5siZTRAaT3/not-deciphering-the-voynich-manuscript">LessWrong: “Not deciphering the Voynich manuscript”</a> (octubre de 2026).</li>
+   <li><a href="https://www.neuralgrimoire.com/did-ai-decode-the-voynich-manuscript/">Neural Grimoire: afirmaciones sobre la IA y el Voynich, contrastadas</a>.</li>
+   <li><a href="https://theconversation.com/for-600-years-the-voynich-manuscript-has-remained-a-mystery-now-we-think-its-partly-about-sex-227157">The Conversation: Brewer y Lewis</a> (2024).</li>
+  </ol>
+  <footer><p>El dibujo del folio es una ilustración inspirada en el herbario del manuscrito, no una reproducción. Los glifos son trazos inventados al estilo del voynichés.</p></footer>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const events=[
+ [1404,'El pergamino','El radiocarbono fecha la piel entre 1404 y 1438. El texto se escribió probablemente poco después.'],
+ [1600,'Rudolf II','Según una carta posterior, el emperador lo compró por 600 ducados. No está demostrado.'],
+ [1608,'Horčický de Tepenec','Su nombre aparece en el primer folio, borrado y visible con luz ultravioleta. Fue alquimista de la corte de Praga.'],
+ [1639,'Georg Baresch','El alquimista praguense escribe a Athanasius Kircher, en Roma, para pedirle ayuda con el texto.'],
+ [1665,'Carta de Marci','Jan Marek Marci envía el libro a Kircher. La carta sigue unida al códice.'],
+ [1912,'Wilfrid Voynich','El librero lo compra a los jesuitas en Villa Mondragone, cerca de Roma, y le da su nombre.'],
+ [1950,'Friedman y Tiltman','Los criptógrafos que habían roto códigos en la guerra lo estudian sin éxito.'],
+ [1969,'Yale','Hans P. Kraus, que lo había comprado en 1961, lo dona a la Biblioteca Beinecke.'],
+ [2009,'Radiocarbono','La Universidad de Arizona data varias muestras del pergamino.'],
+ [2024,'Imagen multiespectral','Se publican escaneos con luz ultravioleta e infrarroja de diez páginas.'],
+ [2026,'Folios desordenados','Un estudio propone que las hojas se encuadernaron en un orden equivocado.']
+];
+const Y0=1400,Y1=2030,pos=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
+$('tl').innerHTML='<div class="axis"></div><div class="seg" style="left:'+pos(1404)+'%;width:'+(pos(1438)-pos(1404))+'%"></div>'+
+ events.slice(1).map(e=>'<div class="dot'+(e[0]>=2009?' now':'')+'" style="left:'+pos(e[0])+'%"></div>').join('')+
+ [1400,1500,1600,1700,1800,1900,2000].map((y,i)=>'<div class="yr'+(i%2?' m':'')+'" style="left:'+Math.max(2,pos(y))+'%">'+y+'</div>').join('');
+$('events').innerHTML=events.map(e=>'<li><time>'+(e[0]===1404?'1404–38':e[0]===1600?'h. 1600':e[0]===1608?'&lt;1622':e[0])+'</time><div><b>'+esc(e[1])+'.</b> '+esc(e[2])+'</div></li>').join('');
+
+const secs=[['Herbario',126],['Recetas',25],['Balneológica',20],['Astronómica',17],['Farmacéutica',16],['Cosmológica',14]];
+const mx=Math.max(...secs.map(s=>s[1]));
+$('bars').innerHTML=secs.map(s=>'<div class="bar"><span>'+s[0]+'</span><i style="width:'+(s[1]/mx*100)+'%"></i><em>'+s[1]+'</em></div>').join('');
+
+const hyps=[
+ ['--green','Hipótesis 1','Una lengua natural con alfabeto propio','El texto codifica un idioma real, quizá poco documentado por escrito, con una ortografía inventada o muy particular.',
+  'La ley de Zipf, la distribución de palabras por temas y las diferencias entre los “dialectos” A y B, que recuerdan a dos escribas con hábitos distintos.',
+  'Ningún idioma conocido tiene una entropía tan baja ni palabras tan repetitivas, y nadie lo ha relacionado de forma convincente con una familia lingüística.',
+  'William Friedman pensó en una lengua artificial. Hay propuestas basadas en lenguas romances, germánicas o asiáticas, ninguna confirmada.'],
+ ['--blue','Hipótesis 2','Un cifrado o código del siglo XV','Un texto en latín, italiano u otra lengua se transformó con un sistema que se podía aplicar a mano y que oculta el original.',
+  'Los médicos de la época recomendaban cifrar recetas sobre salud femenina. Un cifrado “verboso”, en el que cada letra se convierte en una sílaba, explicaría la baja entropía y las palabras con molde fijo.',
+  'Los cifrados conocidos de la época son mucho más sencillos. Tras décadas de criptoanálisis, nadie ha recuperado un texto legible.',
+  'John Tiltman (1950), Michael Greshko y el cifrado Naibbe (2025).'],
+ ['--red','Hipótesis 3','Un texto sin significado, generado con método','Alguien produjo páginas que parecen texto, con una técnica mecánica o mental que crea patrones sin contenido.',
+  'Una rejilla de Cardano (Rugg, 2003) o la “autocopia”, que consiste en copiar y modificar palabras ya escritas (Timm y Schinner, 2019–2020), reproducen muchas de sus estadísticas.',
+  'Cuesta explicar por qué el vocabulario cambia de sección a sección y por qué hay cinco escribas coordinados. Un preprint de 2026 tampoco logra reproducir todas sus restricciones con estos generadores.',
+  'Gordon Rugg, Torsten Timm, Andreas Schinner y Christophe Parisel (2026).']
+];
+$('hyps').innerHTML=hyps.map(h=>'<article class="hyp" style="--c:var('+h[0]+')"><div class="tag">'+h[1]+'</div><h3>'+h[2]+'</h3><p>'+h[3]+'</p><dl><dt>A favor</dt><dd>'+h[4]+'</dd><dt>En contra</dt><dd>'+h[5]+'</dd><dt>Nombres clave</dt><dd>'+h[6]+'</dd></dl></article>').join('');
+
+const fails=[
+ ['2014','Stephen Bax','Lectura parcial de 14 signos y 10 nombres propios, como plantas y estrellas.','Solo identificaba palabras sueltas y no permitía leer frases. Bax murió en 2017 sin completar una traducción.'],
+ ['2016–18','Bradley Hauer y Greg Kondrak','Un algoritmo concluyó que era hebreo con las letras de cada palabra reordenadas.','El “hebreo” obtenido no formaba frases coherentes. Los especialistas en manuscritos medievales no lo aceptaron.'],
+ ['2017','Nicholas Gibbs','Latín abreviado, copiado de un tratado de salud femenina.','Lisa Fagin Davis señaló que su lectura no producía un latín con sentido.'],
+ ['2019','Gerard Cheshire','Una lengua “protorromance” escrita con su propio alfabeto.','La comunidad lo rechazó y la Universidad de Bristol se desvinculó del trabajo.'],
+ ['2024','Eleonora Matarrese','Un dialecto alemán de la región de Carnia, en el norte de Italia.','Sin respaldo de especialistas ni una traducción que se pueda verificar.']
+];
+$('fails').innerHTML=fails.map(f=>'<tr><td>'+f[0]+'</td><td><b>'+f[1]+'</b></td><td>'+f[2]+'</td><td class="verdict">'+f[3]+'</td></tr>').join('');
+
+const news=[
+ ['Septiembre de 2024','Luz invisible sobre el pergamino','Lisa Fagin Davis publica imágenes multiespectrales de diez páginas tomadas en Yale. En el primer folio aparecen tres columnas borradas: dos alfabetos latinos y una de glifos. Davis cree que fueron un intento de descifrado del siglo XVII, quizá de Marci.','Hallazgo sobre la historia del libro'],
+ ['2024','Una lectura médica','Keagan Brewer y Michelle Lewis proponen en <i>Social History of Medicine</i> que los diagramas de las rosetas tratan del sexo y la concepción. Lo relacionan con el consejo del médico Johannes Hartlieb de cifrar los «secretos de las mujeres».','Interpretación de las imágenes'],
+ ['2025','Un cifrado hecho a mano que imita sus estadísticas','Michael Greshko presenta en <i>Cryptologia</i> el cifrado Naibbe. Trocea un texto latino o italiano en fragmentos de una y dos letras y genera un texto con rasgos muy parecidos al voynichés. Es una prueba de concepto y no demuestra que el autor usara ese sistema.','Revisado por pares'],
+ ['Abril de 2026','Restricciones que los generadores no imitan','Christophe Parisel describe en un preprint de arXiv restricciones de posición y dirección en los glifos. Ni una rejilla de Cardano ni un generador por casillas reproducen las cuatro a la vez.','Preprint, sin revisión por pares'],
+ ['Octubre de 2026','Un libro encuadernado en desorden','Lisa Fagin Davis y Colin Layfield (Universidad de Malta) publican en <i>Digital Medievalist</i> que el manuscrito fue concebido como hojas sueltas y se encuadernó mal en el siglo XV. Usan paleografía y análisis semántico latente para comparar páginas.','Revisado por pares']
+];
+$('news').innerHTML=news.map(n=>'<article><time>'+n[0]+'</time><h3 style="margin-top:4px">'+n[1]+'</h3><p style="font-size:15.5px">'+n[2]+'</p><span class="status">'+n[3]+'</span></article>').join('');
+
+const ST={p:['Revisado por pares','var(--green)'],pre:['Preprint','var(--blue)'],inf:['Informal','#7a6a55'],no:['Sin pruebas','var(--red)']};
+const ai=[
+ ['2016–18','Bradley Hauer y Greg Kondrak','Universidad de Alberta. Detector de idioma entrenado con 380 lenguas y descodificador de anagramas.','El sistema apuntó al hebreo con las letras de cada palabra desordenadas. Pasaron la primera línea por Google Translate y obtuvieron una frase sin sentido.','Ni los hebraístas ni los medievalistas lo aceptaron. Los propios autores dicen que no lo descifraron.','p'],
+ ['Feb. 2025','Experimento en el foro Voynich Ninja','Modelos GPT diminutos (unos 1,1 millones de parámetros) entrenados con textos en latín, inglés, esperanto y voynichés.','Comparó qué parte de las secuencias de dos y tres palabras generadas por cada modelo aparecían en su texto de entrenamiento.','En los idiomas reales coincidían muchas. En el voynichés, casi ninguna. El autor lo interpreta como falta de estructura sintáctica.','inf'],
+ ['Jul. 2026','Nicolas Turenne (Sorbonne Université)','ChatGPT para consultar palabras y nombres de plantas, junto con buscadores de imágenes.','Comparó 129 ilustraciones de plantas con herbarios medievales y probó sustituciones de letras frente a varias lenguas medievales.','Propone que el libro es un “pastiche” que imita los herbarios de la época sin contenido lingüístico. Depende de respuestas de ChatGPT que no se pueden reproducir con exactitud.','pre'],
+ ['Oct. 2026','Matthew Schwartz (Harvard)','BootLoops, un conjunto de herramientas para hacer ciencia con Claude, el modelo de Anthropic.','Incluye “lecturas del Voynich” entre sus campos de aplicación, junto a problemas de física y matemáticas.','Según la cobertura en prensa, ninguna lectura propuesta superó las pruebas. El artículo no detalla esos resultados y no hemos podido verificarlos.','pre'],
+ ['Oct. 2026','Xin Zhang y Victor S. Sheng (Texas Tech)','Simulación estadística bayesiana y algoritmos que intentan resolver cifrados, comprobados antes con textos de control.','Enfrentaron programas que copian palabras sin sentido con programas de cifrado y compararon el resultado con 28 textos en 16 idiomas.','Las estadísticas no bastan para elegir entre texto sin sentido y cifrado. Los programas que descifraron los textos de control no obtienen nada legible del Voynich. Un cifrado con diccionario de códigos sigue siendo posible.','pre'],
+ ['Oct. 2026','Blog en LessWrong','Red neuronal recurrente (GRU) entrenada por el autor, comparada con latín y con texto aleatorio.','Midió la entropía, la ley de Zipf y el peso de las palabras casi idénticas que aparecen juntas.','Ve más probable que el texto no tenga significado, aunque admite que no es una prueba concluyente.','inf'],
+ ['2026','Webs y repositorios abiertos','Modelos “propios” sin documentar y textos subidos a repositorios que no revisan los contenidos.','Anuncian traducciones de hasta el 30 % del texto o tratados médicos completos.','No aportan código, datos ni equipo identificable, y ningún especialista los ha respaldado.','no']
+];
+$('aitab').innerHTML=ai.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b><span class="tool">'+r[2]+'</span></td><td>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="chip" style="--c:'+ST[r[5]][1]+'">'+ST[r[5]][0]+'</span></td></tr>').join('');
+
+const s=$('folio');
+const G={o:'M3 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0',a:'M3 8a3 3 0 1 0 6 0M9 6v5',i:'M5 6v5',e:'M8 6c-4-1-5 5 0 5',d:'M3 8a3 3 0 1 0 6 0M9 11c0-5-1-8-3-9',y:'M3 8a3 3 0 1 0 6 0M9 6c0 6-2 8-5 9',n:'M3 11v-4c1-2 4-2 5 0v4',l:'M6 2v8c0 2 2 2 3 1',r:'M4 11v-5c1 0 3 0 4 1',ch:'M7 6c-4-1-4 5 0 5M12 6c-4-1-4 5 0 5M5 5h8',k:'M3 11c0-6 1-9 3-9s3 3 0 6M7 8c3-3 5-3 5 0v3M3 11h9',t:'M3 11c0-6 2-9 4-9M7 2c3 0 4 5 0 6M9 11V6',q:'M7 11V4L3 9h7',s:'M8 6c-3-1-5 2-2 3s2 3-2 2'};
+const words=['qo k e e d y','d a i i n','o l','ch e d y','a i i n','s ch e d y','ch o l','o r','a r','qo k a i n','o t e d y','ch o r','d a r','qo t e e y','o k a l','s a i n'];
+const W0=400,H0=560;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const lineOf=(x0,x1,y,sc)=>{let x=x0,out='';while(x<x1-30){const w=words[Math.floor(rnd()*words.length)].split(' ');const ww=w.reduce((a,g)=>a+(g.length>1&&g!=='qo'?12:g==='qo'?18:9),0)*sc;if(x+ww>x1)break;for(const g of w){if(g==='qo'){out+='<path d="'+G.q+'" transform="translate('+x+' '+(y-12*sc)+') scale('+sc+')"/>';x+=8*sc;out+='<path d="'+G.o+'" transform="translate('+x+' '+(y-12*sc)+') scale('+sc+')"/>';x+=10*sc;continue}out+='<path d="'+(G[g]||G.o)+'" transform="translate('+x+' '+(y-12*sc)+') scale('+sc+')"/>';x+=(g.length>1?12:9)*sc}x+=7*sc}return out};
+let txt='';
+for(let r=0;r<5;r++)txt+=lineOf(36,364,46+r*19,1.05);
+for(let r=0;r<7;r++)txt+=lineOf(36,150,170+r*19,1.05);
+for(let r=0;r<4;r++)txt+=lineOf(36,364,448+r*19,1.05);
+const leaf=(cx,cy,rx,ry,rot,fill)=>'<g transform="translate('+cx+' '+cy+') rotate('+rot+')"><ellipse rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="#3b2a1a" stroke-width="1.6"/><path d="M'+(-rx)+' 0H'+rx+'" stroke="#2c4a2f" stroke-width="1.2" opacity=".7"/>'+[-.5,0,.5].map(k=>'<path d="M'+(k*rx)+' 0l'+(rx*.25)+' '+(-ry*.75)+'M'+(k*rx)+' 0l'+(rx*.25)+' '+(ry*.75)+'" stroke="#2c4a2f" stroke-width=".9" opacity=".6"/>').join('')+'</g>';
+const gr='#6f9a5a',gr2='#557f48';
+s.setAttribute('viewBox','0 0 '+W0+' '+H0);
+s.setAttribute('preserveAspectRatio','xMidYMid meet');
+s.innerHTML='<defs><radialGradient id="vel" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#efe4c8"/><stop offset="1" stop-color="#d8c69c"/></radialGradient><linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fc9"/><stop offset="1" stop-color="#3f5f9f"/></linearGradient></defs>'+
+ '<rect width="'+W0+'" height="'+H0+'" fill="url(#vel)"/>'+
+ '<path d="M0 0h'+W0+'v'+H0+'H0z" fill="none" stroke="#b49e70" stroke-width="10" opacity=".35"/>'+
+ '<ellipse cx="320" cy="500" rx="70" ry="30" fill="#c2ab78" opacity=".35"/>'+
+ '<g fill="none" stroke="#3b2a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85">'+txt+'</g>'+
+ '<g>'+
+ '<path d="M250 420c-30 10-60 4-80 18M250 420c10 14 4 26-12 34M250 420c26 6 52 0 70 14M250 420c-8 16-30 18-44 30M250 420c18 14 22 26 18 40" fill="none" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/>'+
+ '<ellipse cx="250" cy="415" rx="30" ry="16" fill="#9b6b3f" stroke="#3b2a1a" stroke-width="1.6"/>'+
+ '<path class="ink" style="--l:360" d="M250 405C246 340 262 290 248 230S256 160 252 140" fill="none" stroke="#4d6b3a" stroke-width="5" stroke-linecap="round"/>'+
+ leaf(208,350,40,13,-28,gr)+leaf(296,330,44,14,24,gr2)+leaf(212,285,36,12,-38,gr2)+leaf(290,262,38,12,30,gr)+leaf(222,210,30,10,-44,gr)+leaf(282,196,30,10,40,gr2)+
+ '<g transform="translate(252 128)">'+[0,1,2,3,4,5,6].map(k=>'<ellipse rx="10" ry="24" transform="rotate('+(k*26-78)+') translate(0 -20)" fill="url(#bl)" stroke="#2a2a4a" stroke-width="1.4"/>').join('')+'<circle r="11" fill="#b5492c" stroke="#3b2a1a" stroke-width="1.5"/></g>'+
+ '</g>';
+}
+</script>
+</body>
+</html>

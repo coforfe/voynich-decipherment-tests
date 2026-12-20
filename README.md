@@ -74,13 +74,15 @@ when it was downloaded and its SHA-256.
 
 | File | What it is |
 |:--|:--|
+| [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
+| [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 51 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
 | [`resultados/`](resultados/) | CSV results of every test |
 
-While the repository is private, download the HTML report and open it in a browser. GitHub only shows HTML files as
+While the repository is private, download the HTML files and open them in a browser. GitHub only shows HTML files as
 source code.
 
 ## The 51 tests
@@ -145,6 +147,7 @@ figuras/       Basic statistics figures
 informes/      Self-contained HTML reports (English and Spanish)
 datos/         PROCEDENCIA.md: provenance of every external file (the files themselves are not included)
 docs/img/      Images used in this README
+video/         Background infographic (Spanish original and English translation), also the video's introduction
 ```
 
 Script names, comments and the working log are in Spanish. The English report explains each test in full.

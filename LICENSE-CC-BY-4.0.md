@@ -9,6 +9,7 @@ Everything in this repository that is not code is licensed under the
 - `README.md` and `informe_voynich.md`;
 - `datos/PROCEDENCIA.md`;
 - the figures in `figuras/` and `docs/img/`;
+- the background infographic in `video/index.html` and its translation `video/intro_en.html`;
 - the results in `resultados/`.
 
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
