@@ -1,14 +1,29 @@
 # Voynich Manuscript: 51 reproducible decipherment tests
 
-**No hidden language was found. The text does have structure, and one feature had not been described before: the first
-glyph of each line depends on the first glyph of the line before.**
+## Executive summary
+
+*Last updated: 20 December 2026, after test 51. This summary is revised as the analysis progresses.*
+
+- **No language underneath.** 25 texts in languages of the manuscript's time and region show no sign of a match. Simple
+  substitution and verbose ciphers fail as well.
+- **Structured, but not like a language.**
+  - Words are built from parts in fixed positions.
+  - Word order is weak.
+  - Each line works as a unit.
+  - Near-identical words repeat far more often than in any language.
+- **New finding: line initials are linked.** The first glyph of each line depends on that of the line before: repeats
+  are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this.
+- **It is a shared rule.** All five scribes follow the same preferences, in both Currier dialects (A and B). A table
+  taken from one scribe predicted two others, in a check registered in advance.
+- **Best model so far.** A systematic scribe who enciphers with a key that restarts on every line and pads by copying
+  words reproduces 9 of 12 features on new texts. It does not yet reproduce the initials rule in full.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
 Library). It covers 51 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
-![Cover slide](docs/img/slide_09.jpg)
+![Cover slide](docs/img/cover.jpg)
 
 ## Key findings
 
@@ -51,9 +66,9 @@ when it was downloaded and its SHA-256.
    - At 500 px there is no signal at line starts.
    - At 2000 px there is a weak, non-significant hint of a pen refill when a new line starts.
 
-![Line initials are linked: folio 44v](docs/img/slide_29.jpg)
+![Line initials are linked: folio 44v](docs/img/initials.jpg)
 
-![Languages of the period, one by one](docs/img/slide_19.jpg)
+![Languages of the period, one by one](docs/img/languages.jpg)
 
 ## Read the results
 
@@ -117,9 +132,9 @@ source code.
 | 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
 | 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
 
-![What remains](docs/img/slide_33.jpg)
+![What remains](docs/img/remains.jpg)
 
-*The slides come from the narrated summary video of the first 49 tests.*
+*The slides come from the narrated summary video of the 51 tests.*
 
 ## Repository layout
 

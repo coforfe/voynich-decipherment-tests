@@ -1760,11 +1760,12 @@ python3 -I analisis/prueba_alternancia_iniciales.py .   # unos 3 minutos
 python3 -I analisis/prueba_sustitutos_comunes.py . compartir   # segundos
 python3 -I analisis/prueba_sustitutos_comunes.py . comprobar   # 2 minutos; usa la predicción ya registrada
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
-python3 -I analisis/generar_video.py .      # vídeo de las 49 pruebas en inglés (voz Samantha de macOS): video/voynich_49_tests_en.mp4
-python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_49_pruebas_es.mp4
+python3 -I analisis/generar_video.py .      # vídeo de las 51 pruebas en inglés (voz Samantha de macOS): video/voynich_51_tests_en.mp4
+python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_51_pruebas_es.mp4
+# La primera diapositiva es un resumen ejecutivo con fecha (RESUMEN_* en analisis/video_49.py): se actualiza a mano.
 # Ambos empiezan con la introducción de video/index.html (en inglés, video/intro_en.html), capturada con Google Chrome
 # sin ventana, y usan las imágenes de datos/raw/beinecke/*_2000 (ver analisis/video_49.py). Con --diapositivas solo
-# dibujan las diapositivas. Los vídeos anteriores de quince pruebas (video/voynich_15_*) se conservan.
+# dibujan las diapositivas. Los vídeos anteriores de 15 y 49 pruebas (video/voynich_15_*, video/voynich_49_*) se conservan.
 python3 -I analisis/generar_informes.py .
 ```
 

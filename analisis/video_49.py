@@ -1,4 +1,4 @@
-"""Ampliación del vídeo a las 49 pruebas. Se ejecuta dentro de `generar_video.py` (comparte sus variables).
+"""Ampliación del vídeo a las 51 pruebas (el archivo conserva su nombre). Se ejecuta dentro de `generar_video.py` (comparte sus variables).
 
 Añade:
   1. la introducción del usuario (`video/index.html` en español, `video/intro_en.html` en inglés): capturas de cada
@@ -6,7 +6,7 @@ Añade:
   2. imágenes del manuscrito (Beinecke MS 408, Yale University Library; descargadas a 2000 px, ver
      datos/PROCEDENCIA.md) en las diapositivas de los hallazgos: iniciales de línea (f44v), secciones y escribas,
      zodiaco, tinta palabra a palabra, dibujos del herbario;
-  3. las diapositivas de las pruebas 16-49 y unas conclusiones nuevas.
+  3. las diapositivas de las pruebas 16-51 y unas conclusiones nuevas.
 La captura de la introducción necesita Google Chrome en /Applications; las fuentes de la página se cargan de Google Fonts.
 """
 import csv as _csv
@@ -272,6 +272,16 @@ NUEVAS_ES = [
               "Frente a cada sección suelta del manuscrito, se parece casi tanto como las secciones reales se parecen entre sí.",
               "Pero también enlaza las iniciales de línea, y lo hace al revés: repitiendo la inicial de la línea anterior, mientras que el Voynich la evita.",
               "Al escriba le falta, por tanto, una regla de alternancia al empezar cada línea."]),
+    dict(etiqueta="PRUEBAS 50 Y 51", titulo="Una regla común a todos los escribas", img="escribas", veredicto=("Dato", DATO),
+         puntos=["Solo evitar repetir no basta: hay parejas preferidas (50)",
+                 "Las cinco manos prefieren las mismas: o-q, d-q, q-c (51)",
+                 "Correlación media 0,44 (z 6,6), también entre A y B",
+                 "Una tabla del escriba 1 predice a los escribas 2 y 3"],
+         voz=["Añadimos al escriba una regla para no repetir la inicial de la línea anterior.",
+              "Da el signo correcto, pero no basta: en el Voynich, además de evitar la repetición, hay parejas de iniciales preferidas, como o seguida de q, o d seguida de q.",
+              "Esas preferencias son las mismas en las cinco manos, y también entre los dos dialectos, A y B: la correlación media es de cero coma cuarenta y cuatro.",
+              "Una tabla sacada solo del primer escriba predijo las preferencias de los escribas dos y tres, en una comprobación registrada de antemano.",
+              "Pero cambiar la letra solo cuando se repetiría no alcanza toda su fuerza: la preferencia afecta a todas las líneas."]),
     dict(etiqueta="PRUEBAS 43 Y 49", titulo="La tinta, palabra a palabra", img="tinta", veredicto=("Indicio débil", PARC),
          puntos=["5.122 palabras, imágenes a 2000 px", "La tinta cambia cada pocas palabras",
                  "Al cambiar de línea, más subidas bruscas: 5,9 % frente a 1,4 %", "Neto: +3,5 puntos [−0,3; 6,0]"],
@@ -293,15 +303,15 @@ NUEVAS_ES = [
 ]
 FINAL_ES = [
     dict(etiqueta="LO QUE QUEDA", titulo="Entonces, ¿qué es el Voynich?",
-         puntos=["Ninguna lengua debajo, en 49 pruebas",
+         puntos=["Ninguna lengua debajo, en 51 pruebas",
                  "Palabras por piezas fijas, orden débil, la línea como unidad, muchas repeticiones",
                  "Lo que más se acerca: un escriba sistemático que cifra y rellena",
-                 "Le falta la regla de alternancia de las iniciales"],
+                 "Las iniciales siguen una tabla común en todas las líneas"],
          voz=["Entonces, ¿qué es el Voynich?",
-              "En cuarenta y nueve pruebas no apareció ninguna lengua debajo.",
+              "En cincuenta y una pruebas no apareció ninguna lengua debajo.",
               "Lo que hay que explicar es un procedimiento que haga a la vez cuatro cosas: palabras construidas con piezas en posiciones fijas, un orden débil entre palabras, la línea como unidad y muchas repeticiones de palabras parecidas.",
               "Ni las lenguas reales, ni las inventadas, ni el galimatías espontáneo, ni los códigos lo consiguen.",
-              "Lo que más se acerca es un escriba sistemático que cifra con una clave por línea y rellena copiando, al que todavía le falta la regla con la que el manuscrito alterna las iniciales de línea."]),
+              "Lo que más se acerca es un escriba sistemático que cifra con una clave por línea y rellena copiando, al que todavía le falta reproducir la regla de las iniciales de línea: una tabla común a todos los escribas que se aplica en todas las líneas."]),
     dict(etiqueta="LÍMITES", titulo="Lo que estas pruebas no dicen",
          puntos=["Solo cubren las lenguas, los cifrados y los generadores descritos",
                  "Las reglas de los cifrados son nuestras; otras darían otras cifras",
@@ -376,6 +386,16 @@ NUEVAS_EN = [
               "Against each single section of the manuscript, it is almost as close as the real sections are to each other.",
               "But it also links line initials, and does so the wrong way round: by repeating the initial of the line before, whereas the Voynich avoids it.",
               "So the scribe is missing an alternation rule at the start of each line."]),
+    dict(etiqueta="TESTS 50 AND 51", titulo="A rule shared by every scribe", img="escribas", veredicto=("Data", DATO),
+         puntos=["Avoiding repeats is not enough: some pairs are preferred (50)",
+                 "All five hands prefer the same ones: o-q, d-q, q-c (51)",
+                 "Mean correlation 0.44 (z 6.6), also between A and B",
+                 "A table from scribe 1 predicts scribes 2 and 3"],
+         voz=["We gave the scribe a rule to avoid repeating the initial of the line before.",
+              "It gets the sign right, but it is not enough: besides avoiding repeats, the Voynich prefers certain pairs of initials, such as o followed by q, or d followed by q.",
+              "Those preferences are the same in all five hands, and also across the two dialects, A and B: the mean correlation is zero point four four.",
+              "A table taken only from the first scribe predicted the preferences of scribes two and three, in a check registered beforehand.",
+              "But swapping the letter only when it would repeat does not reach their full strength: the preference affects every line."]),
     dict(etiqueta="TESTS 43 AND 49", titulo="The ink, word by word", img="tinta", veredicto=("Weak hint", PARC),
          puntos=["5,122 words, images at 2000 px", "The ink changes every few words",
                  "At a line change, more sudden rises: 5.9% vs 1.4%", "Net: +3.5 points [−0.3; 6.0]"],
@@ -396,13 +416,13 @@ NUEVAS_EN = [
 ]
 FINAL_EN = [
     dict(etiqueta="WHAT REMAINS", titulo="So what is the Voynich?",
-         puntos=["No language found underneath, in 49 tests", "Words from fixed parts, weak order, the line as a unit, many repeats",
-                 "Closest: a systematic scribe who enciphers and pads", "Missing: the alternation rule for line initials"],
+         puntos=["No language found underneath, in 51 tests", "Words from fixed parts, weak order, the line as a unit, many repeats",
+                 "Closest: a systematic scribe who enciphers and pads", "Line initials follow a shared table, on every line"],
          voz=["So what is the Voynich?",
-              "In forty-nine tests, no language appeared underneath.",
+              "In fifty-one tests, no language appeared underneath.",
               "What needs explaining is a procedure that does four things at once: words built from parts in fixed positions, weak order between words, the line as a unit, and many repeats of similar words.",
               "Neither real languages, nor invented ones, nor spontaneous gibberish, nor codes manage it.",
-              "The closest is a systematic scribe who enciphers with a key per line and pads by copying, who still lacks the rule by which the manuscript alternates line initials."]),
+              "The closest is a systematic scribe who enciphers with a key per line and pads by copying, who still cannot reproduce the rule for line initials: a table shared by every scribe and applied on every line."]),
     dict(etiqueta="LIMITS", titulo="What these tests do not say",
          puntos=["They cover only the languages, ciphers and generators described", "The cipher rules are ours; others would give other figures",
                  "Every text and image is kept with its source and checksum", "Fixed seeds: every test can be rerun"],
@@ -413,23 +433,50 @@ FINAL_EN = [
 ]
 
 
+# ----------------------------------------------------------------------------------------- resumen ejecutivo
+# Primera diapositiva del vídeo. Se actualiza a mano cuando una prueba nueva cambia lo esencial (con su fecha).
+RESUMEN_FECHA = {"es": "20 de diciembre de 2026", "en": "20 December 2026"}
+RESUMEN_ES = dict(etiqueta="RESUMEN EJECUTIVO · " + RESUMEN_FECHA["es"].upper(), titulo="Lo esencial, hasta hoy",
+    puntos=["Ninguna lengua debajo: 25 lenguas de la época, sin señal",
+            "Palabras hechas de piezas fijas; la línea es la unidad",
+            "Hallazgo: la inicial de cada línea depende de la anterior",
+            "Es una regla común a los cinco escribas, en A y en B",
+            "Mejor modelo: un escriba que cifra y rellena; aún incompleto"],
+    voz=["Antes de empezar, lo esencial de lo que llevamos descubierto, a " + RESUMEN_FECHA["es"] + ".",
+         "En cincuenta y una pruebas no ha aparecido ninguna lengua debajo del texto: veinticinco lenguas de la época, sin señal.",
+         "Las palabras se construyen con piezas en posiciones fijas, y cada línea funciona como una unidad.",
+         "El hallazgo más concreto es que la primera letra de cada línea depende de la de la línea anterior, y que esa regla la comparten los cinco escribas, en los dos dialectos del manuscrito.",
+         "Lo que más se acerca es un escriba sistemático que cifra con una clave por línea y rellena copiando palabras, pero todavía no reproduce del todo esa regla."])
+RESUMEN_EN = dict(etiqueta="EXECUTIVE SUMMARY · " + RESUMEN_FECHA["en"].upper(), titulo="The key points so far",
+    puntos=["No language underneath: 25 period languages, no sign",
+            "Words built from fixed parts; the line is the unit",
+            "Finding: each line's initial depends on the previous one",
+            "A rule shared by all five scribes, in A and in B",
+            "Best model: a scribe who enciphers and pads; still incomplete"],
+    voz=["Before we begin, here are the key points of what we have found so far, as of " + RESUMEN_FECHA["en"] + ".",
+         "In fifty-one tests, no language has appeared underneath the text: twenty-five languages of the period, with no sign.",
+         "Words are built from parts in fixed positions, and each line works as a unit.",
+         "The most concrete finding is that the first letter of each line depends on that of the line before, and that this rule is shared by all five scribes, in both dialects of the manuscript.",
+         "The closest model is a systematic scribe who enciphers with a key per line and pads by copying words, but it does not yet fully reproduce that rule."])
+
+
 # ----------------------------------------------------------------------------------------- montaje de la lista
 def ampliar(base):
     base = [dict(s) for s in base]
     for s in base:
-        s["etiqueta"] = s.get("etiqueta", "").replace(" DE 15", " DE 49").replace(" OF 15", " OF 49")
+        s["etiqueta"] = s.get("etiqueta", "").replace(" DE 15", " DE 51").replace(" OF 15", " OF 51")
     portada, datos, mirada, pruebas = base[0], base[1], base[2], base[3:14]
     portada["portada"] = True
     if L == "es":
-        portada.update(sub="Cuarenta y nueve pruebas. Ninguna traducción.",
+        portada.update(sub="Cincuenta y una pruebas. Ninguna traducción.",
                        voz=["Con todo esto en mente, nos hicimos una pregunta sencilla: ¿qué clase de texto es?",
-                            "A lo largo de cuarenta y nueve pruebas comparamos el manuscrito con lenguas de su época, con cifrados y con generadores de texto sin sentido.",
+                            "A lo largo de cincuenta y una pruebas comparamos el manuscrito con lenguas de su época, con cifrados y con generadores de texto sin sentido.",
                             "Cada prueba llevaba sus controles, para saber qué podían detectar nuestros métodos y qué no."])
         datos["puntos"] = datos["puntos"][:3] + ["Imágenes: Beinecke MS 408 (Yale), desde la prueba 23"]
     else:
-        portada.update(sub="Forty-nine tests. No translation.",
+        portada.update(sub="Fifty-one tests. No translation.",
                        voz=["With all this in mind, we asked a simple question: what kind of text is it?",
-                            "Over forty-nine tests we compared the manuscript with languages of its time, with ciphers and with generators of meaningless text.",
+                            "Over fifty-one tests we compared the manuscript with languages of its time, with ciphers and with generators of meaningless text.",
                             "Every test came with controls, so that we knew what our methods could detect, and what they could not."])
         datos["puntos"] = datos["puntos"][:3] + ["Images: Beinecke MS 408 (Yale), from test 23 on"]
     datos.pop("eva", None)
@@ -448,4 +495,5 @@ def ampliar(base):
     pruebas[5]["img"] = "f88r"                     # prueba 6: etiquetas de tarros y raíces
     pruebas[5].pop("fig", None)
     nuevas, final = (NUEVAS_ES, FINAL_ES) if L == "es" else (NUEVAS_EN, FINAL_EN)
-    return INTRO + [portada, datos, mirada] + pruebas + nuevas + final
+    resumen = dict(RESUMEN_ES if L == "es" else RESUMEN_EN)
+    return [resumen] + INTRO + [portada, datos, mirada] + pruebas + nuevas + final
