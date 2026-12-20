@@ -1,5 +1,7 @@
 # Voynich Manuscript: 51 reproducible decipherment tests
 
+**English** · [Español](README.es.md)
+
 ## Executive summary
 
 *Last updated: 20 December 2026, after test 51. This summary is revised as the analysis progresses.*
@@ -146,7 +148,7 @@ resultados/    CSV and JSON results of every test, plus a few image crops
 figuras/       Basic statistics figures
 informes/      Self-contained HTML reports (English and Spanish)
 datos/         PROCEDENCIA.md: provenance of every external file (the files themselves are not included)
-docs/img/      Images used in this README
+docs/img/      Images used in the READMEs (Spanish versions in docs/img/es/)
 video/         Background infographic (Spanish original and English translation), also the video's introduction
 ```
 

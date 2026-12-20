@@ -6,7 +6,7 @@ Everything in this repository that is not code is licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**. This covers:
 
 - the reports in `informes/`;
-- `README.md` and `informe_voynich.md`;
+- `README.md`, `README.es.md` and `informe_voynich.md`;
 - `datos/PROCEDENCIA.md`;
 - the figures in `figuras/` and `docs/img/`;
 - the background infographic in `video/index.html` and its translation `video/intro_en.html`;

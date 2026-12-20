@@ -1,0 +1,218 @@
+# Manuscrito Voynich: 51 pruebas reproducibles de desciframiento
+
+[English](README.md) · **Español**
+
+## Resumen ejecutivo
+
+*Última actualización: 20 de diciembre de 2026, tras la prueba 51. Este resumen se revisa a medida que avanza el análisis.*
+
+- **Ninguna lengua debajo.** 25 textos en lenguas de la época y la región del manuscrito no dan ninguna señal. La
+  sustitución simple y los cifrados verbosos también fallan.
+- **Tiene estructura, pero no como una lengua.**
+  - Las palabras se construyen con piezas en posiciones fijas.
+  - El orden de las palabras es débil.
+  - Cada línea funciona como una unidad.
+  - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
+- **Hallazgo nuevo: las iniciales de línea se enlazan.** La primera letra de cada línea depende de la de la línea
+  anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace.
+- **Es una regla compartida.** Los cinco escribas siguen las mismas preferencias, en los dos dialectos de Currier (A y
+  B). Una tabla sacada de un escriba predijo a otros dos, en una comprobación registrada de antemano.
+- **El mejor modelo, por ahora.** Un escriba sistemático que cifra con una clave que vuelve a empezar en cada línea y
+  rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Todavía no reproduce del todo la regla de las
+  iniciales.
+
+Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
+Universidad de Yale). Son 51 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
+dónde salió, cuándo se descargó y su huella SHA-256.
+
+![Portada](docs/img/es/cover.jpg)
+
+## Hallazgos principales
+
+1. **Ninguna lengua debajo.**
+   - El programa de sustitución simple recupera entre el 99,8 % y el 100 % de las palabras de latín y español reales
+     cifrados así, pero en el Voynich solo encuentra coincidencias de azar.
+   - Un cifrado verboso con homófonos rompe textos reales cifrados de esa manera, pero en el Voynich no hace nada mejor
+     que el azar.
+   - 25 textos en lenguas próximas a la fecha del manuscrito (hacia 1404-1438) no dan ninguna señal:
+     - latín;
+     - italiano antiguo y occitano antiguo;
+     - alemán medio;
+     - hebreo y árabe medievales;
+     - catalán;
+     - veneciano, milanés y piamontés;
+     - alemánico y romanche;
+     - turco anatolio antiguo;
+     - persa y chagatai.
+2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
+   - las letras son demasiado predecibles (2,11 bits, frente a 3,04-3,32 en las lenguas reales);
+   - la misma palabra se repite seguida unas 20 veces más;
+   - las palabras se construyen con piezas en posiciones fijas.
+3. **La línea es una unidad.**
+   - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
+   - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
+   - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
+4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39, 47, 50 y 51).
+   - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,16 bits.
+   - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
+     frente al 20,3 % que daría el azar.
+   - Lo hacen tres de los escribas identificados por Lisa Fagin Davis (2020), en cuatro secciones. Ninguna de las 25
+     lenguas lo hace.
+   - Las parejas de iniciales preferidas (o-q, d-q, q-c…) son las mismas en todos los escribas y en Currier A y B:
+     - la correlación media es 0,44 (z 6,6);
+     - una tabla sacada solo del escriba 1 predice las preferencias de los escribas 2 y 3, en una comprobación
+       registrada de antemano.
+5. **El modelo que más se acerca es un escriba sistemático.**
+   - El escriba cifra con una clave que vuelve a empezar en cada línea y rellena con palabras copiadas.
+   - Ajustado con dos textos, reproduce 9 de 12 rasgos en textos nuevos.
+   - No llega a toda la fuerza de la regla de las iniciales.
+6. **La tinta.**
+   - A 500 px no hay señal al empezar la línea.
+   - A 2000 px hay un indicio débil, no significativo, de que la pluma se recargaba al empezar línea nueva.
+
+![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
+
+![Las lenguas de la época, una a una](docs/img/es/languages.jpg)
+
+## Dónde leer los resultados
+
+| Archivo | Qué es |
+|:--|:--|
+| [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 51 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
+| [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
+| [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
+| [`resultados/`](resultados/) | Resultados de cada prueba en CSV |
+
+Mientras el repositorio sea privado, hay que descargar los archivos HTML y abrirlos en el navegador: GitHub los muestra
+como código fuente.
+
+## Las 51 pruebas
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 1 | Sustitución simple | Descartada |
+| 2 | Cifrado verboso con homófonos | Descartada |
+| 3 | Texto sin significado | No demostrada, pero es la que mejor encaja |
+| 4 | Código silábico | Muy improbable |
+| 5 | Autocopia mejorada | No reproduce el Voynich |
+| 6 | Etiquetas y dibujos | Relación débil con los dibujos |
+| 7 | Cifrados y disfraces de la época | Casi todos descartados |
+| 8 | Alemán medieval | Sin indicios de alemán medieval |
+| 9 | Occitano e italiano antiguo | Sin indicios de occitano ni de italiano antiguo |
+| 10 | Hebreo medieval | Sin indicios de hebreo medieval |
+| 11 | Árabe medieval | Sin indicios de árabe medieval |
+| 12 | Catalán medieval | Sin indicios de catalán medieval |
+| 13 | Veneciano y milanés antiguos | Sin indicios de dialectos del norte de Italia |
+| 14 | Arco alpino | Sin indicios de lenguas alpinas |
+| 15 | Turco anatolio antiguo | Sin indicios de turco anatolio |
+| 16 | El Voynich barajado | El orden de las palabras no aporta nada |
+| 17 | El orden de las palabras, por escriba y sección | Orden débil, no nulo |
+| 18 | Una copiadora con reglas de línea | Reproduce la línea, no el orden |
+| 19 | La clave en páginas apartadas | Sin indicios |
+| 20 | El Voynich barajado con otras lenguas | El orden no aporta nada |
+| 21 | Otras transliteraciones | La huella se mantiene |
+| 22 | Persa y chagatai | Sin indicios |
+| 23 | Los dibujos del herbario y su texto | Sin relación detectable |
+| 24 | Un generador al estilo de Bouchard | Imita el orden, pero deja huella |
+| 25 | ¿Espacios falsos? | Explica las letras de contacto, no la forma |
+| 26 | Un generador combinado | No hay un punto que encaje |
+| 27 | La línea como unidad | Cada línea es una unidad |
+| 28 | El cifrado Naibbe | Reproduce la forma, no la secuencia |
+| 29 | Latín medieval con sus abreviaturas | Sin indicios, pero explica parte del efecto de línea |
+| 30 | ¿Son las etiquetas del zodíaco un calendario? | No es un calendario numerado |
+| 31 | Un cifrado que reinicia la clave en cada línea | Explica la línea como unidad, no el resto |
+| 32 | Autoclave por línea con autocopia | Se acerca más, pero las nulas diluyen las letras de contacto |
+| 33 | Texto llano de entradas cortas | El cruce entre líneas desaparece; el resto no cambia |
+| 34 | Tres gestos del escriba | Cada gesto arregla su rasgo, pero se pasa |
+| 35 | Galimatías escrito por personas | No tiene los rasgos de línea del Voynich |
+| 36 | Tablero conjunto y búsqueda de parámetros | Ajustado, el escriba llega a 9 de 12 rasgos en textos nuevos |
+| 37 | ¿A y B, el mismo cifrado con dos claves? | A y B difieren más que dos claves de este cifrado |
+| 38 | Una palabra del texto por línea | Líneas demasiado cortas o demasiadas nulas |
+| 39 | ¿Un acróstico? | **Hallazgo:** la inicial de cada línea depende de la de la línea anterior |
+| 40 | ¿Cada línea, un registro de tabla? | No hay campos fijos visibles |
+| 41 | Nomenclátor con palabras de casillas | Conserva la entropía y la secuencia de la lengua |
+| 42 | ¿Palabras que son números? | Vocabulario diez veces menor |
+| 43 | La tinta al principio y al final de la línea | Sin señal a esta resolución |
+| 44 | Las «voces mágicas» del Ars notoria | Parecen nombres de una lengua, no Voynich |
+| 45 | La Lingua ignota de Hildegarda | Solo coincide en los finales |
+| 46 | Chino clásico con tonos | Iguala la entropía y las repeticiones, pero no el resto |
+| 47 | El enlace de las iniciales, por escriba y sección | Lo hacen tres escribas en cuatro secciones |
+| 48 | El escriba ajustado, frente a cada sección y con rasgos nuevos | Pasa el examen de las secciones; falla el de las iniciales |
+| 49 | La tinta palabra a palabra, a 2000 px | Indicio débil de recarga al empezar línea |
+| 50 | El escriba con una regla de alternancia en la inicial | Una regla sencilla da el signo; la fuerza, no del todo |
+| 51 | ¿Comparten los escribas los sustitutos de la inicial? | Sí se comparten; la tabla común predice a otros escribas, pero no toda la fuerza |
+
+![Lo que queda](docs/img/es/remains.jpg)
+
+*Las diapositivas son del vídeo narrado que resume las 51 pruebas.*
+
+## Organización del repositorio
+
+```
+analisis/      Scripts de Python: uno por prueba (prueba_*.py, hipotesis_*.py), motores comunes y generadores de informes
+resultados/    Resultados de cada prueba en CSV y JSON, y algunos recortes de imagen
+figuras/       Figuras de estadística básica
+informes/      Informes HTML autónomos (español e inglés)
+datos/         PROCEDENCIA.md: procedencia de cada archivo externo (los archivos no se incluyen)
+docs/img/      Imágenes de los README (docs/img/es/, en español)
+video/         Infografía de contexto (original en español y traducción al inglés), que es también la introducción del vídeo
+```
+
+## Cómo reproducirlo
+
+**Requisitos:**
+- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1.
+- La prueba 46 necesita además pypinyin 0.56.
+- Los vídeos necesitan ffmpeg y la orden `say` de macOS.
+
+**Datos.** Los archivos de origen no se incluyen, por su tamaño (alrededor de 1 GB) y porque varios tienen licencia
+propia: CC BY-SA, CC BY-NC-SA, los derechos de las imágenes de la Biblioteca Beinecke y otras. Para reconstruirlos:
+1. Descarga cada archivo de [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) en `datos/raw/` o `datos/referencia/`,
+   como indica ese archivo.
+2. Compruébalo con la huella SHA-256 que figura allí.
+3. Ejecuta los scripts `analisis/preparar_*.py` para reconstruir `datos/derivados/`.
+
+Las fuentes principales son:
+- la transliteración Landini-Zandbergen ZL3b en EVA ([voynich.nu](https://www.voynich.nu/));
+- Project Gutenberg, Wikisource, Sefaria, OpenITI y el Internet Archive para los textos en otras lenguas;
+- las imágenes IIIF de la Biblioteca Beinecke.
+
+**Órdenes.** Cada prueba se ejecuta con `python3 -I analisis/<script>.py .` desde la raíz del repositorio. La lista
+completa y ordenada, con semillas y tiempos, está en el apartado «Reproducir» de [`informe_voynich.md`](informe_voynich.md).
+Los informes se regeneran con:
+
+```bash
+python3 -I analisis/generar_informes.py .
+```
+
+La prueba 51 registró su predicción antes de comprobarla. La predicción está en
+`resultados/prueba_sustitutos_prediccion.json`, junto con una copia del script en ese momento, con la misma huella
+SHA-256.
+
+## Límites
+
+- Las pruebas solo cubren las lenguas, los cifrados y los generadores descritos. Otras elecciones podrían dar otras
+  cifras.
+- Las reglas de los cifrados y del escriba son de este proyecto. Algunas variantes se diseñaron después de ver
+  resultados anteriores; el informe lo señala en cada caso.
+- Las pruebas de tinta miden lo oscura que se ve en las fotografías, no la cantidad de tinta.
+- Un resultado negativo significa «sin señal con este método», no que se haya demostrado que no hay nada.
+
+## Créditos
+
+- Imágenes del manuscrito: Beinecke MS 408, Biblioteca de la Universidad de Yale.
+- Transliteración: René Zandbergen y Gabriel Landini.
+- Identificación de los escribas: Lisa Fagin Davis (2020).
+- Cada texto externo y su licencia figuran en `datos/PROCEDENCIA.md`.
+
+Los análisis se escribieron y ejecutaron con ayuda de Claude (Anthropic) como asistente de programación.
+
+## Licencia
+
+- **Código** (`analisis/`): [MIT](LICENSE).
+- **Informes, textos, figuras y resultados:** [CC BY 4.0](LICENSE-CC-BY-4.0.md).
+- **Fuera de estas licencias:** las imágenes del manuscrito, que pertenecen a la Biblioteca de la Universidad de Yale, y
+  los textos de terceros, que conservan su propia licencia.
