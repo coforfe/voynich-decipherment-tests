@@ -1,0 +1,28 @@
+{
+ "prueba": 85,
+ "fecha": "2026-12-21T22:52:09+01:00",
+ "script_sha256": "7832ed0d8a9299b450cd9bc51d490bd25be8639d27508bfd7bd95ae957c2c8c2",
+ "script_prueba_84_sha256": "f6bce893ec16663892c2730b14271dbd62aa59413f877678c5b2ddb2da31e7af",
+ "libros_sha256": "883b44b420450ec08178cb789947064e29c69bf39be9ef3be9fe221430ba9bbe",
+ "libros": 8640,
+ "textos": 36,
+ "umbral": 0.8,
+ "acierto_con_parecido_de_hoja_como_el_del_voynich": {
+  "C": 0.9592476489028213,
+  "CD": 0.7981651376146789,
+  "BD": 0.5694444444444444,
+  "S": 0.7333333333333333,
+  "SD": 0.5029585798816568,
+  "SP": 0.6656716417910448
+ },
+ "cuadernillos_dados_por_sueltos": 0.06388888888888888,
+ "sueltos_reconocidos": 0.7547532197359982,
+ "lo_ya_visto": "De la prueba 84: hoja 0,78; mismo pliego 0,42 (0,80 con las centrales, entre hojas); seguidas de distinto pliego -0,08; resto -0,18. Con eso ya se espera que ganen los pliegos sueltos: la prueba cuantifica esa lectura y la expone a fallar. El montaje SP se añadió al ver que los otros daban poco parecido dentro del pliego. No se ha visto la medida «cruzadas», ni las medidas por mitades del libro, ni ninguna clasificación del Voynich.",
+ "regla": "Pliegos sueltos si S + SD + SP suman al menos 0,80; cuadernillo si suman 0,20 o menos; si no, sin decidir. Si la distancia a los libros del montaje ganador supera la del 97,5 % de los libros de ese montaje, se dice que ninguno encaja bien. Si una mitad del libro da la familia contraria (con 0,80), el resultado queda como indicio. El montaje concreto solo se nombra si él solo llega a 0,80.",
+ "prediccion": [
+  "Pliegos sueltos: S + SD + SP suman al menos 0,80.",
+  "El más votado no es S (el orden actual).",
+  "Ningún montaje concreto llega a 0,80 él solo.",
+  "El montaje ganador encaja (percentil de 97,5 o menos)."
+ ]
+}
