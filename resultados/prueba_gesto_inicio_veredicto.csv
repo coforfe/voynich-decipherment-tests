@@ -1,0 +1,13 @@
+gesto,papel,prediccion,valor,cumple
+D,principal,P1,12 de 12 dentro,True
+D,principal,P2,13.42 frente a 14.83 (-1.42),False
+D,principal,P3,-2.33,False
+D,principal,P4,"escriba 2: r 0.66, p 0.0042; escriba 3: r 0.58, p 0.0268",True
+D,principal,P5,"10 de 12 dentro; media +0.58, banda 0.20 a 0.64",True
+D,principal,P6,máximo 16 de 19,True
+C,secundaria,P1,12 de 12 dentro,True
+C,secundaria,P2,13.83 frente a 14.83 (-1.00),False
+C,secundaria,P3,-1.92,False
+C,secundaria,P4,"escriba 2: r 0.68, p 0.0016; escriba 3: r 0.61, p 0.0100",True
+C,secundaria,P5,"1 de 12 dentro; media -0.02, banda 0.20 a 0.64",False
+C,secundaria,P6,máximo 16 de 19,True

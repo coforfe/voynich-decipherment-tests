@@ -335,3 +335,14 @@ mismo resultado. No se descargaron imágenes.
 
 `analisis/prueba_tinta_palabras_emparejada.py` usa solo `resultados/prueba_tinta_palabras_detalle.csv`, de la prueba 49, sin
 volver a leer las fotos. El fallo lo señaló el archivo local `Codex_contribution/2026-12-21_09-07_revision_voynich.md`.
+
+## Usados o consultados el 2026-12-21 sin descargas de datos (pruebas 83 y 84, y antecedentes)
+
+La prueba 83 usa ZL3b, los textos ya guardados de Boccaccio, Curial e Güelfa, Justinger, Chiampel, Saadi y Sayf Sarayi, y las
+bandas de la 78. La 84 usa ZL3b y, en el análisis añadido, IT2a y GC2a (`raw/alternativas/`). No descargan nada.
+
+Para los antecedentes del enlace de iniciales se consultaron en línea `https://www.voynich.ninja/thread-4343.html` (leída
+directamente) y, con una herramienta automática, los hilos 4342, 5644, 5864 y 6139 del mismo foro,
+`https://github.com/alxbouchard/voynich-research/issues/32`, dos entradas de P. Feaster en griffonagedotcom.wordpress.com
+(18-08-2021 y 20-09-2021), arXiv 2608.17096 y 2610.34499, y Layfield y Davis (doi 10.4000/16k0a). No se pudo leer
+`https://www.academia.edu/180128705`. No se guarda copia en el proyecto.

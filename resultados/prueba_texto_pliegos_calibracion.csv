@@ -1,0 +1,16 @@
+comprobacion,representacion,valor,z,p,n
+recto y verso de la misma hoja,palabras,0.6819221385926612,6.7485221268645565,4.999750012499375e-05,75
+recto y verso de la misma hoja,signos,0.6683354975413425,8.252150169526809,4.999750012499375e-05,75
+recto y verso de la misma hoja,ambas,0.7427165266119992,8.763919659015752,4.999750012499375e-05,75
+"potencia A, fracción de palabras 0.0",ambas,0.01,,,200
+"potencia A, fracción de palabras 0.05",ambas,1.0,,,200
+"potencia A, fracción de palabras 0.1",ambas,1.0,,,200
+"potencia A, fracción de palabras 0.15",ambas,1.0,,,200
+"potencia A, fracción de palabras 0.2",ambas,1.0,,,200
+"potencia A, fracción de palabras 0.3",ambas,1.0,,,200
+"potencia B, fracción de palabras 0.0",ambas,0.035,,,200
+"potencia B, fracción de palabras 0.05",ambas,0.99,,,200
+"potencia B, fracción de palabras 0.1",ambas,1.0,,,200
+"potencia B, fracción de palabras 0.15",ambas,1.0,,,200
+"potencia B, fracción de palabras 0.2",ambas,1.0,,,200
+"potencia B, fracción de palabras 0.3",ambas,1.0,,,200

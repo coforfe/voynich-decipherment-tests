@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 82 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 84 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -14,7 +14,8 @@
   - El orden de las palabras es débil.
   - Cada línea funciona como una unidad.
   - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
-- **Hallazgo nuevo: las iniciales de línea se enlazan.** La primera letra de cada línea depende de la de la línea
+- **Las iniciales de línea se enlazan.** Lo describió antes tavie, en 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); aquí se
+  confirma por separado. La primera letra de cada línea depende de la de la línea
   anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
   se mantiene con tres transliteraciones y frente a controles de posición, longitud y maqueta.
 - **Es una regla del margen, compartida por todos.** Está solo en el primer signo de la línea: no hay rejilla, ni rima,
@@ -34,7 +35,7 @@
   predicción sellada de antemano.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 82 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 84 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -67,7 +68,8 @@ dónde salió, cuándo se descargó y su huella SHA-256.
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
    - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
      (pruebas 73 y 81).
-4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39 y 47-76).
+4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
+   ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
    - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
    - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
      frente al 14,1 % que daría el azar (cifra corregida en la prueba 59).
@@ -106,6 +108,9 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
    detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
    parecidas una vez controlados lengua, escriba y cuadernillo.
+8. **Los pliegos.** Las dos hojas de un pliego se parecen más en el texto que dos hojas cualesquiera del mismo cuadernillo,
+   escriba y lengua (prueba 84, predicción sellada, z 6,7): el escriba parece haber trabajado pliego a pliego, como ya
+   proponían Layfield y Davis (2026). No dice nada del significado.
 
 ![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
 
@@ -116,7 +121,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 82 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 84 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -127,7 +132,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
 navegador.
 
-## Las 82 pruebas
+## Las 84 pruebas
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -169,7 +174,7 @@ navegador.
 | 36 | Tablero conjunto y búsqueda de parámetros | Ajustado, el escriba llega a 9 de 12 rasgos en textos nuevos |
 | 37 | ¿A y B, el mismo cifrado con dos claves? | A y B difieren más que dos claves de este cifrado |
 | 38 | Una palabra del texto por línea | Líneas demasiado cortas o demasiadas nulas |
-| 39 | ¿Un acróstico? | **Hallazgo:** la inicial de cada línea depende de la de la línea anterior |
+| 39 | ¿Un acróstico? | La inicial de cada línea depende de la de la línea anterior (descrito antes por tavie, 2024) |
 | 40 | ¿Cada línea, un registro de tabla? | No hay campos fijos visibles |
 | 41 | Nomenclátor con palabras de casillas | Conserva la entropía y la secuencia de la lengua |
 | 42 | ¿Palabras que son números? | Vocabulario diez veces menor |
@@ -213,6 +218,8 @@ navegador.
 | 80 | Detalle de las plantas a resolución completa (predicción sellada) | Sin relación: se cumple la predicción |
 | 81 | El último signo al cerrar párrafo, por escriba y sección | Sobre todo de las estrellas del escriba 3 |
 | 82 | ¿Se reconocen los pliegos solo por los dibujos? (predicción sellada) · *Propuesta: Astra_6.3* | Indicio sin confirmar en el contorno; el color se parece más dentro del pliego |
+| 83 | El generador con un gesto al empezar la línea (predicción sellada) | Arregla el principio de línea, pero estropea el vocabulario |
+| 84 | ¿Cambia el texto por pliegos o por páginas seguidas? (predicción sellada) | Por pliegos, sí; por páginas seguidas, no está claro |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 

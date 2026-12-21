@@ -102,8 +102,8 @@ Lo que sí está hecho y comprobado:
     clave o con otra lengua.
 37. **Otras estructuras descartadas** (pruebas 38, 40, 41 y 42): una palabra del texto por línea, registros de tabla con
     campos fijos, un nomenclátor de códigos y tablas de números no reproducen el texto.
-38. **Iniciales de línea enlazadas** (prueba 39, hallazgo nuevo): el primer signo de cada línea depende del de la línea
-    anterior, algo que no pasa en ninguna lengua medida; no llega a dos líneas y es más débil que un acróstico: parece
+38. **Iniciales de línea enlazadas** (prueba 39; descrito antes por tavie en 2024, ver «Antecedentes»): el primer signo de
+    cada línea depende del de la línea anterior, algo que no pasa en ninguna lengua medida; no llega a dos líneas y es más débil que un acróstico: parece
     una regla de alternancia del escriba. La tinta, a 500 px, no muestra recargas de pluma al empezar la línea (prueba 43).
 39. **Lenguas inventadas y chino** (pruebas 44-46): las voces mágicas del *Ars notoria* y la *Lingua ignota* de
     Hildegarda tienen la entropía de una lengua y pocas palabras parecidas entre sí (la segunda solo coincide en lo
@@ -176,6 +176,12 @@ Lo que sí está hecho y comprobado:
     se parece algo más dentro del pliego (p 0,027, contra la predicción), pero no resiste sin los pliegos centrales
     (p 0,082) y depende de uno solo: indicio sin confirmar. El color, medida secundaria, es más estable (p 0,006) y
     apunta a tandas de pintura por pliego.
+63. **Un signo delante no basta** (prueba 83, predicción registrada): marcar la primera palabra de cada línea arregla el
+    principio de línea del generador (12 de 12), pero crea demasiadas palabras nuevas y baja de 14,8 a 13,4 rasgos de 19. En
+    el Voynich, la primera palabra sin su primer signo suele ser una palabra corriente (82 % frente a 63 % entera).
+64. **El texto cambia por pliegos** (prueba 84, predicción registrada): dentro del mismo cuadernillo, escriba y lengua, las dos
+    hojas de un pliego se parecen más que dos cualesquiera (z 6,7), también con otras transliteraciones. Las hojas seguidas
+    de distinto pliego, no con claridad (p 0,028; umbral 0,025). Confirma con controles a Layfield y Davis (2026).
 
 ## Qué es lo que se ha guardado
 
@@ -1385,7 +1391,7 @@ cada línea o de cada palabra (sustitución fija por iniciales del Voynich). Len
 | G4 + acróstico en las líneas | 0,443-0,523 | 0,115-0,163 | 0,033-0,049 | 0,011-0,017 | 0,001 | 1,3-2,2 (0,3-0,5) |
 | G4 + acróstico en las palabras | −0,049 a −0,011 | −0,022 a −0,016 | −0,053 a −0,005 | 0,011-0,017 | 0,497-0,512 | 3,6-4,1 (0,4-0,6) |
 
-**Hallazgo: la inicial de cada línea depende de la de la línea anterior.** Pasa en el Voynich (0,08-0,15 bits por encima
+**La inicial de cada línea depende de la de la línea anterior** (efecto ya descrito por tavie en 2024; ver «Antecedentes»). Pasa en el Voynich (0,08-0,15 bits por encima
 del azar) y en ninguna lengua medida. Pero desaparece a dos y tres líneas: es un enlace de cada línea con la anterior, no
 una deriva a lo largo de la página; y es de un tercio a un quinto de lo que da un acróstico. Las líneas no empiezan con
 la misma palabra más de lo esperado, y la misma inicial seguida es menos frecuente de lo esperado (en Voynich B #1, 9 %
@@ -2789,7 +2795,7 @@ detectaría peor. Los rasgos automáticos no ven lo que vería una persona. La a
 ## Recuento previo: la farmacia como índice del herbario (2026-12-21)
 
 **Propuesta: Astra_6.3** (experimento 2 de `Codex_contribution/2026-12-21_09-14_tres_experimentos.md`). Es una
-comprobación de viabilidad, **no una prueba numerada**: el 83 queda libre. Script:
+comprobación de viabilidad, **no una prueba numerada**: no lleva número. Script:
 [analisis/recuento_farmacia.py](analisis/recuento_farmacia.py), semilla 20261283. Datos:
 `resultados/recuento_farmacia_correspondencias.csv`, `recuento_farmacia_resumen.csv` y `recuento_farmacia_potencia.csv`.
 
@@ -2823,6 +2829,164 @@ de un mismo pliego. Zandbergen ya lo señala. Una sola pareja es compatible con 
 los nueve casos seguros tienen además el contraste de ZL3b. La lista de M. Knowles, que Zandbergen describe como amplia y
 con muchos casos dudosos, no se ha encontrado enlazada y no está contada. No se ha descargado ninguna imagen.
 
+## Antecedentes del enlace de iniciales (búsqueda del 2026-12-21)
+
+Hasta hoy este informe y los README llamaban «hallazgo nuevo» al enlace entre iniciales de línea (prueba 39) sin haber
+buscado antecedentes. **No es nuevo.** tavie lo presentó en el Voynich Day de 2024 y lo resumió en el foro voynich.ninja el
+8 de agosto de 2024 ([hilo 4343](https://www.voynich.ninja/thread-4343.html), leído directamente), con el nombre de
+«Vertical Impact Effect».
+
+| Fecha | Quién | Qué describe |
+|:--:|:--|:--|
+| 08-08-2024 | tavie, voynich.ninja, hilo 4343 | El primer signo de una línea depende del de la línea de arriba. Escriba 1 (herbario A): casi no hay o-o (una, frente a más de 40 esperadas), sobran o-q e y-o, faltan q-q. Escriba 2 (balneológica): faltan q-q, sobran d-q. En los dos sobran q-ch y q-sh. s-s no se evita |
+| 01-10-2026 | takrobat, voynich.ninja, hilo 6139 | Ciclo d → q → y → d (319 pasos frente a 191 al revés); solo cuenta la línea anterior; en A y B. Atribuye el efecto a tavie y a MarcoP |
+| 20-12-2026 | A. Bouchard, GitHub, incidencia 32 | Recuento en ZL3b e IT2a: la repetición es 1,5-1,6 veces menor que por azar; sobran o→q y q→ch. Cita a tavie |
+
+Lo que se midió aquí de forma independiente coincide: evitar la repetición, o→q, d→q y q→c, y que no llega a dos líneas. En
+las fuentes consultadas **no se ha encontrado descrito** lo siguiente, que no prueba que sea nuevo: que la cadena se corta en
+cada párrafo (prueba 64) y no está en las etiquetas (66); que la tabla es común a los escribas y la de uno predice a otros
+con la predicción registrada (51, 55, 67); que no es la gramática de dentro de la línea (61); y que no aparece en 25 lenguas,
+ni en copistas latinos ni en poesía con sus líneas reales (39, 62, 63).
+
+**Límite.** Muchas respuestas del foro solo se ven con cuenta y no se han leído. Un participante recuerda un hilo anterior
+sobre la secuencia de primeros signos, sin enlace ni fecha. Los hilos 6139 y la incidencia 32 los leyó una herramienta
+automática. No se han revisado listas de correo antiguas. Se ha quitado «hallazgo nuevo» del informe y de los README.
+
+## Pruebas 83 y 84: el gesto de principio de línea y el texto por pliegos (2026-12-21)
+
+### Octogésima tercera prueba: el generador con un gesto propio al empezar la línea (predicción registrada)
+
+Scripts: [analisis/prueba_gesto_inicio.py](analisis/prueba_gesto_inicio.py) y, añadido tras ver el resultado,
+[analisis/prueba_gesto_inicio_adicional.py](analisis/prueba_gesto_inicio_adicional.py). Semilla 20261283. Datos:
+`resultados/prueba_gesto_inicio_prediccion.json`, `resultados/prueba_gesto_inicio_calibracion.csv`,
+`resultados/prueba_gesto_inicio.csv`, `resultados/prueba_gesto_inicio_rasgos.csv`,
+`resultados/prueba_gesto_inicio_perfil.csv` y `resultados/prueba_gesto_inicio_veredicto.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: al generador sin significado de la prueba 78 le falla sobre todo el principio de línea. ¿Se arregla, sin
+  estropear lo demás, si el escriba marca la primera palabra de algunas líneas con un signo de principio de línea?
+- *Gesto*: con probabilidad e, un signo sacado de una lista fija de pesos: lo que sobra de cada signo al abrir línea, medido
+  solo en el escriba 1 (y, t, p, q, o, f). D, la principal, lo pone delante de la palabra; C, secundaria, cambia la primera
+  letra. Después actúa la regla del margen, sin cambios.
+- *Ajuste*: un solo número. e = 0,6 en las dos, elegido con cuatro textos mirando solo el efecto de principio de línea. La
+  primera rejilla acababa en 0,5 y se amplió, antes de sellar, porque el mejor valor caía en el borde.
+- *Predicciones para D*, con seis textos sin usar en pruebas de iniciales ni del generador, dos semillas cada uno:
+  - P1: el efecto de principio de línea, en su banda en 10 de 12 ejecuciones o más.
+  - P2: la media de rasgos dentro sube 0,7 o más frente a las mismas ejecuciones sin gesto.
+  - P3: los otros 18 rasgos no bajan más de 0,5.
+  - P4: el perfil por signos se parece al de los escribas 2 y 3 (r > 0,5; p < 0,05 con Bonferroni ×2).
+  - P5: la primera palabra es más larga que las demás en la medida del Voynich, en 10 de 12 o más.
+  - P6: ninguna ejecución llega a los 19 rasgos.
+- *Regla*: el gesto se da por bueno si se cumplen P1 a P4.
+- *Lo ya visto*: los rasgos sin gesto (prueba 78) y, en la calibración, que D alarga la primera palabra: P5 estaba medio vista.
+- *Sello*: commit local `4d23f25`, antes de comprobar.
+
+**Resultado.**
+
+| Predicción | D: signo delante | C: cambia la letra (secundaria) |
+|:--|:--:|:--:|
+| P1: principio de línea en su banda | 12 de 12, **sí** | 12 de 12, sí |
+| P2: rasgos dentro, frente a 14,8 sin gesto | 13,4, **no** | 13,8, no |
+| P3: los otros 18 rasgos | −2,3, **no** | −1,9, no |
+| P4: perfil de los escribas 2 y 3 | r 0,66 y 0,58, **sí** | r 0,68 y 0,61, sí |
+| P5: primera palabra más larga | 10 de 12, **sí** | 1 de 12, no |
+| P6: nadie llega a 19 | máximo 16, **sí** | máximo 16, sí |
+
+**No se da por bueno: arregla el principio de línea y estropea el resto.** Los rasgos que se pierden, en ejecuciones dentro
+de la banda (de 12):
+
+| Rasgo | Sin gesto | D | C |
+|:--|:--:|:--:|:--:|
+| Efecto de principio de línea | 1 | 12 | 12 |
+| Vocabulario | 8 | 2 | 4 |
+| Entropía h2 | 3 | 0 | 0 |
+| Longitud media de palabra | 4 | 2 | 5 |
+| Inicial y longitud de la primera palabra | 11 | 3 | 0 |
+
+*Añadido tras ver los datos* (`resultados/prueba_gesto_inicio_adicional.csv`): el gesto inventa demasiadas palabras. Porcentaje
+de palabras que también aparecen en otra parte de la muestra, entre las que empiezan por un signo de la lista:
+
+| Palabras | Voynich | D |
+|:--|:--:|:--:|
+| Primera de la línea, entera | 63 % | 47 % |
+| Primera de la línea, sin su primer signo | 82 % | 76 % |
+| Centro de la línea, entera | 85 % | 83 % |
+| Centro de la línea, sin su primer signo | 88 % | 65 % |
+
+En el Voynich, la primera palabra es más a menudo una palabra corriente si se le quita el primer signo que si se deja entera.
+En el centro de la línea esa ventaja casi no existe. Eso apoya la idea de un signo añadido al empezar, que tavie ya planteó en
+2024, pero en menos líneas que el 60 % del ajuste: el resto del efecto vendría de **elegir** palabras corrientes con esas
+iniciales.
+
+**Límite.** Un solo escriba y un solo gesto. Las bandas mezclan A y B. El análisis añadido no estaba previsto y pide su
+propia prueba, con un gesto que combine añadir y elegir.
+
+### Octogésima cuarta prueba: ¿cambia el texto por pliegos o por páginas seguidas? (predicción registrada)
+
+Scripts: [analisis/prueba_texto_pliegos.py](analisis/prueba_texto_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_texto_pliegos_adicional.py](analisis/prueba_texto_pliegos_adicional.py). Semilla 20261284. Datos:
+`resultados/prueba_texto_pliegos_prediccion.json`, `resultados/prueba_texto_pliegos_calibracion.csv`,
+`resultados/prueba_texto_pliegos.csv` y `resultados/prueba_texto_pliegos_detalle.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si se escribió pliego a pliego, las dos hojas de un pliego deberían parecerse más en el texto que dos hojas
+  cualesquiera. Si el orden actual es el de escritura, deberían parecerse más las hojas seguidas.
+- *Antecedente*: Layfield y Davis (2026, *Digital Medievalist* 19, doi 10.4000/16k0a) dan un parecido medio mayor entre hojas
+  conjugadas (0,433) que entre páginas enfrentadas (0,298). En lo leído de su artículo no constan controles de escriba, lengua ni
+  cuadernillo. Aquí todo se compara dentro del mismo cuadernillo, escriba y lengua de Currier.
+- *Medida*: parecido entre hojas con las palabras y las parejas de signos a la vez. Se eligió porque es la que mejor reconoce
+  que el recto y el verso son de la misma hoja (z 8,8), sin mirar los pliegos.
+- *A, pliego*: 37 parejas conjugadas de 12 grupos, descontada la distancia en hojas, frente a 20.000 emparejamientos al azar.
+- *B, orden*: 45 parejas de hojas seguidas que no son conjugadas, frente a 20.000 reordenaciones de los pliegos enteros.
+- *Regla*: umbral 0,025 en cada una. Para A, además, p < 0,05 sin los pliegos centrales y p ≤ 0,10 quitando cada cuadernillo.
+- *Control positivo*, con pliegos y órdenes falsos: con un 5 % de palabras compartidas se detecta el 100 % (A) y el 99 % (B) de
+  las veces; sin ellas, el 1 % y el 3,5 %. Informativas las dos.
+- *Predicción*: señal de pliego y no de orden.
+- *Sello*: commit local `06e4c9f`, antes de comprobar.
+
+**Resultado.**
+
+| Medida | Parejas | Valor (azar) | z | p |
+|:--|:--:|:--:|:--:|:--:|
+| **A: pliego** | 37 | 0,80 (0,08) | 6,7 | 0,00005 |
+| A sin los pliegos centrales | 24 | 0,80 (0,06) | 5,4 | 0,00005 |
+| A sin descontar la distancia | 37 | 0,68 (−0,01) | 6,5 | 0,00005 |
+| A quitando un cuadernillo cada vez | 32-35 | — | 5,8 a 6,9 | 0,00005 |
+| **B: hojas seguidas de distinto pliego** | 45 | 0,09 (−0,13) | 1,9 | 0,028 |
+| Caras interiores menos exteriores (secundaria) | 36 | 0,009 (0,000) | 0,8 | 0,21 |
+
+**El texto cambia por pliegos.** Se cumplen las dos predicciones: señal de pliego, con todas las condiciones (p 0,00005 es el
+mínimo que permiten 20.000 sorteos), y sin señal de orden, aunque por poco (0,028 frente a 0,025).
+
+*Añadido tras ver los datos* (`resultados/prueba_texto_pliegos_adicional.csv`): una señal tan clara obliga a buscar qué podría
+falsearla.
+
+| Comprobación | A: pliego, z (p) | B: orden, z (p) |
+|:--|:--:|:--:|
+| Descontando la longitud de las hojas | 6,3 (0,00005) | 1,5 (0,065) |
+| Separando también por sección | 6,0 (0,00005) | 1,0 (0,17) |
+| 120 palabras por hoja | 5,8 (0,00005) | 1,5 (0,072) |
+| Transliteración de Takahashi | 6,9 (0,00005) | 2,0 (0,022) |
+| Transliteración de Claston | 6,0 (0,00005) | 2,0 (0,019) |
+
+Parecido medio entre páginas (0 es la media de su grupo), con intervalo del 95 % remuestreando pliegos:
+
+| Páginas | Parecido |
+|:--|:--:|
+| De la misma hoja | 0,78 [0,54; 1,02] |
+| Del mismo pliego, en la otra hoja | 0,42 [0,19; 0,64] |
+| De hojas seguidas, de distinto pliego | −0,08 [−0,27; 0,11] |
+| Resto del grupo | −0,18 [−0,37; 0,00] |
+
+Lo más sencillo es que el escriba trabajara pliego a pliego. Va en la misma dirección que el color de la prueba 82 y confirma,
+con controles, lo que Layfield y Davis ya habían medido en el texto. No dice nada del significado: un texto con contenido que
+cambia de tema por pliegos y un texto sin significado copiado del pliego que se tiene delante darían lo mismo.
+
+**Límite.** No demuestra que los pliegos circularan sueltos ni en qué orden iban; B queda sin resolver, cerca del umbral y
+cambiante según la comprobación. El control positivo comparte palabras exactas y es más fácil de detectar que un aire
+común. Se sabe de otro análisis que dice que las hojas conjugadas no se parecen más (p 0,60; academia.edu 180128705), pero
+la página no se pudo leer. Pliegos, manos y lenguas son los de ZL3b.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -2849,8 +3013,10 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
   por su forma, siempre con las mismas líneas y con recto y verso por separado.
-- Dar al generador de la prueba 78 un gesto de principio de línea (una forma propia de la primera palabra), con
-  predicción registrada, para ver si llega a los 19 rasgos.
+- Dar al generador un principio de línea que combine añadir un signo en pocas líneas y elegir palabras corrientes con esas
+  iniciales (la prueba 83 vio que solo añadir crea demasiadas palabras nuevas).
+- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de la prueba 84), con un control de que el
+  método recupera un orden conocido.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
   etiquetas y con las entradas de otras secciones que también son cortas.
 - Relacionar las etiquetas con plantas identificadas o nombres de estrellas.
@@ -3038,7 +3204,11 @@ python3 -I analisis/prueba_plantas_detalle.py . comprobar      # prueba 80, 4 mi
 python3 -I analisis/prueba_cierre_grupos.py .                   # prueba 81, 10 segundos
 python3 -I analisis/prueba_pliegos.py . comprobar               # prueba 82, 30 segundos con 6 procesos; predicción ya sellada (commit ade5620)
 python3 -I analisis/prueba_pliegos_adicional.py .               # prueba 82, análisis añadido, 1 segundo
-python3 -I analisis/recuento_farmacia.py .                      # recuento previo a la 83 (no es una prueba), 12 segundos con 6 procesos
+python3 -I analisis/recuento_farmacia.py .                      # recuento de la farmacia (no es una prueba), 12 segundos con 6 procesos
+python3 -I analisis/prueba_gesto_inicio.py . comprobar          # prueba 83, 15 segundos con 6 procesos; predicción ya sellada (commit 4d23f25)
+python3 -I analisis/prueba_gesto_inicio_adicional.py .          # prueba 83, análisis añadido, 2 segundos
+python3 -I analisis/prueba_texto_pliegos.py . comprobar         # prueba 84, 1 segundo; predicción ya sellada (commit 06e4c9f; calibrar, 1 minuto)
+python3 -I analisis/prueba_texto_pliegos_adicional.py .         # prueba 84, análisis añadido, 3 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

@@ -1,4 +1,4 @@
-# Voynich Manuscript: 82 reproducible decipherment tests
+# Voynich Manuscript: 84 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -14,7 +14,8 @@
   - Word order is weak.
   - Each line works as a unit.
   - Near-identical words repeat far more often than in any language.
-- **New finding: line initials are linked.** The first glyph of each line depends on that of the line before: repeats
+- **Line initials are linked.** tavie described this earlier, in 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); it is
+  confirmed here independently. The first glyph of each line depends on that of the line before: repeats
   are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
   transliterations and against controls for position, length and layout.
 - **It is a rule of the margin, shared by all.** It lies only in the line's first glyph: there is no grid, no rhyme
@@ -34,7 +35,7 @@
   sealed in advance.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 82 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 84 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -67,7 +68,8 @@ when it was downloaded and its SHA-256.
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
      (tests 73 and 81).
-4. **New finding: line initials are linked** (tests 39 and 47–76).
+4. **Line initials are linked** (tests 39 and 47–76). tavie described the effect earlier, in August 2024
+   ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); until 21 December 2026 this README wrongly called it «new».
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
    - Lines avoid repeating the previous initial: in herbal A, 5.7% of consecutive lines start the same way, against
      14.1% expected by chance (figure corrected in test 59).
@@ -104,6 +106,9 @@ when it was downloaded and its SHA-256.
 7. **The drawings.** With the colour and layout of the paint (test 23), the shape of the plant (test 79) and the
    full-resolution detail (test 80, sealed prediction), the text is not more alike between pages with similar plants
    once language, scribe and quire are controlled.
+8. **The bifolia.** The two leaves of a bifolium are more alike in their text than any two leaves of the same quire, scribe
+   and language (test 84, sealed prediction, z 6.7): the scribe seems to have worked bifolium by bifolium, as Layfield and
+   Davis (2026) already proposed. It says nothing about meaning.
 
 ![Line initials are linked: folio 44v](docs/img/initials.jpg)
 
@@ -115,7 +120,7 @@ when it was downloaded and its SHA-256.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 82 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 84 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -125,7 +130,7 @@ when it was downloaded and its SHA-256.
 
 GitHub shows HTML files as source code: to read the reports, download them and open them in a browser.
 
-## The 82 tests
+## The 84 tests
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -160,7 +165,7 @@ GitHub shows HTML files as source code: to read the reports, download them and o
 | 36 | Joint scoreboard and parameter search | The tuned scribe reaches 9 of 12 features on new texts |
 | 37 | A and B, the same cipher with two keys? | A and B differ more than two keys would |
 | 38 | One plaintext word per line | Lines too short or too many nulls |
-| 39 | An acrostic? | **Finding:** each line's initial depends on the previous line's |
+| 39 | An acrostic? | Each line's initial depends on the previous line's (described earlier by tavie, 2024) |
 | 40 | Each line a table record? | No visible fixed fields |
 | 41 | Nomenclator with slot-built words | Keeps the language's entropy and sequence |
 | 42 | Words that are numbers? | Vocabulary ten times smaller |
@@ -204,6 +209,8 @@ GitHub shows HTML files as source code: to read the reports, download them and o
 | 80 | Plant detail at full resolution (sealed prediction) | No relation: the prediction holds |
 | 81 | The last glyph at paragraph end, by scribe and section | Mostly scribe 3's stars |
 | 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
+| 83 | The generator with a line-start gesture (sealed prediction) | Fixes the line start but spoils the vocabulary |
+| 84 | Does the text change by bifolium or by consecutive pages? (sealed prediction) | By bifolium, yes; by consecutive pages, unclear |
 
 ![What remains](docs/img/remains.jpg)
 
