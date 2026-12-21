@@ -1,0 +1,41 @@
+{
+ "prueba": 87,
+ "fecha": "2026-12-21T23:00:59+01:00",
+ "script_sha256": "4791286c36818740f93c23ee9f4f0a7faefd6c076ee121b4a511f77150e5ef5f",
+ "script_prueba_82_sha256": "013d43ed3b34f9e8779e9fe59a34dfb11b73e1baac2fbe607313a6316a369668",
+ "rasgos_sha256": "e1a9550ac0e43cb4345f77f260f0a72c5db947833fbf8958c204765a288b0fee",
+ "principal": "verde",
+ "parecido_entre_hojas": "media",
+ "informativa": true,
+ "potencia": {
+  "media, 0% de pliegos, 100% del color": 0.05,
+  "media, 30% de pliegos, 50% del color": 0.38,
+  "media, 50% de pliegos, 50% del color": 0.76,
+  "media, 100% de pliegos, 30% del color": 0.865,
+  "media, 100% de pliegos, 50% del color": 1.0,
+  "max, 0% de pliegos, 100% del color": 0.05,
+  "max, 30% de pliegos, 50% del color": 0.2725,
+  "max, 50% de pliegos, 50% del color": 0.605,
+  "max, 100% de pliegos, 30% del color": 0.63,
+  "max, 100% de pliegos, 50% del color": 0.9975
+ },
+ "recto_verso_z": {
+  "pergamino": 3.634393347769869,
+  "verde con pergamino": 3.6950307888224136,
+  "verde": 3.2287766578575403,
+  "paleta con pergamino": 1.6191203756526944,
+  "paleta": 0.620867555473836,
+  "los cuatro tonos con pergamino": 0.4850551838677498,
+  "los cuatro tonos": 0.5897985612564498,
+  "color de la prueba 82 con pergamino": 3.8386165798865326,
+  "color de la prueba 82": 3.9229611333087733
+ },
+ "criterio_informativa": "Potencia >= 0,8 si todos los pliegos comparten el 30 % del color, y z > 2 entre recto y verso. El primer criterio pedía 0,8 con solo la mitad de los pliegos y no se cumplía (0,76). Se cambió después de ver esa potencia y antes de mirar ningún pliego verdadero, porque la hipótesis habla de todos. Si solo se pintó así una parte, un resultado negativo no la descarta.",
+ "lo_ya_visto": "En la prueba 82, el color de estas mismas páginas (12 tonos, viveza y parte pintada) se parecía más dentro del pliego (p 0,006; 0,0015 sin los centrales). El tono del verde no se ha mirado por pliegos. La prueba 85 da por sueltos los pliegos según el texto.",
+ "regla": "Pintado por pliegos si p < 0,05 en el verde sin pergamino, si sigue con p < 0,05 sin los pliegos centrales y descontando la distancia, y si al quitar cada cuadernillo p no pasa de 0,10. Si solo se cumple lo primero, indicio sin confirmar. Lo secundario no cambia el veredicto.",
+ "prediccion": [
+  "El verde se parece más dentro del pliego: p < 0,05 en la medida principal.",
+  "Se cumplen también las tres condiciones.",
+  "El pergamino solo también se parece más dentro del pliego (p < 0,05), porque es la misma piel."
+ ]
+}
