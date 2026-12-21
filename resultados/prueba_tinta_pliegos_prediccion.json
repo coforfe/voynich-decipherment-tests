@@ -1,0 +1,170 @@
+{
+ "prueba": 91,
+ "seed": 20261291,
+ "fecha": "2026-12-22T00:13:25+01:00",
+ "script_sha256": "a77c219fded2bd36e59f6d6b002a282ca483e9d72e761552ddacfdfae9587fef",
+ "rasgos_sha256": "074f73da6fc9105539d1349cfbf72c9c75a76ab9312022c8bd0115f0173ba7d8",
+ "parecido_entre_hojas": "media",
+ "calibracion": [
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "tinta tal cual",
+   "n": 54,
+   "z": 3.7058180176881397,
+   "p": 0.0001999600079984003
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "tinta sin pergamino",
+   "n": 54,
+   "z": 3.30377781180521,
+   "p": 0.0007998400319936012
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "tinta sin pergamino ni signos",
+   "n": 54,
+   "z": 2.425223652080664,
+   "p": 0.008798240351929614
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "claridad tal cual",
+   "n": 54,
+   "z": 3.347562302603207,
+   "p": 0.0003999200159968006
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "claridad sin pergamino",
+   "n": 54,
+   "z": 3.7494084165247807,
+   "p": 0.0001999600079984003
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "claridad sin pergamino ni signos",
+   "n": 54,
+   "z": 2.823681187781123,
+   "p": 0.0013997200559888023
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "trazo tal cual",
+   "n": 54,
+   "z": 0.7428084513613047,
+   "p": 0.23035392921415718
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "trazo sin pergamino",
+   "n": 54,
+   "z": 0.6508402233418034,
+   "p": 0.25834833033393323
+  },
+  {
+   "pregunta": "control: recto y verso de la misma hoja",
+   "caso": "trazo sin pergamino ni signos",
+   "n": 54,
+   "z": 0.6949704993102657,
+   "p": 0.2445510897820436
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "media, comparten el 0% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.035,
+   "regla entera": 0.02
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "media, comparten el 30% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.5883333333333333,
+   "regla entera": 0.425
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "media, comparten el 40% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.945,
+   "regla entera": 0.8416666666666667
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "media, comparten el 50% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.9966666666666667,
+   "regla entera": 0.9716666666666667
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "max, comparten el 0% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.028333333333333335,
+   "regla entera": 0.018333333333333333
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "max, comparten el 30% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.4983333333333333,
+   "regla entera": 0.3433333333333333
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "max, comparten el 40% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.7999999999999999,
+   "regla entera": 0.6383333333333333
+  },
+  {
+   "pregunta": "pliegos",
+   "caso": "max, comparten el 50% de la tinta",
+   "n": 600,
+   "p < 0,025": 0.9783333333333332,
+   "regla entera": 0.9233333333333335
+  },
+  {
+   "pregunta": "texto",
+   "caso": "4 tandas comparten el 0% de las palabras y el 0% de la tinta",
+   "n": 400,
+   "p < 0,025": 0.0225,
+   "regla entera": 0.015
+  },
+  {
+   "pregunta": "texto",
+   "caso": "4 tandas comparten el 20% de las palabras y el 50% de la tinta",
+   "n": 400,
+   "p < 0,025": 0.135,
+   "regla entera": 0.0825
+  },
+  {
+   "pregunta": "texto",
+   "caso": "4 tandas comparten el 30% de las palabras y el 50% de la tinta",
+   "n": 400,
+   "p < 0,025": 0.2575,
+   "regla entera": 0.165
+  },
+  {
+   "pregunta": "texto",
+   "caso": "4 tandas comparten el 40% de las palabras y el 70% de la tinta",
+   "n": 400,
+   "p < 0,025": 0.65,
+   "regla entera": 0.5475
+  },
+  {
+   "pregunta": "texto",
+   "caso": "7 tandas comparten el 40% de las palabras y el 70% de la tinta",
+   "n": 400,
+   "p < 0,025": 0.455,
+   "regla entera": 0.35
+  }
+ ],
+ "lo_ya_visto": "Texto y verde van por pliegos (84, 85, 87 y 88), sin vínculo visible entre ellos (89). La tinta se ha medido en las pruebas 43, 49 y 65, siempre dentro de la página. No se ha mirado nunca por pliegos. En la calibración, solo recto frente a verso.",
+ "regla": "PLIEGOS: sí si p < 0,025 en la medida principal, p < 0,05 sin los centrales y descontando la distancia, y p <= 0,10 quitando cada cuadernillo; si solo lo primero, indicio sin confirmar. TEXTO: sí si p < 0,025 y p <= 0,10 quitando cada cuadernillo; un resultado negativo NO es informativo, porque aun un vínculo fuerte se vería solo el 35-55 % de las veces. Lo secundario no cambia el veredicto.",
+ "prediccion": [
+  "P1: la tinta va por pliegos (regla entera).",
+  "P2: sin vínculo entre texto y tinta (p >= 0,025), como con el verde."
+ ]
+}
