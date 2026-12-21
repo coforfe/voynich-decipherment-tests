@@ -1,0 +1,20 @@
+comprobacion,rasgos,valor,nulo_medio,z,p,n
+recto y verso de la misma hoja,pergamino,-1.390103899691499,-1.5087861125344368,3.634393347769869,0.0001999600079984003,54
+recto y verso de la misma hoja,verde con pergamino,-1.100736488420199,-1.262118337574177,3.6950307888224136,0.0003999200159968006,54
+recto y verso de la misma hoja,verde,-1.082621319437248,-1.2250674242224882,3.2287766578575403,0.0013997200559888023,54
+recto y verso de la misma hoja,paleta con pergamino,-1.1512956508802052,-1.2162667312579885,1.6191203756526944,0.057588482303539294,54
+recto y verso de la misma hoja,paleta,-1.1694168352982235,-1.189847021503796,0.620867555473836,0.26514697060587883,54
+recto y verso de la misma hoja,los cuatro tonos con pergamino,-1.3434592411939261,-1.3541458809399773,0.4850551838677498,0.3115376924615077,54
+recto y verso de la misma hoja,los cuatro tonos,-1.3128711289310242,-1.3259628018468437,0.5897985612564498,0.275744851029794,54
+recto y verso de la misma hoja,color de la prueba 82 con pergamino,-1.2265345083457546,-1.3568944052153333,3.8386165798865326,0.0003999200159968006,54
+recto y verso de la misma hoja,color de la prueba 82,-1.1877402271629376,-1.3115606903829342,3.9229611333087733,0.0001999600079984003,54
+potencia: 0% de los pliegos comparten el 100% del color,"verde, media",0.05,,,,400
+potencia: 30% de los pliegos comparten el 50% del color,"verde, media",0.38,,,,400
+potencia: 50% de los pliegos comparten el 50% del color,"verde, media",0.76,,,,400
+potencia: 100% de los pliegos comparten el 30% del color,"verde, media",0.865,,,,400
+potencia: 100% de los pliegos comparten el 50% del color,"verde, media",1.0,,,,400
+potencia: 0% de los pliegos comparten el 100% del color,"verde, max",0.05,,,,400
+potencia: 30% de los pliegos comparten el 50% del color,"verde, max",0.2725,,,,400
+potencia: 50% de los pliegos comparten el 50% del color,"verde, max",0.605,,,,400
+potencia: 100% de los pliegos comparten el 30% del color,"verde, max",0.63,,,,400
+potencia: 100% de los pliegos comparten el 50% del color,"verde, max",0.9975,,,,400

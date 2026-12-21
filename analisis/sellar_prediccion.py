@@ -65,7 +65,7 @@ if r.returncode:
     sys.exit(r.stderr)
 mensaje = (f"Seal the prediction of test {PRUEBA} before checking it\n\n"
            + "\n".join(f"{sha256(ROOT / rel)}  {rel}" for rel in rutas)
-           + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n")
+           + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n")
 r = git("commit", "-m", mensaje, "--", *rutas, registro_rel)
 if r.returncode:
     sys.exit(r.stdout + r.stderr)

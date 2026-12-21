@@ -1,0 +1,17 @@
+analisis,caso,pliegos,n,valor,ic95_inf,ic95_sup,p
+páginas del pliego,"1v-8r, misma cara, enfrentadas al abrir el pliego por dentro",todos,37,0.5763859496094841,0.2424796503796203,0.9103663717841375,
+páginas del pliego,"1v-8r, misma cara, enfrentadas al abrir el pliego por dentro",sin centrales,27,0.45911636290982233,0.08965024492657758,0.8241766346257201,
+páginas del pliego,"8v-1r, misma cara, por fuera",todos,36,0.3858563517268635,0.12108202001129881,0.6607115746802571,
+páginas del pliego,"8v-1r, misma cara, por fuera",sin centrales,26,0.3485913005788196,0.008213445077462668,0.7073061958550859,
+páginas del pliego,"1r-8r, caras opuestas",todos,37,0.2700770244079739,-0.03955800614892437,0.5855504411861591,
+páginas del pliego,"1r-8r, caras opuestas",sin centrales,27,0.11376657743597686,-0.2407813664019855,0.46836613357137696,
+páginas del pliego,"1v-8v, caras opuestas",todos,36,0.44047395530354405,0.15713224682421656,0.7266881071818534,
+páginas del pliego,"1v-8v, caras opuestas",sin centrales,26,0.4709322225361524,0.1437104944695757,0.8099188006729728,
+misma cara menos caras opuestas,"p de dos colas, signos al azar",todos,36,0.11959638886503098,,,0.029698515074246288
+copiadora que solo copia del pliego que tiene delante,hoja,,48,0.7936630361025131,0.6541981311698373,0.9323582089085368,
+copiadora que solo copia del pliego que tiene delante,pliego,,48,0.1085690919362271,-0.04703503445534127,0.33141389193294135,
+copiadora que solo copia del pliego que tiene delante,central,,48,0.5917981826763073,0.3724671721296899,0.7803083771522168,
+copiadora que solo copia del pliego que tiene delante,seguidas,,48,-0.13387329607475953,-0.2220086666856594,-0.04589249504193004,
+copiadora que solo copia del pliego que tiene delante,cruzadas,,48,-0.2276480239602314,-0.3084750361507829,-0.13565069380769929,
+libros SP con parecido de hoja como el del Voynich,con significado,,187,0.10216349551923794,-0.07659574377969552,0.31881615521159823,0.016042780748663103
+libros SP con parecido de hoja como el del Voynich,sin significado,,59,0.102353485032389,-0.19963674348850038,0.2819648983582455,0.0

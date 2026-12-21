@@ -183,6 +183,13 @@ Lo que sí está hecho y comprobado:
     hojas de un pliego se parecen más que dos cualesquiera (z 6,7), también con otras transliteraciones. Las hojas seguidas
     de distinto pliego, no con claridad (p 0,028; umbral 0,025). Confirma con controles a Layfield y Davis (2026).
 
+65. **Pliegos sueltos, no cuadernillos** (prueba 85, predicción registrada): entre 8.640 libros simulados, los 100 más parecidos al
+    Voynich se escribieron en pliegos sueltos. El encaje es justo (percentil 94) y no se distingue el orden original.
+66. **Elegir y añadir** (prueba 86, predicción registrada): elegir una palabra corriente en unas líneas y añadir un signo en otras
+    mejora el gesto de la prueba 83 (14,75 rasgos de 19 frente a 14,00), pero no basta frente a no hacer nada (14,33).
+67. **El verde va por pliegos** (prueba 87, predicción registrada): el tono del verde, separado del pergamino, se parece más dentro
+    del pliego (p 0,0055) y resiste todas las condiciones. Son las mismas páginas de la prueba 82, no datos nuevos.
+
 ## Qué es lo que se ha guardado
 
 El texto no está en ningún alfabeto conocido. La transliteración **EVA** asigna letras latinas arbitrarias a cada
@@ -2987,6 +2994,160 @@ cambiante según la comprobación. El control positivo comparte palabras exactas
 común. Se sabe de otro análisis que dice que las hojas conjugadas no se parecen más (p 0,60; academia.edu 180128705), pero
 la página no se pudo leer. Pliegos, manos y lenguas son los de ZL3b.
 
+## Pruebas 85 a 87: el montaje de los pliegos, la primera palabra y la pintura (2026-12-21)
+
+### Octogésima quinta prueba: ¿cómo estaban montados los pliegos al escribir? (predicción registrada)
+
+Scripts: [analisis/prueba_montaje_pliegos.py](analisis/prueba_montaje_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_montaje_pliegos_adicional.py](analisis/prueba_montaje_pliegos_adicional.py). Semilla 20261285. Datos:
+`resultados/prueba_montaje_pliegos_prediccion.json`, `resultados/prueba_montaje_pliegos_libros.csv`,
+`resultados/prueba_montaje_pliegos_calibracion.csv`, `resultados/prueba_montaje_pliegos_medidas.csv` y
+`resultados/prueba_montaje_pliegos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 84 vio que el texto se parece por pliegos. ¿Qué forma de montar y escribir los pliegos lo reproduce?
+- *Método*: 36 textos (26 con significado y 10 sin él) repartidos en las páginas del Voynich, con sus mismas longitudes, según
+  seis montajes. **C**: cuadernillo en el orden actual. **CD**: cuadernillo cuyos pliegos se desordenaron después. **BD**:
+  cuadernillos de dos pliegos, desordenados. **S**: pliegos sueltos, en el orden actual. **SD**: sueltos y desordenados.
+  **SP**: sueltos, cada uno con un pasaje de otra parte del texto. Son 8.640 libros, con hasta un 90 % de palabras mezcladas.
+- *Medida*: cinco parecidos (misma hoja, pliego sin centrales, pliego central, hojas seguidas y pliegos vecinos). El
+  montaje es el más frecuente entre los 100 libros más cercanos.
+- *Control positivo*, con textos no usados para comparar y un parecido de hoja como el del Voynich: acierta C el 96 % de las
+  veces, CD el 80 %, BD el 57 %, S el 73 %, SD el 50 % y SP el 67 %. Da por sueltos, como mucho, el 6 % de los cuadernillos y
+  reconoce el 75 % de los sueltos.
+- *Regla*: pliegos sueltos si S, SD y SP suman al menos 0,80; el montaje concreto, solo si uno llega él solo a 0,80.
+- *Lo ya visto*: las medidas de la prueba 84, así que se esperaba este resultado. SP se añadió al ver que los otros montajes daban
+  poco parecido dentro del pliego, antes de clasificar nada.
+- *Predicción*: sueltos; el más votado no es S; ningún montaje llega a 0,80; el ganador encaja (percentil de 97,5 o menos).
+- *Sello*: commit local `7d35373` (22:52:23), antes de comprobar. Ese commit se rehízo a las 22:56 como `1662d7c`, ya comprobada
+  la prueba, para corregir la línea de coautoría. Los archivos son idénticos (mismo árbol de git) y el original se conserva en
+  la etiqueta local `sello-85-original`.
+
+**Resultado.** Proporción de los 100 libros más cercanos:
+
+| Análisis | S | SD | SP | Sueltos | Percentil de encaje |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Principal** | 0,17 | 0,31 | 0,52 | 1,00 | 94,2 |
+| Solo textos con significado | 0,13 | 0,23 | 0,64 | 1,00 | 95,3 |
+| Solo textos sin significado | 0,21 | 0,44 | 0,35 | 1,00 | 98,9 |
+| Mitad del herbario (A-G) | 0,05 | 0,37 | 0,58 | 1,00 | 83,6 |
+| Otra mitad (M-T) | 0,54 | 0,15 | 0,27 | 0,96 | 98,9 |
+
+**Pliegos sueltos, no cuadernillos.** Se cumplen las cuatro predicciones. Un texto que sigue de página en página por un
+cuadernillo hace que las dos hojas de un pliego no central se parezcan *menos* que las demás; en el Voynich se parecen más:
+
+| Fuente | Misma hoja | Pliego (sin centrales) | Pliego central | Hojas seguidas |
+|:--|:--:|:--:|:--:|:--:|
+| **Voynich** | 0,79 | 0,36 | 0,57 | −0,07 |
+| C, cuadernillo | 0,75 | −0,32 | 0,53 | 0,16 |
+| CD, desordenado | 0,75 | −0,24 | 0,38 | −0,07 |
+| BD, de dos pliegos | 0,75 | −0,13 | 0,43 | −0,08 |
+| S, sueltos | 0,76 | 0,02 | 0,54 | −0,07 |
+| SD, sueltos y desordenados | 0,75 | 0,01 | 0,56 | −0,12 |
+| SP, sueltos y de otros pasajes | 0,75 | 0,10 | 0,61 | −0,13 |
+
+El encaje es justo, y con los textos sin significado y en la mitad M-T pasa del límite de 97,5: ahí ni el montaje ganador
+encaja bien. El 0,36 del Voynich supera incluso el intervalo del 95 % de SP (−0,15 a 0,31). Dentro del pliego hay más
+unidad de la que da escribir seguido en pliegos sueltos.
+
+*Añadido tras ver los datos* (`resultados/prueba_montaje_pliegos_adicional.csv`): una copiadora sin significado que solo copia del
+pliego que tiene delante tampoco llega (0,11 [−0,05; 0,33]). Las páginas de la misma cara de la piel se parecen algo más
+que las de caras opuestas (diferencia 0,12, p 0,03, n 36): indicio sin corregir.
+
+**Límite.** La respuesta sale de seis montajes elegidos aquí; otro no probado podría encajar mejor. Las simulaciones no incluyen
+nada propio de cada pliego (otra sesión, otro tema elegido a propósito), y eso explicaría el parecido que falta. No dice cuál era
+el orden original ni si el texto tiene significado.
+
+### Octogésima sexta prueba: ¿cómo se elige la primera palabra de cada línea? (predicción registrada)
+
+Script: [analisis/prueba_eleccion_inicio.py](analisis/prueba_eleccion_inicio.py). Semilla 20261286. Datos:
+`resultados/prueba_eleccion_inicio_prediccion.json`, `resultados/prueba_eleccion_inicio_calibracion.csv`,
+`resultados/prueba_eleccion_inicio.csv`, `resultados/prueba_eleccion_inicio_rasgos.csv`,
+`resultados/prueba_eleccion_inicio_perfil.csv` y `resultados/prueba_eleccion_inicio_veredicto.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: poner un signo delante de la primera palabra (prueba 83) arregla el principio de línea, pero inventa palabras.
+  ¿Y si el escriba casi siempre *elige* una palabra corriente con inicial de margen y solo a veces *añade* un signo?
+- *Gesto EA*: al empezar la línea, con probabilidad s escribe una palabra ya usada que empiece por un signo de margen; en las
+  demás líneas, con probabilidad e, pone un signo delante. *E*: solo elegir. *D*: el gesto de la prueba 83. Y sin gesto.
+- *Ajuste*, con César, Dante, occitano y Nibelungos, mirando solo tres medidas de la primera palabra: EA con s 0,5 y e 0,6; E con
+  s 1,0. La primera rejilla se amplió porque el mejor valor caía en el borde.
+- *Comprobación*, con seis textos no usados antes en el generador: Hafez, turco en verso, *Quijote*, Manzoni, Fontane y Austen (los
+  cuatro últimos, modernos, solo hacen de texto llano). Dos semillas cada uno, 12 ejecuciones.
+- *Regla*: el gesto vale si se cumplen P1 a P4. P1 y P5 estaban medio vistas, porque entran en el ajuste.
+- *Sello*: commit local `ed46bd3`, antes de comprobar.
+
+**Resultado.**
+
+| Predicción | EA: elegir y añadir | E: solo elegir | D: solo añadir |
+|:--|:--:|:--:|:--:|
+| P1: principio de línea en su banda (≥ 10 de 12) | 12 · sí | 12 · sí | 12 · sí |
+| P2: sube ≥ 0,7 rasgos frente a sin gesto (14,33) | 14,75 (+0,42) · **no** | 14,67 (+0,33) · no | 14,00 (−0,33) · no |
+| P3: los otros 18 rasgos no bajan más de 0,5 | −0,50 · sí, en el límite | −0,58 · no | −1,25 · no |
+| P4: perfil de signos como el de los escribas 2 y 3 | r 0,61 y 0,61 · sí | r 0,52 y 0,49 · no | r 0,65 y 0,61 · sí |
+| P5: primera palabra más larga, en su banda (≥ 10) | 12 · sí | 2 · no | 10 · sí |
+| P6: ninguna ejecución llega a 19 rasgos | máximo 16 · sí | máximo 16 · sí | máximo 16 · sí |
+| P7: ≥ 0,5 rasgos más que D | +0,75 · sí | +0,67 · sí | — |
+
+**Mejora el gesto de la 83, pero no basta.** Falla P2, así que el gesto no se da por bueno. Además, la idea de partida queda
+corregida: para acercarse al Voynich hay que elegir la palabra en unas cuatro de cada diez líneas y añadir un signo en más de
+la mitad de las demás. Elegir siempre deja primeras palabras demasiado corrientes (el 96 % de las que empiezan por un signo
+de margen ya son conocidas, frente al 63 % del Voynich; EA, 62 %) y no más largas que el resto (0,07 frente a 0,44; EA, 0,45).
+
+Lo que falla ya no está en el principio de línea. Con cualquier gesto, y también sin él, el generador hace palabras algo
+largas (dentro en 1 de 12 con EA), con demasiada variedad de letras (h2, 1 de 12) y demasiado agrupadas por parecido (2 de 12). EA estropea
+además la inicial de la primera palabra (2 de 12 frente a 9 sin gesto).
+
+**Límite.** Con 12 ejecuciones por gesto, +0,42 rasgos es poca diferencia. El ajuste usa las medidas del Voynich, así que P1 y P5
+dicen que el gesto es posible, no que ocurriera. Otra forma de elegir palabras podría dar otra cosa.
+
+### Octogésima séptima prueba: ¿se pintó el herbario pliego a pliego? (predicción registrada)
+
+Scripts: [analisis/prueba_color_pliegos.py](analisis/prueba_color_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_color_pliegos_adicional.py](analisis/prueba_color_pliegos_adicional.py). Semilla 20261287. Datos:
+`resultados/prueba_color_pliegos_prediccion.json`, `resultados/prueba_color_pliegos_rasgos.csv`,
+`resultados/prueba_color_pliegos_calibracion.csv` y `resultados/prueba_color_pliegos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: en la prueba 82 el color se parecía más dentro del pliego, como medida secundaria. ¿Se mantiene como medida
+  principal y separando la pintura del pergamino, que es la misma piel en las dos hojas?
+- *Medida*: el tono del verde (claridad, dos ejes de color y dispersión) en el interior de las manchas, respecto al pergamino que lo
+  rodea y descontando lo que el color del pergamino predice. El verde está en las 109 páginas; los demás faltan en muchas.
+- *Comparación*: 23 pliegos frente a emparejamientos al azar en el mismo cuadernillo y mano.
+- *Control positivo*: el verde reconoce que recto y verso son de la misma hoja (z 3,2). Si todos los pliegos compartieran un
+  30 % del color, se detectaría el 86,5 % de las veces; sin nada en común, el 5 %.
+- *Cambios durante la calibración, sin mirar pliegos*: primero se probaron los cuatro pigmentos y la paleta juntos, que no
+  reconocían la hoja (z 1,1). El primer criterio de potencia pedía 0,80 con la mitad de los pliegos y daba 0,76; se cambió a
+  todos los pliegos, que es lo que dice la hipótesis.
+- *Regla*: p < 0,05 en el total, sin los pliegos centrales y descontando la distancia; y p ≤ 0,10 quitando cada cuadernillo.
+- *Predicción*: se cumple todo, y el pergamino solo también se parece dentro del pliego.
+- *Sello*: commit local `b3350b7`, antes de comprobar.
+
+**Resultado.**
+
+| Medida | Pliegos | z | p |
+|:--|:--:|:--:|:--:|
+| **Verde, sin pergamino** | 23 | 2,7 | 0,0055 |
+| Sin los pliegos centrales | 15 | 3,2 | 0,0008 |
+| Descontando la distancia entre hojas | 23 | 2,8 | 0,0041 |
+| Quitando un cuadernillo cada vez | 19-21 | 1,8 a 3,2 | 0,0012 a 0,047 |
+| Color de la prueba 82, sin pergamino (secundaria) | 23 | 1,9 | 0,036 |
+| Paleta: qué colores y cuánto (secundaria) | 23 | 1,0 | 0,16 |
+| Pergamino solo (control) | 23 | 0,8 | 0,21 |
+
+**El verde va por pliegos.** Se cumplen la medida principal y todas las condiciones. Falla la tercera predicción: el pergamino
+solo no se parece más dentro del pliego, así que es difícil que la señal venga de la piel. Lo compartido es el tono del verde, no qué
+colores se usan. Lo más sencillo es que cada pliego se pintara de una vez, con la misma mezcla.
+
+*Añadido tras ver los datos* (`resultados/prueba_color_pliegos_adicional.csv`), sin corregir por comparaciones:
+- la señal sigue al descontar también cuánta pintura y cuánto verde tiene la página (z 2,8, p 0,004);
+- el parecido entre las dos hojas de un pliego (0,27 [−0,03; 0,56]) es casi el de las dos caras de una hoja (0,32 [0,00; 0,60]);
+- las hojas seguidas de distinto pliego dan un indicio (0,04; p 0,027), así que no se excluye algo de parecido por cercanía.
+
+**Límite.** Son las mismas páginas de la prueba 82: es una comprobación más estricta, no una confirmación independiente. Se mide
+el color en fotografías, no el pigmento. La humedad o el envejecimiento de cada pliego también podrían cambiar su verde. No dice
+si se pintó al escribir o mucho después.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3013,15 +3174,16 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
   por su forma, siempre con las mismas líneas y con recto y verso por separado.
-- Dar al generador un principio de línea que combine añadir un signo en pocas líneas y elegir palabras corrientes con esas
-  iniciales (la prueba 83 vio que solo añadir crea demasiadas palabras nuevas).
-- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de la prueba 84), con un control de que el
+- Arreglar en el generador lo que ya no depende del principio de línea: palabras algo largas, demasiada variedad de letras y
+  demasiada agrupación por parecido (prueba 86).
+- Buscar qué da a cada pliego más unidad de la que explica escribirlo suelto (prueba 85): el tema, la sesión o la mano.
+- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84 y 85), con un control de que el
   método recupera un orden conocido.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
   etiquetas y con las entradas de otras secciones que también son cortas.
 - Relacionar las etiquetas con plantas identificadas o nombres de estrellas.
-- Confirmar el color por pliegos (prueba 82) con una predicción propia y separando pigmento de pergamino, y hacer la
-  versión con observadores humanos que proponía Astra_6.3.
+- Repetir el color por pliegos (prueba 87) en páginas no usadas, como la farmacia o las estrellas, con permiso de descarga, y hacer
+  la versión de la prueba 82 con observadores humanos que proponía Astra_6.3.
 - Propuesta 2 de Astra_6.3 (farmacia como índice del herbario): inviable con las correspondencias conocidas (ver el
   recuento previo). Solo tendría sentido con una lista nueva de unas 80 correspondencias hechas a ciegas.
 - Propuesta 3 de Astra_6.3 (errores de copia con otros herbarios): antes, probar el método con herbarios de parentesco
@@ -3209,6 +3371,11 @@ python3 -I analisis/prueba_gesto_inicio.py . comprobar          # prueba 83, 15 
 python3 -I analisis/prueba_gesto_inicio_adicional.py .          # prueba 83, análisis añadido, 2 segundos
 python3 -I analisis/prueba_texto_pliegos.py . comprobar         # prueba 84, 1 segundo; predicción ya sellada (commit 06e4c9f; calibrar, 1 minuto)
 python3 -I analisis/prueba_texto_pliegos_adicional.py .         # prueba 84, análisis añadido, 3 segundos
+python3 -I analisis/prueba_montaje_pliegos.py . comprobar       # prueba 85, 3 segundos; predicción ya sellada (commit 7d35373; calibrar, 25 segundos)
+python3 -I analisis/prueba_montaje_pliegos_adicional.py .       # prueba 85, análisis añadido, 35 segundos con 6 procesos
+python3 -I analisis/prueba_eleccion_inicio.py . comprobar       # prueba 86, 30 segundos con 6 procesos; predicción ya sellada (commit ed46bd3)
+python3 -I analisis/prueba_color_pliegos.py . comprobar         # prueba 87, 25 segundos con 6 procesos; predicción ya sellada (commit b3350b7)
+python3 -I analisis/prueba_color_pliegos_adicional.py .         # prueba 87, análisis añadido, 1 segundo
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

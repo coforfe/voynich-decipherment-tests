@@ -1,4 +1,4 @@
-# Voynich Manuscript: 84 reproducible decipherment tests
+# Voynich Manuscript: 87 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -39,7 +39,7 @@ up to test 84, is in [Recent changes](#recent-changes-and-conclusions).*
   sealed in advance.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 84 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 87 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -156,6 +156,9 @@ original order to be reconstructed.
 | 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
 | 83 | The generator with a line-start gesture (sealed prediction) | Fixes the line start but spoils the vocabulary |
 | 84 | Does the text change by bifolium or by consecutive pages? (sealed prediction) | By bifolium, yes; by consecutive pages, unclear |
+| 85 | How were the bifolia assembled when written? (sealed prediction) | As loose bifolia, not as quires; the exact order cannot be told |
+| 86 | How is the first word of each line chosen? (sealed prediction) | Choosing and adding improves on test 83's gesture, but is not enough |
+| 87 | Was the herbal painted bifolium by bifolium? (sealed prediction) | Yes for the shade of green; same pages as test 82 |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -242,7 +245,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 84 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 87 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

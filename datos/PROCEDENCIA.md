@@ -346,3 +346,10 @@ directamente) y, con una herramienta automática, los hilos 4342, 5644, 5864 y 6
 `https://github.com/alxbouchard/voynich-research/issues/32`, dos entradas de P. Feaster en griffonagedotcom.wordpress.com
 (18-08-2021 y 20-09-2021), arXiv 2608.17096 y 2610.34499, y Layfield y Davis (doi 10.4000/16k0a). No se pudo leer
 `https://www.academia.edu/180128705`. No se guarda copia en el proyecto.
+
+## Usados el 2026-12-21 sin descargas (pruebas 85, 86 y 87)
+
+La 85 usa ZL3b y los textos ya guardados de las pruebas del generador. La 86 usa los ya guardados de César, Dante, el occitano y los
+Nibelungos (ajuste) y los de Hafez, el turco en verso, el *Quijote*, Manzoni, Fontane y Austen (comprobación), con las bandas de la
+78. La 87 usa las fotos del herbario a resolución completa de Beinecke, descargadas para la prueba 80
+(`raw/beinecke/herbario_full/`), y los rasgos de color de la 82. No descargan nada.

@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 84 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 87 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -39,7 +39,7 @@ nuevo, hasta la prueba 84, está en [Cambios recientes](#cambios-recientes-y-con
   predicción sellada de antemano.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 84 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 87 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -163,6 +163,9 @@ reconstruir su orden original.
 | 82 | ¿Se reconocen los pliegos solo por los dibujos? (predicción sellada) · *Propuesta: Astra_6.3* | Indicio sin confirmar en el contorno; el color se parece más dentro del pliego |
 | 83 | El generador con un gesto al empezar la línea (predicción sellada) | Arregla el principio de línea, pero estropea el vocabulario |
 | 84 | ¿Cambia el texto por pliegos o por páginas seguidas? (predicción sellada) | Por pliegos, sí; por páginas seguidas, no está claro |
+| 85 | ¿Cómo estaban montados los pliegos al escribir? (predicción sellada) | Como pliegos sueltos, no como cuadernillos; el orden concreto no se distingue |
+| 86 | ¿Cómo se elige la primera palabra de cada línea? (predicción sellada) | Elegir y añadir mejora el gesto de la 83, pero no basta |
+| 87 | ¿Se pintó el herbario pliego a pliego? (predicción sellada) | Sí en el tono del verde; son las mismas páginas de la 82 |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -250,7 +253,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 84 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 87 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |

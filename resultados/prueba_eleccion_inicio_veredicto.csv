@@ -1,0 +1,21 @@
+variante,papel,prediccion,valor,cumple
+EA,principal,P1,12 de 12 dentro,True
+EA,principal,P2,14.75 frente a 14.33 (+0.42),False
+EA,principal,P3,-0.50,True
+EA,principal,P4,"escriba 2: r 0.61, p 0.0050; escriba 3: r 0.61, p 0.0148",True
+EA,principal,P5,12 de 12 dentro; media +0.45,True
+EA,principal,P6,máximo 16 de 19,True
+EA,principal,P7,+0.75 frente a D,True
+E,secundaria,P1,12 de 12 dentro,True
+E,secundaria,P2,14.67 frente a 14.33 (+0.33),False
+E,secundaria,P3,-0.58,False
+E,secundaria,P4,"escriba 2: r 0.52, p 0.0294; escriba 3: r 0.49, p 0.0586",False
+E,secundaria,P5,2 de 12 dentro; media +0.07,False
+E,secundaria,P6,máximo 16 de 19,True
+E,secundaria,P7,+0.67 frente a D,True
+D,referencia,P1,12 de 12 dentro,True
+D,referencia,P2,14.00 frente a 14.33 (-0.33),False
+D,referencia,P3,-1.25,False
+D,referencia,P4,"escriba 2: r 0.65, p 0.0042; escriba 3: r 0.61, p 0.0174",True
+D,referencia,P5,10 de 12 dentro; media +0.54,True
+D,referencia,P6,máximo 16 de 19,True
