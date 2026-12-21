@@ -315,3 +315,23 @@ un error pasajero del servidor y se bajaron de nuevo; todas abren como JPEG. Las
 La prueba 81 (`analisis/prueba_cierre_grupos.py`) usa solo la transliteración ZL3b. La 80 usa además las imágenes a
 500 px de la prueba 23 (para elegir las mismas páginas) y los rasgos de la prueba 79
 (`resultados/prueba_plantas_finas_rasgos.csv`).
+
+## Usados el 2026-12-21 sin descargas nuevas (prueba 82, propuesta de Astra_6.3)
+
+La prueba 82 (`analisis/prueba_pliegos.py` y `prueba_pliegos_adicional.py`) usa las imágenes a resolución completa de la
+prueba 80 (109 páginas de los cuadernillos A a G) y las cabeceras de ZL3b (cuadernillo `$Q`, pliego `$B` y mano `$H`). La
+propuesta es el archivo local `Codex_contribution/2026-12-21_09-14_tres_experimentos.md`. Se consultaron en línea, sin
+guardar copia, Layfield y Davis (2026, Digital Medievalist 19, doi 10.4000/16k0a) y `https://www.voynich.nu/illustr.html`.
+
+## Consultado el 2026-12-21 sin guardar copia (recuento de la farmacia, propuesta de Astra_6.3)
+
+`analisis/recuento_farmacia.py` lleva transcritos los números de fragmento, las filas y las correspondencias con el
+herbario que dan R. Zandbergen en `https://www.voynich.nu/q15/index.html` y `https://www.voynich.nu/q19/index.html`
+(numeración de Th. Petersen) y J. Stolfi en `https://www.ic.unicamp.br/~stolfi/voynich/Notes/091/report/report_091.html`.
+Son datos sueltos con su atribución, no el texto de las páginas. Leídas dos veces por separado (q15 y q19), con el
+mismo resultado. No se descargaron imágenes.
+
+## Corrección del 2026-12-21 sin descargas nuevas (prueba 49)
+
+`analisis/prueba_tinta_palabras_emparejada.py` usa solo `resultados/prueba_tinta_palabras_detalle.csv`, de la prueba 49, sin
+volver a leer las fotos. El fallo lo señaló el archivo local `Codex_contribution/2026-12-21_09-07_revision_voynich.md`.

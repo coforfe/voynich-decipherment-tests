@@ -1,0 +1,15 @@
+comprobacion,valor,nulo_medio,p,detalle
+"misma mano menos distinta mano (mismo cuadernillo, pliegos distintos, D a G)",0.05410028000118513,0.009976377318280624,0.02148925537231384,
+recto y verso de la misma hoja (nulo: versos del mismo cuadernillo y mano),0.11608088481695632,0.030518849476156767,0.0009995002498750624,
+"potencia con pliegos falsos, parecido entre hojas = media",0.0475,,,0% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = media",0.3325,,,20% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = media",0.53,,,30% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = media",0.9325,,,50% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = media",0.295,,,30% de las parejas con una página copiada; fuerza 0.5
+"potencia con pliegos falsos, parecido entre hojas = media",0.7325,,,50% de las parejas con una página copiada; fuerza 0.5
+"potencia con pliegos falsos, parecido entre hojas = max",0.065,,,0% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = max",0.535,,,20% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = max",0.8575,,,30% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = max",0.9975,,,50% de las parejas con una página copiada; fuerza 1.0
+"potencia con pliegos falsos, parecido entre hojas = max",0.5575,,,30% de las parejas con una página copiada; fuerza 0.5
+"potencia con pliegos falsos, parecido entre hojas = max",0.95,,,50% de las parejas con una página copiada; fuerza 0.5

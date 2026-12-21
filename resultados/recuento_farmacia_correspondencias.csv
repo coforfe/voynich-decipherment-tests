@@ -1,0 +1,36 @@
+item,farmacia,fila,pliego_farmacia,herbario,pliego_herbario,mano_herbario,lengua_herbario,grado
+8,88r,2,O2,15v,B2,1,A,solo Petersen
+11,88r,3,O2,90r2,O1,1,A,cierto parecido
+22,88v,3,O2,94v,Q2,3,B,cierto parecido
+25,89r1,1,O2,57r,H1,5,B,cierto parecido
+26,89r1,1,O2,43v,F3,2,B,solo Petersen
+28,89r1,2,O2,30r,D3,1,A,cierto parecido
+31,89r1,3,O2,33r,E1,2,B,cierto parecido
+35,89r2,1,O2,35v,E3,1,A,cierto parecido
+40,89r2,3,O2,87v,O1,1,A,solo Petersen
+50,89v2,1,O2,10v,B2,1,A,cierto parecido
+52,89v2,1,O2,40v,E1,2,B,solo Petersen
+54,89v2,1,O2,48v,F1,5,B,misma planta
+56,89v2,2,O2,24r,C1,1,A,cierto parecido
+61,89v2,3,O2,48r,F1,5,B,misma planta
+80,99r,3,S1,51r,G3,1,A,cierto parecido
+94,99r,5,S1,96v,Q1,1,A,cierto parecido
+95,99v,1,S1,44r,F4,1,A,cierto parecido
+110,99v,3,S1,34v,E2,2,B,cierto parecido
+116,100r,1,S2,96v,Q1,1,A,cierto parecido
+133,100v,1,S2,13v,B4,1,A,cierto parecido
+136,100v,2,S2,90v2,O1,1,A,cierto parecido
+150,101r,2,S2,30v,D3,1,A,cierto parecido
+150,101r,2,S2,55v,G2,2,B,cierto parecido (2.ª opción)
+155,101r,3,S2,49r,G1,1,A,cierto parecido
+168,101r,3,S2,4v,A4,1,A,cierto parecido
+188,101v,1,S2,37r,E4,1,A,cierto parecido
+203,102r1,3,S1,37v,E4,1,A,misma planta
+204,102r1,3,S1,1v,A1,1,A,misma planta
+205,102r2,1,S1,47v,F2,1,A,misma planta
+206,102r2,1,S1,32v,D1,1,A,misma planta
+209,102r2,2,S1,53r,G4,1,A,cierto parecido
+212,102r2,3,S1,18v,C2,1,A,misma planta
+213,102r2,3,S1,23r,C2,1,A,misma planta
+225,102v2,2,S1,36r,E4,1,A,cierto parecido
+240,102v1,2,S1,19r,C3,1,A,misma planta

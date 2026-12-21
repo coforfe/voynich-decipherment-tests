@@ -113,7 +113,7 @@ Lo que sí está hecho y comprobado:
 40. **El escriba a examen** (pruebas 47-49): el enlace de las iniciales de línea lo comparten tres escribas en cuatro
     secciones, siempre evitando repetir la inicial. El escriba ajustado de la prueba 36 se parece a cada sección casi
     tanto como las secciones entre sí, pero enlaza las iniciales repitiéndolas, al revés que el Voynich. La tinta, a
-    2000 px, da un indicio débil y no significativo de recarga de pluma al empezar línea.
+    2000 px, no demuestra que la pluma se recargara al empezar línea (veredicto corregido el 2026-12-21).
 41. **Alternancia de iniciales** (prueba 50): el enlace del Voynich combina evitar repetir la inicial con parejas
     preferidas. Evitar la repetición no basta; cambiar la letra repetida por un sustituto fijo reproduce las dos partes y
     mantiene 9 de 12 rasgos, con un enlace algo más fuerte que el del manuscrito (regla pensada a posteriori).
@@ -172,6 +172,10 @@ Lo que sí está hecho y comprobado:
 61. **El cierre de párrafo es de las estrellas** (prueba 81): el cambio del último signo al cerrar párrafo (más «y»,
     menos «m») solo resiste la corrección en las estrellas del escriba 3 (z 5,3); en el resto de B va en la misma
     dirección sin significación y en el herbario A no aparece. No hay pruebas de que sea un hábito compartido.
+62. **Los pliegos, por sus dibujos** (prueba 82, propuesta de Astra_6.3, predicción registrada): el contorno de las plantas
+    se parece algo más dentro del pliego (p 0,027, contra la predicción), pero no resiste sin los pliegos centrales
+    (p 0,082) y depende de uno solo: indicio sin confirmar. El color, medida secundaria, es más estable (p 0,006) y
+    apunta a tandas de pintura por pliego.
 
 ## Qué es lo que se ha guardado
 
@@ -1599,7 +1603,9 @@ entre sí, pero enlaza las iniciales repitiendo la misma, justo al revés que el
 
 Script: [analisis/prueba_tinta_palabras.py](analisis/prueba_tinta_palabras.py). Semilla 20261249. Datos:
 `resultados/prueba_tinta_palabras.csv` y `prueba_tinta_palabras_detalle.csv`; imágenes de comprobación
-`resultados/prueba_tinta_palabras_f10r.jpg`, `_f20v.jpg` y `_recorte.jpg`.
+`resultados/prueba_tinta_palabras_f10r.jpg`, `_f20v.jpg` y `_recorte.jpg`. Corrección del 2026-12-21:
+[analisis/prueba_tinta_palabras_emparejada.py](analisis/prueba_tinta_palabras_emparejada.py) →
+`resultados/prueba_tinta_palabras_emparejada.csv`.
 
 Las 120 páginas del herbario a 2000 px (unos 50 px por línea). Líneas de la prueba 43 pasadas a esta escala; palabras:
 tramos de tinta separados por huecos de 14 px o más; oscuridad: fondo local menos tinta. 5122 palabras en
@@ -1611,16 +1617,36 @@ tramos de tinta separados por huecos de 14 px o más; oscuridad: fondo local men
 | Subidas bruscas al cambiar de línea (%) | 5,9 [4,2; 7,5] | 0,6 [−1,1; 2,2] |
 | Bajadas bruscas dentro de la línea (%) | 2,3 [1,9; 2,7] | 0,1 [−0,2; 0,6] |
 | Bajadas bruscas al cambiar de línea (%) | 3,2 [1,7; 5,7] | −1,2 [−3,3; 0,7] |
-| Exceso de subidas sobre bajadas al cambiar de línea (puntos) | 3,5 [−0,3; 6,0] | 2,0 [−1,0; 5,2] |
+| Subidas menos bajadas al cambiar de línea (puntos) | 2,7 [−0,8; 5,0] | 1,9 [−0,9; 4,8] |
+| Lo mismo, respecto al interior de la línea (puntos) | 3,5 [−0,3; 6,0] | 2,0 [−1,0; 5,2] |
 | Correlación entre palabras seguidas | 0,37 [0,29; 0,44] | −0,05 [−0,12; 0,02] |
 | Correlación a dos palabras | 0,11 [0,02; 0,19] | 0,02 [−0,06; 0,10] |
 | Correlación última → primera de la línea siguiente | −0,04 [−0,13; 0,05] | −0,02 [−0,11; 0,07] |
-| Primera palabra frente a la media de la línea | −0,4 [−1,2; 0,5] | 1,7 [0,9; 2,5] |
-| Última palabra frente a la media de la línea | −2,3 [−4,1; −0,7] | −0,3 [−1,9; 1,5] |
+| Primera palabra frente a la media de la línea (910 líneas) | −0,4 [−1,2; 0,5] | 1,7 [0,9; 2,5] |
+| Última palabra frente a la media de la línea (438 líneas de 6 o más palabras) | −2,3 [−4,1; −0,7] | −0,3 [−1,9; 1,5] |
 
-**Indicio débil de recarga al empezar línea.** La tinta cambia cada pocas palabras. Al cambiar de línea hay unas cuatro
-veces más subidas bruscas, pero también más bajadas (las palabras están lejos); el exceso neto de subidas es positivo,
-sobre todo en los rectos, con un intervalo que roza el cero. La foto mide lo oscura que se ve la tinta, no su cantidad.
+**No concluyente: no se demuestra recarga al empezar línea.** La tinta cambia cada pocas palabras. Al cambiar de línea
+hay unas cuatro veces más subidas bruscas, pero también más bajadas (las palabras están lejos); el exceso neto de subidas
+es positivo, sobre todo en los rectos, con un intervalo que incluye el cero. La foto mide lo oscura que se ve la tinta, no
+su cantidad.
+
+**Corrección (2026-12-21, señalada por la revisión de Astra_6.3).** Las dos últimas filas de la tabla no salen de las mismas
+líneas: la primera palabra se medía en 910 y la última solo en las 438 de 6 palabras o más, así que no se pueden restar.
+Primera menos última palabra **de la misma línea**, en niveles de gris (positivo: el principio se ve más oscuro), con
+intervalos del 95 % remuestreando hojas enteras:
+
+| Líneas | Recto | Verso | Escritura (media) | Lomo (mitad de la diferencia) |
+|:--:|:--:|:--:|:--:|:--:|
+| Todas (910) | 3,2 [1,3; 5,2] | −0,6 [−3,3; 2,3] | 1,3 [−0,3; 2,8] | 1,9 [0,1; 3,7] |
+| De 3 a 5 palabras (472) | 2,2 [0,2; 4,2] | 0,0 [−3,9; 4,0] | 1,1 [−1,1; 3,3] | 1,1 [−1,0; 3,3] |
+| De 6 o más palabras (438) | 4,0 [1,1; 7,2] | −1,3 [−4,8; 2,7] | 1,3 [−0,9; 3,9] | 2,7 [0,3; 5,1] |
+
+El principio se ve más oscuro que el final en los rectos, pero no en los versos. Es lo que haría la sombra del lomo, como
+en la prueba 43; que sea esa la causa está NO VERIFICADO. El efecto de la escritura incluye el cero. En las mismas 910
+líneas, la última palabra queda 1,7 niveles por debajo de la media de su línea [−2,7; −0,7] y la primera, 0,4 [−1,2; 0,3].
+El veredicto anterior era «indicio débil de recarga al empezar línea»; se rebaja porque ninguna de las dos medidas excluye
+el cero. Es un análisis posterior a los datos, sin predicción registrada. Las cifras originales no cambian; solo se precisa
+el nombre de las filas y se añade la de subidas menos bajadas sin descontar, que ya estaba en el CSV.
 
 ## Quincuagésima prueba: el escriba con una regla de alternancia en la inicial (2026-12-20)
 
@@ -2687,6 +2713,116 @@ cuatro líneas en el 83 % de los casos (en el herbario A, en el 33 %; recuento a
 **Límite.** Los grupos pequeños (30-86 cierres) tienen poca potencia; que no resistan la corrección no prueba que no
 tengan el efecto. En las estrellas, cerrar párrafo y cerrar entrada son lo mismo.
 
+## Prueba 82: los pliegos del herbario (2026-12-21)
+
+**Propuesta: Astra_6.3** (`Codex_contribution/2026-12-21_09-14_tres_experimentos.md`, experimento 1). Los cambios de
+diseño y la ejecución son de Claude y se detallan en el apartado. Es la versión automática: la de observadores humanos
+que pedía la propuesta no se ha hecho.
+
+### Octogésima segunda prueba: ¿se reconocen los pliegos solo por los dibujos? (predicción registrada)
+
+Scripts: [analisis/prueba_pliegos.py](analisis/prueba_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_pliegos_adicional.py](analisis/prueba_pliegos_adicional.py). Semilla 20261282. Datos:
+`resultados/prueba_pliegos_prediccion.json`, `resultados/prueba_pliegos_rasgos.csv`,
+`resultados/prueba_pliegos_calibracion.csv`, `resultados/prueba_pliegos.csv` y `resultados/prueba_pliegos_detalle.csv`.
+Imágenes: las de la prueba 80.
+
+**Antes de mirar.**
+- *Pregunta*: un pliego doblado da dos hojas. Dadas las hojas ya separadas por cuadernillo y mano, ¿se parecen más las
+  plantas de las dos hojas de un mismo pliego que las de las demás parejas posibles?
+- *Qué cambia frente a la propuesta*: se añaden los cuadernillos A, B y C (de una sola mano), con lo que hay 23 pliegos
+  en vez de 12 (1.004.653.125 soluciones; 4,94 aciertos por azar). La medida principal es el parecido medio de las
+  parejas verdaderas, más sensible que contar aciertos, que también se dan. Se controlan los pliegos centrales, cuyas
+  hojas se tocan, y se comparan las páginas de la misma cara de la piel con las de caras opuestas. Quedan fuera la hoja
+  13 (falta la 12) y los pliegos 26-31, 41-48, 43-46 y 50-55, que se deducen solo por la mano.
+- *Dibujo*: a 1000 px se separa la planta del texto, del pergamino y de los **calcos** de pintura de otras páginas, que en
+  un pliego central delatarían la pareja. Rasgos sin color ni tamaño: silueta, estructura (orientación de bordes,
+  grosores, piezas) y formas locales del borde. El color de la pintura se mide aparte.
+- *Regla escrita antes*: hay señal de pliego si p < 0,05 en el contorno, si sigue con p < 0,05 sin los pliegos centrales
+  y si al quitar cada cuadernillo p no pasa de 0,10. Si solo se cumple lo primero, «indicio sin confirmar». Lo demás es
+  secundario y no decide. *Predicción*: sin señal (p ≥ 0,05).
+- *Control positivo*, con pliegos **falsos** para no mirar los verdaderos: se sortea un emparejamiento y en una parte de
+  las parejas una página se cambia por una copia deformada de otra (girada, estirada, reflejada, con trozos que
+  faltan). Se detecta el 54 % de las veces con un 20 % de parejas copiadas, el 86 % con un 30 % y el 99,8 % con un
+  50 %; sin copias, el 6,5 %. Informativa. Con un parecido la mitad de fuerte, el 56 % con un 30 % de parejas. El
+  parecido entre dos hojas es el de su mejor pareja de páginas, elegido aquí por su potencia.
+- *Los rasgos ven algo*: las páginas de la misma mano se parecen más que las de manos distintas del mismo cuadernillo
+  (p 0,021, pliegos distintos), y el recto y el verso de una hoja, más que los de hojas distintas (p 0,001).
+- *Lo ya visto*: al ajustar el recorte se vieron páginas de las dos hojas de siete pliegos (11-14, 17-24, 20-21, 27-30,
+  42-47, 49-56 y 52-53), sin medir su parecido ni usarlo para ajustar nada. Layfield y Davis (2026) ya citan 10v-15r y
+  33v-40r como parejas visuales.
+- *Sello*: commit local `ade5620`, 2026-12-21 11:26, antes de la fase de comprobación.
+
+**Resultado.**
+
+| Medida | Pliegos | Valor (azar) | p |
+|:--|:--:|:--:|:--:|
+| **Principal: parecido de contorno** | 23 | 0,270 (0,212) | 0,027 |
+| Condición: sin los pliegos centrales | 15 | 0,248 (0,205) | 0,082 |
+| Condición: quitando un cuadernillo cada vez | 19-21 | — | 0,006 a 0,088 |
+| Secundaria: solo los 12 pliegos de la propuesta | 12 | 0,290 (0,229) | 0,055 |
+| Secundaria: aciertos de la mejor solución | 23 | 8 (4,95) | 0,15 |
+| Secundaria: aciertos en los 12 de la propuesta | 12 | 5 (3,20) | 0,25 |
+| Secundaria: contorno sin el efecto de la distancia | 23 | 0,059 (0,005) | 0,036 |
+| Secundaria: misma cara menos caras opuestas | 23 | −0,026 (−0,014) | 0,64 |
+| Secundaria: parecido de color | 23 | 0,423 (0,281) | 0,006 |
+
+**Indicio sin confirmar en el contorno.** La medida principal va contra la predicción (p 0,027), pero falla la condición
+de los pliegos centrales (p 0,082). No basta para reconstruir el libro: la mejor solución acierta 8 pliegos de 23, algo que
+el azar iguala el 15 % de las veces.
+
+*Añadido tras ver los datos* (`resultados/prueba_pliegos_adicional.csv` y `prueba_pliegos_adicional_paginas.csv`):
+- El indicio de contorno depende de un pliego. Sin el 20-21, que es central y tiene dos matas de hoja menuda (20r y 21r,
+  parecido 0,80), p sube a 0,13. El parecido se ve también en las imágenes: no es un fallo del recorte.
+- El **color** es más estable: p 0,0015 sin los pliegos centrales, y como mucho 0,021 al quitar cualquier cuadernillo. Era
+  una de las seis medidas secundarias; con Bonferroni ×6, p 0,034.
+
+Lo más compatible con esto es que las hojas de un pliego se **pintaran** en la misma tanda, más que un plan de dibujo
+por pliegos. La propuesta ya preveía ese caso. Coincide con la idea de Layfield y Davis de que los pliegos se decoraron
+antes de encajarlos, pero no la demuestra, y no dice nada del orden de encuadernación.
+
+**Límite.** El color no decidía la prueba y pide una confirmación propia. Las dos hojas de un pliego son la misma piel: un
+envejecimiento parecido del pigmento o del pergamino podría dar parte del parecido, aunque el color se mide respecto al
+fondo de cada página. El control positivo usa copias deformadas de la misma planta; un aire de familia más débil se
+detectaría peor. Los rasgos automáticos no ven lo que vería una persona. La atribución de manos y pliegos es la de ZL3b.
+
+## Recuento previo: la farmacia como índice del herbario (2026-12-21)
+
+**Propuesta: Astra_6.3** (experimento 2 de `Codex_contribution/2026-12-21_09-14_tres_experimentos.md`). Es una
+comprobación de viabilidad, **no una prueba numerada**: el 83 queda libre. Script:
+[analisis/recuento_farmacia.py](analisis/recuento_farmacia.py), semilla 20261283. Datos:
+`resultados/recuento_farmacia_correspondencias.csv`, `recuento_farmacia_resumen.csv` y `recuento_farmacia_potencia.csv`.
+
+*Pregunta*: la propuesta mide si los fragmentos de una misma fila de la farmacia remiten a plantas de un mismo pliego del
+herbario. ¿Hay correspondencias bastantes para verlo? Se cuentan las publicadas por R. Zandbergen (voynich.nu, con la
+numeración de Th. Petersen y las de J. Stolfi) y se contrastan con los comentarios de ZL3b, que recogen los nueve casos
+de «misma planta».
+
+| Correspondencias | Número (de 239 fragmentos) | Parejas en la misma fila | Del mismo pliego (azar) | p | Potencia si la mitad viene del pliego de su fila |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Misma planta | 9 | 3 | 1 (0,33) | 0,33 | 0 % |
+| Misma planta o cierto parecido | 30 | 5 | 1 (0,37) | 0,33 | 11 % |
+| Todas, con las que solo da Petersen | 34 | 8 | 1 (0,50) | 0,44 | 27 % |
+
+El azar baraja los destinos dentro de cada página farmacéutica, como pide la propuesta.
+
+**No es viable tal como está planteada.**
+- La propuesta excluye las correspondencias publicadas. Son 34 de 239 fragmentos, y seguras solo nueve: lo que quedara
+  por encontrar sería más dudoso que lo ya publicado.
+- Aun usándolas todas, solo hay ocho parejas en la misma fila. Con las nueve seguras, ningún resultado puede llegar a
+  p < 0,05.
+- Haría falta unas 80 correspondencias correctas para detectar el efecto con seguridad (99 % si la mitad de los fragmentos
+  viene del pliego de su fila; 40 % si además la mitad de las correspondencias son erróneas). Con 40 correctas, el
+  52 %. El cálculo es optimista: supone que un pliego, con cuatro páginas, puede surtir una fila de hasta diez fragmentos.
+- Reservar un pliego tampoco es posible: hay tres farmacéuticos, y en el 100-101 no hay ninguna correspondencia segura.
+
+*Descriptivo*: la única pareja que cumple la hipótesis es 18v y 23r, contiguas en la última fila de 102r2 y en la misma cara
+de un mismo pliego. Zandbergen ya lo señala. Una sola pareja es compatible con el azar.
+
+**Límite.** Las páginas web se leyeron con una herramienta automática, dos veces por separado y con el mismo resultado; solo
+los nueve casos seguros tienen además el contraste de ZL3b. La lista de M. Knowles, que Zandbergen describe como amplia y
+con muchos casos dudosos, no se ha encontrado enlazada y no está contada. No se ha descargado ninguna imagen.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -2712,12 +2848,18 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
 - Otras lenguas (ladino, friulano o franco-provenzal medievales): no se han encontrado textos libres y extensos ya
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
-  por su forma.
+  por su forma, siempre con las mismas líneas y con recto y verso por separado.
 - Dar al generador de la prueba 78 un gesto de principio de línea (una forma propia de la primera palabra), con
   predicción registrada, para ver si llega a los 19 rasgos.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
   etiquetas y con las entradas de otras secciones que también son cortas.
 - Relacionar las etiquetas con plantas identificadas o nombres de estrellas.
+- Confirmar el color por pliegos (prueba 82) con una predicción propia y separando pigmento de pergamino, y hacer la
+  versión con observadores humanos que proponía Astra_6.3.
+- Propuesta 2 de Astra_6.3 (farmacia como índice del herbario): inviable con las correspondencias conocidas (ver el
+  recuento previo). Solo tendría sentido con una lista nueva de unas 80 correspondencias hechas a ciegas.
+- Propuesta 3 de Astra_6.3 (errores de copia con otros herbarios): antes, probar el método con herbarios de parentesco
+  conocido.
 
 ## Organización y comprobación (2026-12-21)
 
@@ -2861,6 +3003,7 @@ python3 -I analisis/prueba_chino_tonos.py .   # usa pypinyin desde datos/raw/pyp
 python3 -I analisis/prueba_iniciales_secciones.py .
 python3 -I analisis/prueba_escriba_secciones.py .
 python3 -I analisis/prueba_tinta_palabras.py .   # necesita datos/raw/beinecke/herbario_2000
+python3 -I analisis/prueba_tinta_palabras_emparejada.py .   # prueba 49, corrección, 1 segundo
 python3 -I analisis/prueba_alternancia_iniciales.py .   # unos 3 minutos
 python3 -I analisis/prueba_sustitutos_comunes.py . compartir   # segundos
 python3 -I analisis/prueba_sustitutos_comunes.py . comprobar   # 2 minutos; usa la predicción ya registrada
@@ -2893,6 +3036,9 @@ python3 -I analisis/prueba_generador_completo.py .              # prueba 78, 1,7
 python3 -I analisis/prueba_plantas_finas.py .                   # prueba 79, 33 segundos
 python3 -I analisis/prueba_plantas_detalle.py . comprobar      # prueba 80, 4 minutos; predicción ya sellada (commit 70da045)
 python3 -I analisis/prueba_cierre_grupos.py .                   # prueba 81, 10 segundos
+python3 -I analisis/prueba_pliegos.py . comprobar               # prueba 82, 30 segundos con 6 procesos; predicción ya sellada (commit ade5620)
+python3 -I analisis/prueba_pliegos_adicional.py .               # prueba 82, análisis añadido, 1 segundo
+python3 -I analisis/recuento_farmacia.py .                      # recuento previo a la 83 (no es una prueba), 12 segundos con 6 procesos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

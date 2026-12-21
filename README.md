@@ -1,4 +1,4 @@
-# Voynich Manuscript: 81 reproducible decipherment tests
+# Voynich Manuscript: 82 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -6,8 +6,9 @@
 
 *Last updated: 21 December 2026, after test 81. This summary is revised as the analysis progresses.*
 
-- **No language underneath.** 25 texts in languages of the manuscript's time and region show no sign of a match. Simple
-  substitution and verbose ciphers fail as well.
+- **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
+  of a match. Simple substitution and verbose ciphers fail as well. This does not rule out other languages or other ways
+  of enciphering.
 - **Structured, but not like a language.**
   - Words are built from parts in fixed positions.
   - Word order is weak.
@@ -33,7 +34,7 @@
   sealed in advance.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 81 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 82 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -41,7 +42,7 @@ when it was downloaded and its SHA-256.
 
 ## Key findings
 
-1. **No language underneath.**
+1. **No language detected with the methods tried.**
    - The simple-substitution solver recovers 99.8–100% of the words of real Latin and Spanish enciphered that way, but
      reads only chance coincidences in the Voynich.
    - A verbose cipher with homophones breaks real texts enciphered that way, but does no better than chance on the
@@ -98,7 +99,8 @@ when it was downloaded and its SHA-256.
      the rule); it still does not reproduce the line-start effect (test 78).
 6. **Ink.**
    - At 500 px there is no signal at line starts.
-   - At 2000 px there is a weak, non-significant hint of a pen refill when a new line starts.
+   - At 2000 px a pen refill at line starts is not shown: compared within the same lines, the first word looks darker than
+     the last on rectos but not on versos (corrected 21 December 2026).
 7. **The drawings.** With the colour and layout of the paint (test 23), the shape of the plant (test 79) and the
    full-resolution detail (test 80, sealed prediction), the text is not more alike between pages with similar plants
    once language, scribe and quire are controlled.
@@ -113,7 +115,7 @@ when it was downloaded and its SHA-256.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 81 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 82 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -123,7 +125,7 @@ when it was downloaded and its SHA-256.
 
 GitHub shows HTML files as source code: to read the reports, download them and open them in a browser.
 
-## The 81 tests
+## The 82 tests
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -168,7 +170,7 @@ GitHub shows HTML files as source code: to read the reports, download them and o
 | 46 | Classical Chinese with tones | Matches entropy and repeats, not the rest |
 | 47 | The initials link, by scribe and section | Three scribes do it, in four sections |
 | 48 | The tuned scribe against each section | Passes the section exam; fails the initials one |
-| 49 | Ink word by word (2000 px) | Weak hint of a refill at the line start |
+| 49 | Ink word by word (2000 px) | Inconclusive: no refill shown at the line start |
 | 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
 | 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
 | 52 | The initials link in other transliterations | It holds in all three |
@@ -201,6 +203,7 @@ GitHub shows HTML files as source code: to read the reports, download them and o
 | 79 | Fine plant features and vocabulary | No relation after controls |
 | 80 | Plant detail at full resolution (sealed prediction) | No relation: the prediction holds |
 | 81 | The last glyph at paragraph end, by scribe and section | Mostly scribe 3's stars |
+| 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
 
 ![What remains](docs/img/remains.jpg)
 

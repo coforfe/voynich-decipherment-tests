@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 81 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 82 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -6,8 +6,9 @@
 
 *Última actualización: 21 de diciembre de 2026, tras la prueba 81. Este resumen se revisa a medida que avanza el análisis.*
 
-- **Ninguna lengua debajo.** 25 textos en lenguas de la época y la región del manuscrito no dan ninguna señal. La
-  sustitución simple y los cifrados verbosos también fallan.
+- **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
+  dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. No descarta otras lenguas ni otras
+  formas de cifrar.
 - **Tiene estructura, pero no como una lengua.**
   - Las palabras se construyen con piezas en posiciones fijas.
   - El orden de las palabras es débil.
@@ -33,7 +34,7 @@
   predicción sellada de antemano.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 81 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 82 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -41,7 +42,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Hallazgos principales
 
-1. **Ninguna lengua debajo.**
+1. **Ninguna lengua detectada con los métodos probados.**
    - El programa de sustitución simple recupera entre el 99,8 % y el 100 % de las palabras de latín y español reales
      cifrados así, pero en el Voynich solo encuentra coincidencias de azar.
    - Un cifrado verboso con homófonos rompe textos reales cifrados de esa manera, pero en el Voynich no hace nada mejor
@@ -100,7 +101,8 @@ dónde salió, cuándo se descargó y su huella SHA-256.
      (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea (prueba 78).
 6. **La tinta.**
    - A 500 px no hay señal al empezar la línea.
-   - A 2000 px hay un indicio débil, no significativo, de que la pluma se recargaba al empezar línea nueva.
+   - A 2000 px no se demuestra que la pluma se recargara al empezar línea: comparadas en las mismas líneas, la primera
+     palabra se ve más oscura que la última en los rectos, pero no en los versos (corregido el 21-12-2026).
 7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
    detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
    parecidas una vez controlados lengua, escriba y cuadernillo.
@@ -114,7 +116,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 81 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 82 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -125,7 +127,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
 navegador.
 
-## Las 81 pruebas
+## Las 82 pruebas
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -177,7 +179,7 @@ navegador.
 | 46 | Chino clásico con tonos | Iguala la entropía y las repeticiones, pero no el resto |
 | 47 | El enlace de las iniciales, por escriba y sección | Lo hacen tres escribas en cuatro secciones |
 | 48 | El escriba ajustado, frente a cada sección y con rasgos nuevos | Pasa el examen de las secciones; falla el de las iniciales |
-| 49 | La tinta palabra a palabra, a 2000 px | Indicio débil de recarga al empezar línea |
+| 49 | La tinta palabra a palabra, a 2000 px | No concluyente: no se demuestra recarga al empezar línea |
 | 50 | El escriba con una regla de alternancia en la inicial | Una regla sencilla da el signo; la fuerza, no del todo |
 | 51 | ¿Comparten los escribas los sustitutos de la inicial? | Sí se comparten; la tabla común predice a otros escribas, pero no toda la fuerza |
 | 52 | El enlace de las iniciales en otras transliteraciones | Se mantiene en las tres |
@@ -210,6 +212,7 @@ navegador.
 | 79 | Rasgos finos de las plantas y vocabulario | Sin relación tras los controles |
 | 80 | Detalle de las plantas a resolución completa (predicción sellada) | Sin relación: se cumple la predicción |
 | 81 | El último signo al cerrar párrafo, por escriba y sección | Sobre todo de las estrellas del escriba 3 |
+| 82 | ¿Se reconocen los pliegos solo por los dibujos? (predicción sellada) · *Propuesta: Astra_6.3* | Indicio sin confirmar en el contorno; el color se parece más dentro del pliego |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 

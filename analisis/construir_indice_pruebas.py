@@ -89,6 +89,8 @@ RESULTADOS_FIJOS = {1: ["resultados/estadisticas_comparadas.csv", "resultados/po
 FECHA_FIJA = {1: "2026-12-09"}
 # Publicadas con el barajado anterior a la corrección de la prueba 59: se repiten exactas con esta variable.
 ENTORNO_ANTERIOR = {47, 48, 49, 50, 51, 55}
+# Pruebas propuestas por otros (el resto salen de la conversación con el usuario).
+PROPUESTAS = {82: "Astra_6.3"}
 ARCHIVOS_RES = sorted(p.name for p in (ROOT / "resultados").iterdir() if p.is_file())
 TALLOS = sorted((p.stem for p in (ROOT / "analisis").glob("*.py")), key=len, reverse=True)
 
@@ -281,6 +283,7 @@ for n in range(1, total + 1):
         "apartado_registro": LINEAS[i].lstrip("# ").strip(),
         "informe_es": f"informes/informe_voynich_es.html#p{n}",
         "informe_en": f"informes/informe_voynich_en.html#p{n}",
+        "propuesta_por": PROPUESTAS.get(n, ""),
     })
 
 (ROOT / "docs").mkdir(exist_ok=True)

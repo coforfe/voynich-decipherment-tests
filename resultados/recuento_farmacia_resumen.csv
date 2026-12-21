@@ -1,0 +1,4 @@
+conjunto,correspondencias,de_fragmentos,filas_con_dos_o_mas,parejas_en_la_misma_fila,en_pliego_88-89,en_pliego_99-102,en_pliego_100-101,parejas_mismo_pliego_herbario,azar_dentro_de_pagina,p_dentro_de_pagina,azar_entre_paginas,p_entre_paginas
+misma planta,9,239,3,3,2,7,0,1,0.3345133451334513,0.33452,0.16602166021660217,0.15782
+misma planta o cierto parecido,30,239,5,5,10,13,7,1,0.3653636536365364,0.33261,0.09225092250922509,0.08903
+todas (una por fragmento),34,239,6,8,14,13,7,1,0.4984149841498415,0.43739,0.17296172961729617,0.1616
