@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-21T08:44:34+01:00",
+ "script_sha256": "60b42c459fae00c88a020a3be56140e552ba822990e996a7f710e120ae17e937",
+ "rasgos_sha256": "953daef50d3397b133a121d0fccba98e78b4839fbc793d5fa771368d37ff056a",
+ "paginas": 119,
+ "lo_ya_visto": "Pruebas 23 y 79 en las mismas páginas: sin relación (prueba 79, rasgos finos a 700 px: rho 0,016, p 0,30; comprobación de cuadernillo p 0,021). En esta fase no se ha medido la relación real dibujo-texto: el control positivo usa textos barajados entre páginas.",
+ "deteccion_control_positivo": {
+  "2%": 3,
+  "5%": 5,
+  "10%": 5
+ },
+ "regla": "Si el control positivo detecta al menos 4 de 5 réplicas con un 5 % de palabras ligadas al dibujo, la prueba es informativa: p Bonferroni < 0.05 en alguno de los tres juegos (misma lengua, distinto cuadernillo) refuta la predicción; si no, se cumple. Si no llega, la prueba se declara no informativa, dé lo que dé.",
+ "informativa": true,
+ "prediccion": "sin relación: p Bonferroni ≥ 0,05 en los tres juegos (como en las pruebas 23 y 79)"
+}

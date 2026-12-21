@@ -10,3 +10,6 @@ prueba	archivo	sha256	fecha	sellado
 72	resultados/prueba_tabla_estrellas_prediccion.json	5d0bbd20623de5fe931eeae1dfdb228c635d880271b25cefcaa43431dd07f0be	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar
 72	resultados/prueba_tabla_estrellas_al_registrar.py.txt	a3859192885347a06dbd77e3440b787af08fd63cde6b4426a57503d5eb301393	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar
 72	resultados/prueba_tabla_estrellas_calibracion.csv	4942207b69c752d8b1600a8f0e90a1e9fa00c821e8483a31184176b499b05eaf	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar
+80	resultados/prueba_plantas_detalle_prediccion.json	d5ce1a5dc43a3cecf665ef2b67a78cc32371010b350d0575e711adaa331c4d80	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
+80	resultados/prueba_plantas_detalle_al_registrar.py.txt	60b42c459fae00c88a020a3be56140e552ba822990e996a7f710e120ae17e937	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
+80	resultados/prueba_plantas_detalle_rasgos.csv	953daef50d3397b133a121d0fccba98e78b4839fbc793d5fa771368d37ff056a	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
