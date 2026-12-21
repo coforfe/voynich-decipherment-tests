@@ -1,0 +1,44 @@
+{
+ "prueba": 88,
+ "fecha": "2026-12-21T23:19:37+01:00",
+ "script_sha256": "fd7dfe70cbfb32cfacad227386172e3ba5f19ae401f9d7b96109c50f248535ac",
+ "script_prueba_85_sha256": "7832ed0d8a9299b450cd9bc51d490bd25be8639d27508bfd7bd95ae957c2c8c2",
+ "libros_sha256": "9a5652c009aabf25bdf320ae8e910ffa764fd71afdfbb4d021790626725f77a5",
+ "libros": 4160,
+ "textos": 26,
+ "umbral": 0.8,
+ "forma_falsa": 0.013888888888888888,
+ "vocabulario_falso": 0.002793296089385475,
+ "forma_reconocida": {
+  "COSTUMBRE": [
+   0.9832402234636871,
+   1.0
+  ],
+  "MIXTA": [
+   0.4176470588235294,
+   0.4491525423728814
+  ]
+ },
+ "vocabulario_reconocido": {
+  "PALABRAS": [
+   0.9777777777777777,
+   0.9955555555555555
+  ],
+  "COPIA": [
+   0.9943342776203966,
+   0.9966666666666667
+  ],
+  "MIXTA": [
+   0.5470588235294118,
+   0.6059322033898306
+  ]
+ },
+ "lo_ya_visto": "De la prueba 84: el parecido dentro del pliego sale con las palabras solas (z 3,5) y más con las parejas de signos solas (z 7,0). Con eso ya se espera costumbre de forma. No se han visto en el Voynich las palabras raras, las frecuentes, la forma sin las palabras compartidas ni las variantes.",
+ "regla": "Hay costumbre de forma si COSTUMBRE + MIXTA suman al menos 0,80 y no la hay si suman 0,20 o menos. Hay vocabulario propio si PALABRAS + COPIA + MIXTA suman al menos 0,80 y no lo hay si suman 0,20 o menos. Si no, sin decidir. Un modo solo se nombra si llega él solo a 0,80. Si con los libros de una sola clase de palabras (del Voynich o de textos reales) sale lo contrario, queda como indicio. Si la distancia supera la del 97,5 % de los libros del modo ganador, ninguno encaja bien.",
+ "prediccion": [
+  "P1: hay costumbre de forma (al menos 0,80).",
+  "P2: el vocabulario propio no llega a 0,80.",
+  "P3: el modo más votado es COSTUMBRE.",
+  "P4: el modo ganador encaja (percentil de 97,5 o menos)."
+ ]
+}
