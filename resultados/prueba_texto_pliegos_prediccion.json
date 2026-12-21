@@ -1,0 +1,31 @@
+{
+ "prueba": 84,
+ "fecha": "2026-12-21T15:50:01+01:00",
+ "script_sha256": "f6bce893ec16663892c2730b14271dbd62aa59413f877678c5b2ddb2da31e7af",
+ "representacion_principal": "ambas",
+ "pliegos": 37,
+ "parejas_seguidas": 45,
+ "potencia_A": {
+  "0.0": 0.01,
+  "0.05": 1.0,
+  "0.1": 1.0,
+  "0.15": 1.0,
+  "0.2": 1.0,
+  "0.3": 1.0
+ },
+ "potencia_B": {
+  "0.0": 0.035,
+  "0.05": 0.99,
+  "0.1": 1.0,
+  "0.15": 1.0,
+  "0.2": 1.0,
+  "0.3": 1.0
+ },
+ "lo_ya_visto": "Layfield y Davis (2026) dan un parecido medio mayor entre las hojas conjugadas que entre páginas enfrentadas (0,433 frente a 0,298; en el cuadernillo 13, 0,603 frente a 0,460; en el 20, 0,600 frente a 0,438). Un resumen de otro análisis, que no se ha podido leer, dice que las conjugadas no se parecen más (p 0,60). La prueba 76 vio deriva lenta de la tabla de iniciales en el herbario A. En la calibración no se ha mirado ninguna medida de pliego ni de hojas seguidas reales.",
+ "regla": "A: señal de pliego si p < 0,025, si sin los pliegos centrales p < 0,05 y si al quitar cada cuadernillo p no pasa de 0,10; si solo se cumple lo primero, indicio sin confirmar. B: señal de orden si p < 0,025. El resto es secundario y no cambia el veredicto.",
+ "prediccion": [
+  "A: hay señal de pliego (p < 0,025), como dicen Layfield y Davis, también con los controles.",
+  "B: no hay señal de orden (p >= 0,025) una vez apartadas las conjugadas.",
+  "Se declara no informativa la medida cuya potencia no llegue al 80 % con un 20 % de palabras compartidas."
+ ]
+}
