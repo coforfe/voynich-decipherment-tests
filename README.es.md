@@ -104,6 +104,8 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
 | [`resultados/`](resultados/) | Resultados de cada prueba en CSV |
+| [`docs/pruebas.csv`](docs/pruebas.csv) | Índice de las pruebas, una fila por prueba: título y veredicto (español e inglés), fecha, scripts, semillas, archivos de resultados, predicción registrada, orden para repetirla y enlace a cada informe |
+| [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | Huella SHA-256 de cada archivo de resultados, comprobable con `shasum -a 256 -c` |
 
 Mientras el repositorio sea privado, hay que descargar los archivos HTML y abrirlos en el navegador: GitHub los muestra
 como código fuente.
@@ -231,6 +233,23 @@ Las pruebas 51, 55, 60 y 67 registraron su predicción antes de comprobarla, en
 `resultados/prueba_sustitutos_prediccion.json`, `resultados/prueba_tabla_todas_prediccion.json`,
 `resultados/prueba_reglas_combinadas_prediccion.json` y `resultados/prueba_ajuste_reglas_prediccion.json`. De cada una se guarda una copia del script en ese momento, con la
 misma huella SHA-256.
+Las cuatro llegaron a git en el mismo commit que sus resultados, así que git por sí solo no prueba que fueran antes; sus
+huellas están en [`resultados/PREDICCIONES_SELLADAS.tsv`](resultados/PREDICCIONES_SELLADAS.tsv). Desde la prueba 72,
+cada predicción se sella con un commit propio antes de comprobarla (`analisis/sellar_prediccion.py`).
+
+**Índice, huellas y repeticiones.** [`docs/pruebas.csv`](docs/pruebas.csv) recoge cada prueba con sus scripts,
+semillas, archivos de resultados y orden. Para comprobar una copia frente a las huellas publicadas y repetir pruebas en
+una carpeta temporal:
+
+```bash
+python3 -I analisis/verificar_resultados.py . comprobar
+python3 -I analisis/verificar_resultados.py . repetir 70 71
+```
+
+El 2026-12-21 se repitieron 45 pruebas: 24 salen idénticas byte a byte, 19 iguales salvo la última cifra decimal y dos
+(23 y 41) algo distintas, porque en ellas el orden de los conjuntos de Python (PYTHONHASHSEED) decide algunos sorteos;
+ningún veredicto cambia. El detalle está en el apartado «Organización y comprobación» de
+[`informe_voynich.md`](informe_voynich.md).
 
 La prueba 59 corrigió el barajado con que se mide el enlace de las iniciales (podía emparejar una línea consigo misma).
 Las pruebas 47-51 y 55 se publicaron con el barajado anterior; para repetirlas exactas, hay que fijar

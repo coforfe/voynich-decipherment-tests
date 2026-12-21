@@ -2250,8 +2250,7 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
 
 ## Siguientes pasos posibles
 
-- Probar otras hipótesis con los mismos controles:
-  - un código en el que cada palabra del Voynich sea una sílaba;
+- Probar otras hipótesis con los mismos controles (el código de sílabas ya está hecho: cuarta hipótesis y prueba 46):
   - otras lenguas (ladino, friulano o franco-provenzal medievales, si aparecen textos libres);
   - endurecer el diccionario del descifrado verboso (por ejemplo, solo palabras que aparecen al menos dos veces) en
     todas las lenguas, para que los textos de OCR no inflen los aciertos;
@@ -2268,6 +2267,65 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   quitar el efecto de las palabras finales cortas.
 - Con las imágenes, rasgos más finos que el color y la forma general (tipo de hoja, flor o raíz) para la prueba 23,
   y relacionar las etiquetas con plantas identificadas o nombres de estrellas.
+
+## Organización y comprobación (2026-12-21)
+
+Cambios de organización tras comparar con el repositorio público de A. Bouchard (alxbouchard/voynich-research). Solo
+se leyeron su texto y su lista de archivos; su código no tiene licencia y no se ejecutó ni se copió.
+
+- **Índice de pruebas**: [docs/pruebas.csv](docs/pruebas.csv), una fila por prueba con título y veredicto en español e
+  inglés, fecha, scripts, semillas, archivos de resultados, predicción registrada, orden para repetirla, apartado de
+  este registro y enlace a cada informe HTML. Lo escribe
+  [analisis/construir_indice_pruebas.py](analisis/construir_indice_pruebas.py) a partir de este registro, de las tablas
+  de los README y de los informes HTML; se vuelve a ejecutar tras cada prueba.
+- **Huellas de los resultados**: `resultados/SHA256SUMS`, en el formato de `shasum -a 256`, se rehace al cerrar cada
+  tanda publicada. [analisis/verificar_resultados.py](analisis/verificar_resultados.py) comprueba una copia
+  (`comprobar`) y repite pruebas en una carpeta temporal sin tocar el proyecto (`repetir 70 71`), comparando cada
+  archivo con su huella.
+- **Predicciones selladas**: [analisis/sellar_prediccion.py](analisis/sellar_prediccion.py) guarda la huella de la
+  predicción en `resultados/PREDICCIONES_SELLADAS.tsv` y hace un commit local que solo contiene la predicción, antes de
+  comprobarla. Las cuatro predicciones anteriores (pruebas 51, 55, 60 y 67) constan en el registro como **sin sello
+  previo**: llegaron a git en el mismo commit que sus resultados, así que git no demuestra que fueran antes; su
+  orden solo lo respaldan la fecha escrita en cada archivo y la huella del script que guardan, que coincide con la
+  copia del script al registrar. Mientras el repositorio sea privado, la fecha del sello solo la certifica su titular.
+- **Versiones fijas**: cada tanda publicada lleva una etiqueta de git (`v71` para el commit 2bdd1bf; luego `v81`…).
+
+**Repetición de 45 pruebas (2026-12-21).** Con `verificar_resultados.py . repetir`, en una copia aparte, se repitieron
+las pruebas 1, 3, 6, 7, 17, 18, 21, 23-35, 37-49, 51, 55, 56, 59, 61, 62, 64-66, 68, 70 y 71 (las 57-58 y 63 salen del
+mismo script que la 56 y la 62).
+
+| Resultado | Pruebas |
+|:--|:--|
+| Idénticas byte a byte | 1, 3, 6, 7, 30, 39, 40, 43, 44, 45, 47, 49, 51, 55, 56, 59, 61, 62, 64, 65, 66, 68, 70, 71 |
+| Iguales salvo la última cifra decimal (diferencia relativa ≤ 10⁻¹⁵) | 17, 18, 21, 24-29, 31-35, 37, 38, 42, 46, 48 |
+| Distintas | 23 y 41 |
+
+Las dos clases de diferencia tienen la misma causa: algunos scripts recorren conjuntos de palabras o signos, cuyo
+orden cambia en cada ejecución de Python (PYTHONHASHSEED). Casi siempre solo mueve la última cifra de una suma, pero en
+las pruebas 23 y 41 el orden decide sorteos. Con el mismo PYTHONHASHSEED se repiten idénticas; la semilla de la
+ejecución publicada no se guardó, así que no se pueden repetir byte a byte. Con seis semillas distintas:
+
+| Prueba | Cifra | Publicada | Con seis semillas | ¿Cambia el veredicto? |
+|:--:|:--|:--:|:--:|:--:|
+| 23 | p, misma lengua y distinto cuadernillo, nulo dentro de lengua y escriba | 0,303 | 0,279 a 0,297 | No |
+| 23 | p, todas las parejas, nulo dentro de la lengua | 0,010 | 0,009 a 0,010 | No |
+| 41 | K3L, contacto (bits), César, primera réplica | 0,151 | 0,107 a 0,138 | No |
+| 41 | K3L, vocabulario, César, primera réplica | 4.064 | 4.071 a 4.119 | No |
+
+Solo cambian las seis filas K3L de la prueba 41 y cinco filas de la 23 (en tres de ellas, la p). Las tablas publicadas se dejan como están. No se
+repitieron en esta pasada las pruebas lentas (2, 4, 5, 8-16, 19, 20, 22, 36, 50, 52-54, 60, 67 y 69); la 4 ya se repitió
+idéntica el 2026-12-10. Desde la prueba 72, los scripts recorren los conjuntos ordenados (`sorted`) antes de sortear.
+
+### Cómo se escribe cada prueba nueva (desde la 72)
+
+Cada apartado de prueba lleva, además de script, semilla y datos, tres bloques fijos:
+
+1. **Antes de mirar**: la pregunta; la predicción o el resultado esperado de cada hipótesis; qué resultado la
+   refutaría; el control positivo (un caso donde se sabe que el efecto existe, para medir la potencia); lo que ya se
+   había visto de esos datos; cuántas comparaciones se hacen y cómo se corrigen. Si hay predicción registrada, el
+   commit del sello.
+2. **Resultado**: tablas y cifras leídas de los CSV finales, y lo añadido después de ver los datos, marcado como tal.
+3. **Límite**: lo que la prueba no puede distinguir.
 
 ## Reproducir
 
@@ -2380,6 +2438,11 @@ python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica)
 # sin ventana, y usan las imágenes de datos/raw/beinecke/*_2000 (ver analisis/video_49.py). Con --diapositivas solo
 # dibujan las diapositivas. Los vídeos anteriores de 15, 49 y 51 pruebas (video/voynich_15_*, video/voynich_49_*, video/voynich_51_*) se conservan.
 python3 -I analisis/generar_informes.py .
+python3 -I analisis/construir_indice_pruebas.py .     # docs/pruebas.csv, tras generar los informes
+python3 -I analisis/verificar_resultados.py . comprobar   # resultados/ frente a resultados/SHA256SUMS
+python3 -I analisis/verificar_resultados.py . repetir 70 71   # repite pruebas en una carpeta temporal y compara
+python3 -I analisis/verificar_resultados.py . huellas     # rehace SHA256SUMS al cerrar una tanda publicada
+python3 -I analisis/sellar_prediccion.py . <prueba> resultados/<...>_prediccion.json   # antes de «comprobar»
 ```
 
 Segunda hipótesis: semilla 20261210, unos 5 minutos. Tercera: semilla 20261211, unos 10 segundos. Cuarta: semilla 20261212, unos 12 minutos. Quinta: semilla 20261213, unos 5 minutos. Sexta: semilla 20261214, unos 15 segundos. Séptima: semilla 20261215, unos 2 minutos con los veintiún textos de la prueba 14 (algo más con los veintitrés actuales). Octava: el descifrado en alemán medieval tarda 1 minuto; las semillas 20261216 y 20261217 se obtuvieron cambiando `SEED` en una copia del script y se guardan como `resultados/hipotesis_verbosa_alemán_medieval_semilla*.csv`. Novena: cada descifrado romance tarda unos 2 minutos; las semillas extra se obtuvieron igual y se guardan como `resultados/hipotesis_verbosa_{occitano,italiano}_medieval_semilla*.csv`. Décima: el descifrado en hebreo tarda unos 2 minutos (semillas extra igual que antes) y la comprobación de prefijos, unos 3 segundos (repetida con resultado idéntico). Undécima: el descifrado en árabe tarda unos 2 minutos (semillas extra igual que antes); la comprobación de prefijos se amplió con el árabe y con la medida de palabras de 4+ letras sin cambiar las filas anteriores (comprobado), y la comprobación con el nulo de autocopia tarda unos 5 minutos. Duodécima: el descifrado en catalán tarda unos 2 minutos (semillas extra igual que antes) y la comprobación con autocopia, ampliada con el catalán al final, unos 8 minutos. Decimotercera: el descifrado en veneciano y milanés tarda poco más de 1 minuto (semillas extra igual que antes) y la comprobación con autocopia, ampliada con estos dialectos al final, unos 16 minutos. Decimocuarta: cada descifrado alpino tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el alemánico y el romanche al final, unos 21 minutos, y la del diccionario estricto, unos 25. Decimoquinta: el descifrado en turco tarda alrededor de 1 minuto (semillas extra igual que antes); la comprobación con autocopia, ampliada con el turco al final, unos 18 minutos; la del diccionario estricto con el turco, unos 5, y el desglose de aciertos, unos 6. Decimosexta: el Voynich barajado tarda unos 5 minutos. Pruebas 17-24 (2026-12-20): `prueba_escribas.py` unos 50 segundos; `prueba_clave_apartada.py` y cada `prueba_voynich_barajado.py` con otra lengua, unos 4-5 minutos; `prueba_transliteraciones.py` 10 segundos; `prueba_dibujos.py` 15 segundos; `prueba_generador_bouchard.py` unos 12 segundos; `prueba_pares_repetidos.py` 2 segundos; el diccionario estricto con persa y chagatai, unos 10,5 minutos. Pruebas 25-32: entre 10 y 80 segundos cada una (la del zodíaco es la más lenta). Pruebas 33-71: entre 5 segundos y 7 minutos (la calibración de la prueba 60, unos 17; la de la 67, unos 5) cada una, salvo la búsqueda de la prueba 36 (unos 9 minutos); las pruebas 33-38 comparten el motor `analisis/escriba_cifrador.py`. `hipotesis_sin_significado.py` y `prueba_escribas.py` se volvieron a ejecutar con el persa y el chagatai al final: las filas anteriores de la primera salieron idénticas; en la segunda, también las de lenguas y del Voynich, y las de la autocopia cambiaron ligeramente porque comparten el generador aleatorio. La prueba 4 se repitió en una carpeta aparte el 2026-12-10 y sus cuatro archivos de resultados salieron idénticos byte a byte. La comprobación solo en italiano se repite con

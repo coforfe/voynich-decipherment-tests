@@ -103,6 +103,8 @@ when it was downloaded and its SHA-256.
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
 | [`resultados/`](resultados/) | CSV results of every test |
+| [`docs/pruebas.csv`](docs/pruebas.csv) | Index of the tests, one row each: title and verdict (Spanish and English), date, scripts, seeds, result files, registered prediction, command to rerun it and link to each report |
+| [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | SHA-256 of every result file, checkable with `shasum -a 256 -c` |
 
 While the repository is private, download the HTML files and open them in a browser. GitHub only shows HTML files as
 source code.
@@ -225,6 +227,21 @@ Tests 51, 55, 60 and 67 registered their predictions before the check, in `resul
 `resultados/prueba_tabla_todas_prediccion.json`, `resultados/prueba_reglas_combinadas_prediccion.json` and
 `resultados/prueba_ajuste_reglas_prediccion.json`. A copy of each
 script at that moment is kept, with the same SHA-256.
+These four reached git in the same commit as their results, so git alone does not prove they came first; their hashes are
+listed in [`resultados/PREDICCIONES_SELLADAS.tsv`](resultados/PREDICCIONES_SELLADAS.tsv). From test 72 on, each
+prediction is sealed in a commit of its own before it is checked (`analisis/sellar_prediccion.py`).
+
+**Index, hashes and repeats.** [`docs/pruebas.csv`](docs/pruebas.csv) lists every test with its scripts, seeds, result
+files and command. To check a copy against the published hashes, and to rerun tests in a temporary folder:
+
+```bash
+python3 -I analisis/verificar_resultados.py . comprobar
+python3 -I analisis/verificar_resultados.py . repetir 70 71
+```
+
+On 2026-12-21, 45 tests were rerun: 24 byte-for-byte identical, 19 identical except for the last decimal digit, and two
+(23 and 41) slightly different, because Python's set order (PYTHONHASHSEED) decides some random draws there; no verdict
+changes. Details in the «Organización y comprobación» section of [`informe_voynich.md`](informe_voynich.md).
 
 Test 59 corrected the shuffle used to measure the initials link (it could pair a line with itself). Tests 47–51 and 55
 were published with the earlier shuffle; to rerun them exactly, set `VOYNICH_BARAJADO_ANTERIOR=1`.

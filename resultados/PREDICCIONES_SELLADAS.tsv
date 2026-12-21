@@ -1,0 +1,9 @@
+prueba	archivo	sha256	fecha	sellado
+51	resultados/prueba_sustitutos_prediccion.json	b8ce5efceb0b82f62e7e3d6369b671355f82ee5a885587effbdb1e91eb3a835f	2026-12-20T19:26:44+01:00	sin sello previo: llegó a git junto con sus resultados (commit 9ab348c)
+51	resultados/prueba_sustitutos_comunes_al_registrar.py.txt	150b312af8035b5430a6badd2cbd19e4ed1ed0c22ebff2c4bae67be8128311cf	2026-12-20T19:26:44+01:00	sin sello previo: llegó a git junto con sus resultados (commit 9ab348c)
+55	resultados/prueba_tabla_todas_prediccion.json	3c7964170e58e57fc6e0701141810f6cd2559171efb17f1804bcd0951bf1ae1d	2026-12-20T20:17:53+01:00	sin sello previo: llegó a git junto con sus resultados (commit 4064135)
+55	resultados/prueba_tabla_todas_lineas_al_registrar.py.txt	484bfc126237e0200c7d3c3d7f0edf160f4434a3ef50d87a231519c3bf9414d4	2026-12-20T20:17:53+01:00	sin sello previo: llegó a git junto con sus resultados (commit 4064135)
+60	resultados/prueba_reglas_combinadas_prediccion.json	9883131870d1603bccb865af7a8dbf6bb1013037b12cd47dcc2c7d5d2d418856	2026-12-20T20:44:19+01:00	sin sello previo: llegó a git junto con sus resultados (commit 4064135)
+60	resultados/prueba_reglas_combinadas_al_registrar.py.txt	b3f862384ce315bfa8c1a3ad4813e4d8483b296a354a5de0fc48cfd984f43c48	2026-12-20T20:44:19+01:00	sin sello previo: llegó a git junto con sus resultados (commit 4064135)
+67	resultados/prueba_ajuste_reglas_prediccion.json	1a0841c22f1027f309a3be642a39d3774c0314e60f1c8fba1cd1120905de1e73	2026-12-20T21:21:16+01:00	sin sello previo: llegó a git junto con sus resultados (commit 2bdd1bf)
+67	resultados/prueba_ajuste_reglas_al_registrar.py.txt	ff854f5fb2303eb308e88d28ecd4a01feec9bca1016e06b401c9216012c9948c	2026-12-20T21:21:16+01:00	sin sello previo: llegó a git junto con sus resultados (commit 2bdd1bf)
