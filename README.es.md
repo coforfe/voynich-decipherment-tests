@@ -107,8 +107,8 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | [`docs/pruebas.csv`](docs/pruebas.csv) | Índice de las pruebas, una fila por prueba: título y veredicto (español e inglés), fecha, scripts, semillas, archivos de resultados, predicción registrada, orden para repetirla y enlace a cada informe |
 | [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | Huella SHA-256 de cada archivo de resultados, comprobable con `shasum -a 256 -c` |
 
-Mientras el repositorio sea privado, hay que descargar los archivos HTML y abrirlos en el navegador: GitHub los muestra
-como código fuente.
+GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
+navegador.
 
 ## Las 71 pruebas
 

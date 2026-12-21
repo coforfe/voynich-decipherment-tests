@@ -106,8 +106,7 @@ when it was downloaded and its SHA-256.
 | [`docs/pruebas.csv`](docs/pruebas.csv) | Index of the tests, one row each: title and verdict (Spanish and English), date, scripts, seeds, result files, registered prediction, command to rerun it and link to each report |
 | [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | SHA-256 of every result file, checkable with `shasum -a 256 -c` |
 
-While the repository is private, download the HTML files and open them in a browser. GitHub only shows HTML files as
-source code.
+GitHub shows HTML files as source code: to read the reports, download them and open them in a browser.
 
 ## The 71 tests
 

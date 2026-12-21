@@ -2287,7 +2287,8 @@ se leyeron su texto y su lista de archivos; su código no tiene licencia y no se
   comprobarla. Las cuatro predicciones anteriores (pruebas 51, 55, 60 y 67) constan en el registro como **sin sello
   previo**: llegaron a git en el mismo commit que sus resultados, así que git no demuestra que fueran antes; su
   orden solo lo respaldan la fecha escrita en cada archivo y la huella del script que guardan, que coincide con la
-  copia del script al registrar. Mientras el repositorio sea privado, la fecha del sello solo la certifica su titular.
+  copia del script al registrar. El repositorio es público desde el 2026-12-21, pero la fecha de un commit la pone
+  quien lo hace: lo que prueba el sello es el orden en el historial (sello antes que resultados) y la huella del archivo.
 - **Versiones fijas**: cada tanda publicada lleva una etiqueta de git (`v71` para el commit 2bdd1bf; luego `v81`…).
 
 **Repetición de 45 pruebas (2026-12-21).** Con `verificar_resultados.py . repetir`, en una copia aparte, se repitieron

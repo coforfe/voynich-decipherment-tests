@@ -12,8 +12,8 @@ Qué hace:
   3. Hace un commit local que solo contiene esos archivos y el registro, con la identidad local del repositorio.
 
 El commit no se sube: se publica con la tanda siguiente, y su posición en el historial (antes del commit que trae los
-resultados) muestra que la predicción iba primero. Mientras el repositorio sea privado, la fecha solo la certifica su
-titular; si se hace público, cualquiera puede comprobar la huella del archivo frente a la del registro.
+resultados) muestra que la predicción iba primero. La fecha de un commit la pone quien lo hace; lo comprobable por
+cualquiera es ese orden y la huella del archivo frente a la del registro.
 """
 import datetime
 import hashlib
