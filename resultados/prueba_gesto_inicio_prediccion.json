@@ -1,0 +1,48 @@
+{
+ "prueba": 83,
+ "fecha": "2026-12-21T15:46:51+01:00",
+ "script_sha256": "088d56f7ee58c4606c444c6e43ba05758634b1be5e445676be40e879132c3f21",
+ "script_prueba_78_sha256": "8d8ae6f9d73fa7496e497870d542c2cecaa62a686d032903f871cb46d0422324",
+ "e": {
+  "D": 0.6,
+  "C": 0.6
+ },
+ "pesos_escriba_1": {
+  "f": 0.010126726275794598,
+  "o": 0.01915682661024276,
+  "p": 0.047007030236843904,
+  "q": 0.045630559916274196,
+  "t": 0.0572839169112461,
+  "y": 0.09832093372466043
+ },
+ "objetivo_efecto_linea": 0.37385576796150294,
+ "banda_larga_primera": [
+  0.20113199242919338,
+  0.6418168767768415
+ ],
+ "voynich_larga_primera": [
+  0.5157938021351578,
+  0.46784258769493636,
+  0.32715506707087716
+ ],
+ "textos_nuevos": [
+  "Italiano antiguo (Boccaccio)",
+  "Catalán (Curial e Güelfa)",
+  "Alemánico (Justinger)",
+  "Romanche (Chiampel)",
+  "Persa (Saadi)",
+  "Chagatai (Sayf Sarayi)"
+ ],
+ "lo_ya_visto": "Los 19 rasgos del generador sin gesto (prueba 78) y sus bandas. Que la primera palabra del Voynich es algo más larga (bibliografía, y la banda calculada aquí), y que en la calibración, ya elegido e, D da +0,56 (0,41 a 0,68) y C -0,06: P5 está medio vista. Una primera rejilla llegaba solo a 0,5 y se amplió porque el mejor valor caía en el borde. El perfil de los escribas 2 y 3 no se ha mirado, aunque el efecto de línea de Currier B entra en la banda y en el objetivo.",
+ "principal": "D (el signo se pone delante)",
+ "secundaria": "C (el signo cambia la primera letra)",
+ "predicciones": [
+  "P1: con D, el efecto de principio de línea cae en su banda en al menos 10 de 12 ejecuciones.",
+  "P2: con D, la media de rasgos dentro sube al menos 0,7 frente a las mismas ejecuciones sin gesto.",
+  "P3: con D, la media de los otros 18 rasgos dentro no baja más de 0,5 frente a sin gesto.",
+  "P4: con D, el perfil del sobrante por signo correlaciona con el de los escribas 2 y 3 con r > 0,5 y p < 0,05 (una cola, Bonferroni x2) en los dos.",
+  "P5: con D, la diferencia de longitud de la primera palabra cae en la banda del Voynich en al menos 10 de 12.",
+  "P6: ninguna ejecución, con D ni con C, llega a los 19 rasgos."
+ ],
+ "regla": "El gesto se da por bueno si se cumplen P1 a P4 con D; P5 dice si ponerlo delante es la forma acertada; P6 es el límite que se espera. C es secundaria y no cambia el veredicto."
+}
