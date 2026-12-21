@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-12-21T11:26:05+01:00",
+ "propuesta": "Astra_6.3; cambios de diseño y ejecución: Claude",
+ "script_sha256": "013d43ed3b34f9e8779e9fe59a34dfb11b73e1baac2fbe607313a6316a369668",
+ "rasgos_sha256": "758e89edc13714441d3444838dff90fc37cc743af6bf66a7208f2c2487e51c98",
+ "pliegos": 23,
+ "soluciones": 1004653125,
+ "aciertos_por_azar": 4.943,
+ "parecido_entre_hojas": "max",
+ "potencia": {
+  "0% de parejas, fuerza 1.0": 0.065,
+  "20% de parejas, fuerza 1.0": 0.535,
+  "30% de parejas, fuerza 1.0": 0.8575,
+  "50% de parejas, fuerza 1.0": 0.9975,
+  "30% de parejas, fuerza 0.5": 0.5575,
+  "50% de parejas, fuerza 0.5": 0.95
+ },
+ "lo_ya_visto": "Al ajustar las máscaras se vieron páginas de las dos hojas de siete pliegos (11-14, 17-24, 20-21, 27-30, 42-47, 49-56, 52-53), sin medir su parecido ni usarlo para ajustar nada. La propuesta ya señalaba 41-48 (no evaluable) y Layfield y Davis (2026) citan 10v-15r y 33v-40r como parejas visuales. Las pruebas 23, 79 y 80 miraron el cuadernillo, no el pliego.",
+ "regla": "Principal: parecido medio de las 23 parejas verdaderas, en contorno, frente a emparejamientos al azar dentro de cuadernillo y mano; una cola. Hay señal de pliego si p < 0,05, si sigue con p < 0,05 sin los pliegos centrales y si al quitar cada cuadernillo p no pasa de 0,10. Si p < 0,05 pero falla algo de lo demás, indicio sin confirmar. El resto (aciertos, 12 pliegos de la propuesta, distancia, caras, color) es secundario y no decide. Informativa solo si la potencia es >= 0,8 con un 30 % de parejas copiadas.",
+ "informativa": true,
+ "prediccion": "sin señal de pliego: p >= 0,05 en la medida principal"
+}

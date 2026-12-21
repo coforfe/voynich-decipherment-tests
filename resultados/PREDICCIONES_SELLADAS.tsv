@@ -13,3 +13,6 @@ prueba	archivo	sha256	fecha	sellado
 80	resultados/prueba_plantas_detalle_prediccion.json	d5ce1a5dc43a3cecf665ef2b67a78cc32371010b350d0575e711adaa331c4d80	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
 80	resultados/prueba_plantas_detalle_al_registrar.py.txt	60b42c459fae00c88a020a3be56140e552ba822990e996a7f710e120ae17e937	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
 80	resultados/prueba_plantas_detalle_rasgos.csv	953daef50d3397b133a121d0fccba98e78b4839fbc793d5fa771368d37ff056a	2026-12-21T08:44:37+01:00	commit local propio, antes de comprobar
+82	resultados/prueba_pliegos_prediccion.json	de72b07763e4b66b81a0718af6f8bae621e277be79dcff761633359aba6cc1d5	2026-12-21T11:26:13+01:00	commit local propio, antes de comprobar
+82	resultados/prueba_pliegos_al_registrar.py.txt	013d43ed3b34f9e8779e9fe59a34dfb11b73e1baac2fbe607313a6316a369668	2026-12-21T11:26:13+01:00	commit local propio, antes de comprobar
+82	resultados/prueba_pliegos_rasgos.csv	758e89edc13714441d3444838dff90fc37cc743af6bf66a7208f2c2487e51c98	2026-12-21T11:26:13+01:00	commit local propio, antes de comprobar
