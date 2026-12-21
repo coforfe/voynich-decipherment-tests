@@ -1,10 +1,10 @@
-# Manuscrito Voynich: 71 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 81 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
 ## Resumen ejecutivo
 
-*Última actualización: 20 de diciembre de 2026, tras la prueba 71. Este resumen se revisa a medida que avanza el análisis.*
+*Última actualización: 21 de diciembre de 2026, tras la prueba 81. Este resumen se revisa a medida que avanza el análisis.*
 
 - **Ninguna lengua debajo.** 25 textos en lenguas de la época y la región del manuscrito no dan ninguna señal. La
   sustitución simple y los cifrados verbosos también fallan.
@@ -17,7 +17,7 @@
   anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
   se mantiene con tres transliteraciones y frente a controles de posición, longitud y maqueta.
 - **Es una regla del margen, compartida por todos.** Está solo en el primer signo de la línea: no hay rejilla, ni rima,
-  ni contador oculto. Su tabla de preferencias no es la gramática de dentro de las líneas, y la comparten los cinco
+  ni contador oculto, y no depende de cómo acaba la línea de arriba. Su tabla de preferencias no es la gramática de dentro de las líneas, y la comparten los cinco
   escribas, en los dos dialectos de Currier (A y B): es una sola tabla. Una tabla sacada de un escriba predijo a otros
   dos, en comprobaciones registradas de antemano.
 - **Solo lo hace el Voynich, y solo dentro del párrafo.** Ni los copistas latinos con sus líneas reales ni los poetas
@@ -26,10 +26,14 @@
 - **El mejor modelo, por ahora.** Un escriba sistemático que cifra con una clave que vuelve a empezar en cada línea y
   rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Si además elige la inicial de cada línea con la
   tabla común, cumple en textos nuevos cuatro de las cinco predicciones registradas de antemano; la quinta falla solo
-  por falta de muestra.
+  por falta de muestra. Un generador sin significado con esa regla deja 14,5 de 19 rasgos dentro de lo que da el
+  Voynich, pero todavía no reproduce cómo empieza cada línea.
+- **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
+  del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
+  predicción sellada de antemano.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 71 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 81 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -60,7 +64,9 @@ dónde salió, cuándo se descargó y su huella SHA-256.
    - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
    - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
-4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39 y 47-71).
+   - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
+     (pruebas 73 y 81).
+4. **Hallazgo nuevo: las iniciales de línea se enlazan** (pruebas 39 y 47-76).
    - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
    - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
      frente al 14,1 % que daría el azar (cifra corregida en la prueba 59).
@@ -76,7 +82,11 @@ dónde salió, cuándo se descargó y su huella SHA-256.
      - el herbario B del escriba 2, el único grupo que la regla no reprodujo, tiene la misma tabla: solo tiene pocas
        líneas (prueba 70);
      - q, o y d, los sucesores preferidos más comunes, no son una clase propia; la pieza mayor de la regla es si la
-       línea siguiente empieza por q (pruebas 68 y 71).
+       línea siguiente empieza por q (pruebas 68 y 71);
+     - no hay indicio de una tabla propia del escriba 3, y la tabla solo cambia despacio dentro del herbario A
+       (pruebas 72 y 76).
+   - Es una regla del margen: la inicial no depende de cómo acaba la línea de arriba, mientras que en los manuscritos
+     latinos sí (prueba 73).
    - Nadie más lo hace: los manuscritos latinos con sus líneas reales (CREMMA) y siete textos en verso no tienen enlace
      (pruebas 62 y 63). Se corta en cada párrafo, no aparece en etiquetas ni radios, y la tinta no muestra una pasada
      aparte (pruebas 64-66). La columna de iniciales no es un mensaje escondido en ninguna de 26 lenguas (prueba 69).
@@ -86,9 +96,14 @@ dónde salió, cuándo se descargó y su huella SHA-256.
    - Con una regla que elige la inicial de la línea con la tabla común (pruebas 55 y 60), alcanza en textos nuevos el
      enlace y la evitación del Voynich. Calibrada con cuatro textos, cumple cuatro de cinco predicciones registradas
      en otros cuatro textos nuevos (prueba 67).
+   - Un generador sin significado completo, con esa regla, deja 14,5 de 19 rasgos dentro de las bandas del Voynich
+     (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea (prueba 78).
 6. **La tinta.**
    - A 500 px no hay señal al empezar la línea.
    - A 2000 px hay un indicio débil, no significativo, de que la pluma se recargaba al empezar línea nueva.
+7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
+   detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
+   parecidas una vez controlados lengua, escriba y cuadernillo.
 
 ![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
 
@@ -99,7 +114,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 71 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 81 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -110,7 +125,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
 navegador.
 
-## Las 71 pruebas
+## Las 81 pruebas
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -185,6 +200,16 @@ navegador.
 | 69 | ¿Es un mensaje la columna de iniciales? | No, en 26 lenguas |
 | 70 | ¿Tiene otra tabla el escriba 2 en el herbario B? | No: la misma tabla, con pocas líneas |
 | 71 | ¿Son q, o y d una clase propia? | No: sobre todo frecuencia; pesa más la q |
+| 72 | ¿Tiene el escriba 3 una tabla propia? (predicción sellada) | No informativa (potencia 0,28); sin indicio de tabla del escriba |
+| 73 | ¿Depende la inicial del final de la línea anterior? | No: regla de margen; en B el final cambia al cerrar párrafo |
+| 74 | ¿Qué tienen en común las líneas que empiezan por q? | Casi nada: son una inicial, no un tipo de línea |
+| 75 | ¿Por qué prefieren ciertas iniciales la 2.ª línea y otras longitudes? | Por la línea de arriba y la primera palabra |
+| 76 | ¿Cambia la tabla a lo largo del libro? | Deriva lenta solo en el herbario A |
+| 77 | Diccionario estricto en todas las lenguas | Sin indicios: el exceso son palabras cortas |
+| 78 | Generador sin significado completo, con la regla del margen | 14,5 de 19 rasgos; falla el principio de línea |
+| 79 | Rasgos finos de las plantas y vocabulario | Sin relación tras los controles |
+| 80 | Detalle de las plantas a resolución completa (predicción sellada) | Sin relación: se cumple la predicción |
+| 81 | El último signo al cerrar párrafo, por escriba y sección | Sobre todo de las estrellas del escriba 3 |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 

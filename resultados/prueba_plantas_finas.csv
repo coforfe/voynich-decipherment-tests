@@ -1,0 +1,13 @@
+rasgos,contraste,parejas,valor,nulo_medio,nulo_p95,p_unilateral,p_bonferroni_3
+finos,Todas las parejas; nulo sin restricción,7021,0.01617867338923351,0.0002243204155164627,0.019881793667523507,0.08745627186406797,
+finos,"Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba",3866,0.015865466743612854,0.008068514477635425,0.03162194797745683,0.29985007496251875,0.8995502248875562
+finos,Comprobación: parecido del dibujo dentro del cuadernillo menos fuera,810,0.030774290858814335,0.0002043764548913732,0.024500020855835726,0.020989505247376312,
+prueba 23,Todas las parejas; nulo sin restricción,7021,0.06467760909990959,0.0008330782728100655,0.020888228926174455,0.0004997501249375312,
+prueba 23,"Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba",3866,0.027585927120120778,0.018737897430823908,0.04495487215320165,0.28535732133933034,0.856071964017991
+prueba 23,Comprobación: parecido del dibujo dentro del cuadernillo menos fuera,810,0.029630600405809223,-0.0001755912065341076,0.011876806479181061,0.0014992503748125937,
+finos + prueba 23,Todas las parejas; nulo sin restricción,7021,0.05304708071900003,8.002522764527579e-05,0.018186048807622,0.0004997501249375312,
+finos + prueba 23,"Misma lengua, distinto cuadernillo; nulo dentro de lengua y escriba",3866,0.030024112834571112,0.01942454904941929,0.04356536469723826,0.2463768115942029,0.7391304347826088
+finos + prueba 23,Comprobación: parecido del dibujo dentro del cuadernillo menos fuera,810,0.026334391877141636,-0.00041676873739115983,0.01187680546983821,0.0014992503748125937,
+finos,Control positivo: 2 % de palabras ligadas al dibujo (5 réplicas),3866,0.052725405727519006,,,5/5 detectadas,
+finos,Control positivo: 5 % de palabras ligadas al dibujo (5 réplicas),3866,0.1305820317916933,,,5/5 detectadas,
+finos,Control positivo: 10 % de palabras ligadas al dibujo (5 réplicas),3866,0.20373560923052728,,,5/5 detectadas,

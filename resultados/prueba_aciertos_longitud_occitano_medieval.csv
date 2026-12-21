@@ -1,0 +1,67 @@
+semilla,texto,diccionario,uniones_bpe,pct,pct_3,pct_4,pct_5mas,distintas_5mas
+20261210,Control: texto real cifrado,todas,60,66.19,28.65,14.25,23.28,746
+20261210,Control: texto real cifrado,estricto,60,59.71,28.0,12.96,18.76,508
+20261210,Voynich A,todas,40,34.46,29.68,4.54,0.25,6
+20261210,Voynich A,estricto,20,26.25,20.87,5.24,0.13,6
+20261210,Voynich B,todas,40,34.49,30.34,4.09,0.06,2
+20261210,Voynich B,estricto,40,24.84,22.11,2.68,0.06,2
+20261210,Voynich falso 1,todas,80,28.98,25.84,3.03,0.11,3
+20261210,Voynich falso 1,estricto,20,23.47,19.99,3.41,0.08,4
+20261210,Voynich falso 2,todas,40,32.06,28.33,3.55,0.18,3
+20261210,Voynich falso 2,estricto,40,25.32,22.84,2.32,0.15,2
+20261210,Voynich falso 3,todas,60,30.86,27.57,3.23,0.06,1
+20261210,Voynich falso 3,estricto,60,23.19,21.05,2.08,0.06,1
+20261210,Voynich falso 4,todas,40,30.63,27.53,2.99,0.11,3
+20261210,Voynich falso 4,estricto,40,25.01,22.78,2.15,0.08,2
+20261210,Autocopia G4 1,todas,20,27.81,24.28,3.35,0.17,1
+20261210,Autocopia G4 1,estricto,20,21.67,19.68,1.82,0.17,1
+20261210,Autocopia G4 2,todas,80,28.03,25.65,2.38,0.0,0
+20261210,Autocopia G4 2,estricto,80,21.37,19.78,1.59,0.0,0
+20261210,Autocopia G4 3,todas,80,28.47,27.06,1.41,0.0,0
+20261210,Autocopia G4 3,estricto,60,18.79,16.38,2.07,0.34,2
+20261210,Autocopia G4 4,todas,80,30.43,27.03,3.35,0.05,2
+20261210,Autocopia G4 4,estricto,80,23.04,20.32,2.69,0.02,1
+20261216,Control: texto real cifrado,todas,60,64.38,28.76,13.44,22.18,747
+20261216,Control: texto real cifrado,estricto,60,57.64,28.13,12.03,17.48,497
+20261216,Voynich A,todas,40,35.79,30.95,4.66,0.17,5
+20261216,Voynich A,estricto,40,29.55,25.71,3.69,0.15,4
+20261216,Voynich B,todas,80,35.56,31.98,3.59,0.0,0
+20261216,Voynich B,estricto,80,26.77,24.31,2.46,0.0,0
+20261216,Voynich falso 1,todas,80,34.68,30.53,4.08,0.07,2
+20261216,Voynich falso 1,estricto,80,27.04,24.61,2.39,0.04,1
+20261216,Voynich falso 2,todas,80,32.43,29.2,3.22,0.0,0
+20261216,Voynich falso 2,estricto,80,25.54,23.26,2.28,0.0,0
+20261216,Voynich falso 3,todas,60,32.56,29.77,2.73,0.06,2
+20261216,Voynich falso 3,estricto,40,24.08,21.64,2.3,0.13,2
+20261216,Voynich falso 4,todas,80,32.94,29.67,3.01,0.26,5
+20261216,Voynich falso 4,estricto,80,26.18,23.73,2.34,0.11,3
+20261216,Autocopia G4 1,todas,80,30.8,28.12,2.56,0.12,2
+20261216,Autocopia G4 1,estricto,80,21.49,19.33,2.04,0.12,2
+20261216,Autocopia G4 2,todas,60,30.03,27.12,2.92,0.0,0
+20261216,Autocopia G4 2,estricto,60,22.59,20.33,2.26,0.0,0
+20261216,Autocopia G4 3,todas,80,28.2,25.93,2.27,0.0,0
+20261216,Autocopia G4 3,estricto,20,21.53,18.15,3.37,0.01,1
+20261216,Autocopia G4 4,todas,80,31.27,29.0,2.22,0.05,2
+20261216,Autocopia G4 4,estricto,80,22.2,20.74,1.41,0.05,2
+20261217,Control: texto real cifrado,todas,60,64.44,27.01,14.92,22.51,736
+20261217,Control: texto real cifrado,estricto,60,57.85,26.34,13.45,18.06,495
+20261217,Voynich A,todas,40,34.16,30.12,3.99,0.05,2
+20261217,Voynich A,estricto,40,28.33,25.16,3.14,0.02,1
+20261217,Voynich B,todas,80,35.32,31.29,4.03,0.0,0
+20261217,Voynich B,estricto,80,27.3,24.35,2.94,0.0,0
+20261217,Voynich falso 1,todas,80,31.81,29.26,2.56,0.0,0
+20261217,Voynich falso 1,estricto,80,24.81,22.85,1.96,0.0,0
+20261217,Voynich falso 2,todas,40,32.2,28.36,3.5,0.34,6
+20261217,Voynich falso 2,estricto,40,25.25,22.36,2.57,0.32,5
+20261217,Voynich falso 3,todas,80,32.29,29.34,2.76,0.18,5
+20261217,Voynich falso 3,estricto,40,24.95,22.11,2.7,0.14,4
+20261217,Voynich falso 4,todas,60,29.25,25.58,3.54,0.13,4
+20261217,Voynich falso 4,estricto,20,22.62,19.02,3.25,0.35,5
+20261217,Autocopia G4 1,todas,80,28.32,25.87,2.28,0.16,2
+20261217,Autocopia G4 1,estricto,60,20.13,18.23,1.9,0.0,0
+20261217,Autocopia G4 2,todas,80,27.22,25.71,1.51,0.0,0
+20261217,Autocopia G4 2,estricto,80,19.64,18.78,0.86,0.0,0
+20261217,Autocopia G4 3,todas,80,29.58,27.73,1.83,0.02,1
+20261217,Autocopia G4 3,estricto,80,23.06,21.9,1.13,0.02,1
+20261217,Autocopia G4 4,todas,80,28.38,26.53,1.76,0.09,1
+20261217,Autocopia G4 4,estricto,80,20.52,19.28,1.14,0.09,1

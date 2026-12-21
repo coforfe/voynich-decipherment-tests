@@ -5,7 +5,7 @@
 > [informes/informe_voynich_en.html](informes/informe_voynich_en.html). Se regeneran con
 > `python3 -I analisis/generar_informes.py .` tras cada prueba.
 
-Fechas: 2026-12-09 a 2026-12-20 · Script: [analisis/voynich_analisis.py](analisis/voynich_analisis.py) · Datos y procedencia: [datos/PROCEDENCIA.md](datos/PROCEDENCIA.md)
+Fechas: 2026-12-09 a 2026-12-21 · Script: [analisis/voynich_analisis.py](analisis/voynich_analisis.py) · Datos y procedencia: [datos/PROCEDENCIA.md](datos/PROCEDENCIA.md)
 
 ## Conclusión
 
@@ -153,6 +153,25 @@ Lo que sí está hecho y comprobado:
 54. **q, o y d no son una clase** (prueba 71): concentran preferencias sobre todo por ser las iniciales más
     frecuentes; como clase recogen el 7-9 % del enlace y no hay alternancia. La pieza mayor es «¿empieza la línea
     siguiente por q?» (34-45 % del enlace).
+55. **Ni tabla del escriba 3 ni contacto** (pruebas 72 y 73): con la predicción sellada, la comprobación del escriba 3 quedó
+    declarada no informativa (potencia 0,28); su texto fuera de las estrellas sigue la tabla del resto, no la de las
+    estrellas. La inicial no depende del final de la línea de arriba (en latín, sí): es una regla de margen. En Currier B,
+    la línea que cierra párrafo acaba más en «y» y menos en «m» (repetición de una observación de A. Bouchard).
+56. **Restos explicados** (pruebas 74-76): las líneas con q son una inicial, no un tipo de línea; la preferencia de la
+    segunda línea viene de la línea de arriba y la de la longitud, de la primera palabra; la tabla solo deriva despacio en
+    el herbario A.
+57. **Diccionario estricto en las quince lenguas** (prueba 77): el Voynich queda al nivel de los textos sin significado
+    salvo por cadenas cortas y unas pocas palabras largas repetidas que cambian de una semilla a otra.
+58. **Generador completo** (prueba 78): el escriba de la prueba 36 con la regla del margen de la 67 deja 14,5 de 19 rasgos
+    dentro de las bandas del Voynich (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea.
+59. **Forma de las plantas** (prueba 79): con 15 rasgos de forma a 2000 px, el texto tampoco se parece más entre páginas
+    con plantas parecidas una vez controlados lengua, escriba y cuadernillo.
+60. **Ni con el detalle de las plantas** (prueba 80, predicción registrada): con las imágenes a resolución completa y
+    rasgos de tinta, borde, nervios y textura, el texto no se parece más entre páginas con dibujos parecidos (p ≥ 0,19
+    con Bonferroni); se cumple la predicción. Los rasgos de la prueba 79 apenas cambian con la resolución.
+61. **El cierre de párrafo es de las estrellas** (prueba 81): el cambio del último signo al cerrar párrafo (más «y»,
+    menos «m») solo resiste la corrección en las estrellas del escriba 3 (z 5,3); en el resto de B va en la misma
+    dirección sin significación y en el herbario A no aparece. No hay pruebas de que sea un hábito compartido.
 
 ## Qué es lo que se ha guardado
 
@@ -2228,6 +2247,446 @@ largas en A (z 2,5) y no en B (z −0,2); la línea de arriba, sin diferencia (z
 q, o y d no son una clase: la regla es una tabla de parejas concretas, con «¿empieza la siguiente por q?» como pieza
 mayor.
 
+## Pruebas 72 a 79: el origen de la regla del margen y lo que queda abierto (2026-12-21)
+
+Primera tanda escrita con la plantilla fija (antes de mirar, resultado, límite). Solo la prueba 72 tiene predicción
+registrada y sellada; las demás son descriptivas y lo dicen. Repetidas el 2026-12-21 en una carpeta aparte, con otra
+semilla de hash de Python (`verificar_resultados.py . repetir 72 … 79`): todos los archivos salen idénticos byte a byte,
+salvo los dos de la 78, iguales hasta el último decimal (diferencia relativa ≤ 1e-12).
+
+### Septuagésima segunda prueba: ¿tiene el escriba 3 una tabla propia? (predicción registrada)
+
+Script: [analisis/prueba_tabla_estrellas.py](analisis/prueba_tabla_estrellas.py). Semilla 20261272. Datos:
+`resultados/prueba_tabla_estrellas_prediccion.json`, `resultados/prueba_tabla_estrellas_calibracion.csv` y
+`resultados/prueba_tabla_estrellas.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la tabla de las estrellas (escriba 3) salió algo distinta en la prueba 70. Si la diferencia es del
+  escriba, su texto fuera de las estrellas seguirá mejor la tabla de las estrellas que la del resto de los grupos.
+  Si es de la sección o ruido, no.
+- *Datos apartados*, que no se usaron para hacer ninguna tabla:
+  - escriba 3 fuera: 3SA, 3HB y 3H sin lengua, con 125 parejas en 9 páginas;
+  - control: los grupos de los escribas 1, 2, 4 y 5 que no entran en las tablas, con 359 parejas en 25 páginas.
+- *Medida*:
+  - Δ = parecido a la tabla de las estrellas − parecido a la del resto, con los residuos tipificados de cada tabla;
+  - G = Δ(escriba 3 fuera) − Δ(control);
+  - p = parte de 2000 repartos de páginas entre los dos conjuntos con G ≥ el real.
+- *Regla escrita antes*:
+  - con potencia ≥ 0,5, p < 0,05 apoya una tabla del escriba 3 y p ≥ 0,05 apoya una sola tabla;
+  - con potencia < 0,5, la prueba no es informativa, dé lo que dé.
+- *Control positivo*: 300 simulaciones con páginas de las propias estrellas haciendo de «escriba 3 fuera». La potencia
+  fue 0,28, así que la prueba quedó **declarada no informativa antes de comprobar**.
+- *Lo ya visto*: la prueba 70.
+- *Sello*: commit local `8b294ad`, 2026-12-21 01:34, antes de la fase de comprobación.
+
+**Resultado.**
+
+| Comparación | Parejas (páginas) | Δ escriba 3 | Δ control | G | z | p |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Registrada: escriba 3 fuera frente al control | 125 (9) / 359 (25) | −0,298 | −0,070 | −0,228 | −2,8 | 0,998 |
+| Descriptiva: solo el herbario B del escriba 3 | 52 (7) / 359 (25) | −0,391 | −0,070 | −0,321 | −3,4 | 0,998 |
+| Descriptiva: solo las estrellas en Currier A | 73 (2) / 359 (25) | −0,233 | −0,070 | −0,163 | −1,0 | 0,871 |
+
+El veredicto registrado es «no informativa». Descriptivamente, el texto del escriba 3 fuera de las estrellas sigue la tabla del
+resto **mejor** que la de las estrellas, y más que el control (G −0,23, z −2,8): lo contrario de una tabla propia del
+escriba. Si las estrellas tienen algo distinto, sería de la sección.
+
+**Límite.** Fuera de las estrellas el escriba 3 tiene solo 125 parejas; la potencia (0,28) no permite afirmar una
+sola tabla, solo que no hay indicio de una tabla del escriba.
+
+### Septuagésima tercera prueba: ¿depende la inicial del final de la línea anterior?
+
+Script: [analisis/prueba_final_anterior.py](analisis/prueba_final_anterior.py). Semilla 20261273. Datos:
+`resultados/prueba_final_anterior.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si la inicial dependiera del final de la línea de arriba (último signo F o última palabra W), la regla
+  sería de contacto a través del salto de línea, no de margen.
+- *Esperado*:
+  - si es de margen, I(A;B|F) ≈ I(A;B) e I(F;B|A) ≈ 0;
+  - si es de contacto, al revés.
+- *Control positivo*: los manuscritos latinos de CREMMA (prueba 62), donde una palabra cortada en el salto de línea
+  liga el final con la inicial.
+- *Segunda parte*: repetición independiente de una observación de A. Bouchard (Round 7, 2026): en Currier B el
+  último signo cambia según el párrafo siga o no. Está hecha con código propio, sin usar el suyo.
+- *Nulos*:
+  - 200 barajados corregidos de la prueba 59;
+  - para el final de párrafo, 2000 repartos dentro de página × tramo de longitud.
+- *Lo ya visto*: la prueba 54, que vio que la última letra no anuncia la inicial.
+- Prueba descriptiva, sin predicción registrada.
+
+**Resultado.** Exceso sobre el barajado, en bits (z):
+
+| Texto | I(A;B) | I(F;B) | I(W;B) | I(F;B\|A) | I(A;B\|F) |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Voynich, Currier A | 0,165 (19,8) | −0,006 (−0,8) | −0,001 (−0,1) | −0,029 (−1,9) | 0,142 (8,9) |
+| Voynich, Currier B | 0,087 (12,0) | −0,004 (−0,8) | −0,009 (−1,0) | −0,012 (−1,0) | 0,079 (6,3) |
+| Latín, CREMMA (control) | 0,008 (1,1) | 0,083 (10,7) | 0,027 (4,7) | 0,035 (3,3) | −0,041 (−3,9) |
+
+El último signo de la línea de arriba cambia según el párrafo siga o se cierre:
+
+| Texto | Líneas (cierran) | Divergencia, exceso (z; p) | Signos con diferencia |
+|:--|:--:|:--:|:--|
+| Currier A | 1323 (255) | 0,004 (1,9; 0,043) | «d» 1,2 % frente a 4,1 % (z −2,8) |
+| Currier B | 1989 (487) | 0,015 (5,0; 0,0005) | «y» 50,5 % frente a 39,5 % (z 4,2); «m» 8,2 % frente a 20,0 % (z −3,6) |
+| Latín, CREMMA | 6396 (26) | −0,001 (−1,3; 0,92) | — |
+
+El enlace sigue entero sabiendo el final de arriba (86 % en A, 91 % en B), y el final no añade nada. En latín ocurre lo
+contrario: es el final de la línea el que anuncia la inicial siguiente. La regla es de margen. Se confirma, con
+nuestras medidas, la observación de Bouchard: en Currier B la línea que cierra párrafo acaba más en «y» y menos en
+«m». En A el efecto es pequeño.
+
+**Límite.** Los nulos de la parte A son el barajado de la página; un efecto del final muy pequeño (< 0,01 bits) no se
+vería. En CREMMA hay muy pocas líneas marcadas como fin de párrafo (26).
+
+### Septuagésima cuarta prueba: ¿qué tienen en común las líneas que empiezan por q?
+
+Script: [analisis/prueba_lineas_q.py](analisis/prueba_lineas_q.py). Semilla 20261274. Datos: `resultados/prueba_lineas_q.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: «¿empieza la siguiente por q?» es la pieza mayor de la regla (prueba 71). ¿Son las líneas q un tipo de
+  línea aparte, con otros rasgos?
+- *Rasgos*: 9 en las líneas que no abren párrafo, comparados con los de las demás líneas de la misma página.
+- *Nulo*: la marca «empieza por q» repartida al azar dentro de cada página, 2000 veces.
+- *Corrección*: Bonferroni, 9 rasgos × 2 lenguas, p < 0,0028.
+- *Dos preguntas más*: si las palabras con q que abren línea son las mismas que las de dentro de la línea, y si las
+  líneas q que siguen a una línea con o, d o s difieren de las demás líneas q.
+- *Lo ya visto*: la prueba 71, donde las líneas q, o y d eran algo más largas en A.
+- Prueba descriptiva.
+
+**Resultado.**
+- Currier A, 190 líneas q de 1299: pasan la corrección dos diferencias pequeñas.
+  - La línea de arriba es algo más larga que lo esperado dentro de la página (7,64 frente a 7,59 palabras; z 3,7).
+  - Las palabras con q que abren línea no son las mismas que las de dentro de la línea (divergencia 0,078 frente a
+    0,047; z 3,6; p 0,001). Abren más con qotchor, qotchy y qotor.
+- Currier B, 295 líneas q de 1973: nada pasa la corrección.
+- No difieren en ningún rasgo:
+  - posición en el párrafo, cierre del párrafo, último signo e inicial de la segunda palabra;
+  - palabras con q dentro de la línea;
+  - el final de la línea de arriba.
+- Añadido tras ver los datos: en A, las líneas q que siguen a o, d o s están más abajo en el párrafo (0,54 frente a
+  0,35; z 2,8). No pasa la corrección.
+
+Las líneas q no son un tipo de línea; son, ante todo, una inicial distinta.
+
+**Límite.** Solo se miden rasgos de forma y lugar; el contenido de la línea queda fuera.
+
+### Septuagésima quinta prueba: la segunda línea del párrafo y la longitud de la línea
+
+Script: [analisis/prueba_segunda_linea.py](analisis/prueba_segunda_linea.py). Semilla 20261275. Datos:
+`resultados/prueba_segunda_linea.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: quedaban dos efectos pequeños sin explicar.
+  - La inicial depende algo del lugar en el párrafo (prueba 58).
+  - La inicial depende de la longitud de la línea (prueba 54).
+- *Hipótesis*:
+  - la preferencia de la 2.ª línea es la tabla aplicada a la primera línea, que empieza casi siempre por un signo de
+    patas;
+  - la longitud depende de la inicial porque la primera palabra de cada inicial tiene su propia longitud.
+- *Refutación*: que quede información después de descontar la inicial de arriba (A2, A3) o la primera palabra (B2).
+- *Nulo*: 2000 repartos dentro de los estratos indicados.
+- Prueba descriptiva.
+
+**Resultado.** Exceso en bits (z):
+
+| Medida | Currier A | Currier B |
+|:--|:--:|:--:|
+| A1 2.ª línea frente a interiores | 0,015 (1,2) | 0,028 (2,4) |
+| A2 … descontando la inicial de arriba | 0,008 (2,5) | 0,007 (1,3) |
+| A3 … y la longitud | 0,002 (0,8) | 0,000 (−0,1) |
+| B1 inicial y longitud de la línea | −0,027 (−2,7) | −0,011 (−1,1) |
+| B2 inicial y longitud sin la primera palabra | −0,016 (−1,6) | −0,021 (−1,9) |
+| B3 inicial y longitud de la primera palabra | 0,024 (1,7) | 0,096 (7,2) |
+
+En la 2.ª línea hay más «d» (A, +17 puntos) u «o» (B, +15) y menos «q» (−13). Casi todo se va al descontar la
+inicial de la línea de arriba y la longitud. Lo que la inicial dice de la longitud está en la primera palabra (B3 en
+B); sin ella no queda nada. Los dos restos de las pruebas 54 y 58 quedan explicados.
+
+**Límite.** Con tres tramos de longitud; un efecto fino de la longitud dentro de cada tramo no se mediría.
+
+### Septuagésima sexta prueba: ¿cambia la tabla a lo largo del libro?
+
+Script: [analisis/prueba_deriva_tabla.py](analisis/prueba_deriva_tabla.py). Semilla 20261276. Datos:
+`resultados/prueba_deriva_tabla.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si la regla fuera un hábito que se va formando, las páginas cercanas tendrían tablas más parecidas que
+  las lejanas.
+- *Medida*:
+  - las páginas de cada grupo, en orden del libro, se cortan en bloques seguidos (6, 4 y 4) y se calcula la
+    correlación de las tablas de residuos entre bloques;
+  - pendiente = cambio de r por bloque de distancia;
+  - nulo: 1000 órdenes de páginas al azar;
+  - deriva = pendiente negativa.
+- *Control positivo*: la frecuencia de las iniciales, que cambia a lo largo del libro (prueba 58).
+- *Comparaciones*: 3 grupos.
+- Prueba descriptiva.
+
+**Resultado.**
+
+| Grupo | Medida | r vecinos | r más lejos | Pendiente (azar) | z | p |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|
+| E1 herbario A (1022 parejas, 95 páginas) | tabla | 0,43 | 0,17 | −0,073 (−0,001) | −2,3 | 0,017 |
+| E1 herbario A | frecuencias (control) | 0,86 | 0,76 | −0,021 (0,000) | −1,9 | 0,041 |
+| E2 balneológica B (650, 19) | tabla | 0,40 | 0,38 | +0,012 (0,000) | 0,1 | 0,56 |
+| E2 balneológica B | frecuencias | 0,91 | 0,98 | +0,029 (+0,002) | 0,7 | 0,79 |
+| E3 estrellas B (767, 22) | tabla | 0,37 | 0,52 | +0,039 (−0,003) | 0,5 | 0,67 |
+| E3 estrellas B | frecuencias | 0,82 | 0,98 | +0,058 (−0,001) | 1,6 | 0,97 |
+
+En el herbario A, que ocupa varios cuadernillos, la tabla se aleja algo con la distancia (p 0,017; 0,05 tras corregir
+por tres grupos), al mismo ritmo que la frecuencia de las iniciales. En las secciones B, que son cortas, no cambia. Se
+ve una deriva lenta dentro del herbario A, no un hábito que se forme en todo el libro. Si un escriba vuelve a
+empezar la regla en cada sección, no se puede distinguir.
+
+**Límite.** Los bloques de las secciones B son pocas páginas seguidas: una deriva lenta no se vería en ellas.
+
+### Septuagésima séptima prueba: el diccionario estricto en todas las lenguas
+
+Scripts: [analisis/prueba_diccionario_estricto_todas.py](analisis/prueba_diccionario_estricto_todas.py), que resume, y
+[analisis/prueba_aciertos_longitud.py](analisis/prueba_aciertos_longitud.py), que desglosa por longitud; los descifrados
+se hacen con `analisis/prueba_alpino_diccionario_estricto.py <lengua>` sin cambios
+(semilla 20261210, semilla 20261216 y semilla 20261217). Datos: `resultados/prueba_diccionario_estricto_todas.csv`, `resultados/prueba_diccionario_estricto_latín.csv`, `resultados/prueba_diccionario_estricto_italiano.csv`, `resultados/prueba_diccionario_estricto_alemán.csv`, `resultados/prueba_diccionario_estricto_alemán_medieval.csv`, `resultados/prueba_diccionario_estricto_occitano_medieval.csv`, `resultados/prueba_diccionario_estricto_italiano_medieval.csv`, `resultados/prueba_diccionario_estricto_hebreo_medieval.csv`, `resultados/prueba_diccionario_estricto_arabe_medieval.csv`, `resultados/prueba_diccionario_estricto_catalan_medieval.csv`, `resultados/prueba_diccionario_estricto_norte_italia_medieval.csv` y
+`resultados/prueba_aciertos_longitud_<lengua>.csv` (con su `_palabras.json`) para el alemán medieval, el occitano
+medieval, el italiano y el chagatai.
+
+**Antes de mirar.**
+- *Pregunta*: en el descifrado verboso, una palabra contaba como acierto si aparecía una sola vez en el texto de
+  entrenamiento. En textos de OCR eso incluye restos que no son palabras. ¿Queda algún exceso del Voynich sobre los
+  textos sin significado al contar solo las palabras vistas al menos dos veces?
+- *Qué se hace*: las pruebas 14, 15 y 22 lo hicieron en cinco lenguas; aquí se completan las otras diez con el mismo
+  script, sin cambios, y se resumen las quince.
+- *Comparación*: frente al mejor de los ocho textos sin significado (cuatro Voynich falsos de Markov y cuatro
+  autocopias G4) en la misma semilla. «Supera» = en las tres semillas.
+- *Esperado*: si el exceso venía de restos de OCR, desaparece.
+- *Control positivo*: el control cifrado se sigue descifrando con el diccionario estricto.
+- Prueba descriptiva.
+
+**Resultado.** Aciertos con el diccionario estricto (% de palabras, media de tres semillas; * = lengua nueva):
+
+| Lengua | Control cifrado | Voynich A | Voynich B | Mejor texto sin significado | Semillas en que A / B lo superan |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Alemánico | 71,3 | 25,9 | 26,5 | 27,9 | 0 / 0 |
+| Romanche | 57,8 | 26,6 | 29,6 | 34,7 | 0 / 1 |
+| Turco anatolio | 57,1 | 21,4 | 24,7 | 22,4 | 0 / 3 |
+| Persa | 67,6 | 41,4 | 38,0 | 42,6 | 0 / 0 |
+| Chagatai | 52,2 | 15,0 | 13,3 | 13,0 | 3 / 2 |
+| Latín * | 34,7 | 8,7 | 8,8 | 10,0 | 0 / 1 |
+| Italiano * | 73,8 | 15,7 | 19,7 | 15,3 | 2 / 3 |
+| Alemán * | 65,2 | 18,7 | 17,3 | 19,8 | 1 / 0 |
+| Alemán medieval * | 72,8 | 32,0 | 36,4 | 30,9 | 3 / 3 |
+| Occitano medieval * | 58,4 | 28,0 | 26,3 | 25,9 | 3 / 1 |
+| Italiano antiguo * | 72,2 | 26,0 | 23,8 | 24,6 | 2 / 1 |
+| Hebreo medieval * | 74,0 | 39,5 | 35,7 | 39,0 | 1 / 0 |
+| Árabe medieval * | 38,1 | 45,7 | 45,4 | 46,1 | 0 / 2 |
+| Catalán medieval * | 74,8 | 29,8 | 29,0 | 32,0 | 0 / 0 |
+| Veneciano y milanés * | 49,2 | 19,5 | 19,6 | 25,2 | 0 / 0 |
+
+El control se sigue descifrando en todas (35-75 %). El Voynich queda al nivel de los textos sin significado salvo en
+cinco lenguas, donde los supera por pocos puntos en las tres semillas: alemán medieval (A y B), occitano medieval (A),
+italiano (B), chagatai (A) y turco anatolio (B, ya visto en la prueba 15).
+
+Añadido tras ver los datos: desglose por longitud con el código de la prueba 15 en las cuatro lenguas nuevas de esa
+lista (el turco ya se desglosó en la prueba 15: cadenas de tres letras). El exceso está casi todo en palabras
+de tres letras (y de cuatro en el alemán medieval B: 8,1 % frente a 3,4 % de los nulos). En palabras de cinco o más
+letras:
+- el Voynich B saca algo más que los nulos con el alemán medieval (0,53 % frente a ≤ 0,32 %) y con el italiano (1,23 %
+  frente a ≤ 0,33 %);
+- son unas pocas palabras repetidas que cambian de una semilla a otra («innen», «dinen»; «storto» y «torto» en una sola
+  semilla);
+- el control da 25,3 % y 44,1 %.
+
+El descifrado no produce texto legible en ninguna lengua.
+
+**Límite.** El diccionario estricto quita los restos de OCR, pero no las cadenas cortas que cualquier texto acierta
+por azar; esa es la causa del exceso que queda.
+
+### Septuagésima octava prueba: el generador sin significado completo, con la regla del margen
+
+Script: [analisis/prueba_generador_completo.py](analisis/prueba_generador_completo.py). Semilla 20261278. Datos:
+`resultados/prueba_generador_completo.csv` y `resultados/prueba_generador_completo_rasgos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: ¿llega a la vez a todos los rasgos medidos un generador sin significado que junta lo ya ajustado, sin
+  ajustar nada nuevo?
+  - Escriba: el candidato 1 de la búsqueda de la prueba 36.
+  - Regla del margen: la de la prueba 67 con la tabla T3 (q 0,1, p 0,5).
+  - Párrafos: cortados con las longitudes de Currier B.
+- *Rasgos*: 19.
+  - los 12 del tablero de la prueba 36;
+  - los 4 de iniciales;
+  - 3 nuevos: el final de arriba sabiendo la inicial (prueba 73), el último signo al cerrar párrafo (73) y la
+    longitud de la primera palabra (75).
+- *Bandas*: como en la prueba 36.
+- *Textos*: César y Dante, más los cuatro textos nuevos de la prueba 67, con dos semillas cada uno.
+- *Comparación*: el mismo escriba sin la regla.
+- *Lo ya visto*: la prueba 67, donde P5 mantenía 8 de los 12 rasgos.
+- Prueba descriptiva, sin predicción registrada.
+
+**Resultado.** Rasgos dentro de la banda, media de 12 ejecuciones:
+
+| Sistema | Tablero (12) | Iniciales (4) | Nuevos (3) | Total (19) | Mínimo-máximo |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Escriba + regla del margen | 8,2 | 3,7 | 2,7 | 14,5 | 13-17 |
+| Escriba sin la regla | 8,4 | 0,8 | 2,4 | 11,7 | 10-14 |
+
+La regla del margen añade las iniciales sin estropear el resto. Lo que más falla, con o sin regla, son tres rasgos:
+
+| Rasgo | Ejecuciones fuera, de 12 | Generador | Banda |
+|:--|:--:|:--:|:--:|
+| Efecto de principio de línea | 11 | 0,19 | 0,25-0,58 |
+| Parecido de palabras cercanas | 7 | 1,49 | 1,27-1,45 |
+| Entropía h2 | 8 | 2,21 | 1,91-2,17 |
+
+Ninguna ejecución entra en los 19 rasgos.
+
+Añadido tras ver los datos: el efecto del cierre de párrafo en el último signo vale 0,0005 en el generador, que no
+tiene ese gesto, y entra igual en la banda (−0,011 a 0,035), porque Currier A apenas lo tiene. Ese rasgo no distingue.
+
+**Límite.**
+- Un solo escriba, el de la prueba 36, sin reajustar.
+- Las bandas mezclan A y B, que difieren en el efecto de cierre.
+- El efecto de principio de línea sigue sin reproducirse: el generador no da a la primera palabra de la línea una
+  forma propia.
+
+### Septuagésima novena prueba: rasgos finos de las plantas y vocabulario de la página
+
+Script: [analisis/prueba_plantas_finas.py](analisis/prueba_plantas_finas.py). Semilla 20261279. Datos:
+`resultados/prueba_plantas_finas.csv` y `resultados/prueba_plantas_finas_rasgos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 23 no vio relación entre el dibujo y el texto con color y reparto de la pintura. ¿Aparece con
+  la forma de la planta?
+- *Rasgos*: 15, medidos en las imágenes de 2000 px ya descargadas.
+  - raíz: lo pintado abajo y la anchura de la franja baja;
+  - hojas: número, tamaño, borde y relleno;
+  - flores: manchas no verdes en la mitad de arriba;
+  - porte, simetría y centro de masas;
+  - partes azul, roja-parda y amarilla.
+- *Medida*: el contraste de la prueba 23, con parejas de la misma lengua de Currier y distinto cuadernillo y el nulo
+  barajado dentro de lengua y escriba, 2000 veces.
+- *Corrección*: Bonferroni ×3, por los tres juegos de rasgos: finos, los de la prueba 23 y los dos juntos.
+- *Comprobación de que los rasgos ven algo*: el parecido dentro del cuadernillo.
+- *Control positivo*: el de la prueba 23.
+- *Lo ya visto*: la prueba 23, sin relación tras el control.
+- Prueba descriptiva.
+
+**Resultado.** Páginas: 119.
+
+| Rasgos | Todas las parejas: ρ (p) | Misma lengua, distinto cuadernillo: ρ (nulo; p) | Dentro del cuadernillo (p) |
+|:--|:--:|:--:|:--:|
+| Finos | 0,016 (0,088) | 0,016 (0,008; 0,30) | +0,031 (0,021) |
+| Prueba 23 | 0,065 (0,0005) | 0,028 (0,019; 0,29) | +0,030 (0,0015) |
+| Finos + prueba 23 | 0,053 (0,0005) | 0,030 (0,019; 0,25) | +0,026 (0,0015) |
+
+Control positivo con los rasgos finos: con el 2, el 5 y el 10 % de palabras ligadas al dibujo, se detectan las cinco
+réplicas (ρ 0,05; 0,13; 0,20).
+
+Los rasgos finos ven los cuadernillos, igual que los gruesos. Aun así, el texto no se parece más entre páginas con
+plantas de forma parecida una vez controladas lengua, escriba y cuadernillo (p 0,30; 0,90 con Bonferroni). La
+relación de la prueba 23 sin control (ρ 0,065) se debe a la cercanía en el libro; con la forma de la planta, ni eso.
+
+**Límite.** Rasgos automáticos de la pintura, no una identificación botánica. Hojas sueltas de la página contigua en el
+borde de la foto pueden colarse en algunos rasgos.
+
+## Pruebas 80 y 81: el dibujo a resolución completa y el cierre de párrafo (2026-12-21)
+
+La 80 usa las imágenes a resolución completa del herbario, descargadas para ella (ver `datos/PROCEDENCIA.md`), y tiene
+predicción registrada y sellada. La 81 es descriptiva y no descarga nada. Repetidas el 2026-12-21 en una carpeta
+aparte, con otra semilla de hash de Python (`verificar_resultados.py . repetir 80 81`): los ocho archivos salen idénticos
+byte a byte.
+
+### Octogésima prueba: detalle de las plantas a resolución completa (predicción registrada)
+
+Script: [analisis/prueba_plantas_detalle.py](analisis/prueba_plantas_detalle.py). Semilla 20261280. Datos:
+`resultados/prueba_plantas_detalle_prediccion.json`, `resultados/prueba_plantas_detalle_rasgos.csv`,
+`resultados/prueba_plantas_detalle_calibracion.csv`, `resultados/prueba_plantas_detalle.csv` y
+`resultados/prueba_plantas_detalle_resolucion.csv`. Imágenes: `datos/raw/beinecke/herbario_full/` (120 páginas, de 2601
+a 3010 px de ancho, 284.770.685 bytes).
+
+**Antes de mirar.**
+- *Pregunta*: las pruebas 23 (color) y 79 (forma a 700 px) no vieron relación entre el dibujo y el texto de la página.
+  ¿Aparece con el detalle que solo se ve a resolución completa?
+- *Rasgos de detalle* (8), con todas las imágenes igualadas a 2600 px de ancho:
+  - tinta: parte de trazo oscuro fino en la caja de la planta y parte de esa tinta en el tercio de abajo (raíces);
+  - borde de las hojas: rugosidad del verde frente al verde suavizado y dimensión fractal del contorno;
+  - nervios: parte del verde cruzada por trazos más oscuros que su entorno;
+  - textura fina y detalle relativo (energía a 1,5 px frente a 6 px: lo que se pierde al reducir);
+  - trazos finos sueltos en la mitad de abajo (pelos de raíz, zarcillos).
+- *Juegos*: detalle, los 15 rasgos de la prueba 79 medidos a 2600 px (mismo código, sin reducir a 700) y los dos juntos.
+- *Medida*: el contraste de la prueba 23 (parejas de la misma lengua de Currier y distinto cuadernillo, nulo barajando
+  dentro de lengua y escriba, 2000 veces), con Bonferroni ×3.
+- *Regla escrita antes*: si el control positivo detecta al menos 4 de 5 réplicas con un 5 % de palabras ligadas al
+  dibujo, la prueba es informativa; p Bonferroni < 0,05 en alguno de los tres juegos refuta la predicción («sin
+  relación»).
+- *Control positivo*: el de la prueba 23, sobre **textos barajados entre páginas** de la misma lengua y escriba, para no
+  mirar la relación real. Con el 2, 5 y 10 % de palabras ligadas, se detectan 3, 5 y 5 de 5 réplicas: informativa.
+- *Comprobación de que los rasgos ven algo* (parecido dentro del cuadernillo menos fuera): detalle +0,020 (p 0,13);
+  finos a 2600 px +0,032 (p 0,018); juntos +0,032 (p 0,013).
+- *Lo ya visto*: las pruebas 23 y 79 en las mismas páginas.
+- *Sello*: commit local `70da045`, 2026-12-21 08:44, antes de la fase de comprobación (predicción, copia del script y
+  rasgos).
+
+**Resultado.** Páginas: 119.
+
+| Rasgos | Todas las parejas: ρ (p) | Misma lengua, distinto cuadernillo: ρ (nulo) | p | p Bonferroni |
+|:--|:--:|:--:|:--:|:--:|
+| Detalle | 0,038 (0,007) | 0,030 (0,025) | 0,37 | 1,00 |
+| Finos a 2600 px | 0,025 (0,022) | 0,029 (0,014) | 0,14 | 0,43 |
+| Detalle + finos a 2600 px | 0,054 (0,0005) | 0,045 (0,022) | 0,065 | 0,19 |
+
+**Se cumple la predicción: sin relación.** Como en las pruebas 23 y 79, sin control hay una relación pequeña
+(ρ 0,025-0,054), que es la de páginas cercanas en el libro; dentro de la misma lengua y fuera del cuadernillo
+desaparece. Los 15 rasgos de la prueba 79 apenas cambian con la resolución: ordenan las páginas igual a 700 y a 2600 px
+(Spearman de 0,89 a 0,998, mediana 0,96).
+
+**Límite.** Los rasgos de tinta cuentan también el texto escrito dentro de la caja de la planta, y los de detalle solo
+ven el cuadernillo con p 0,13: pueden ser en parte ruido. La resolución completa es 1,3-1,5 veces la de 2000 px; más
+detalle no existe en las imágenes públicas.
+
+### Octogésima primera prueba: el último signo de la línea que cierra párrafo, por escriba y sección
+
+Script: [analisis/prueba_cierre_grupos.py](analisis/prueba_cierre_grupos.py). Semilla 20261281. Datos:
+`resultados/prueba_cierre_grupos.csv` y `resultados/prueba_cierre_grupos_perfiles.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 73 repitió una observación de A. Bouchard: en Currier B la línea que cierra párrafo acaba más en
+  «y» y menos en «m» (z 5,0); en A, apenas (z 1,9). ¿Es un hábito común a escribas y secciones, como la tabla de
+  iniciales, o cosa de un grupo?
+- *Medidas*:
+  1. por grupo de escriba, sección y lengua con al menos 30 líneas que cierran párrafo (seis grupos): divergencia del
+     último signo entre las líneas que cierran y las que siguen, con la marca de cierre barajada dentro de la página y
+     del tramo de longitud (2000 veces), Bonferroni ×6;
+  2. Currier B con y sin las estrellas del escriba 3, que aportan más de la mitad de sus cierres;
+  3. perfil común: correlación media, entre parejas de grupos, del exceso cierra − sigue de cada signo sobre su nulo.
+- Como en la 73, quedan fuera las líneas que abren párrafo.
+- *Lo ya visto*: la prueba 73 (B y A enteros). Prueba descriptiva, sin predicción registrada.
+
+**Resultado.**
+
+| Grupo | Cierran / líneas | Exceso (bits) | z | p (Bonferroni) | «y» cierra / sigue | «m» cierra / sigue |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Escriba 3, estrellas, B | 272 / 767 | 0,040 | 5,3 | 0,0005 (0,003) | 45,6 / 30,3 % | 9,2 / 29,5 % |
+| Escriba 1, herbario, A | 200 / 1046 | 0,003 | 1,3 | 0,10 (0,60) | 33,5 / 31,8 % | 10,5 / 9,6 % |
+| Escriba 2, balneológica, B | 86 / 650 | 0,007 | 1,8 | 0,055 (0,33) | 62,8 / 50,5 % | 1,2 / 8,5 % |
+| Escriba 1, farmacéutica, A | 44 / 180 | 0,012 | 1,1 | 0,14 (0,81) | 47,7 / 32,4 % | 11,4 / 18,4 % |
+| Escriba 2, herbario, B | 43 / 212 | 0,030 | 2,1 | 0,031 (0,19) | 62,8 / 32,5 % | 7,0 / 25,4 % |
+| Escriba 2, texto, B | 30 / 144 | −0,008 | −0,4 | 0,62 (1,00) | 56,7 / 33,3 % | 20,0 / 24,6 % |
+| Currier B sin las estrellas | 202 / 1190 | 0,005 | 1,7 | 0,064 | 57,4 / 43,9 % | 7,4 / 15,4 % |
+| Currier B, solo las estrellas | 285 / 799 | 0,038 | 5,1 | 0,0005 | 45,6 / 30,9 % | 8,8 / 29,0 % |
+
+Perfil común: correlación media 0,17 entre los seis grupos (azar 0,00; p 0,095). Las estrellas, la balneológica, el
+herbario B y la farmacéutica se parecen entre sí (r de 0,51 a 0,94); el herbario A y la sección de texto, no.
+
+**El efecto del cierre de párrafo es sobre todo de las estrellas.** Solo el escriba 3 en las estrellas resiste la
+corrección (z 5,3). En el resto de Currier B va en la misma dirección (más «y», menos «m») pero sin significación
+(z 1,7), y en el herbario A no aparece. A diferencia de la tabla de iniciales, no se puede afirmar que sea un hábito
+compartido: puede ser una forma de terminar las entradas cortas de las estrellas, cuyos párrafos tienen de dos a
+cuatro líneas en el 83 % de los casos (en el herbario A, en el 33 %; recuento añadido tras ver los datos).
+
+**Límite.** Los grupos pequeños (30-86 cierres) tienen poca potencia; que no resistan la corrección no prueba que no
+tengan el efecto. En las estrellas, cerrar párrafo y cerrar entrada son lo mismo.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -2250,23 +2709,15 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
 
 ## Siguientes pasos posibles
 
-- Probar otras hipótesis con los mismos controles (el código de sílabas ya está hecho: cuarta hipótesis y prueba 46):
-  - otras lenguas (ladino, friulano o franco-provenzal medievales, si aparecen textos libres);
-  - endurecer el diccionario del descifrado verboso (por ejemplo, solo palabras que aparecen al menos dos veces) en
-    todas las lenguas, para que los textos de OCR no inflen los aciertos;
-  - un generador sin significado que reúna a la vez el orden débil, las letras de contacto, el efecto de línea y
-    las repeticiones del Voynich sin repetir parejas de palabras (las pruebas 5, 18 y 24 consiguen cada una solo
-    una parte).
-- Ver si las estrellas del escriba 3 tienen una tabla algo distinta (prueba 70: cuatro comparaciones algo bajas, sin
-  llegar a la significación), con más texto de ese escriba si lo hubiera en otras secciones.
-- Buscar el origen de la tabla del margen por otras vías (las pruebas 68 y 71 descartan forma gruesa, orden de alfabeto
-  y una clase q, o, d): por ejemplo, qué tienen en común las líneas que empiezan por q tras o, d o s.
-- Buscar por qué la segunda línea de cada párrafo y las líneas de longitud distinta prefieren ciertas iniciales (el poco
-  efecto que queda en las pruebas 54 y 58).
-- Repetir la prueba 49 con imágenes a resolución completa (unos 2800 px) y separando las palabras por su forma, para
-  quitar el efecto de las palabras finales cortas.
-- Con las imágenes, rasgos más finos que el color y la forma general (tipo de hoja, flor o raíz) para la prueba 23,
-  y relacionar las etiquetas con plantas identificadas o nombres de estrellas.
+- Otras lenguas (ladino, friulano o franco-provenzal medievales): no se han encontrado textos libres y extensos ya
+  transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
+- Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
+  por su forma.
+- Dar al generador de la prueba 78 un gesto de principio de línea (una forma propia de la primera palabra), con
+  predicción registrada, para ver si llega a los 19 rasgos.
+- Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
+  etiquetas y con las entradas de otras secciones que también son cortas.
+- Relacionar las etiquetas con plantas identificadas o nombres de estrellas.
 
 ## Organización y comprobación (2026-12-21)
 
@@ -2429,6 +2880,19 @@ python3 -I analisis/prueba_forma_tabla.py .                     # prueba 68, 1,5
 python3 -I analisis/prueba_columna_mensaje.py .                 # prueba 69, 7 minutos
 python3 -I analisis/prueba_tabla_escriba2.py .                  # prueba 70, 1 minuto
 python3 -I analisis/prueba_signos_embudo.py .                   # prueba 71, 11 segundos
+python3 -I analisis/prueba_tabla_estrellas.py . comprobar       # prueba 72, 1 minuto; predicción ya sellada (commit 8b294ad)
+python3 -I analisis/prueba_final_anterior.py .                  # prueba 73, 14 segundos
+python3 -I analisis/prueba_lineas_q.py .                        # prueba 74, 15 segundos
+python3 -I analisis/prueba_segunda_linea.py .                   # prueba 75, 40 segundos
+python3 -I analisis/prueba_deriva_tabla.py .                    # prueba 76, 20 segundos
+python3 -I analisis/prueba_alpino_diccionario_estricto.py . latín   # prueba 77: igual con italiano, alemán, alemán_medieval, occitano_medieval,
+#   italiano_medieval, hebreo_medieval, arabe_medieval, catalan_medieval y norte_italia_medieval (7-8 minutos cada una)
+python3 -I analisis/prueba_aciertos_longitud.py . alemán_medieval  # prueba 77: igual con occitano_medieval, italiano y chagatai (6-7 minutos cada una)
+python3 -I analisis/prueba_diccionario_estricto_todas.py .      # prueba 77, resumen, 1 segundo
+python3 -I analisis/prueba_generador_completo.py .              # prueba 78, 1,7 minutos
+python3 -I analisis/prueba_plantas_finas.py .                   # prueba 79, 33 segundos
+python3 -I analisis/prueba_plantas_detalle.py . comprobar      # prueba 80, 4 minutos; predicción ya sellada (commit 70da045)
+python3 -I analisis/prueba_cierre_grupos.py .                   # prueba 81, 10 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

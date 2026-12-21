@@ -1,0 +1,7 @@
+juego,comprobacion,valor,nulo_medio,p
+detalle,parecido del dibujo dentro del cuadernillo menos fuera,0.019862112130210163,0.00019987421875330803,0.13093453273363317
+finos a 2600 px,parecido del dibujo dentro del cuadernillo menos fuera,0.032433177403419305,0.00026203719540555183,0.017991004497751123
+detalle + finos a 2600 px,parecido del dibujo dentro del cuadernillo menos fuera,0.03152332787310365,0.00032261192426237436,0.013493253373313344
+detalle,"control positivo: 2 % de palabras ligadas al dibujo (textos barajados, 5 réplicas)",0.052633114135392546,,3/5 detectadas
+detalle,"control positivo: 5 % de palabras ligadas al dibujo (textos barajados, 5 réplicas)",0.1036303915381627,,5/5 detectadas
+detalle,"control positivo: 10 % de palabras ligadas al dibujo (textos barajados, 5 réplicas)",0.14461725164357656,,5/5 detectadas

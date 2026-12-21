@@ -27,7 +27,7 @@ ROOT = Path(sys.argv[1]).resolve()
 RES = ROOT / "resultados"
 OUT = ROOT / "informes"
 OUT.mkdir(exist_ok=True)
-FECHA = "2026-12-20"
+FECHA = "2026-12-21"
 
 # ---------------------------------------------------------------------------
 # Datos
@@ -2311,6 +2311,357 @@ def secciones_70_71(L, t, n):
         h = [x.replace(" %", "%") for x in h]
     return h
 
+# ---------------------------------------------------------------------------
+# Pruebas 72-79 (2026-12-21)
+# ---------------------------------------------------------------------------
+P72 = _csv("prueba_tabla_estrellas.csv")
+P73 = _csv("prueba_final_anterior.csv")
+P74 = _csv("prueba_lineas_q.csv")
+P75 = _csv("prueba_segunda_linea.csv")
+P76 = _csv("prueba_deriva_tabla.csv")
+P77 = _csv("prueba_diccionario_estricto_todas.csv")
+P77L = {lg: _csv(f"prueba_aciertos_longitud_{lg}.csv") for lg in ("alemán_medieval", "occitano_medieval", "italiano", "chagatai")}
+P78 = _csv("prueba_generador_completo_rasgos.csv")
+P78F = _csv("prueba_generador_completo.csv")
+P79 = _csv("prueba_plantas_finas.csv")
+LENGUAS77 = {"aleman_alpino": ("Alemánico", "Alemannic"), "romanche_alpino": ("Romanche", "Romansh"),
+             "turco_anatolio": ("Turco anatolio", "Old Anatolian Turkish"), "persa_medieval": ("Persa", "Persian"),
+             "chagatai": ("Chagatai", "Chagatai"), "latín": ("Latín", "Latin"), "italiano": ("Italiano", "Italian"),
+             "alemán": ("Alemán", "German"), "alemán_medieval": ("Alemán medieval", "Medieval German"),
+             "occitano_medieval": ("Occitano medieval", "Old Occitan"), "italiano_medieval": ("Italiano antiguo", "Old Italian"),
+             "hebreo_medieval": ("Hebreo medieval", "Medieval Hebrew"), "arabe_medieval": ("Árabe medieval", "Medieval Arabic"),
+             "catalan_medieval": ("Catalán medieval", "Medieval Catalan"), "norte_italia_medieval": ("Veneciano y milanés", "Venetian and Milanese")}
+RASGOS78 = {"vocab": ("Vocabulario", "Vocabulary"), "long_media": ("Longitud media", "Mean length"), "h2": ("Entropía h2", "h2 entropy"),
+            "repes_por_mil": ("Repeticiones por mil", "Repeats per thousand"), "vecinos_razon": ("Palabras parecidas cerca", "Similar words nearby"),
+            "efecto_linea": ("Efecto de principio de línea", "Line-start effect"), "efecto_final": ("Efecto de final de línea", "Line-end effect"),
+            "orden_controlado_bits": ("Orden controlado", "Controlled order"), "contacto_bits": ("Letras de contacto", "Contact letters"),
+            "pares_repetidos_pagina_pct": ("Parejas repetidas en la página", "Repeated pairs on the page"),
+            "cruce_letras_bits": ("Cruce de línea, letras", "Line crossing, letters"), "cruce_palabras_bits": ("Cruce de línea, palabras", "Line crossing, words"),
+            "iniciales_bits": ("Enlace de iniciales", "Initial link"), "misma_inicial_dif": ("Misma inicial frente a lo esperado", "Same initial against expected"),
+            "sin_iguales_bits": ("Enlace sin parejas iguales", "Link without equal pairs"), "iniciales_a2_bits": ("Enlace a dos líneas", "Link two lines apart"),
+            "final_arriba_bits": ("Final de arriba sabiendo la inicial (73)", "Line-end above given the initial (73)"),
+            "cierre_ultimo_bits": ("Último signo al cerrar párrafo (73)", "Last glyph at paragraph end (73)"),
+            "inicial_primera_bits": ("Inicial y longitud de la 1.ª palabra (75)", "Initial and first-word length (75)")}
+
+
+def secciones_72_79(L, t, n):
+    es = L == "es"
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda s: f'<span style="white-space:normal">{s}</span>'        # noqa: E731
+    h = []
+
+    # ---------------------------------------------------------------- 72
+    reg = P72[0]
+    def f72(r):
+        nom = r["comparacion"]
+        if es:
+            nom = nom.replace("registrada: ", "Registrada: ").replace("descriptiva: ", "Descriptiva: ")
+        else:
+            nom = (nom.replace("registrada: escriba 3 fuera de las estrellas B frente al control", "Registered: scribe 3 outside stars B against the control")
+                   .replace("descriptiva: solo el herbario B del escriba 3", "Descriptive: scribe 3 herbal B only")
+                   .replace("descriptiva: solo las estrellas en Currier A", "Descriptive: stars in Currier A only"))
+        return [W(nom), f"{r['parejas_escriba_3']} ({r['paginas_escriba_3']})", F(r["delta_escriba_3"], 3), F(r["delta_control"], 3),
+                F(r["G"], 3), F(r["z"], 1), F(r["p"], 3)]
+    tab72 = tabla([t("Comparación", "Comparison"), t("Parejas (páginas)", "Pairs (pages)"), t("Δ escriba 3", "Δ scribe 3"), t("Δ control", "Δ control"),
+                   "G", "z", "p"], [f72(r) for r in P72], ["voy", "", ""])
+    h.append(f"""<h2 id="p72">{t("Prueba 72: ¿tiene el escriba 3 una tabla propia? (predicción registrada)", "Test 72: does scribe 3 have a table of its own? (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("No informativa, declarado antes de mirar", "Not informative, declared before looking")}</span>
+<p>{t(f"La tabla de las estrellas (escriba 3) salió algo distinta en la prueba 70. Si fuera del escriba, su texto fuera de las estrellas ({reg['parejas_escriba_3']} parejas en {reg['paginas_escriba_3']} páginas, nunca usadas para hacer tablas) seguiría mejor la tabla de las estrellas que la del resto. La calibración dio una potencia de {F(float(reg['potencia_registrada']) * 100, 0)} %, por debajo del 50 % fijado, y la prueba quedó declarada no informativa antes de comprobar (sello en el commit local 8b294ad). Descriptivamente, el texto del escriba 3 fuera de las estrellas sigue <em>mejor</em> la tabla del resto que la de las estrellas, y más que el control (G {F(reg['G'])}, z {F(reg['z'], 1)}): lo contrario de una tabla propia del escriba.",
+      f"The stars table (scribe 3) came out slightly different in test 70. If it belonged to the scribe, its text outside the stars ({reg['parejas_escriba_3']} pairs on {reg['paginas_escriba_3']} pages, never used to build tables) would follow the stars table better than that of the rest. Calibration gave a power of {F(float(reg['potencia_registrada']) * 100, 0)}%, below the 50% threshold, and the test was declared not informative before checking (seal in local commit 8b294ad). Descriptively, scribe 3's text outside the stars follows the table of the rest <em>better</em> than the stars table, and more than the control does (G {F(reg['G'])}, z {F(reg['z'], 1)}): the opposite of a scribe-specific table.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Δ = parecido a la tabla de las estrellas menos parecido a la del resto (residuos tipificados); G = Δ(escriba 3 fuera) − Δ(control: grupos de los escribas 1, 2, 4 y 5 fuera de las tablas); p = parte de 2000 repartos de páginas con G ≥ el real. Regla registrada: con potencia ≥ 0,5, p &lt; 0,05 apoya una tabla del escriba 3 y p ≥ 0,05 una sola tabla; con potencia &lt; 0,5, no informativa. Potencia: 300 simulaciones con páginas de las estrellas haciendo de «escriba 3 fuera». Semilla 20261272.",
+      "Δ = similarity to the stars table minus similarity to that of the rest (standardised residuals); G = Δ(scribe 3 outside) − Δ(control: groups of scribes 1, 2, 4 and 5 outside the tables); p = share of 2000 page reallocations with G ≥ the actual value. Registered rule: with power ≥ 0.5, p &lt; 0.05 supports a scribe-3 table and p ≥ 0.05 a single table; with power &lt; 0.5, not informative. Power: 300 simulations with stars pages acting as «scribe 3 outside». Seed 20261272.")}</p>
+{tab72}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Con 125 parejas y potencia 0,28 no se puede afirmar una sola tabla; solo que no hay indicio de una tabla del escriba. Si las estrellas tienen algo propio, sería de la sección.",
+      "With 125 pairs and power 0.28 a single table cannot be asserted; only that there is no sign of a scribe-specific table. If the stars have something of their own, it would belong to the section.")}</p>""")
+
+    # ---------------------------------------------------------------- 73
+    a73 = {(r["texto"], r["medida"]): r for r in P73 if r["parte"] == "A"}
+    b73 = [r for r in P73 if r["parte"] == "B" and r["medida"].startswith("divergencia")]
+    textos73 = ["Voynich, Currier A", "Voynich, Currier B", "Latín, manuscritos de CREMMA"]
+    nom73 = {"Voynich, Currier A": "Currier A", "Voynich, Currier B": "Currier B",
+             "Latín, manuscritos de CREMMA": t("Latín, CREMMA (control)", "Latin, CREMMA (control)")}
+    med73 = ["I(A;B)", "I(F;B)", "I(W;B)", "I(F;B|A)", "I(A;B|F)"]
+    tab73 = tabla([t("Texto", "Text")] + med73,
+                  [[nom73[x]] + [f"{F(a73[(x, m)]['bits_exceso'], 3)} ({F(a73[(x, m)]['z'], 1)})" for m in med73] for x in textos73],
+                  ["", "", "voy"])
+    sig = {(r["texto"], r["medida"][len("último signo «"):len("último signo «") + 1]): r for r in P73 if r["parte"] == "B" and r["medida"].startswith("último")}
+    def f73b(r):
+        x = r["texto"]
+        if x.endswith("Currier B"):
+            dif = f"«y» {F(sig[(x, 'y')]['pct_cierran'], 1)} / {F(sig[(x, 'y')]['pct_siguen'], 1)} %; «m» {F(sig[(x, 'm')]['pct_cierran'], 1)} / {F(sig[(x, 'm')]['pct_siguen'], 1)} %"
+        elif x.endswith("Currier A"):
+            dif = f"«d» {F(sig[(x, 'd')]['pct_cierran'], 1)} / {F(sig[(x, 'd')]['pct_siguen'], 1)} %"
+        else:
+            dif = "—"
+        return [nom73[x], f"{r['parejas']} ({r['cierran']})", f"{F(r['bits_exceso'], 3)} ({F(r['z'], 1)}; {F(r['p'], 4)})", dif]
+    tab73b = tabla([t("Texto", "Text"), t("Líneas (cierran párrafo)", "Lines (end a paragraph)"), t("Divergencia, exceso (z; p)", "Divergence, excess (z; p)"),
+                    t("Signo: cierra / sigue", "Glyph: ends / continues")], [f73b(r) for r in b73])
+    pA, pB = float(a73[("Voynich, Currier A", "I(A;B|F)")]["parte_del_enlace_pct"]), float(a73[("Voynich, Currier B", "I(A;B|F)")]["parte_del_enlace_pct"])
+    h.append(f"""<h2 id="p73">{t("Prueba 73: ¿depende la inicial del final de la línea anterior?", "Test 73: does the initial depend on how the previous line ends?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Es de margen, no de contacto", "It is a margin rule, not a contact rule")}</span>
+<p>{t(f"Si la inicial dependiera del final de la línea de arriba, la regla sería de contacto a través del salto de línea. No: sabiendo el último signo de arriba, el enlace entre iniciales sigue casi entero ({F(pA, 0)} % en A, {F(pB, 0)} % en B), y el último signo o la última palabra no añaden nada sabiendo la inicial. En el latín de los copistas de CREMMA pasa lo contrario: el final de la línea anuncia la inicial siguiente (palabras partidas), y la inicial no. Además se repite, con medidas propias, una observación de A. Bouchard: en Currier B la línea que cierra párrafo acaba más en «y» y menos en «m».",
+      f"If the initial depended on how the line above ends, the rule would be contact across the line break. It does not: given the last glyph above, the link between initials remains almost whole ({F(pA, 0)}% in A, {F(pB, 0)}% in B), and the last glyph or last word adds nothing given the initial. In the Latin of the CREMMA copyists the opposite happens: the line ending announces the next initial (split words), and the initial does not. In addition, an observation by A. Bouchard is replicated with our own measures: in Currier B the line that ends a paragraph ends more often in «y» and less in «m».")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Si la regla es de margen, I(A;B|F) ≈ I(A;B) e I(F;B|A) ≈ 0; si es de contacto, al revés (A = inicial de arriba, B = de abajo, F = último signo de arriba, W = última palabra de arriba, de las 40 más frecuentes). Control positivo: los manuscritos latinos de CREMMA en sus líneas reales. Exceso sobre 200 barajados corregidos (prueba 59). Final de párrafo: último signo de las líneas que cierran párrafo frente a las que no, con 2000 repartos dentro de página y tramo de longitud; código propio, sin usar el de Bouchard. Prueba descriptiva. Semilla 20261273.",
+      "If the rule is a margin rule, I(A;B|F) ≈ I(A;B) and I(F;B|A) ≈ 0; if it is a contact rule, the reverse (A = initial above, B = below, F = last glyph above, W = last word above, among the 40 most frequent). Positive control: the Latin manuscripts of CREMMA with their real lines. Excess over 200 corrected shuffles (test 59). Paragraph end: last glyph of lines that end a paragraph against those that do not, with 2000 reallocations within page and length band; our own code, without using Bouchard's. Descriptive test. Seed 20261273.")}</p>
+<p>{t("Exceso sobre el barajado, en bits (z):", "Excess over the shuffle, in bits (z):")}</p>
+{tab73}
+{tab73b}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Un efecto del final muy pequeño (menos de 0,01 bits) no se vería. En CREMMA hay pocas líneas marcadas como fin de párrafo (26).",
+      "A very small effect of the line ending (under 0.01 bits) would not be seen. CREMMA has few lines marked as paragraph ends (26).")}</p>""")
+
+    # ---------------------------------------------------------------- 74
+    def nom74(r):
+        k = r["rasgo"]
+        es_n = {"palabras": "palabras en la línea", "signos": "signos en la línea", "posicion": "posición en el párrafo",
+                "arriba_palabras": "palabras en la línea de arriba", "q_dentro": "palabras con q dentro de la línea",
+                "cierra": "cierra el párrafo", "ultimo": "último signo", "segunda": "inicial de la 2.ª palabra",
+                "arriba_ultimo": "último signo de la línea de arriba", "palabra con q: abre línea / dentro": "palabras con q: abren línea / dentro"}
+        en_n = {"palabras": "words in the line", "signos": "glyphs in the line", "posicion": "position in the paragraph",
+                "arriba_palabras": "words in the line above", "q_dentro": "q-words inside the line", "cierra": "ends the paragraph",
+                "ultimo": "last glyph", "segunda": "initial of the 2nd word", "arriba_ultimo": "last glyph of the line above",
+                "palabra con q: abre línea / dentro": "q-words: opening the line / inside"}
+        return (es_n if es else en_n).get(k, k)
+    def f74(r):
+        return [W(nom74(r)), F(r["z"], 1), F(r["p"], 4), "✓" if r["significativo_bonferroni"] == "True" else ""]
+    filas74 = []
+    for g in ("Currier A", "Currier B"):
+        for r in P74:
+            if r["grupo"] == g and r["parte"] in "AB":
+                filas74.append([g] + f74(r))
+    tab74 = tabla([t("Lengua", "Language"), t("Rasgo de las líneas q frente a las demás", "Feature of q lines against the others"), "z", "p",
+                   t("Pasa Bonferroni", "Passes Bonferroni")], filas74,
+                  ["voy" if x[-1] else "" for x in filas74])
+    qa = [r for r in P74 if r["grupo"] == "Currier A" and r["parte"] == "A"]
+    qb = [r for r in P74 if r["grupo"] == "Currier B" and r["parte"] == "A"]
+    h.append(f"""<h2 id="p74">{t("Prueba 74: ¿qué tienen en común las líneas que empiezan por q?", "Test 74: what do lines starting with q have in common?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Son una inicial, no un tipo de línea", "They are an initial, not a kind of line")}</span>
+<p>{t(f"«¿Empieza la siguiente línea por q?» es la pieza mayor de la regla (prueba 71). Las líneas q ({qa[0]['lineas_si']} en A, {qb[0]['lineas_si']} en B) casi no se distinguen de las demás de su página: misma posición en el párrafo, mismo final, misma segunda palabra y mismas palabras con q dentro. Solo en Currier A pasan la corrección dos diferencias pequeñas: la línea de arriba es algo más larga y las palabras con q que abren la línea no son las mismas que las de dentro (más qotchor, qotchy y qotor). En B, nada.",
+      f"«Does the next line start with q?» is the largest piece of the rule (test 71). q lines ({qa[0]['lineas_si']} in A, {qb[0]['lineas_si']} in B) are hardly different from the other lines on their page: same position in the paragraph, same ending, same second word and same q-words inside. Only in Currier A do two small differences pass the correction: the line above is slightly longer, and the q-words that open the line are not the same as those inside (more qotchor, qotchy and qotor). In B, nothing.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Líneas que no abren párrafo; cada rasgo de las líneas q frente al de las demás líneas de la misma página, con la marca «empieza por q» repartida al azar dentro de cada página (2000 veces). Nueve rasgos y dos lenguas: Bonferroni con p &lt; 0,05 / 18. Prueba descriptiva. Semilla 20261274.",
+      "Lines that do not open a paragraph; each feature of q lines against that of the other lines on the same page, with the «starts with q» mark assigned at random within each page (2000 times). Nine features and two languages: Bonferroni with p &lt; 0.05 / 18. Descriptive test. Seed 20261274.")}</p>
+{tab74}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Añadido tras ver los datos: en A, las líneas q que siguen a o, d o s están más abajo en el párrafo (z 2,8), sin pasar la corrección. Solo se miden rasgos de forma y lugar.",
+      "Added after seeing the data: in A, q lines that follow o, d or s lie lower in the paragraph (z 2.8), without passing the correction. Only shape and position features are measured.")}</p>""")
+
+    # ---------------------------------------------------------------- 75
+    d75 = {(r["grupo"], r["medida"][:2]): r for r in P75}
+    etiq75 = {"A1": t("2.ª línea frente a interiores", "2nd line against interior lines"),
+              "A2": t("… descontando la inicial de arriba", "… discounting the initial above"),
+              "A3": t("… y la longitud de la línea", "… and the line length"),
+              "B1": t("Inicial y longitud de la línea", "Initial and line length"),
+              "B2": t("Inicial y longitud sin la primera palabra", "Initial and length without the first word"),
+              "B3": t("Inicial y longitud de la primera palabra", "Initial and first-word length")}
+    filas75 = [[etiq75[k]] + [f"{F(d75[(g, k)]['bits_exceso'], 3)} ({F(d75[(g, k)]['z'], 1)})" for g in ("Currier A", "Currier B")] for k in etiq75]
+    tab75 = tabla([t("Medida (exceso en bits, z)", "Measure (excess in bits, z)"), "Currier A", "Currier B"], filas75)
+    h.append(f"""<h2 id="p75">{t("Prueba 75: la segunda línea del párrafo y la longitud de la línea", "Test 75: the second line of the paragraph and line length")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Los dos restos quedan explicados", "Both leftovers are explained")}</span>
+<p>{t("Quedaban dos efectos pequeños: la inicial depende algo del lugar en el párrafo (prueba 58) y de la longitud de la línea (prueba 54). La segunda línea prefiere «d» (A) u «o» (B) y evita «q», pero casi todo se va al descontar la inicial de la línea de arriba, que en la primera línea es casi siempre un signo de patas, y la longitud. Lo que la inicial dice de la longitud está en la primera palabra: sin ella no queda nada.",
+      "Two small effects were left: the initial depends slightly on the place in the paragraph (test 58) and on the length of the line (test 54). The second line prefers «d» (A) or «o» (B) and avoids «q», but almost all of it goes away when the initial of the line above (almost always a gallows glyph on the first line) and the length are discounted. What the initial says about length lies in the first word: without it, nothing is left.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Líneas de párrafo de Currier A y B, sin la primera ni la última. Información entre la inicial y la variable, menos la media de 2000 repartos de la variable dentro de los estratos (página; página e inicial de arriba; además, tramo de longitud). Refutaría las dos explicaciones que quedara información en A2-A3 o en B2. Prueba descriptiva. Semilla 20261275.",
+      "Paragraph lines of Currier A and B, without the first and last. Information between the initial and the variable, minus the mean of 2000 reallocations of the variable within strata (page; page and initial above; plus length band). Information left in A2-A3 or in B2 would refute the two explanations. Descriptive test. Seed 20261275.")}</p>
+{tab75}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Tres tramos de longitud; un efecto fino dentro de cada tramo no se mediría.", "Three length bands; a fine effect within each band would not be measured.")}</p>""")
+
+    # ---------------------------------------------------------------- 76
+    def g76(s):
+        if es:
+            return s
+        return s.replace("Escriba", "Scribe").replace("herbario", "herbal").replace("balneológica", "balneological").replace("estrellas", "stars")
+    def f76(r):
+        m = t("tabla", "table") if r["medida"].startswith("tabla") else t("frecuencias (control)", "frequencies (control)")
+        return [W(g76(r["grupo"])), m, f"{r['parejas']} / {r['paginas']}", F(r["r_vecinos"]), F(r["r_mas_lejos"]),
+                f"{F(r['pendiente'], 3)} ({F(r['pendiente_azar'], 3)})", F(r["z"], 1), F(r["p_deriva"], 3)]
+    tab76 = tabla([t("Grupo", "Group"), t("Medida", "Measure"), t("Parejas / páginas", "Pairs / pages"), t("r vecinos", "r neighbours"),
+                   t("r más lejos", "r farthest"), t("Pendiente (azar)", "Slope (chance)"), "z", "p"], [f76(r) for r in P76],
+                  ["voy" if r["medida"].startswith("tabla") else "" for r in P76])
+    e1 = P76[0]
+    h.append(f"""<h2 id="p76">{t("Prueba 76: ¿cambia la tabla a lo largo del libro?", "Test 76: does the table drift through the book?")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("Deriva lenta solo en el herbario A", "Slow drift only in herbal A")}</span>
+<p>{t(f"Si la regla fuera un hábito que se va formando, páginas cercanas tendrían tablas más parecidas. En el herbario A, que ocupa varios cuadernillos, la tabla se aleja algo con la distancia (p {F(e1['p_deriva'], 3)}; 0,05 tras corregir por tres grupos), al mismo ritmo que la frecuencia de las iniciales. En las estrellas y la balneológica, que son tramos cortos, no cambia. No es un hábito que se forme a lo largo del libro.",
+      f"If the rule were a habit taking shape, nearby pages would have more similar tables. In herbal A, which spans several quires, the table drifts slightly with distance (p {F(e1['p_deriva'], 3)}; 0.05 after correcting for three groups), at the same pace as the frequency of initials. In the stars and balneological sections, which are short runs, it does not change. It is not a habit that takes shape through the book.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Las páginas de cada grupo, en el orden del libro, se cortan en bloques seguidos con parecido número de parejas (6, 4 y 4). Se correlacionan las tablas de residuos (prueba 70) de cada dos bloques; pendiente = cambio de r por bloque de distancia; nulo: 1000 órdenes de páginas al azar; una deriva da pendiente negativa. Control positivo: la frecuencia de las iniciales, que cambia a lo largo del libro (prueba 58). Prueba descriptiva. Semilla 20261276.",
+      "Each group's pages, in book order, are cut into consecutive blocks with similar numbers of pairs (6, 4 and 4). The residual tables (test 70) of every two blocks are correlated; slope = change in r per block of distance; null: 1000 random page orders; drift gives a negative slope. Positive control: the frequency of initials, which changes through the book (test 58). Descriptive test. Seed 20261276.")}</p>
+{tab76}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Las secciones B son pocas páginas seguidas: una deriva lenta no se vería en ellas.", "The B sections are few consecutive pages: a slow drift would not show in them.")}</p>""")
+
+    # ---------------------------------------------------------------- 77
+    def f77(r, dic):
+        return [LENGUAS77[r["lengua"]][0 if es else 1] + (" *" if r["nueva_en_esta_prueba"] == "True" else ""),
+                F(r["control_media"], 1), F(r["A_media"], 1), F(r["B_media"], 1), F(r["mejor_nulo_media"], 1),
+                f"{r['A_supera_en']} / {r['B_supera_en']}"]
+    est = [r for r in P77 if r["diccionario"] == "estricto"]
+    tod = {r["lengua"]: r for r in P77 if r["diccionario"] == "todas"}
+    tab77 = tabla([t("Lengua", "Language"), t("Control cifrado", "Enciphered control"), "Voynich A", "Voynich B",
+                   t("Mejor texto sin significado", "Best meaningless text"), t("Semillas en que A / B lo superan", "Seeds where A / B beat it")],
+                  [f77(r, "estricto") for r in est], ["voy" if int(r["A_supera_en"]) == 3 or int(r["B_supera_en"]) == 3 else "" for r in est])
+    supera = [LENGUAS77[r["lengua"]][0 if es else 1].lower() if es else LENGUAS77[r["lengua"]][1] for r in est
+              if int(r["A_supera_en"]) == 3 or int(r["B_supera_en"]) == 3]
+    filas77l = []
+    for lg, rr in P77L.items():
+        for x in ("Control: texto real cifrado", "Voynich A", "Voynich B"):
+            v = [r for r in rr if r["texto"] == x and r["diccionario"] == "estricto"]
+            if not v:
+                continue
+            nul = [r for r in rr if r["diccionario"] == "estricto" and r["texto"].startswith(("Voynich falso", "Autocopia"))]
+            filas77l.append([LENGUAS77[lg][0 if es else 1], {"Control: texto real cifrado": t("Control cifrado", "Enciphered control")}.get(x, x),
+                             F(statistics.mean(float(r["pct"]) for r in v), 1), F(statistics.mean(float(r["pct_3"]) for r in v), 1),
+                             F(statistics.mean(float(r["pct_4"]) for r in v), 1), F(statistics.mean(float(r["pct_5mas"]) for r in v), 1),
+                             F(max(statistics.mean(float(r["pct_5mas"]) for r in nul if r["texto"] == k) for k in {r["texto"] for r in nul}), 1)])
+    tab77l = tabla([t("Lengua", "Language"), t("Texto", "Text"), t("Aciertos, 3+ letras (%)", "Hits, 3+ letters (%)"), t("3 letras", "3 letters"),
+                    t("4 letras", "4 letters"), t("5+ letras", "5+ letters"), t("5+ letras, mejor nulo", "5+ letters, best null")], filas77l) if filas77l else ""
+    h.append(f"""<h2 id="p77">{t("Prueba 77: el diccionario estricto en todas las lenguas", "Test 77: the strict dictionary in every language")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin indicios de lengua", "No sign of a language")}</span>
+<p>{t(f"En el descifrado verboso, una palabra contaba como acierto si aparecía una sola vez en el texto de entrenamiento, y en textos de OCR eso incluye restos que no son palabras. Con un diccionario estricto (palabras vistas al menos dos veces), en las quince lenguas, el control cifrado se sigue descifrando y el Voynich queda casi siempre al nivel de los ocho textos sin significado (cuatro Voynich falsos y cuatro autocopias). Los supera en las tres semillas en {', '.join(supera)}, por pocos puntos. El desglose por longitud muestra que ese exceso está casi todo en palabras de tres letras (y de cuatro en el alemán medieval). En palabras de cinco o más letras, el Voynich B saca algo más que los textos sin significado con el alemán medieval y el italiano, pero son unas pocas palabras repetidas que cambian de una semilla a otra (innen, dinen; storto y torto en una sola semilla), muy lejos del control (25 % y 44 %).",
+      f"In the verbose decipherment, a word counted as a hit if it appeared once in the training text, and in OCR texts that includes fragments that are not words. With a strict dictionary (words seen at least twice), in all fifteen languages, the enciphered control is still deciphered and the Voynich text stays almost always at the level of the eight meaningless texts (four fake Voynich texts and four self-copies). It beats them in all three seeds in {', '.join(supera)}, by a few points. The breakdown by length shows that this excess lies almost entirely in three-letter words (and four-letter ones in medieval German). In words of five or more letters, Voynich B scores slightly more than the meaningless texts with medieval German and Italian, but these are a few repeated words that change from one seed to another (innen, dinen; storto and torto in a single seed), far from the control (25% and 44%).")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Mismo script de las pruebas 14, 15 y 22, sin cambios, con las diez lenguas que faltaban (tres semillas cada una); se resumen las quince. «Supera» = por encima del mejor de los ocho textos sin significado en la misma semilla. Esperado: si el exceso de algunas lenguas venía de restos de OCR, desaparece con el diccionario estricto. Añadido tras ver los datos: el desglose de aciertos por longitud de la prueba 15, con el mismo código, en las cuatro lenguas nuevas donde el Voynich supera a los nulos (el turco se desglosó en la prueba 15).",
+      "Same script as tests 14, 15 and 22, unchanged, with the ten languages that were missing (three seeds each); all fifteen are summarised. «Beats» = above the best of the eight meaningless texts in the same seed. Expected: if the excess of some languages came from OCR fragments, it disappears with the strict dictionary. Added after seeing the data: the breakdown of hits by length from test 15, with the same code, in the four new languages where the Voynich text beats the nulls (Turkish was broken down in test 15).")}</p>
+<p>{t("Aciertos con el diccionario estricto (% de palabras, media de tres semillas; * = lengua nueva en esta prueba):", "Hits with the strict dictionary (% of words, mean of three seeds; * = language new in this test):")}</p>
+{tab77}
+{tab77l}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("El diccionario estricto quita restos de OCR, pero no las cadenas cortas que cualquier texto acierta por azar; el descifrado no produce en ninguna lengua texto legible.",
+      "The strict dictionary removes OCR fragments, but not the short strings any text hits by chance; the decipherment produces no readable text in any language.")}</p>""")
+
+    # ---------------------------------------------------------------- 78
+    sis = list(dict.fromkeys(r["sistema"] for r in P78))
+    con, sin = sis[0], sis[1]
+    d78 = {(r["sistema"], r["rasgo"]): r for r in P78}
+    filas78 = []
+    for k, (a, b) in RASGOS78.items():
+        r1, r2 = d78[(con, k)], d78[(sin, k)]
+        dg = 0 if k == "vocab" else 2 if k in ("long_media", "h2", "repes_por_mil", "vecinos_razon", "misma_inicial_dif", "pares_repetidos_pagina_pct") else 3
+        filas78.append([W(a if es else b), f"{F(r1['banda_inferior'], dg)} {t('a', 'to')} {F(r1['banda_superior'], dg)}",
+                        F(r1["media_generador"], dg), f"{r1['ejecuciones_dentro']}/{r1['ejecuciones']}",
+                        F(r2["media_generador"], dg), f"{r2['ejecuciones_dentro']}/{r2['ejecuciones']}"])
+    tab78 = tabla([t("Rasgo", "Feature"), t("Banda del Voynich", "Voynich band"), t("Con la regla: media", "With the rule: mean"), t("Dentro", "Inside"),
+                   t("Sin la regla: media", "Without the rule: mean"), t("Dentro", "Inside")], filas78)
+    def tot(s):
+        ff = [r for r in P78F if r["sistema"] == s]
+        return (statistics.mean(int(r["dentro_total"]) for r in ff), min(int(r["dentro_total"]) for r in ff), max(int(r["dentro_total"]) for r in ff),
+                statistics.mean(int(r["dentro_tablero"]) for r in ff), statistics.mean(int(r["dentro_iniciales"]) for r in ff))
+    tc, ts = tot(con), tot(sin)
+    h.append(f"""<h2 id="p78">{t("Prueba 78: el generador sin significado completo, con la regla del margen", "Test 78: the full meaningless generator, with the margin rule")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Se acerca, pero no llega", "Close, but not there")}</span>
+<p>{t(f"Juntando lo ya ajustado (el escriba de la prueba 36 y la regla del margen de la prueba 67) sin ajustar nada nuevo, el generador cae dentro de la banda del Voynich en {F(tc[0], 1)} de 19 rasgos de media ({tc[1]}-{tc[2]}); sin la regla, en {F(ts[0], 1)}. La regla añade las iniciales ({F(tc[4], 1)} de 4 frente a {F(ts[4], 1)}) sin estropear el tablero ({F(tc[3], 1)} de 12 frente a {F(ts[3], 1)}). Ninguna ejecución llega a los 19: falla sobre todo el efecto de principio de línea, y a menudo la entropía h2 y las palabras parecidas cerca.",
+      f"Putting together what was already fitted (the scribe of test 36 and the margin rule of test 67) without fitting anything new, the generator falls inside the Voynich band in {F(tc[0], 1)} of 19 features on average ({tc[1]}-{tc[2]}); without the rule, in {F(ts[0], 1)}. The rule adds the initials ({F(tc[4], 1)} of 4 against {F(ts[4], 1)}) without spoiling the board ({F(tc[3], 1)} of 12 against {F(ts[3], 1)}). No run reaches 19: the line-start effect fails above all, and often the h2 entropy and similar words nearby.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Candidato 1 de la búsqueda de la prueba 36 con la tabla T3 de la prueba 67 (q 0,1, p 0,5), sin copiar la primera palabra; párrafos cortados con las longitudes de Currier B. Bandas como en la prueba 36 (ventanas de A y B ± 2 desviaciones de 40 muestras de páginas de B). Textos: César, Dante y los cuatro textos nuevos de la prueba 67, dos semillas cada uno. Prueba descriptiva, sin predicción registrada. Semilla 20261278.",
+      "Candidate 1 of the test 36 search with table T3 of test 67 (q 0.1, p 0.5), without copying the first word; paragraphs cut with Currier B lengths. Bands as in test 36 (windows of A and B ± 2 deviations of 40 samples of B pages). Texts: Caesar, Dante and the four new texts of test 67, two seeds each. Descriptive test, no registered prediction. Seed 20261278.")}</p>
+{tab78}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Añadido tras ver los datos: el efecto del cierre de párrafo en el último signo es casi nulo en el generador, que no tiene ese gesto, y entra igual en la banda porque Currier A apenas lo tiene; ese rasgo no distingue. Un solo escriba, sin reajustar.",
+      "Added after seeing the data: the paragraph-end effect on the last glyph is almost zero in the generator, which lacks that gesture, and still falls in the band because Currier A barely has it; that feature does not discriminate. A single scribe, not refitted.")}</p>""")
+
+    # ---------------------------------------------------------------- 79
+    jue = {"finos": t("Finos (15 rasgos de forma)", "Fine (15 shape features)"), "prueba 23": t("Los de la prueba 23", "Those of test 23"),
+           "finos + prueba 23": t("Los dos juntos", "Both together")}
+    filas79 = []
+    for k, nom in jue.items():
+        rr = {r["contraste"][:5]: r for r in P79 if r["rasgos"] == k}
+        todas, misma, comp = rr["Todas"], rr["Misma"], rr["Compr"]
+        filas79.append([W(nom), f"{F(todas['valor'], 3)} ({F(todas['p_unilateral'], 4)})",
+                        f"{F(misma['valor'], 3)} ({F(misma['nulo_medio'], 3)}; {F(misma['p_unilateral'], 2)})",
+                        f"{F(comp['valor'], 3)} ({F(comp['p_unilateral'], 4)})"])
+    tab79 = tabla([t("Rasgos", "Features"), t("Todas las parejas: ρ (p)", "All pairs: ρ (p)"), t("Misma lengua, distinto cuadernillo: ρ (nulo; p)", "Same language, different quire: ρ (null; p)"),
+                   t("Dentro del cuadernillo (p)", "Within the quire (p)")], filas79, ["voy", "", ""])
+    cp = [r for r in P79 if r["contraste"].startswith("Control")]
+    mf = [r for r in P79 if r["rasgos"] == "finos" and r["contraste"].startswith("Misma")][0]
+    h.append(f"""<h2 id="p79">{t("Prueba 79: rasgos finos de las plantas y vocabulario de la página", "Test 79: fine plant features and the page's vocabulary")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin relación", "No relation")}</span>
+<p>{t(f"La prueba 23 no vio relación entre el dibujo y el texto con el color y el reparto de la pintura. Con la forma de la planta en las imágenes de 2000 px (raíz, número y borde de las hojas, flores, porte, simetría y colores), tampoco: una vez controladas lengua, escriba y cuadernillo, el texto no se parece más entre páginas con plantas parecidas (ρ {F(mf['valor'], 3)}, p {F(mf['p_unilateral'], 2)}). Los rasgos sí ven algo: las plantas del mismo cuadernillo se parecen más. Y el método detectaría una relación débil: con solo el 2 % de las palabras ligadas al dibujo, la ve en las cinco réplicas.",
+      f"Test 23 saw no relation between drawing and text with colour and the distribution of paint. With the shape of the plant in the 2000 px images (root, number and edges of leaves, flowers, habit, symmetry and colours), neither: once language, scribe and quire are controlled, the text is not more similar between pages with similar plants (ρ {F(mf['valor'], 3)}, p {F(mf['p_unilateral'], 2)}). The features do see something: plants in the same quire are more alike. And the method would detect a weak relation: with only 2% of the words tied to the drawing, it sees it in all five replicates.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("119 páginas del herbario con imagen a 500 y 2000 px. Contraste de la prueba 23: Spearman entre el parecido de los dibujos y el del texto (tf-idf), en parejas de la misma lengua de Currier y distinto cuadernillo, con 2000 barajados dentro de lengua y escriba; Bonferroni por tres juegos de rasgos. Control positivo: el de la prueba 23 (5 palabras de planta por grupo de dibujos parecidos). Prueba descriptiva. Semilla 20261279.",
+      "119 herbal pages with images at 500 and 2000 px. Contrast of test 23: Spearman between drawing similarity and text similarity (tf-idf), over pairs of the same Currier language and different quire, with 2000 shuffles within language and scribe; Bonferroni for three feature sets. Positive control: that of test 23 (5 plant words per group of similar drawings). Descriptive test. Seed 20261279.")}</p>
+{tab79}
+<p>{t("Control positivo con los rasgos finos", "Positive control with the fine features")}: {"; ".join(f"{r['contraste'].split(':')[1].split('%')[0].strip()} % → {r['p_unilateral'].replace(' detectadas', '')}" for r in cp) if es else "; ".join(f"{r['contraste'].split(':')[1].split('%')[0].strip()}% → {r['p_unilateral'].replace(' detectadas', ' detected')}" for r in cp)}.</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Rasgos automáticos de la pintura, no una identificación botánica; hojas de la página contigua en el borde de la foto pueden colarse en algunos rasgos.",
+      "Automatic paint features, not a botanical identification; leaves of the facing page at the edge of the photo may leak into some features.")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
+
+# ---------------------------------------------------------------------------
+# Pruebas 80-81 (2026-12-21)
+# ---------------------------------------------------------------------------
+P80 = _csv("prueba_plantas_detalle.csv")
+P80C = _csv("prueba_plantas_detalle_calibracion.csv")
+P80R = _csv("prueba_plantas_detalle_resolucion.csv")
+P81 = _csv("prueba_cierre_grupos.csv")
+GRUPOS81_EN = {"escriba": "scribe", "estrellas": "stars", "herbario": "herbal", "balneológica": "balneological",
+               "farmacéutica": "pharmaceutical", "texto": "text", "Currier B sin las estrellas": "Currier B without the stars",
+               "Currier B, solo las estrellas": "Currier B, stars only", "Currier A, todo": "Currier A, all",
+               "Currier B, todo": "Currier B, all", "Grupos pequeños juntos": "Small groups together"}
+
+
+def _en81(s):
+    for a in sorted(GRUPOS81_EN, key=len, reverse=True):
+        s = s.replace(a, GRUPOS81_EN[a])
+    return s
+
+
+def secciones_80_81(L, t, n):
+    es = L == "es"
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda s: f'<span style="white-space:normal">{s}</span>'        # noqa: E731
+    h = []
+
+    # ---------------------------------------------------------------- 80
+    nom80 = {"detalle": t("Detalle", "Detail"), "finos a 2600 px": t("Finos a 2600 px", "Fine at 2600 px"),
+             "detalle + finos a 2600 px": t("Detalle + finos a 2600 px", "Detail + fine at 2600 px")}
+    filas80 = []
+    for juego in nom80:
+        todas = [r for r in P80 if r["rasgos"] == juego and r["contraste"].startswith("Todas")][0]
+        misma = [r for r in P80 if r["rasgos"] == juego and r["contraste"].startswith("Misma")][0]
+        cuad = [r for r in P80C if r["juego"] == juego and r["comprobacion"].startswith("parecido")][0]
+        filas80.append([nom80[juego], f"{F(todas['valor'], 3)} ({F(todas['p_unilateral'], 4)})",
+                        f"{F(misma['valor'], 3)} ({F(misma['nulo_medio'], 3)})", F(misma["p_unilateral"], 3),
+                        F(misma["p_bonferroni_3"], 2), f"{F(cuad['valor'], 3)} ({F(cuad['p'], 3)})"])
+    tab80 = tabla([t("Rasgos", "Features"), t("Todas las parejas: ρ (p)", "All pairs: ρ (p)"),
+                   t("Misma lengua, distinto cuadernillo: ρ (nulo)", "Same language, different quire: ρ (null)"), "p",
+                   t("p Bonferroni", "Bonferroni p"), t("Dentro del cuadernillo (p)", "Within the quire (p)")], filas80)
+    cp80 = [r for r in P80C if r["comprobacion"].startswith("control")]
+    det = "; ".join(f"{r['comprobacion'].split(':')[1].split('%')[0].strip()} % → {r['p'].split(' ')[0]}" for r in cp80)
+    res80 = [float(r["spearman_700_frente_a_2600"]) for r in P80R]
+    mejor = min(float(r["p_bonferroni_3"]) for r in P80 if r["p_bonferroni_3"])
+    h.append(f"""<h2 id="p80">{t("Prueba 80: detalle de las plantas a resolución completa (predicción registrada)", "Test 80: plant detail at full resolution (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin relación: se cumple la predicción", "No relation: the prediction holds")}</span>
+<p>{t(f"Con las imágenes a resolución completa de Yale (de 2601 a 3010 px de ancho, descargadas para esta prueba) y rasgos que solo se ven con ese detalle (trazo de tinta, raíces, rugosidad y dimensión fractal del borde, nervios, textura fina, trazos sueltos), el texto no se parece más entre páginas con dibujos parecidos una vez controlados lengua, escriba y cuadernillo: la p corregida más baja de los tres juegos de rasgos es {F(mejor, 2)}. La predicción («sin relación») quedó sellada en el commit local 70da045 antes de comprobarla, con el control positivo hecho sobre textos barajados. Los 15 rasgos de la prueba 79 apenas cambian con la resolución: ordenan las páginas igual a 700 y a 2600 px (Spearman de {F(min(res80), 2)} a {F(max(res80), 3)}).",
+      f"With Yale's full-resolution images (2601 to 3010 px wide, downloaded for this test) and features visible only at that detail (ink strokes, roots, edge roughness and fractal dimension, veins, fine texture, loose strokes), the text is not more similar between pages with similar drawings once language, scribe and quire are controlled: the lowest corrected p of the three feature sets is {F(mejor, 2)}. The prediction («no relation») was sealed in local commit 70da045 before checking, with the positive control run on shuffled texts. The 15 features of test 79 barely change with resolution: they rank the pages the same at 700 and 2600 px (Spearman {F(min(res80), 2)} to {F(max(res80), 3)}).")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t(f"119 páginas del herbario, igualadas a 2600 px de ancho. Tres juegos: 8 rasgos de detalle, los 15 de la prueba 79 medidos a 2600 px y los dos juntos. Contraste de la prueba 23 (Spearman entre el parecido de los dibujos y el del texto tf-idf, parejas de la misma lengua y distinto cuadernillo, 2000 barajados dentro de lengua y escriba), Bonferroni ×3. Regla registrada: si el control positivo detecta al menos 4 de 5 réplicas con un 5 % de palabras ligadas al dibujo, la prueba es informativa y p Bonferroni &lt; 0,05 en algún juego refuta la predicción. Control positivo (textos barajados entre páginas, para no mirar la relación real): {det} réplicas detectadas; informativa. Semilla 20261280.",
+      f"119 herbal pages, scaled to 2600 px wide. Three sets: 8 detail features, the 15 of test 79 measured at 2600 px, and both together. Contrast of test 23 (Spearman between drawing similarity and tf-idf text similarity, pairs of the same language and different quire, 2000 shuffles within language and scribe), Bonferroni ×3. Registered rule: if the positive control detects at least 4 of 5 replicates with 5% of the words tied to the drawing, the test is informative and a Bonferroni p &lt; 0.05 in any set refutes the prediction. Positive control (texts shuffled between pages, so as not to look at the real relation): {det.replace(' %', '%')} replicates detected; informative. Seed 20261280.")}</p>
+{tab80}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los rasgos de tinta cuentan también el texto escrito dentro de la caja de la planta, y los de detalle solo ven el cuadernillo con p 0,13: pueden ser en parte ruido. La resolución completa es 1,3-1,5 veces la de 2000 px; las imágenes públicas no tienen más detalle.",
+      "The ink features also count the text written inside the plant's box, and the detail features see the quire only with p 0.13: they may be partly noise. Full resolution is 1.3-1.5 times the 2000 px one; the public images have no more detail.")}</p>""")
+
+    # ---------------------------------------------------------------- 81
+    filas81, clases81 = [], []
+    for r in P81:
+        if not r["parte"].startswith(("1", "2")):
+            continue
+        nom = r["grupo"] if es else _en81(r["grupo"])
+        nom = nom[0].upper() + nom[1:]
+        pb = f" ({F(r['p_bonferroni'], 3)})" if r["p_bonferroni"] else ""
+        filas81.append([W(nom), f"{r['cierran']} / {r['lineas']}", F(r["exceso_bits"], 3), F(r["z"], 1),
+                        F(r["p"], 4) + pb, f"{F(r['y_cierra_pct'], 1)} / {F(r['y_sigue_pct'], 1)} %",
+                        f"{F(r['m_cierra_pct'], 1)} / {F(r['m_sigue_pct'], 1)} %"])
+        clases81.append("voy" if "estrellas" in r["grupo"] and r["parte"].startswith("1") else "")
+    tab81 = tabla([t("Grupo", "Group"), t("Cierran / líneas", "Closing / lines"), t("Exceso (bits)", "Excess (bits)"), "z",
+                   t("p (Bonferroni)", "p (Bonferroni)"), t("«y» cierra / sigue", "«y» closing / continuing"),
+                   t("«m» cierra / sigue", "«m» closing / continuing")], filas81, clases81)
+    perfil = [r for r in P81 if r["parte"] == "3. perfil común"][0]
+    est = [r for r in P81 if r["parte"].startswith("1") and "estrellas" in r["grupo"]][0]
+    sin = [r for r in P81 if r["grupo"] == "Currier B sin las estrellas"][0]
+    h.append(f"""<h2 id="p81">{t("Prueba 81: el último signo al cerrar párrafo, por escriba y sección", "Test 81: the last glyph at paragraph end, by scribe and section")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("Sobre todo de las estrellas", "Mostly the stars")}</span>
+<p>{t(f"La prueba 73 vio que en Currier B la línea que cierra párrafo acaba más en «y» y menos en «m». Separando por escriba y sección, solo las estrellas del escriba 3 resisten la corrección (z {F(est['z'], 1)}; «m» {F(est['m_cierra_pct'], 1)} % al cerrar frente a {F(est['m_sigue_pct'], 1)} % al seguir). En el resto de Currier B el cambio va en la misma dirección pero sin significación (z {F(sin['z'], 1)}), y en el herbario A no aparece. Los grupos no comparten claramente el perfil del cambio (correlación media {F(perfil['correlacion'], 2)}, p {F(perfil['p'], 3)}). A diferencia de la tabla de iniciales, no hay pruebas de un hábito común: puede ser la forma de terminar las entradas cortas de las estrellas.",
+      f"Test 73 saw that in Currier B the line that closes a paragraph ends more often in «y» and less in «m». Split by scribe and section, only scribe 3's stars survive the correction (z {F(est['z'], 1)}; «m» {F(est['m_cierra_pct'], 1)}% when closing against {F(est['m_sigue_pct'], 1)}% when continuing). In the rest of Currier B the change goes the same way but without significance (z {F(sin['z'], 1)}), and in herbal A it does not appear. The groups do not clearly share the profile of the change (mean correlation {F(perfil['correlacion'], 2)}, p {F(perfil['p'], 3)}). Unlike the initial table, there is no evidence of a shared habit: it may be the way the short star entries end.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Seis grupos de escriba, sección y lengua con al menos 30 líneas que cierran párrafo. En cada uno, divergencia del último signo entre las líneas que cierran y las que siguen, con la marca de cierre barajada dentro de la página y del tramo de longitud (2000 veces), Bonferroni ×6; además, Currier B con y sin las estrellas, y la correlación entre grupos del exceso de cada signo sobre su nulo. Quedan fuera las líneas que abren párrafo. Prueba descriptiva. Semilla 20261281.",
+      "Six scribe, section and language groups with at least 30 paragraph-closing lines. In each, divergence of the last glyph between closing and continuing lines, with the closing mark shuffled within page and length band (2000 times), Bonferroni ×6; also Currier B with and without the stars, and the correlation between groups of each glyph's excess over its null. Lines that open a paragraph are left out. Descriptive test. Seed 20261281.")}</p>
+{tab81}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Los grupos pequeños (30-86 cierres) tienen poca potencia: que no resistan la corrección no prueba que no tengan el efecto. En las estrellas, cerrar párrafo y cerrar entrada son lo mismo; el 83 % de sus párrafos tiene de dos a cuatro líneas (en el herbario A, el 33 %).",
+      "The small groups (30-86 closings) have little power: failing the correction does not prove they lack the effect. In the stars, closing a paragraph and closing an entry are the same; 83% of their paragraphs have two to four lines (33% in herbal A).")}</p>""")
+    if not es:
+        h = [x.replace(" %", "%") for x in h]
+    return h
+
 
 def informe(L):
     es = L == "es"
@@ -2552,6 +2903,16 @@ def informe(L):
 <li><a href="#p69">{t("Prueba 69: ¿un mensaje?", "Test 69: a message?")}</a></li>
 <li><a href="#p70">{t("Prueba 70: tabla del herbario B", "Test 70: herbal B table")}</a></li>
 <li><a href="#p71">{t("Prueba 71: q, o y d", "Test 71: q, o and d")}</a></li>
+<li><a href="#p72">{t("Prueba 72: tabla del escriba 3", "Test 72: scribe 3 table")}</a></li>
+<li><a href="#p73">{t("Prueba 73: final de la línea anterior", "Test 73: previous line ending")}</a></li>
+<li><a href="#p74">{t("Prueba 74: líneas con q", "Test 74: q lines")}</a></li>
+<li><a href="#p75">{t("Prueba 75: segunda línea y longitud", "Test 75: second line and length")}</a></li>
+<li><a href="#p76">{t("Prueba 76: deriva de la tabla", "Test 76: table drift")}</a></li>
+<li><a href="#p77">{t("Prueba 77: diccionario estricto", "Test 77: strict dictionary")}</a></li>
+<li><a href="#p78">{t("Prueba 78: generador completo", "Test 78: full generator")}</a></li>
+<li><a href="#p79">{t("Prueba 79: rasgos finos de las plantas", "Test 79: fine plant features")}</a></li>
+<li><a href="#p80">{t("Prueba 80: detalle de las plantas a resolución completa", "Test 80: plant detail at full resolution")}</a></li>
+<li><a href="#p81">{t("Prueba 81: el cierre de párrafo por escriba y sección", "Test 81: paragraph end by scribe and section")}</a></li>
 <li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
 <li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
 </ol></nav>""")
@@ -3610,6 +3971,8 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
     h.extend(seccion_61(L, t, n))
     h.extend(secciones_62_69(L, t, n))
     h.extend(secciones_70_71(L, t, n))
+    h.extend(secciones_72_79(L, t, n))
+    h.extend(secciones_80_81(L, t, n))
 
     # ------------------------------------------------------------- legible
     h.append(f"""<h2 id="legible">{t("Lo único legible", "The only readable parts")}</h2>
@@ -3634,7 +3997,7 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
       "Repeatability checked (21/12/2026): 45 tests re-run in a separate copy with <code>analisis/verificar_resultados.py</code>. 24 come out byte-for-byte identical and 19 identical except for the last decimal digit (relative difference ≤ 10⁻¹⁵). Tests 23 and 41 change slightly because the order in which Python walks some sets (PYTHONHASHSEED) decides random draws; over six different orders, the strictest p of test 23 ranges from 0.28 to 0.30 (published 0.30) and the contact of test 41's K3L variant from 0.11 to 0.14 bits (published 0.15), with no verdict changing. Test 4 was repeated identically on 10/12/2026; the slow tests (2, 5, 8-16, 19, 20, 22, 36, 50, 52-54, 60, 67 and 69) have not been repeated.")}</li>
 <li>{t("Organización: índice de pruebas en <code>docs/pruebas.csv</code> (scripts, semillas, resultados y orden de cada una); huellas SHA-256 de todos los resultados en <code>resultados/SHA256SUMS</code>; predicciones registradas y su huella en <code>resultados/PREDICCIONES_SELLADAS.tsv</code>. Las de las pruebas 51, 55, 60 y 67 llegaron a git junto con sus resultados, así que git no prueba que fueran antes; desde la prueba 72 cada predicción se sella con un commit propio antes de comprobarla.",
       "Organisation: test index in <code>docs/pruebas.csv</code> (scripts, seeds, results and command of each); SHA-256 of every result file in <code>resultados/SHA256SUMS</code>; registered predictions and their hashes in <code>resultados/PREDICCIONES_SELLADAS.tsv</code>. Those of tests 51, 55, 60 and 67 reached git together with their results, so git does not prove they came first; from test 72 on, each prediction is sealed in its own commit before it is checked.")}</li>
-<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/prueba_lineas_reales.py</code>, <code>analisis/prueba_cadena_margen.py</code>, <code>analisis/prueba_tinta_margen.py</code>, <code>analisis/prueba_etiquetas_anillos.py</code>, <code>analisis/prueba_ajuste_reglas.py</code>, <code>analisis/prueba_forma_tabla.py</code>, <code>analisis/prueba_columna_mensaje.py</code>, <code>analisis/prueba_tabla_escriba2.py</code>, <code>analisis/prueba_signos_embudo.py</code>, <code>analisis/generar_informes.py</code>, <code>analisis/construir_indice_pruebas.py</code>, <code>analisis/verificar_resultados.py</code>, <code>analisis/sellar_prediccion.py</code>.</li>
+<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/prueba_lineas_reales.py</code>, <code>analisis/prueba_cadena_margen.py</code>, <code>analisis/prueba_tinta_margen.py</code>, <code>analisis/prueba_etiquetas_anillos.py</code>, <code>analisis/prueba_ajuste_reglas.py</code>, <code>analisis/prueba_forma_tabla.py</code>, <code>analisis/prueba_columna_mensaje.py</code>, <code>analisis/prueba_tabla_escriba2.py</code>, <code>analisis/prueba_signos_embudo.py</code>, <code>analisis/prueba_tabla_estrellas.py</code>, <code>analisis/prueba_final_anterior.py</code>, <code>analisis/prueba_lineas_q.py</code>, <code>analisis/prueba_segunda_linea.py</code>, <code>analisis/prueba_deriva_tabla.py</code>, <code>analisis/prueba_diccionario_estricto_todas.py</code>, <code>analisis/prueba_aciertos_longitud.py</code>, <code>analisis/prueba_generador_completo.py</code>, <code>analisis/prueba_plantas_finas.py</code>, <code>analisis/prueba_plantas_detalle.py</code>, <code>analisis/prueba_cierre_grupos.py</code>, <code>analisis/generar_informes.py</code>, <code>analisis/construir_indice_pruebas.py</code>, <code>analisis/verificar_resultados.py</code>, <code>analisis/sellar_prediccion.py</code>.</li>
 </ul>
 </main></body></html>""")
     return "\n".join(h)

@@ -281,3 +281,37 @@ César, Dante, el occitano y los Nibelungos para calibrar, y el piamontés antig
 
 Las pruebas 70 (`analisis/prueba_tabla_escriba2.py`) y 71 (`analisis/prueba_signos_embudo.py`) usan solo ZL3b, con sus
 campos de escriba, sección, lengua de Currier, página y párrafo. Ninguna descarga nada.
+
+## Usados el 2026-12-21 sin descargas nuevas (pruebas 72 a 79)
+
+Las pruebas 72 a 79 no descargan nada.
+- 72 (`analisis/prueba_tabla_estrellas.py`), 74 (`prueba_lineas_q.py`), 75 (`prueba_segunda_linea.py`) y
+  76 (`prueba_deriva_tabla.py`) usan solo ZL3b. La predicción de la 72 quedó sellada en
+  `resultados/prueba_tabla_estrellas_prediccion.json` (commit local `8b294ad`).
+- 73 (`prueba_final_anterior.py`) usa ZL3b y las transcripciones de CREMMA ya en `raw/cremma/repo/` (prueba 29).
+- 77 (`prueba_diccionario_estricto_todas.py`, con `prueba_alpino_diccionario_estricto.py` y `prueba_aciertos_longitud.py`)
+  usa los textos de entrenamiento y prueba del descifrado verboso ya en el proyecto (pruebas 2 y 8-15).
+- 78 (`prueba_generador_completo.py`) usa ZL3b, el candidato 1 de `resultados/prueba_busqueda_comprobacion.csv` (prueba 36),
+  la tabla T3 registrada en `resultados/prueba_ajuste_reglas_prediccion.json` (prueba 67), César, Dante, el piamontés
+  antiguo, el hebreo de Nissim de Gerona, el árabe de Ibn Battuta y el turco de *Dede Korkut*.
+- 79 (`prueba_plantas_finas.py`) usa ZL3b y las imágenes del herbario ya descargadas a 500 px (prueba 23,
+  `raw/beinecke/herbario_500/`) y a 2000 px (prueba 49, `raw/beinecke/herbario_2000/`).
+
+## Añadidos el 2026-12-21 (prueba 80, a petición del usuario)
+
+Descargados el 2026-12-21 a partir de las 08:27 (hora de Madrid) con `curl`, del mismo servidor IIIF de la Universidad
+de Yale que las imágenes de las pruebas 23 y 49 (Beinecke MS 408, manifiesto `raw/beinecke/manifest_2002046.json`), en
+una carpeta nueva. No se modifican. Mismas condiciones del manifiesto que en la prueba 49: acceso «Public», proveedor
+«Yale University Library»; el uso de la imagen puede estar sujeto a la ley de copyright de EE. UU. o a otras
+condiciones, y quien la usa responde de ello. Cuatro imágenes (4r, 14r, 27v, 34v) fallaron en el primer intento por
+un error pasajero del servidor y se bajaron de nuevo; todas abren como JPEG. Las imágenes no van a git.
+
+| Archivos | Origen | Contenido | Bytes en total | SHA-256 del inventario |
+|---|---|---|---|---|
+| `raw/beinecke/herbario_full/f*.jpg` | `https://collections.library.yale.edu/iiif/2/<id>/full/full/0/default.jpg`, con los mismos ids de `herbario_500/inventario.tsv` | Las mismas 120 páginas del herbario a resolución completa, de 2601 a 3010 px de ancho (prueba 80). Folio, URL, bytes, ancho, alto y SHA-256 de cada imagen en `inventario.tsv` | 284.770.685 | `771135dca29bd84b59f188ca52240b4538b6e0a10c1cf936d13509904726c783` |
+
+## Usados el 2026-12-21 sin descargas nuevas (prueba 81)
+
+La prueba 81 (`analisis/prueba_cierre_grupos.py`) usa solo la transliteración ZL3b. La 80 usa además las imágenes a
+500 px de la prueba 23 (para elegir las mismas páginas) y los rasgos de la prueba 79
+(`resultados/prueba_plantas_finas_rasgos.csv`).

@@ -1,10 +1,10 @@
-# Voynich Manuscript: 71 reproducible decipherment tests
+# Voynich Manuscript: 81 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
 ## Executive summary
 
-*Last updated: 20 December 2026, after test 71. This summary is revised as the analysis progresses.*
+*Last updated: 21 December 2026, after test 81. This summary is revised as the analysis progresses.*
 
 - **No language underneath.** 25 texts in languages of the manuscript's time and region show no sign of a match. Simple
   substitution and verbose ciphers fail as well.
@@ -17,7 +17,7 @@
   are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
   transliterations and against controls for position, length and layout.
 - **It is a rule of the margin, shared by all.** It lies only in the line's first glyph: there is no grid, no rhyme
-  and no hidden counter. Its table of preferences is not the grammar inside the lines, and all five scribes share it,
+  and no hidden counter, and it does not depend on how the line above ends. Its table of preferences is not the grammar inside the lines, and all five scribes share it,
   in both Currier dialects (A and B): it is a single table. A table taken from one scribe predicted two others, in
   checks registered in advance.
 - **Only the Voynich does it, and only inside paragraphs.** Latin copyists with their real lines and poets with their
@@ -26,10 +26,14 @@
 - **Best model so far.** A systematic scribe who enciphers with a key that restarts on every line and pads by copying
   words reproduces 9 of 12 features on new texts. If, at the start of each line, it also picks the initial with the
   common table, it meets four of the five predictions registered in advance on new texts; the fifth fails only for
-  lack of sample.
+  lack of sample. A meaningless generator with that rule keeps 14.5 of 19 features within the Voynich's range, but
+  still does not reproduce how each line begins.
+- **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
+  the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
+  sealed in advance.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 71 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 81 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -60,7 +64,9 @@ when it was downloaded and its SHA-256.
    - Word order carries only 0.06–0.14 bits, against 0.09–0.54 in languages.
    - Almost all of that order is in the letters that touch between neighbouring words.
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
-4. **New finding: line initials are linked** (tests 39 and 47–71).
+   - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
+     (tests 73 and 81).
+4. **New finding: line initials are linked** (tests 39 and 47–76).
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
    - Lines avoid repeating the previous initial: in herbal A, 5.7% of consecutive lines start the same way, against
      14.1% expected by chance (figure corrected in test 59).
@@ -74,7 +80,11 @@ when it was downloaded and its SHA-256.
      - scribe 2's herbal B, the one group the rule did not reproduce, has the same table: it just has few lines
        (test 70);
      - q, o and d, the most common preferred successors, are not a class of their own; the largest piece of the rule
-       is whether the next line starts with q (tests 68 and 71).
+       is whether the next line starts with q (tests 68 and 71);
+     - there is no sign of a table of scribe 3's own, and the table drifts only slowly within herbal A (tests 72
+       and 76).
+   - It is a rule of the margin: the initial does not depend on how the line above ends, whereas in Latin manuscripts
+     it does (test 73).
    - Nobody else does it: Latin manuscripts with their real lines (CREMMA) and seven verse texts show no link (tests 62
      and 63). It breaks at each paragraph, is absent from labels and radii, and the ink shows no separate pass (tests
      64–66). The column of initials is not a hidden message in any of 26 languages (test 69).
@@ -84,9 +94,14 @@ when it was downloaded and its SHA-256.
    - With a rule that picks the line initial from the common table (tests 55 and 60), it reaches the Voynich's link and
      avoidance on new texts. Calibrated on four texts, it meets four of five registered predictions on four new
      texts (test 67).
+   - A full meaningless generator with that rule keeps 14.5 of 19 features within the Voynich's bands (11.7 without
+     the rule); it still does not reproduce the line-start effect (test 78).
 6. **Ink.**
    - At 500 px there is no signal at line starts.
    - At 2000 px there is a weak, non-significant hint of a pen refill when a new line starts.
+7. **The drawings.** With the colour and layout of the paint (test 23), the shape of the plant (test 79) and the
+   full-resolution detail (test 80, sealed prediction), the text is not more alike between pages with similar plants
+   once language, scribe and quire are controlled.
 
 ![Line initials are linked: folio 44v](docs/img/initials.jpg)
 
@@ -98,7 +113,7 @@ when it was downloaded and its SHA-256.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 71 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 81 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -108,7 +123,7 @@ when it was downloaded and its SHA-256.
 
 GitHub shows HTML files as source code: to read the reports, download them and open them in a browser.
 
-## The 71 tests
+## The 81 tests
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -176,6 +191,16 @@ GitHub shows HTML files as source code: to read the reports, download them and o
 | 69 | Is the column of initials a message? | No, in 26 languages |
 | 70 | Does scribe 2 in herbal B have another table? | No: same table, too few lines |
 | 71 | Are q, o and d a class of their own? | No: mostly frequency; q weighs most |
+| 72 | Does scribe 3 have a table of its own? (sealed prediction) | Not informative (power 0.28); no sign of a scribe table |
+| 73 | Does the initial depend on how the previous line ends? | No: margin rule; in B the ending changes at paragraph end |
+| 74 | What do lines starting with q have in common? | Almost nothing: an initial, not a kind of line |
+| 75 | Why do some initials prefer the 2nd line and other lengths? | The line above and the first word |
+| 76 | Does the table drift through the book? | Slow drift only in herbal A |
+| 77 | Strict dictionary in every language | No sign: the excess is short words |
+| 78 | Full meaningless generator, with the margin rule | 14.5 of 19 features; line start fails |
+| 79 | Fine plant features and vocabulary | No relation after controls |
+| 80 | Plant detail at full resolution (sealed prediction) | No relation: the prediction holds |
+| 81 | The last glyph at paragraph end, by scribe and section | Mostly scribe 3's stars |
 
 ![What remains](docs/img/remains.jpg)
 

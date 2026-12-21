@@ -1,0 +1,13 @@
+grupo,medida,lineas,bits_real,bits_exceso,z,p,nota,lineas_segunda
+Currier A,A1 2.ª línea / interiores (dentro de la página),1068,0.35754919493984183,0.015067601031480082,1.2210093490609315,0.10594702648675662,«d» +17.3 puntos; «q» -12.9 puntos; «t» -5.9 puntos; «s» -4.9 puntos,229
+Currier A,A2 … descontando la inicial de arriba,1068,0.08012356049432486,0.008014792146542188,2.5047929987687003,0.011494252873563218,,229
+Currier A,A3 … descontando la inicial de arriba y la longitud,1068,0.04973728041082747,0.0016039325842696628,0.7542370270562976,0.28335832083958024,,229
+Currier A,B1 inicial / longitud de la línea en signos (terciles),1068,0.2868986684852626,-0.02684397469767641,-2.7479535274069793,0.999000499750125,"signos por línea, toda / sin la 1.ª palabra: «o» 34.1/29.1; «d» 37.8/32.8; «y» 34.3/29.0; «q» 34.6/28.7; «s» 35.0/30.2; «t» 39.2/34.3",
+Currier A,B2 inicial / longitud sin la primera palabra (terciles),1068,0.32201502515854746,-0.01628159868142609,-1.5843306792015188,0.9485257371314343,,
+Currier A,B3 inicial / longitud de la primera palabra (terciles),1068,0.7347988593791551,0.024309248000932482,1.733241326356611,0.04397801099450275,,
+Currier B,A1 2.ª línea / interiores (dentro de la página),1486,0.259758451913136,0.02769517411209438,2.4386206162618995,0.010994502748625687,«o» +15.4 puntos; «q» -13.2 puntos; «s» -7.4 puntos; «y» +5.9 puntos,424
+Currier B,A2 … descontando la inicial de arriba,1486,0.13969938097045395,0.007055414604501847,1.3077572423436539,0.09645177411294353,,424
+Currier B,A3 … descontando la inicial de arriba y la longitud,1486,0.10712839175258172,-0.0004215497802102369,-0.10133723953928922,0.5347326336831584,,424
+Currier B,B1 inicial / longitud de la línea en signos (terciles),1486,0.27002765084130675,-0.011379308664720145,-1.0501781471111078,0.8640679660169915,"signos por línea, toda / sin la 1.ª palabra: «s» 48.8/44.0; «d» 51.6/46.5; «q» 46.6/40.5; «y» 51.4/46.0; «o» 49.0/43.8; «t» 49.8/44.4",
+Currier B,B2 inicial / longitud sin la primera palabra (terciles),1486,0.2800256590837236,-0.02057455580968881,-1.947215851225564,0.9785107446276862,,
+Currier B,B3 inicial / longitud de la primera palabra (terciles),1486,0.631199737226763,0.0962980041405842,7.1827830905225225,0.0004997501249375312,,
