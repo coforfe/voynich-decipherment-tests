@@ -7,3 +7,6 @@ prueba	archivo	sha256	fecha	sellado
 60	resultados/prueba_reglas_combinadas_al_registrar.py.txt	b3f862384ce315bfa8c1a3ad4813e4d8483b296a354a5de0fc48cfd984f43c48	2026-12-20T20:44:19+01:00	sin sello previo: llegó a git junto con sus resultados (commit 4064135)
 67	resultados/prueba_ajuste_reglas_prediccion.json	1a0841c22f1027f309a3be642a39d3774c0314e60f1c8fba1cd1120905de1e73	2026-12-20T21:21:16+01:00	sin sello previo: llegó a git junto con sus resultados (commit 2bdd1bf)
 67	resultados/prueba_ajuste_reglas_al_registrar.py.txt	ff854f5fb2303eb308e88d28ecd4a01feec9bca1016e06b401c9216012c9948c	2026-12-20T21:21:16+01:00	sin sello previo: llegó a git junto con sus resultados (commit 2bdd1bf)
+72	resultados/prueba_tabla_estrellas_prediccion.json	5d0bbd20623de5fe931eeae1dfdb228c635d880271b25cefcaa43431dd07f0be	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar
+72	resultados/prueba_tabla_estrellas_al_registrar.py.txt	a3859192885347a06dbd77e3440b787af08fd63cde6b4426a57503d5eb301393	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar
+72	resultados/prueba_tabla_estrellas_calibracion.csv	4942207b69c752d8b1600a8f0e90a1e9fa00c821e8483a31184176b499b05eaf	2026-12-21T01:34:07+01:00	commit local propio, antes de comprobar

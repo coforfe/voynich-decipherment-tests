@@ -1,0 +1,73 @@
+{
+ "fecha": "2026-12-21T01:34:01+01:00",
+ "script_sha256": "a3859192885347a06dbd77e3440b787af08fd63cde6b4426a57503d5eb301393",
+ "conjuntos": {
+  "escriba_3_fuera": [
+   [
+    "3",
+    "H",
+    "B"
+   ],
+   [
+    "3",
+    "H",
+    null
+   ],
+   [
+    "3",
+    "S",
+    "A"
+   ]
+  ],
+  "control": [
+   [
+    "1",
+    "T",
+    "A"
+   ],
+   [
+    "2",
+    "C",
+    "B"
+   ],
+   [
+    "2",
+    "T",
+    "B"
+   ],
+   [
+    "4",
+    "A",
+    null
+   ],
+   [
+    "4",
+    "C",
+    "B"
+   ],
+   [
+    "4",
+    "C",
+    null
+   ],
+   [
+    "5",
+    "H",
+    "B"
+   ],
+   [
+    "5",
+    "T",
+    "B"
+   ]
+  ],
+  "parejas_escriba_3_fuera": 125,
+  "parejas_control": 359
+ },
+ "lo_ya_visto": "Prueba 70: tabla de las estrellas algo distinta, sin significación. Los conjuntos de esta prueba no se han usado para hacer ninguna tabla; la prueba 47 midió el enlace de los grupos con 150 parejas o más (2TB), no su tabla.",
+ "potencia": 0.27666666666666667,
+ "G_simulado_mediana": 0.16107087863826133,
+ "regla": "Si la potencia es ≥ 0.5: p < 0.05 apoya que la tabla de las estrellas es del escriba 3; p ≥ 0.05 apoya una sola tabla (la diferencia de la prueba 70 sería ruido o de la sección). Si la potencia es < 0.5, la prueba se declara no informativa, dé lo que dé.",
+ "informativa": false,
+ "prediccion": "no informativa por falta de potencia"
+}
