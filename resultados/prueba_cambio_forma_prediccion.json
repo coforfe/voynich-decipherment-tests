@@ -1,0 +1,269 @@
+{
+ "prueba": 90,
+ "seed": 20261290,
+ "fecha": "2026-12-21T23:42:18+01:00",
+ "script_sha256": "74bd4b2252852874ad3d5ac4080723fcd42f433e63f46f576b0b6b119ca91cfa",
+ "libros_sha256": "535c95f38aeac1f2f4f8010b1be2606200969fe369c7bd216113bc47218d1eaf",
+ "corte_si": 0.6751014761560422,
+ "corte_no": 0.14714995300329153,
+ "pliegos": [
+  "A f1-f8",
+  "A f2-f7",
+  "A f3-f6",
+  "A f4-f5",
+  "B f9-f16",
+  "B f10-f15",
+  "B f11-f14",
+  "C f17-f24",
+  "C f18-f23",
+  "C f19-f22",
+  "C f20-f21",
+  "D f25-f32",
+  "D f27-f30",
+  "D f28-f29",
+  "E f35-f38",
+  "E f36-f37",
+  "F f42-f47",
+  "F f44-f45",
+  "G f49-f56",
+  "G f51-f54",
+  "G f52-f53",
+  "O f87-f90",
+  "Q f93-f96"
+ ],
+ "calibracion": [
+  {
+   "examen": "fabricados",
+   "clase": "ESTADOS",
+   "libros": 125,
+   "dice_si": 0.568,
+   "dice_no": 0.048
+  },
+  {
+   "examen": "fabricados",
+   "clase": "GRADUAL",
+   "libros": 110,
+   "dice_si": 0.03636363636363636,
+   "dice_no": 0.34545454545454546
+  },
+  {
+   "examen": "fabricados",
+   "clase": "PROPIO",
+   "libros": 120,
+   "dice_si": 0.0,
+   "dice_no": 0.6083333333333333
+  },
+  {
+   "examen": "textos reales de una lengua no vista",
+   "clase": "ESTADOS",
+   "libros": 362,
+   "dice_si": 0.6270718232044199,
+   "dice_no": 0.052486187845303865
+  },
+  {
+   "examen": "textos reales de una lengua no vista",
+   "clase": "GRADUAL",
+   "libros": 242,
+   "dice_si": 0.04132231404958678,
+   "dice_no": 0.3884297520661157
+  },
+  {
+   "examen": "textos reales de una lengua no vista",
+   "clase": "PROPIO",
+   "libros": 218,
+   "dice_si": 0.05963302752293578,
+   "dice_no": 0.44495412844036697
+  },
+  {
+   "examen": "textos reales: italiano",
+   "clase": "ESTADOS",
+   "libros": 3,
+   "dice_si": 0.6666666666666666,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: catalán",
+   "clase": "ESTADOS",
+   "libros": 60,
+   "dice_si": 0.25,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: catalán",
+   "clase": "GRADUAL",
+   "libros": 8,
+   "dice_si": 0.0,
+   "dice_no": 0.625
+  },
+  {
+   "examen": "textos reales: catalán",
+   "clase": "PROPIO",
+   "libros": 7,
+   "dice_si": 0.0,
+   "dice_no": 0.8571428571428571
+  },
+  {
+   "examen": "textos reales: hebreo",
+   "clase": "ESTADOS",
+   "libros": 60,
+   "dice_si": 0.016666666666666666,
+   "dice_no": 0.31666666666666665
+  },
+  {
+   "examen": "textos reales: hebreo",
+   "clase": "GRADUAL",
+   "libros": 60,
+   "dice_si": 0.016666666666666666,
+   "dice_no": 0.75
+  },
+  {
+   "examen": "textos reales: hebreo",
+   "clase": "PROPIO",
+   "libros": 60,
+   "dice_si": 0.016666666666666666,
+   "dice_no": 0.75
+  },
+  {
+   "examen": "textos reales: árabe",
+   "clase": "ESTADOS",
+   "libros": 60,
+   "dice_si": 0.9333333333333333,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: árabe",
+   "clase": "GRADUAL",
+   "libros": 34,
+   "dice_si": 0.0,
+   "dice_no": 0.7647058823529411
+  },
+  {
+   "examen": "textos reales: árabe",
+   "clase": "PROPIO",
+   "libros": 21,
+   "dice_si": 0.0,
+   "dice_no": 0.7619047619047619
+  },
+  {
+   "examen": "textos reales: persa",
+   "clase": "ESTADOS",
+   "libros": 57,
+   "dice_si": 0.543859649122807,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: persa",
+   "clase": "GRADUAL",
+   "libros": 3,
+   "dice_si": 0.0,
+   "dice_no": 0.6666666666666666
+  },
+  {
+   "examen": "textos reales: persa",
+   "clase": "PROPIO",
+   "libros": 5,
+   "dice_si": 0.0,
+   "dice_no": 0.8
+  },
+  {
+   "examen": "textos reales: turco",
+   "clase": "ESTADOS",
+   "libros": 60,
+   "dice_si": 1.0,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: turco",
+   "clase": "GRADUAL",
+   "libros": 56,
+   "dice_si": 0.125,
+   "dice_no": 0.07142857142857142
+  },
+  {
+   "examen": "textos reales: turco",
+   "clase": "PROPIO",
+   "libros": 54,
+   "dice_si": 0.12962962962962962,
+   "dice_no": 0.18518518518518517
+  },
+  {
+   "examen": "textos reales: norte de Italia",
+   "clase": "ESTADOS",
+   "libros": 2,
+   "dice_si": 1.0,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: norte de Italia",
+   "clase": "GRADUAL",
+   "libros": 51,
+   "dice_si": 0.0196078431372549,
+   "dice_no": 0.17647058823529413
+  },
+  {
+   "examen": "textos reales: norte de Italia",
+   "clase": "PROPIO",
+   "libros": 59,
+   "dice_si": 0.0847457627118644,
+   "dice_no": 0.23728813559322035
+  },
+  {
+   "examen": "textos reales: alemán",
+   "clase": "ESTADOS",
+   "libros": 60,
+   "dice_si": 1.0,
+   "dice_no": 0.0
+  },
+  {
+   "examen": "textos reales: alemán",
+   "clase": "GRADUAL",
+   "libros": 30,
+   "dice_si": 0.03333333333333333,
+   "dice_no": 0.1
+  },
+  {
+   "examen": "textos reales: alemán",
+   "clase": "PROPIO",
+   "libros": 12,
+   "dice_si": 0.0,
+   "dice_no": 0.16666666666666666
+  },
+  {
+   "examen": "orden: ESTADOS o PROPIO, sin orden",
+   "clase": "",
+   "libros": 245,
+   "dice_si": 0.036734693877551024
+  },
+  {
+   "examen": "orden: GRADUAL, todos",
+   "clase": "",
+   "libros": 110,
+   "dice_si": 0.9090909090909091
+  },
+  {
+   "examen": "orden: GRADUAL, memoria larga (23 pliegos o más)",
+   "clase": "",
+   "libros": 30,
+   "dice_si": 0.8666666666666667
+  },
+  {
+   "examen": "orden: GRADUAL, memoria corta",
+   "clase": "",
+   "libros": 80,
+   "dice_si": 0.925
+  },
+  {
+   "examen": "orden: GRADUAL, menos de un tercio propio",
+   "clase": "",
+   "libros": 51,
+   "dice_si": 0.9215686274509803
+  }
+ ],
+ "lo_ya_visto": "Pruebas 58 y 76: en el herbario A, las iniciales y su tabla se alejan algo con la distancia (p 0,041 y 0,017). Con eso ya se espera que el parecido siga el orden del libro. Del Voynich, para esta prueba, solo se ha mirado la fuerza de la unidad de pliego.",
+ "regla": "POCAS COSTUMBRES: sí si la nota llega a corte_si, no si no pasa de corte_no; entre medias, sin decidir. ORDEN: sí si p < 0,05 y p no pasa de 0,10 al quitar cada cuadernillo. Si la lejanía supera el percentil 97,5, los libros no se parecen al Voynich y la nota no vale.",
+ "prediccion": [
+  "P1: el parecido sigue el orden del libro.",
+  "P2: no sale un sí a pocas costumbres que se repiten.",
+  "P3: el Voynich encaja (percentil de 97,5 o menos)."
+ ]
+}
