@@ -1,0 +1,72 @@
+{
+ "prueba": 86,
+ "fecha": "2026-12-21T22:56:31+01:00",
+ "script_sha256": "bd3bbb32721c5a6723b629a96b799a8de7997826b5726f6ae2a33d1e742570ba",
+ "script_prueba_83_sha256": "088d56f7ee58c4606c444c6e43ba05758634b1be5e445676be40e879132c3f21",
+ "script_prueba_78_sha256": "8d8ae6f9d73fa7496e497870d542c2cecaa62a686d032903f871cb46d0422324",
+ "variantes": {
+  "EA": [
+   0.5,
+   0.6
+  ],
+  "E": [
+   1.0,
+   0.0
+  ],
+  "D": [
+   0.0,
+   0.6
+  ],
+  "sin gesto": [
+   0.0,
+   0.0
+  ]
+ },
+ "objetivos": {
+  "efecto_linea": [
+   0.37385576796150294,
+   0.16716493333550175
+  ],
+  "larga_primera": [
+   0.4369304856336571,
+   0.22034244217382407
+  ],
+  "conocida_sobrante_pct": [
+   63.05770501740104,
+   10.0
+  ]
+ },
+ "ajuste_EA": {
+  "efecto_linea": 0.411438627739067,
+  "larga_primera": 0.41740498462694686,
+  "conocida_sobrante_pct": 64.47259930929087
+ },
+ "ajuste_E": {
+  "efecto_linea": 0.3923603436695406,
+  "larga_primera": 0.01442479416112119,
+  "conocida_sobrante_pct": 96.39753090931433
+ },
+ "banda_larga_primera": [
+  0.20113199242919338,
+  0.6418168767768415
+ ],
+ "textos_nuevos": [
+  "Persa (Hafez)",
+  "Turco anatolio en verso",
+  "Español (Quijote)",
+  "Italiano (Manzoni)",
+  "Alemán (Fontane)",
+  "Inglés (Austen)"
+ ],
+ "lo_ya_visto": "Los rasgos del generador sin gesto y con el gesto D en otros textos (pruebas 78 y 83). Las tres medidas del ajuste, así que P1 y P5 están medio vistas. Una primera rejilla llegaba solo a e = 0,5 y se amplió porque el mejor valor caía en el borde. Los otros 18 rasgos no se han mirado con EA ni con E en ningún texto.",
+ "predicciones": [
+  "P1: con EA, el efecto de principio de línea cae en su banda en al menos 10 de 12 ejecuciones.",
+  "P2: con EA, la media de rasgos dentro sube al menos 0,7 frente a las mismas ejecuciones sin gesto.",
+  "P3: con EA, la media de los otros 18 rasgos dentro no baja más de 0,5 frente a sin gesto.",
+  "P4: con EA, el perfil del sobrante por signo correlaciona con el de los escribas 2 y 3 con r > 0,5 y p < 0,05 (una cola, Bonferroni x2) en los dos.",
+  "P5: con EA, la diferencia de longitud de la primera palabra cae en la banda del Voynich en al menos 10 de 12.",
+  "P6: ninguna ejecución, con EA ni con E, llega a los 19 rasgos.",
+  "P7: EA deja de media al menos 0,5 rasgos dentro más que D, el gesto de la prueba 83, en los mismos textos."
+ ],
+ "regla": "El gesto se da por bueno si se cumplen P1 a P4 con EA. P7 dice si mejora el de la 83. E y D no cambian el veredicto."
+}
