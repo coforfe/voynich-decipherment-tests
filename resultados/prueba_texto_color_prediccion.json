@@ -1,0 +1,75 @@
+{
+ "prueba": 89,
+ "fecha": "2026-12-21T23:21:13+01:00",
+ "script_sha256": "fa63b4ee3f6cfa1a807caa299c411998e12710a9a7d6e57091943ba1e018a982",
+ "script_prueba_87_sha256": "4791286c36818740f93c23ee9f4f0a7faefd6c076ee121b4a511f77150e5ef5f",
+ "script_prueba_84_sha256": "f6bce893ec16663892c2730b14271dbd62aa59413f877678c5b2ddb2da31e7af",
+ "rasgos_sha256": "e1a9550ac0e43cb4345f77f260f0a72c5db947833fbf8958c204765a288b0fee",
+ "pliegos": 21,
+ "version": "todas",
+ "potencia": [
+  {
+   "parte_del_texto": 0,
+   "parte_del_verde": 0,
+   "tandas": 4,
+   "todas": 0.0525,
+   "dentro": 0.0425
+  },
+  {
+   "parte_del_texto": 0.1,
+   "parte_del_verde": 0.3,
+   "tandas": 4,
+   "todas": 0.1125,
+   "dentro": 0.0675
+  },
+  {
+   "parte_del_texto": 0.2,
+   "parte_del_verde": 0.3,
+   "tandas": 4,
+   "todas": 0.2475,
+   "dentro": 0.14
+  },
+  {
+   "parte_del_texto": 0.2,
+   "parte_del_verde": 0.5,
+   "tandas": 4,
+   "todas": 0.5675,
+   "dentro": 0.1675
+  },
+  {
+   "parte_del_texto": 0.3,
+   "parte_del_verde": 0.5,
+   "tandas": 4,
+   "todas": 0.73,
+   "dentro": 0.2325
+  },
+  {
+   "parte_del_texto": 0.4,
+   "parte_del_verde": 0.7,
+   "tandas": 4,
+   "todas": 0.9725,
+   "dentro": 0.4975
+  },
+  {
+   "parte_del_texto": 0.2,
+   "parte_del_verde": 0.5,
+   "tandas": 7,
+   "todas": 0.5375,
+   "dentro": 0.14
+  },
+  {
+   "parte_del_texto": 0.4,
+   "parte_del_verde": 0.7,
+   "tandas": 7,
+   "todas": 0.9225,
+   "dentro": 0.34
+  }
+ ],
+ "informativa_para_vinculo_fuerte": true,
+ "informativa_para_vinculo_moderado": false,
+ "lo_ya_visto": "Que el texto y el verde van cada uno por pliegos (84, 85 y 87) y que lo que une el texto es la forma (88). No se ha mirado ninguna relación entre texto y verde por pliegos.",
+ "regla": "Van juntos si p < 0,05 en la versión elegida y p no pasa de 0,10 al quitar cada cuadernillo; si solo se cumple lo primero, indicio sin confirmar. Un resultado negativo solo descarta un vínculo fuerte (40 % de las palabras y 70 % del verde en común por tanda); para uno moderado (20 % y 50 %) la prueba no es informativa. Lo secundario no cambia el veredicto.",
+ "prediccion": [
+  "Sin señal: p >= 0,05 en la medida principal, porque la potencia para un vínculo moderado es baja."
+ ]
+}

@@ -28,3 +28,5 @@ prueba	archivo	sha256	fecha	sellado
 87	resultados/prueba_color_pliegos_al_registrar.py.txt	4791286c36818740f93c23ee9f4f0a7faefd6c076ee121b4a511f77150e5ef5f	2026-12-21T23:01:07+01:00	commit local propio, antes de comprobar
 88	resultados/prueba_union_pliegos_prediccion.json	2e63cfb66e58d5f02d33b004ede981b56abe1b326b0f86c32f3fb6774229e829	2026-12-21T23:20:02+01:00	commit local propio, antes de comprobar
 88	resultados/prueba_union_pliegos_al_registrar.py.txt	fd7dfe70cbfb32cfacad227386172e3ba5f19ae401f9d7b96109c50f248535ac	2026-12-21T23:20:02+01:00	commit local propio, antes de comprobar
+89	resultados/prueba_texto_color_prediccion.json	898e34877d36c60629540da5bf8047cd76616cfc43811362a05d10e4adae6292	2026-12-21T23:21:15+01:00	commit local propio, antes de comprobar
+89	resultados/prueba_texto_color_al_registrar.py.txt	fa63b4ee3f6cfa1a807caa299c411998e12710a9a7d6e57091943ba1e018a982	2026-12-21T23:21:15+01:00	commit local propio, antes de comprobar
