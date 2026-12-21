@@ -2,9 +2,13 @@
 
 **English** · [Español](README.es.md)
 
+**Jump to:** [Recent changes](#recent-changes-and-conclusions) · [All the tests](#all-the-tests-in-order) ·
+[Findings by topic](#key-findings) · [Full reports](#read-the-results)
+
 ## Executive summary
 
-*Last updated: 21 December 2026, after test 81. This summary is revised as the analysis progresses.*
+*Last updated: 21 December 2026, after test 81. This summary is revised as the analysis progresses; the latest,
+up to test 84, is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
   of a match. Simple substitution and verbose ciphers fail as well. This does not rule out other languages or other ways
@@ -39,9 +43,127 @@ Library). It covers 84 tests, each run on the full transliteration and checked a
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
-![Cover slide](docs/img/cover.jpg)
+## Recent changes and conclusions
+
+*Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+### Tests 72 to 84 · 21 December 2026
+
+**In one sentence:** the manuscript remains undeciphered and no language shows up underneath, but the text looks made with
+rules and written bifolium by bifolium.
+
+- **No language shows up.** With a strict dictionary in fifteen languages, the Voynich stays at the level of meaningless
+  texts (test 77).
+- **The text is unrelated to the plant drawings.** Pages with similar plants do not have more similar texts, not even with
+  the images at full resolution (tests 79 and 80).
+- **The scribe seems to have worked bifolium by bifolium.** This is the strongest result of the batch: the two leaves of a
+  bifolium are much more alike in their text than two other leaves of the same quire, scribe and Currier language (test 84).
+  The colour of the drawings points the same way, unconfirmed (test 82). It supports what
+  [Layfield and Davis (2026)](https://doi.org/10.4000/16k0a) had already proposed.
+- **Each line's initial follows a rule of the margin.** It depends on the initial of the previous line, not on how that line
+  ends (test 73).
+- **A meaningless procedure imitates much of the text, but not all.** The best generator reproduces 14.5 of 19 features on
+  average (test 78). It fails mostly at the start of the line; adding a glyph there fixes it but spoils the vocabulary
+  (test 83).
+
+**Corrections.** The link between line initials was not a new finding: [tavie described it in 2024](https://www.voynich.ninja/thread-4343.html). Test 49, on
+the ink, goes from "weak hint" to "inconclusive".
+
+**What cannot be claimed.** That the text has no meaning: real content that changed topic by bifolium would give the same
+result as an invented text copied from the bifolium at hand. Nor is the original order of the bifolia known.
+
+**Next.** Understand how the first word of each line is chosen, and see whether the likeness between bifolia allows their
+original order to be reconstructed.
+
+## All the tests, in order
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 1 | Simple substitution | Rejected |
+| 2 | Verbose cipher with homophones | Rejected |
+| 3 | Meaningless text | Not proven, but the best fit |
+| 4 | Syllabic code | Very unlikely |
+| 5 | Improved self-citation generator | Does not reproduce the Voynich |
+| 6 | Labels and drawings | Weak link to the drawings |
+| 7 | Period ciphers and disguises | Almost all rejected |
+| 8–15 | Medieval German, Old Occitan and Old Italian, Hebrew, Arabic, Catalan, Venetian and Milanese, Alpine languages, Old Anatolian Turkish | No sign |
+| 16 | The shuffled Voynich | Word order adds nothing to decipherment |
+| 17 | Word order by scribe and section | Weak order, not zero |
+| 18 | A copier with line rules | Reproduces the line, not the order |
+| 19 | The key on held-out pages | No sign |
+| 20 | The shuffled Voynich with other languages | Order adds nothing |
+| 21 | Other transliterations | The fingerprint holds |
+| 22 | Persian and Chagatai | No sign |
+| 23 | The herbal drawings and their text | No detectable link |
+| 24 | A generator in the style of Bouchard | Mimics the order, but leaves a trace |
+| 25 | False spaces? | Explains the contact letters, not the shape |
+| 26 | A combined generator | No setting fits |
+| 27 | The line as a unit | Each line is a unit |
+| 28 | The Naibbe cipher | Reproduces the shape, not the sequence |
+| 29 | Medieval Latin with its abbreviations | No sign, but explains part of the line effect |
+| 30 | Are the zodiac labels a calendar? | Not a numbered calendar |
+| 31 | A cipher that restarts its key on each line | Explains the line as a unit, not the rest |
+| 32 | Line autokey with self-citation | Comes closer; the nulls dilute the contact letters |
+| 33 | Plaintext of short entries | The crossing between lines disappears; the rest does not change |
+| 34 | Three scribal gestures | Each fixes its feature, but overshoots |
+| 35 | Gibberish written by people | Lacks the Voynich's line features |
+| 36 | Joint scoreboard and parameter search | The tuned scribe reaches 9 of 12 features on new texts |
+| 37 | A and B, the same cipher with two keys? | A and B differ more than two keys would |
+| 38 | One plaintext word per line | Lines too short or too many nulls |
+| 39 | An acrostic? | Each line's initial depends on the previous line's (described earlier by tavie, 2024) |
+| 40 | Each line a table record? | No visible fixed fields |
+| 41 | Nomenclator with slot-built words | Keeps the language's entropy and sequence |
+| 42 | Words that are numbers? | Vocabulary ten times smaller |
+| 43 | Ink at the start and end of the line (500 px) | No signal at this resolution |
+| 44 | The «magical words» of the *Ars notoria* | They look like names in a language, not like Voynich |
+| 45 | Hildegard of Bingen's *Lingua ignota* | Matches only in the endings |
+| 46 | Classical Chinese with tones | Matches entropy and repeats, not the rest |
+| 47 | The initials link, by scribe and section | Three scribes do it, in four sections |
+| 48 | The tuned scribe against each section | Passes the section exam; fails the initials one |
+| 49 | Ink word by word (2000 px) | Inconclusive: no refill shown at the line start |
+| 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
+| 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
+| 52 | The initials link in other transliterations | It holds in all three |
+| 53 | Is it explained by the line's place or by the layout? | No: it survives every control |
+| 54 | Which part of the line carries the link? | The first glyph, and nothing else |
+| 55 | The common table on every line (registered prediction) | Gives the strength, loses the avoidance |
+| 56 | Is the text written on a grid? | No: only the first word |
+| 57 | Sequences of initials repeated down the margin? | Nothing beyond the pairs |
+| 58 | Does the initial carry a hidden counter? | No: an echo of the pairs and drift |
+| 59 | Correction of the initials shuffle | The figures change; the conclusions hold |
+| 60 | Both initial rules together (registered prediction) | The closest so far, but the prediction is not fully met |
+| 61 | Where does the table of initials come from? | A table of its own, for the margin |
+| 62 | Do medieval copyists link their initials? (real lines) | No |
+| 63 | And poetry, with its real verses? | No, although rhyme is detected |
+| 64 | Does the chain cross paragraphs and pages? | It breaks at each paragraph |
+| 65 | Was the column of initials written separately? | No: the ink goes with the line |
+| 66 | Labels, radii and rings | Only paragraph lines link |
+| 67 | Fine-tuning the combined rule (registered prediction) | Meets four of five predictions |
+| 68 | Glyph shape or alphabet order? | Neither |
+| 69 | Is the column of initials a message? | No, in 26 languages |
+| 70 | Does scribe 2 in herbal B have another table? | No: same table, too few lines |
+| 71 | Are q, o and d a class of their own? | No: mostly frequency; q weighs most |
+| 72 | Does scribe 3 have a table of its own? (sealed prediction) | Not informative (power 0.28); no sign of a scribe table |
+| 73 | Does the initial depend on how the previous line ends? | No: margin rule; in B the ending changes at paragraph end |
+| 74 | What do lines starting with q have in common? | Almost nothing: an initial, not a kind of line |
+| 75 | Why do some initials prefer the 2nd line and other lengths? | The line above and the first word |
+| 76 | Does the table drift through the book? | Slow drift only in herbal A |
+| 77 | Strict dictionary in every language | No sign: the excess is short words |
+| 78 | Full meaningless generator, with the margin rule | 14.5 of 19 features; line start fails |
+| 79 | Fine plant features and vocabulary | No relation after controls |
+| 80 | Plant detail at full resolution (sealed prediction) | No relation: the prediction holds |
+| 81 | The last glyph at paragraph end, by scribe and section | Mostly scribe 3's stars |
+| 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
+| 83 | The generator with a line-start gesture (sealed prediction) | Fixes the line start but spoils the vocabulary |
+| 84 | Does the text change by bifolium or by consecutive pages? (sealed prediction) | By bifolium, yes; by consecutive pages, unclear |
+
+![What remains](docs/img/remains.jpg)
+
+*The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*
 
 ## Key findings
+
+![Cover slide](docs/img/cover.jpg)
 
 1. **No language detected with the methods tried.**
    - The simple-substitution solver recovers 99.8–100% of the words of real Latin and Spanish enciphered that way, but
@@ -129,92 +251,6 @@ when it was downloaded and its SHA-256.
 | [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | SHA-256 of every result file, checkable with `shasum -a 256 -c` |
 
 GitHub shows HTML files as source code: to read the reports, download them and open them in a browser.
-
-## The 84 tests
-
-| Test | Question | Verdict |
-|:--:|:--|:--|
-| 1 | Simple substitution | Rejected |
-| 2 | Verbose cipher with homophones | Rejected |
-| 3 | Meaningless text | Not proven, but the best fit |
-| 4 | Syllabic code | Very unlikely |
-| 5 | Improved self-citation generator | Does not reproduce the Voynich |
-| 6 | Labels and drawings | Weak link to the drawings |
-| 7 | Period ciphers and disguises | Almost all rejected |
-| 8–15 | Medieval German, Old Occitan and Old Italian, Hebrew, Arabic, Catalan, Venetian and Milanese, Alpine languages, Old Anatolian Turkish | No sign |
-| 16 | The shuffled Voynich | Word order adds nothing to decipherment |
-| 17 | Word order by scribe and section | Weak order, not zero |
-| 18 | A copier with line rules | Reproduces the line, not the order |
-| 19 | The key on held-out pages | No sign |
-| 20 | The shuffled Voynich with other languages | Order adds nothing |
-| 21 | Other transliterations | The fingerprint holds |
-| 22 | Persian and Chagatai | No sign |
-| 23 | The herbal drawings and their text | No detectable link |
-| 24 | A generator in the style of Bouchard | Mimics the order, but leaves a trace |
-| 25 | False spaces? | Explains the contact letters, not the shape |
-| 26 | A combined generator | No setting fits |
-| 27 | The line as a unit | Each line is a unit |
-| 28 | The Naibbe cipher | Reproduces the shape, not the sequence |
-| 29 | Medieval Latin with its abbreviations | No sign, but explains part of the line effect |
-| 30 | Are the zodiac labels a calendar? | Not a numbered calendar |
-| 31 | A cipher that restarts its key on each line | Explains the line as a unit, not the rest |
-| 32 | Line autokey with self-citation | Comes closer; the nulls dilute the contact letters |
-| 33 | Plaintext of short entries | The crossing between lines disappears; the rest does not change |
-| 34 | Three scribal gestures | Each fixes its feature, but overshoots |
-| 35 | Gibberish written by people | Lacks the Voynich's line features |
-| 36 | Joint scoreboard and parameter search | The tuned scribe reaches 9 of 12 features on new texts |
-| 37 | A and B, the same cipher with two keys? | A and B differ more than two keys would |
-| 38 | One plaintext word per line | Lines too short or too many nulls |
-| 39 | An acrostic? | Each line's initial depends on the previous line's (described earlier by tavie, 2024) |
-| 40 | Each line a table record? | No visible fixed fields |
-| 41 | Nomenclator with slot-built words | Keeps the language's entropy and sequence |
-| 42 | Words that are numbers? | Vocabulary ten times smaller |
-| 43 | Ink at the start and end of the line (500 px) | No signal at this resolution |
-| 44 | The «magical words» of the *Ars notoria* | They look like names in a language, not like Voynich |
-| 45 | Hildegard of Bingen's *Lingua ignota* | Matches only in the endings |
-| 46 | Classical Chinese with tones | Matches entropy and repeats, not the rest |
-| 47 | The initials link, by scribe and section | Three scribes do it, in four sections |
-| 48 | The tuned scribe against each section | Passes the section exam; fails the initials one |
-| 49 | Ink word by word (2000 px) | Inconclusive: no refill shown at the line start |
-| 50 | The scribe with an alternation rule | A simple rule gives the sign; the strength, not quite |
-| 51 | Do the scribes share the substitutes of the initial? | Yes; a common table predicts other scribes, but not all the strength |
-| 52 | The initials link in other transliterations | It holds in all three |
-| 53 | Is it explained by the line's place or by the layout? | No: it survives every control |
-| 54 | Which part of the line carries the link? | The first glyph, and nothing else |
-| 55 | The common table on every line (registered prediction) | Gives the strength, loses the avoidance |
-| 56 | Is the text written on a grid? | No: only the first word |
-| 57 | Sequences of initials repeated down the margin? | Nothing beyond the pairs |
-| 58 | Does the initial carry a hidden counter? | No: an echo of the pairs and drift |
-| 59 | Correction of the initials shuffle | The figures change; the conclusions hold |
-| 60 | Both initial rules together (registered prediction) | The closest so far, but the prediction is not fully met |
-| 61 | Where does the table of initials come from? | A table of its own, for the margin |
-| 62 | Do medieval copyists link their initials? (real lines) | No |
-| 63 | And poetry, with its real verses? | No, although rhyme is detected |
-| 64 | Does the chain cross paragraphs and pages? | It breaks at each paragraph |
-| 65 | Was the column of initials written separately? | No: the ink goes with the line |
-| 66 | Labels, radii and rings | Only paragraph lines link |
-| 67 | Fine-tuning the combined rule (registered prediction) | Meets four of five predictions |
-| 68 | Glyph shape or alphabet order? | Neither |
-| 69 | Is the column of initials a message? | No, in 26 languages |
-| 70 | Does scribe 2 in herbal B have another table? | No: same table, too few lines |
-| 71 | Are q, o and d a class of their own? | No: mostly frequency; q weighs most |
-| 72 | Does scribe 3 have a table of its own? (sealed prediction) | Not informative (power 0.28); no sign of a scribe table |
-| 73 | Does the initial depend on how the previous line ends? | No: margin rule; in B the ending changes at paragraph end |
-| 74 | What do lines starting with q have in common? | Almost nothing: an initial, not a kind of line |
-| 75 | Why do some initials prefer the 2nd line and other lengths? | The line above and the first word |
-| 76 | Does the table drift through the book? | Slow drift only in herbal A |
-| 77 | Strict dictionary in every language | No sign: the excess is short words |
-| 78 | Full meaningless generator, with the margin rule | 14.5 of 19 features; line start fails |
-| 79 | Fine plant features and vocabulary | No relation after controls |
-| 80 | Plant detail at full resolution (sealed prediction) | No relation: the prediction holds |
-| 81 | The last glyph at paragraph end, by scribe and section | Mostly scribe 3's stars |
-| 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
-| 83 | The generator with a line-start gesture (sealed prediction) | Fixes the line start but spoils the vocabulary |
-| 84 | Does the text change by bifolium or by consecutive pages? (sealed prediction) | By bifolium, yes; by consecutive pages, unclear |
-
-![What remains](docs/img/remains.jpg)
-
-*The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*
 
 ## Repository layout
 

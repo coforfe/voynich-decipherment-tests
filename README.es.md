@@ -2,9 +2,13 @@
 
 [English](README.md) · **Español**
 
+**Ir a:** [Cambios recientes](#cambios-recientes-y-conclusiones) · [Todas las pruebas](#todas-las-pruebas-en-orden) ·
+[Hallazgos por temas](#hallazgos-principales) · [Informes completos](#dónde-leer-los-resultados)
+
 ## Resumen ejecutivo
 
-*Última actualización: 21 de diciembre de 2026, tras la prueba 81. Este resumen se revisa a medida que avanza el análisis.*
+*Última actualización: 21 de diciembre de 2026, tras la prueba 81. Este resumen se revisa a medida que avanza el análisis; lo más
+nuevo, hasta la prueba 84, está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
   dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. No descarta otras lenguas ni otras
@@ -39,100 +43,39 @@ Universidad de Yale). Son 84 pruebas, cada una hecha sobre la transliteración c
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
-![Portada](docs/img/es/cover.jpg)
+## Cambios recientes y conclusiones
 
-## Hallazgos principales
+*Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
 
-1. **Ninguna lengua detectada con los métodos probados.**
-   - El programa de sustitución simple recupera entre el 99,8 % y el 100 % de las palabras de latín y español reales
-     cifrados así, pero en el Voynich solo encuentra coincidencias de azar.
-   - Un cifrado verboso con homófonos rompe textos reales cifrados de esa manera, pero en el Voynich no hace nada mejor
-     que el azar.
-   - 25 textos en lenguas próximas a la fecha del manuscrito (hacia 1404-1438) no dan ninguna señal:
-     - latín;
-     - italiano antiguo y occitano antiguo;
-     - alemán medio;
-     - hebreo y árabe medievales;
-     - catalán;
-     - veneciano, milanés y piamontés;
-     - alemánico y romanche;
-     - turco anatolio antiguo;
-     - persa y chagatai.
-2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
-   - las letras son demasiado predecibles (2,11 bits, frente a 3,04-3,32 en las lenguas reales);
-   - la misma palabra se repite seguida unas 20 veces más;
-   - las palabras se construyen con piezas en posiciones fijas.
-3. **La línea es una unidad.**
-   - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
-   - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
-   - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
-   - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
-     (pruebas 73 y 81).
-4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
-   ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
-   - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
-   - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
-     frente al 14,1 % que daría el azar (cifra corregida en la prueba 59).
-   - Se mantiene con las transliteraciones de Takahashi y Claston y frente a controles de lugar, longitud y maqueta
-     (pruebas 52-53). Está solo en el primer signo: no hay rejilla, ni rima, ni contador (pruebas 54 y 56-58).
-   - Lo hacen tres de los escribas identificados por Lisa Fagin Davis (2020), en cuatro secciones. Ninguna de las 25
-     lenguas lo hace.
-   - Las parejas de iniciales preferidas (o-q, d-q, q-c…) son las mismas en todos los escribas y en Currier A y B:
-     - la correlación media es 0,44 (z 6,6);
-     - una tabla sacada solo del escriba 1 predice las preferencias de los escribas 2 y 3, en una comprobación
-       registrada de antemano;
-     - esa tabla no es la gramática de dentro de las líneas (r ≤ 0,21): es una regla propia del margen (prueba 61);
-     - el herbario B del escriba 2, el único grupo que la regla no reprodujo, tiene la misma tabla: solo tiene pocas
-       líneas (prueba 70);
-     - q, o y d, los sucesores preferidos más comunes, no son una clase propia; la pieza mayor de la regla es si la
-       línea siguiente empieza por q (pruebas 68 y 71);
-     - no hay indicio de una tabla propia del escriba 3, y la tabla solo cambia despacio dentro del herbario A
-       (pruebas 72 y 76).
-   - Es una regla del margen: la inicial no depende de cómo acaba la línea de arriba, mientras que en los manuscritos
-     latinos sí (prueba 73).
-   - Nadie más lo hace: los manuscritos latinos con sus líneas reales (CREMMA) y siete textos en verso no tienen enlace
-     (pruebas 62 y 63). Se corta en cada párrafo, no aparece en etiquetas ni radios, y la tinta no muestra una pasada
-     aparte (pruebas 64-66). La columna de iniciales no es un mensaje escondido en ninguna de 26 lenguas (prueba 69).
-5. **El modelo que más se acerca es un escriba sistemático.**
-   - El escriba cifra con una clave que vuelve a empezar en cada línea y rellena con palabras copiadas.
-   - Ajustado con dos textos, reproduce 9 de 12 rasgos en textos nuevos.
-   - Con una regla que elige la inicial de la línea con la tabla común (pruebas 55 y 60), alcanza en textos nuevos el
-     enlace y la evitación del Voynich. Calibrada con cuatro textos, cumple cuatro de cinco predicciones registradas
-     en otros cuatro textos nuevos (prueba 67).
-   - Un generador sin significado completo, con esa regla, deja 14,5 de 19 rasgos dentro de las bandas del Voynich
-     (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea (prueba 78).
-6. **La tinta.**
-   - A 500 px no hay señal al empezar la línea.
-   - A 2000 px no se demuestra que la pluma se recargara al empezar línea: comparadas en las mismas líneas, la primera
-     palabra se ve más oscura que la última en los rectos, pero no en los versos (corregido el 21-12-2026).
-7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
-   detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
-   parecidas una vez controlados lengua, escriba y cuadernillo.
-8. **Los pliegos.** Las dos hojas de un pliego se parecen más en el texto que dos hojas cualesquiera del mismo cuadernillo,
-   escriba y lengua (prueba 84, predicción sellada, z 6,7): el escriba parece haber trabajado pliego a pliego, como ya
-   proponían Layfield y Davis (2026). No dice nada del significado.
+### Pruebas 72 a 84 · 21 de diciembre de 2026
 
-![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
+**En una frase:** el manuscrito sigue sin descifrarse y no aparece ninguna lengua debajo, pero el texto parece hecho con
+reglas y escrito pliego a pliego.
 
-![Las lenguas de la época, una a una](docs/img/es/languages.jpg)
+- **No aparece una lengua.** Con un diccionario estricto en quince lenguas, el Voynich queda al nivel de textos sin
+  significado (prueba 77).
+- **El texto no se relaciona con el dibujo de las plantas.** Las páginas con plantas parecidas no tienen textos más
+  parecidos, ni siquiera con las imágenes a resolución completa (pruebas 79 y 80).
+- **El escriba parece haber trabajado pliego a pliego.** Es el resultado más sólido de la tanda: las dos hojas de un pliego
+  se parecen en el texto mucho más que otras dos del mismo cuadernillo, escriba y lengua de Currier (prueba 84). El color de
+  los dibujos apunta a lo mismo, sin confirmar (prueba 82). Refuerza lo que ya proponían [Layfield y Davis (2026)](https://doi.org/10.4000/16k0a).
+- **La inicial de cada línea sigue una regla del margen.** Depende de la inicial de la línea anterior, no de cómo termina
+  esa línea (prueba 73).
+- **Un procedimiento sin significado imita buena parte del texto, pero no todo.** El mejor generador reproduce de media 14,5
+  de 19 rasgos (prueba 78). Falla sobre todo en el principio de línea; añadir un signo ahí lo arregla, pero estropea el
+  vocabulario (prueba 83).
 
-## Dónde leer los resultados
+**Correcciones.** El enlace entre iniciales de línea no era un hallazgo nuevo: [tavie lo describió en 2024](https://www.voynich.ninja/thread-4343.html). La
+prueba 49, sobre la tinta, pasa de «indicio débil» a «no concluyente».
 
-| Archivo | Qué es |
-|:--|:--|
-| [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 84 pruebas, con método, tablas y figuras (HTML autónomo) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
-| [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
-| [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
-| [`resultados/`](resultados/) | Resultados de cada prueba en CSV |
-| [`docs/pruebas.csv`](docs/pruebas.csv) | Índice de las pruebas, una fila por prueba: título y veredicto (español e inglés), fecha, scripts, semillas, archivos de resultados, predicción registrada, orden para repetirla y enlace a cada informe |
-| [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | Huella SHA-256 de cada archivo de resultados, comprobable con `shasum -a 256 -c` |
+**Lo que no se puede afirmar.** Que el texto carezca de significado: un contenido real que cambiara de tema por pliegos daría
+el mismo resultado que un texto inventado copiando del pliego que se tiene delante. Tampoco se sabe en qué orden iban los
+pliegos.
 
-GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
-navegador.
+**Lo siguiente.** Entender cómo se elige la primera palabra de cada línea y ver si el parecido entre pliegos permite
+reconstruir su orden original.
 
-## Las 84 pruebas
+## Todas las pruebas, en orden
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -224,6 +167,99 @@ navegador.
 ![Lo que queda](docs/img/es/remains.jpg)
 
 *Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (el vídeo se actualiza cada 20 pruebas).*
+
+## Hallazgos principales
+
+![Portada](docs/img/es/cover.jpg)
+
+1. **Ninguna lengua detectada con los métodos probados.**
+   - El programa de sustitución simple recupera entre el 99,8 % y el 100 % de las palabras de latín y español reales
+     cifrados así, pero en el Voynich solo encuentra coincidencias de azar.
+   - Un cifrado verboso con homófonos rompe textos reales cifrados de esa manera, pero en el Voynich no hace nada mejor
+     que el azar.
+   - 25 textos en lenguas próximas a la fecha del manuscrito (hacia 1404-1438) no dan ninguna señal:
+     - latín;
+     - italiano antiguo y occitano antiguo;
+     - alemán medio;
+     - hebreo y árabe medievales;
+     - catalán;
+     - veneciano, milanés y piamontés;
+     - alemánico y romanche;
+     - turco anatolio antiguo;
+     - persa y chagatai.
+2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
+   - las letras son demasiado predecibles (2,11 bits, frente a 3,04-3,32 en las lenguas reales);
+   - la misma palabra se repite seguida unas 20 veces más;
+   - las palabras se construyen con piezas en posiciones fijas.
+3. **La línea es una unidad.**
+   - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
+   - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
+   - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
+   - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
+     (pruebas 73 y 81).
+4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
+   ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
+   - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
+   - Las líneas evitan repetir la inicial anterior: en el herbario A, el 5,7 % de las líneas seguidas empiezan igual,
+     frente al 14,1 % que daría el azar (cifra corregida en la prueba 59).
+   - Se mantiene con las transliteraciones de Takahashi y Claston y frente a controles de lugar, longitud y maqueta
+     (pruebas 52-53). Está solo en el primer signo: no hay rejilla, ni rima, ni contador (pruebas 54 y 56-58).
+   - Lo hacen tres de los escribas identificados por Lisa Fagin Davis (2020), en cuatro secciones. Ninguna de las 25
+     lenguas lo hace.
+   - Las parejas de iniciales preferidas (o-q, d-q, q-c…) son las mismas en todos los escribas y en Currier A y B:
+     - la correlación media es 0,44 (z 6,6);
+     - una tabla sacada solo del escriba 1 predice las preferencias de los escribas 2 y 3, en una comprobación
+       registrada de antemano;
+     - esa tabla no es la gramática de dentro de las líneas (r ≤ 0,21): es una regla propia del margen (prueba 61);
+     - el herbario B del escriba 2, el único grupo que la regla no reprodujo, tiene la misma tabla: solo tiene pocas
+       líneas (prueba 70);
+     - q, o y d, los sucesores preferidos más comunes, no son una clase propia; la pieza mayor de la regla es si la
+       línea siguiente empieza por q (pruebas 68 y 71);
+     - no hay indicio de una tabla propia del escriba 3, y la tabla solo cambia despacio dentro del herbario A
+       (pruebas 72 y 76).
+   - Es una regla del margen: la inicial no depende de cómo acaba la línea de arriba, mientras que en los manuscritos
+     latinos sí (prueba 73).
+   - Nadie más lo hace: los manuscritos latinos con sus líneas reales (CREMMA) y siete textos en verso no tienen enlace
+     (pruebas 62 y 63). Se corta en cada párrafo, no aparece en etiquetas ni radios, y la tinta no muestra una pasada
+     aparte (pruebas 64-66). La columna de iniciales no es un mensaje escondido en ninguna de 26 lenguas (prueba 69).
+5. **El modelo que más se acerca es un escriba sistemático.**
+   - El escriba cifra con una clave que vuelve a empezar en cada línea y rellena con palabras copiadas.
+   - Ajustado con dos textos, reproduce 9 de 12 rasgos en textos nuevos.
+   - Con una regla que elige la inicial de la línea con la tabla común (pruebas 55 y 60), alcanza en textos nuevos el
+     enlace y la evitación del Voynich. Calibrada con cuatro textos, cumple cuatro de cinco predicciones registradas
+     en otros cuatro textos nuevos (prueba 67).
+   - Un generador sin significado completo, con esa regla, deja 14,5 de 19 rasgos dentro de las bandas del Voynich
+     (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea (prueba 78).
+6. **La tinta.**
+   - A 500 px no hay señal al empezar la línea.
+   - A 2000 px no se demuestra que la pluma se recargara al empezar línea: comparadas en las mismas líneas, la primera
+     palabra se ve más oscura que la última en los rectos, pero no en los versos (corregido el 21-12-2026).
+7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
+   detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
+   parecidas una vez controlados lengua, escriba y cuadernillo.
+8. **Los pliegos.** Las dos hojas de un pliego se parecen más en el texto que dos hojas cualesquiera del mismo cuadernillo,
+   escriba y lengua (prueba 84, predicción sellada, z 6,7): el escriba parece haber trabajado pliego a pliego, como ya
+   proponían Layfield y Davis (2026). No dice nada del significado.
+
+![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
+
+![Las lenguas de la época, una a una](docs/img/es/languages.jpg)
+
+## Dónde leer los resultados
+
+| Archivo | Qué es |
+|:--|:--|
+| [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 84 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
+| [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
+| [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
+| [`resultados/`](resultados/) | Resultados de cada prueba en CSV |
+| [`docs/pruebas.csv`](docs/pruebas.csv) | Índice de las pruebas, una fila por prueba: título y veredicto (español e inglés), fecha, scripts, semillas, archivos de resultados, predicción registrada, orden para repetirla y enlace a cada informe |
+| [`resultados/SHA256SUMS`](resultados/SHA256SUMS) | Huella SHA-256 de cada archivo de resultados, comprobable con `shasum -a 256 -c` |
+
+GitHub muestra los archivos HTML como código fuente: para leer los informes, hay que descargarlos y abrirlos en el
+navegador.
 
 ## Organización del repositorio
 
