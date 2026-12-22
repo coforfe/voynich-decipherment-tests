@@ -74,3 +74,5 @@ prueba	archivo	sha256	fecha	sellado
 109	resultados/prueba_cierre_lenguas_al_registrar.py.txt	9bc59f02bf8d96038c8f8654ce8f78af599af7b8998e5ecaae241d8036f16eac	2026-12-22T22:02:16+01:00	commit local propio, antes de comprobar
 110	resultados/prueba_vocabulario_inventado_prediccion.json	e711c153cffe117936fd450823e20e4308c9f5b7984d93c9795e3b30f9d3c392	2026-12-22T22:19:51+01:00	commit local propio, antes de comprobar
 110	resultados/prueba_vocabulario_inventado_al_registrar.py.txt	a73b5dbcc17d66dce7b562177aec2c37b5a1cda676bada291ab1b73402202d79	2026-12-22T22:19:51+01:00	commit local propio, antes de comprobar
+111	resultados/prueba_palabras_unicas_prediccion.json	e384a10db915ad7729b79a52e5c98b6117981bcd7f992a1c8bee2186605a0662	2026-12-22T22:23:11+01:00	commit local propio, antes de comprobar
+111	resultados/prueba_palabras_unicas_al_registrar.py.txt	2f2f5b8c824ab117b56464962cea190e6e8181682a039331147e724028614e5d	2026-12-22T22:23:11+01:00	commit local propio, antes de comprobar
