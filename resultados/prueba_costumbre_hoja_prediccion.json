@@ -1,0 +1,116 @@
+{
+ "prueba": 100,
+ "fecha": "2026-12-22T17:38:18+01:00",
+ "script_sha256": "06435162d63e783554912171dc958096fcec573a9eca99d4b9608ed77d152cb2",
+ "script_prueba_94_sha256": "8306c829551d73e699facce282bcb7330ae4e761c1d85aef22031da2c283071c",
+ "parejas": [
+  [
+   "C",
+   "d"
+  ],
+  [
+   "k",
+   "t"
+  ],
+  [
+   "r",
+   "s"
+  ],
+  [
+   "a",
+   "o"
+  ],
+  [
+   "T",
+   "e"
+  ]
+ ],
+ "controles": {
+  "una costumbre · 0.6": {
+   "Q": [
+    0.888,
+    1.001,
+    1.169
+   ],
+   "p<0,05": 1.0
+  },
+  "una costumbre · 1.0": {
+   "Q": [
+    0.922,
+    0.978,
+    1.068
+   ],
+   "p<0,05": 1.0
+  },
+  "cinco costumbres · 0.6": {
+   "Q": [
+    0.012,
+    0.038,
+    0.076
+   ],
+   "p<0,05": 0.03333333333333333
+  },
+  "cinco costumbres · 1.0": {
+   "Q": [
+    0.017,
+    0.031,
+    0.062
+   ],
+   "p<0,05": 0.0
+  },
+  "sin costumbre": {
+   "Q": [
+    -0.713,
+    -0.063,
+    1.208
+   ],
+   "p<0,05": 0.06666666666666667
+  }
+ },
+ "cortes_Q": {
+  "p95_cinco_costumbres": 0.07675618399997082,
+  "p5_una_costumbre": 0.8733308233861083
+ },
+ "potencia_tinta": [
+  {
+   "control": "tinta",
+   "fuerza": 0.0,
+   "potencia": 0.06,
+   "pliegos": 23
+  },
+  {
+   "control": "tinta",
+   "fuerza": 0.3,
+   "potencia": 0.1,
+   "pliegos": 23
+  },
+  {
+   "control": "tinta",
+   "fuerza": 0.5,
+   "potencia": 0.3,
+   "pliegos": 23
+  },
+  {
+   "control": "tinta",
+   "fuerza": 0.7,
+   "potencia": 0.815,
+   "pliegos": 23
+  }
+ ],
+ "informativa": {
+  "costumbre": true,
+  "tinta": {
+   "0.3": false,
+   "0.5": false,
+   "0.7": true
+  }
+ },
+ "lo_ya_visto": "Prueba 94: la coherencia de cada pareja consigo misma y si la comparten las hojas del pliego (ch/d, a/o). No se ha mirado cómo se relacionan unas parejas con otras. Prueba 91: la tinta va por pliegos y su relación con el texto quedó sin resolver (p 0,0535).",
+ "regla": "Una sola costumbre: Q igual o mayor que el percentil 5 del control de una costumbre y p < 0,05. Independientes: Q igual o menor que el percentil 95 del control de cinco y p >= 0,05. En otro caso, costumbres relacionadas pero más de una. Tinta: hay relación si p < 0,05; si no, solo se descarta una relación con potencia de al menos el 80 %.",
+ "prediccion": [
+  "Las preferencias están relacionadas (p < 0,05).",
+  "Pero son más de una: Q queda por debajo del corte de una costumbre.",
+  "La tinta no muestra relación con ellas (p >= 0,05)."
+ ],
+ "segundos": 23
+}
