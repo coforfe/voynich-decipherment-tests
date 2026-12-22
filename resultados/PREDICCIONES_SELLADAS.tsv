@@ -42,3 +42,5 @@ prueba	archivo	sha256	fecha	sellado
 95	resultados/prueba_quitar_relleno_al_registrar.py.txt	04cf159f5c33897a107cc5e61df963d1498d1ad621a4201beb52ac21b82b1b12	2026-12-22T13:01:38+01:00	commit local propio, antes de comprobar
 96	resultados/prueba_naibbe_inverso_prediccion.json	f8005f60ba690ba3a99dfc26b9e53c42fa18fd83fd4d89d5f48a785c3f7619d5	2026-12-22T13:17:04+01:00	commit local propio, antes de comprobar
 96	resultados/prueba_naibbe_inverso_al_registrar.py.txt	2dce10d4c9b629919593649c67f7112ef34827fdd36f0af9ee131bdf799c6505	2026-12-22T13:17:04+01:00	commit local propio, antes de comprobar
+97	resultados/prueba_orden_generador_prediccion.json	9022dfd89014649c0064922041d24fddee6b63785d84391ff3076ff08e7a0f96	2026-12-22T17:23:58+01:00	commit local propio, antes de comprobar
+97	resultados/prueba_orden_generador_al_registrar.py.txt	33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b	2026-12-22T17:23:58+01:00	commit local propio, antes de comprobar

@@ -1,0 +1,85 @@
+{
+ "prueba": 97,
+ "fecha": "2026-12-22T17:22:01+01:00",
+ "script_sha256": "33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b",
+ "parametros": {
+  "palabras": 7000,
+  "barajados": 50,
+  "ventanas_por_generador": 48
+ },
+ "generadores": {
+  "autocopia": {
+   "media": 0.012950654888753724,
+   "sd": 0.012431658760004124,
+   "maximo": 0.03414854581638771,
+   "p95_media_de_dos": 0.025546937650866575
+  },
+  "copiadora": {
+   "media": 0.014734805767487924,
+   "sd": 0.019277731225115936,
+   "maximo": 0.06762735554690114,
+   "p95_media_de_dos": 0.03699140892871533
+  },
+  "escriba": {
+   "media": 0.03639390412029556,
+   "sd": 0.021926179657730357,
+   "maximo": 0.08432562822536926,
+   "p95_media_de_dos": 0.06178104575479049
+  },
+  "escriba barajado": {
+   "media": 0.030651503632200778,
+   "sd": 0.017049733999442786,
+   "maximo": 0.06250711771243989,
+   "p95_media_de_dos": 0.04908774590659082
+  }
+ },
+ "lenguas": {
+  "Latín (César)": [
+   0.08527150647926085,
+   0.07795192601506074
+  ],
+  "Italiano antiguo (Dante)": [
+   0.06233447534159353,
+   0.05512028886054576
+  ],
+  "Italiano antiguo (Boccaccio)": [
+   0.10613590488788471,
+   0.0850731498991184
+  ],
+  "Occitano (trovadores)": [
+   0.043337169871279,
+   0.11202965852274271
+  ],
+  "Catalán (Muntaner)": [
+   0.21940295766379947,
+   0.25983999949551073
+  ],
+  "Catalán (Curial e Güelfa)": [
+   0.17668651390452972,
+   0.1604483568867927
+  ],
+  "Alemán medio (Nibelungos)": [
+   0.1527085926415639,
+   0.17276801665112718
+  ],
+  "Hebreo (Albo)": [
+   0.27118148053342317,
+   0.23235722867349384
+  ]
+ },
+ "techo_bits": 0.06178104575479049,
+ "lenguas_sobre_techo": "7 de 8",
+ "escriba_con_mensaje_menos_sin_mensaje": {
+  "diferencia": 0.005742400488094785,
+  "error_estandar": 0.0040089763443916905
+ },
+ "informativa": true,
+ "lo_ya_visto": "La ventana 1 del Voynich B (0,078) y la del A (0,023) en la prueba 95, con 10 barajados. De la ventana 2 del B solo se vio lo que quedaba tras el filtro de la 95, mezclado con la 1 (0,039). En el piloto, con lenguas y generadores, ninguna de 26 ventanas sin significado pasó de 0,054.",
+ "regla": "Dato principal: media de las ventanas 2 y 3 del Voynich B. Un generador lo reproduce si al menos el 5 % de las medias de dos ventanas suyas llegan a ese valor. El orden queda sin explicar si no lo reproduce ninguno de los cuatro (hay que superarlos a todos, así que no se corrige por comparaciones). Informativa si al menos 6 de 8 lenguas pasan el techo (el mayor de los cuatro percentiles 95).",
+ "prediccion": [
+  "El Voynich B queda por encima del techo: ningún generador reproduce su orden.",
+  "El Voynich A (una ventana) queda dentro de lo que dan los generadores.",
+  "El Voynich B queda por debajo de la mediana de las ocho lenguas."
+ ],
+ "segundos": 13
+}
