@@ -353,3 +353,18 @@ La 85 usa ZL3b y los textos ya guardados de las pruebas del generador. La 86 usa
 Nibelungos (ajuste) y los de Hafez, el turco en verso, el *Quijote*, Manzoni, Fontane y Austen (comprobación), con las bandas de la
 78. La 87 usa las fotos del herbario a resolución completa de Beinecke, descargadas para la prueba 80
 (`raw/beinecke/herbario_full/`), y los rasgos de color de la 82. No descargan nada.
+
+## Usados el 2026-12-21 sin descargas (pruebas 88 y 89)
+
+La 88 usa ZL3b, los 26 textos reales ya guardados y, en el análisis añadido, IT2a y GC2a (`raw/alternativas/`). La 89 usa ZL3b y
+los rasgos de color de la 87 (`resultados/prueba_color_pliegos_rasgos.csv`). No descargan nada.
+
+## Usados el 2026-12-21 sin descargas (prueba 90)
+
+La 90 usa ZL3b, 18 de los textos reales ya guardados (8 familias de lenguas) y, como comprobación, IT2a y GC2a
+(`raw/alternativas/`). No descarga nada.
+
+## Usados el 2026-12-22 sin descargas (prueba 91)
+
+La 91 usa las imágenes del herbario ya guardadas (`raw/beinecke/herbario_full/` para separar la escritura del dibujo y
+`raw/beinecke/herbario_2000/` para medir la tinta), ZL3b y los rasgos de pergamino y de verde de la 87. No descarga nada.

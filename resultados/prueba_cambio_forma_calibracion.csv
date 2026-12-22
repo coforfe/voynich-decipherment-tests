@@ -1,0 +1,34 @@
+examen,clase,libros,dice_si,dice_no
+fabricados,ESTADOS,125,0.568,0.048
+fabricados,GRADUAL,110,0.03636363636363636,0.34545454545454546
+fabricados,PROPIO,120,0.0,0.6083333333333333
+textos reales de una lengua no vista,ESTADOS,362,0.6270718232044199,0.052486187845303865
+textos reales de una lengua no vista,GRADUAL,242,0.04132231404958678,0.3884297520661157
+textos reales de una lengua no vista,PROPIO,218,0.05963302752293578,0.44495412844036697
+textos reales: italiano,ESTADOS,3,0.6666666666666666,0.0
+textos reales: catalán,ESTADOS,60,0.25,0.0
+textos reales: catalán,GRADUAL,8,0.0,0.625
+textos reales: catalán,PROPIO,7,0.0,0.8571428571428571
+textos reales: hebreo,ESTADOS,60,0.016666666666666666,0.31666666666666665
+textos reales: hebreo,GRADUAL,60,0.016666666666666666,0.75
+textos reales: hebreo,PROPIO,60,0.016666666666666666,0.75
+textos reales: árabe,ESTADOS,60,0.9333333333333333,0.0
+textos reales: árabe,GRADUAL,34,0.0,0.7647058823529411
+textos reales: árabe,PROPIO,21,0.0,0.7619047619047619
+textos reales: persa,ESTADOS,57,0.543859649122807,0.0
+textos reales: persa,GRADUAL,3,0.0,0.6666666666666666
+textos reales: persa,PROPIO,5,0.0,0.8
+textos reales: turco,ESTADOS,60,1.0,0.0
+textos reales: turco,GRADUAL,56,0.125,0.07142857142857142
+textos reales: turco,PROPIO,54,0.12962962962962962,0.18518518518518517
+textos reales: norte de Italia,ESTADOS,2,1.0,0.0
+textos reales: norte de Italia,GRADUAL,51,0.0196078431372549,0.17647058823529413
+textos reales: norte de Italia,PROPIO,59,0.0847457627118644,0.23728813559322035
+textos reales: alemán,ESTADOS,60,1.0,0.0
+textos reales: alemán,GRADUAL,30,0.03333333333333333,0.1
+textos reales: alemán,PROPIO,12,0.0,0.16666666666666666
+"orden: ESTADOS o PROPIO, sin orden",,245,0.036734693877551024,
+"orden: GRADUAL, todos",,110,0.9090909090909091,
+"orden: GRADUAL, memoria larga (23 pliegos o más)",,30,0.8666666666666667,
+"orden: GRADUAL, memoria corta",,80,0.925,
+"orden: GRADUAL, menos de un tercio propio",,51,0.9215686274509803,

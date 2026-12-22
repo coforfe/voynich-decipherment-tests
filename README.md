@@ -1,4 +1,4 @@
-# Voynich Manuscript: 87 reproducible decipherment tests
+# Voynich Manuscript: 91 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -7,8 +7,8 @@
 
 ## Executive summary
 
-*Last updated: 21 December 2026, after test 81. This summary is revised as the analysis progresses; the latest,
-up to test 84, is in [Recent changes](#recent-changes-and-conclusions).*
+*Last updated: 22 December 2026, after test 91. This summary is revised as the analysis progresses; the latest
+is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
   of a match. Simple substitution and verbose ciphers fail as well. This does not rule out other languages or other ways
@@ -37,15 +37,42 @@ up to test 84, is in [Recent changes](#recent-changes-and-conclusions).*
 - **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
   the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
   sealed in advance.
+- **The herbal seems to have been made bifolium by bifolium.** The two leaves of a bifolium are more alike than others of the same quire
+  in three things measured separately: the text, the ink and the green of the plants. In the text, the form of the words unites them
+  rather than a vocabulary of their own. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 87 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 91 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+### Tests 85 to 91 · 22 December 2026
+
+**In one sentence:** the text, the ink and the green of the plants all change from bifolium to bifolium, which suggests that the herbal was
+made bifolium by bifolium; the manuscript remains undeciphered.
+
+- **The ink also goes by bifolium.** The two leaves of a bifolium are as alike in their ink as the two sides of a single leaf, while pages
+  that face each other in today's book are not (test 91).
+- **The bifolia seem to have been written loose**, not already sewn into quires (test 85), and the green of the herbal also changes from
+  bifolium to bifolium (test 87).
+- **What unites the text of a bifolium is the form of its words**, rather than a vocabulary of its own (test 88). A single real work almost
+  never gives that result; a mixture of texts in different dialects can.
+- **That form does not change gradually** along the herbal, as an evolving hand would (test 90).
+- **The start of the line is still not fully explained.** Choosing the first word and adding a glyph to it improves the generator, but not
+  enough (test 86).
+
+**Corrections.** The control of test 88 was too optimistic: a real book holding a single work is also classed as "habit of form" 56% of the
+time. In test 90, the sealed rule gave a "yes" to a few habits that repeat; it does not hold with other seeds and is left undecided.
+
+**What cannot be claimed.** That the text has no meaning: a key that changes by bifolium, or sources with different spellings, would also
+explain it. Nor that text, ink and paint change together: no link is seen between them, but with 21 bifolia only a very strong one would
+show (tests 89 and 91).
+
+**Next.** Measure ink and text by bifolium in other sections, to find out whether the form of the words changes with the session.
 
 ### Tests 72 to 84 · 21 December 2026
 
@@ -159,6 +186,10 @@ original order to be reconstructed.
 | 85 | How were the bifolia assembled when written? (sealed prediction) | As loose bifolia, not as quires; the exact order cannot be told |
 | 86 | How is the first word of each line chosen? (sealed prediction) | Choosing and adding improves on test 83's gesture, but is not enough |
 | 87 | Was the herbal painted bifolium by bifolium? (sealed prediction) | Yes for the shade of green; same pages as test 82 |
+| 88 | What unites the text of each bifolium? (sealed prediction) | The form of the words rather than a vocabulary of its own; does not rule out meaning |
+| 89 | Do text and paint go together by bifolium? (sealed prediction) | No visible link; only a strong one is ruled out |
+| 90 | Does word form change between bifolia gradually or in jumps? (sealed prediction) | Not gradually; whether a few habits repeat is undecided |
+| 91 | Does the ink change between bifolia, and does it go with the text? (sealed prediction) | The ink goes by bifolium; its link with the text is unresolved |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -228,12 +259,18 @@ original order to be reconstructed.
    - At 500 px there is no signal at line starts.
    - At 2000 px a pen refill at line starts is not shown: compared within the same lines, the first word looks darker than
      the last on rectos but not on versos (corrected 21 December 2026).
+   - The ink goes by bifolium: the two leaves of a bifolium are as alike as the two sides of one leaf (test 91, sealed prediction,
+     p 0.0016).
 7. **The drawings.** With the colour and layout of the paint (test 23), the shape of the plant (test 79) and the
    full-resolution detail (test 80, sealed prediction), the text is not more alike between pages with similar plants
    once language, scribe and quire are controlled.
 8. **The bifolia.** The two leaves of a bifolium are more alike in their text than any two leaves of the same quire, scribe
    and language (test 84, sealed prediction, z 6.7): the scribe seems to have worked bifolium by bifolium, as Layfield and
    Davis (2026) already proposed. It says nothing about meaning.
+   - In simulations, loose bifolia are the closest match, not quires (test 85). The green and the ink also go by bifolium (tests 87
+     and 91).
+   - The form of the words unites them rather than a vocabulary of their own (test 88), and that form does not change gradually
+     (test 90).
 
 ![Line initials are linked: folio 44v](docs/img/initials.jpg)
 
@@ -245,7 +282,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 87 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 91 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

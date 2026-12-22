@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 87 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 91 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -7,8 +7,8 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 21 de diciembre de 2026, tras la prueba 81. Este resumen se revisa a medida que avanza el análisis; lo más
-nuevo, hasta la prueba 84, está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
+*Última actualización: 22 de diciembre de 2026, tras la prueba 91. Este resumen se revisa a medida que avanza el análisis; lo más
+nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
   dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. No descarta otras lenguas ni otras
@@ -37,15 +37,43 @@ nuevo, hasta la prueba 84, está en [Cambios recientes](#cambios-recientes-y-con
 - **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
   del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
   predicción sellada de antemano.
+- **El herbario parece hecho pliego a pliego.** Las dos hojas de un pliego se parecen más que otras del mismo cuadernillo en tres
+  cosas medidas por separado: el texto, la tinta y el verde de las plantas. En el texto las une la forma de las palabras más que un
+  vocabulario propio. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 87 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 91 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+### Pruebas 85 a 91 · 22 de diciembre de 2026
+
+**En una frase:** el texto, la tinta y el verde de las plantas cambian de pliego en pliego, lo que apunta a que el herbario se hizo pliego a
+pliego; el manuscrito sigue sin descifrarse.
+
+- **La tinta también va por pliegos.** Las dos hojas de un pliego se parecen en la tinta tanto como las dos caras de una misma hoja, y las
+  páginas que hoy están enfrentadas en el libro, no (prueba 91).
+- **Los pliegos parecen escritos sueltos**, no ya cosidos en cuadernillos (prueba 85), y el verde del herbario también cambia de pliego en
+  pliego (prueba 87).
+- **Lo que une el texto de un pliego es la forma de las palabras**, más que un vocabulario propio (prueba 88). Una sola obra real casi
+  nunca da ese resultado; una mezcla de textos en dialectos distintos sí puede darlo.
+- **Esa forma no cambia poco a poco** a lo largo del herbario, como lo haría una mano que evoluciona (prueba 90).
+- **El principio de línea sigue sin explicarse del todo.** Elegir la primera palabra y añadirle un signo mejora el generador, pero no
+  basta (prueba 86).
+
+**Correcciones.** El control de la prueba 88 era demasiado optimista: un libro real de una sola obra también se clasifica como «costumbre
+de forma» el 56 % de las veces. En la prueba 90, la regla sellada dio un «sí» a que hay pocas costumbres que se repiten; no resiste otras semillas
+y se deja sin decidir.
+
+**Lo que no se puede afirmar.** Que el texto carezca de significado: también lo explicarían una clave que cambia por pliego o fuentes con
+ortografías distintas. Tampoco que texto, tinta y pintura cambien a la vez: no se ve vínculo entre ellos, pero con 21 pliegos solo se
+vería uno muy fuerte (pruebas 89 y 91).
+
+**Lo siguiente.** Medir la tinta y el texto por pliegos en otras secciones, para saber si la forma de las palabras cambia con la sesión.
 
 ### Pruebas 72 a 84 · 21 de diciembre de 2026
 
@@ -166,6 +194,10 @@ reconstruir su orden original.
 | 85 | ¿Cómo estaban montados los pliegos al escribir? (predicción sellada) | Como pliegos sueltos, no como cuadernillos; el orden concreto no se distingue |
 | 86 | ¿Cómo se elige la primera palabra de cada línea? (predicción sellada) | Elegir y añadir mejora el gesto de la 83, pero no basta |
 | 87 | ¿Se pintó el herbario pliego a pliego? (predicción sellada) | Sí en el tono del verde; son las mismas páginas de la 82 |
+| 88 | ¿Qué une el texto de cada pliego? (predicción sellada) | La forma de las palabras más que un vocabulario propio; no descarta el significado |
+| 89 | ¿Van juntos el texto y la pintura de los pliegos? (predicción sellada) | Sin vínculo a la vista; solo descarta uno fuerte |
+| 90 | ¿La forma cambia de un pliego a otro poco a poco o a saltos? (predicción sellada) | No poco a poco; si son pocas costumbres que se repiten, sin decidir |
+| 91 | ¿Cambia la tinta de un pliego a otro, y va con el texto? (predicción sellada) | La tinta va por pliegos; su vínculo con el texto queda sin resolver |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -237,12 +269,17 @@ reconstruir su orden original.
    - A 500 px no hay señal al empezar la línea.
    - A 2000 px no se demuestra que la pluma se recargara al empezar línea: comparadas en las mismas líneas, la primera
      palabra se ve más oscura que la última en los rectos, pero no en los versos (corregido el 21-12-2026).
+   - La tinta va por pliegos: las dos hojas de un pliego se parecen tanto como las dos caras de una hoja (prueba 91, predicción
+     sellada, p 0,0016).
 7. **Los dibujos.** Con el color y el reparto de la pintura (prueba 23), con la forma de la planta (prueba 79) y con el
    detalle a resolución completa (prueba 80, predicción sellada), el texto no se parece más entre páginas con plantas
    parecidas una vez controlados lengua, escriba y cuadernillo.
 8. **Los pliegos.** Las dos hojas de un pliego se parecen más en el texto que dos hojas cualesquiera del mismo cuadernillo,
    escriba y lengua (prueba 84, predicción sellada, z 6,7): el escriba parece haber trabajado pliego a pliego, como ya
    proponían Layfield y Davis (2026). No dice nada del significado.
+   - En las simulaciones, lo que más se le parece son pliegos sueltos, no cuadernillos (prueba 85). El verde y la tinta también van
+     por pliegos (pruebas 87 y 91).
+   - Los une la forma de las palabras más que un vocabulario propio (prueba 88), y esa forma no cambia poco a poco (prueba 90).
 
 ![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
 
@@ -253,7 +290,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 87 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 91 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |

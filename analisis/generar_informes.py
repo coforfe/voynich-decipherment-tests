@@ -2757,6 +2757,19 @@ P86P = _csv("prueba_eleccion_inicio_perfil.csv")
 P86V = _csv("prueba_eleccion_inicio_veredicto.csv")
 P87 = _csv("prueba_color_pliegos.csv")
 P87A = _csv("prueba_color_pliegos_adicional.csv")
+# Pruebas 88 y 89 (2026-12-21)
+P88 = _csv("prueba_union_pliegos.csv")
+P88M = _csv("prueba_union_pliegos_medidas.csv")
+P88Z = _csv("prueba_union_pliegos_azar.csv")
+P88A = _csv("prueba_union_pliegos_adicional.csv")
+P89 = _csv("prueba_texto_color.csv")
+P89C = _csv("prueba_texto_color_calibracion.csv")
+# Prueba 90 (2026-12-21)
+P90 = _csv("prueba_cambio_forma.csv")
+P90A = _csv("prueba_cambio_forma_adicional.csv")
+# Prueba 91 (2026-12-22)
+P91 = _csv("prueba_tinta_pliegos.csv")
+P91A = _csv("prueba_tinta_pliegos_adicional.csv")
 HILO_TAVIE = "https://www.voynich.ninja/thread-4343.html"
 
 
@@ -2966,6 +2979,162 @@ def secciones_85_87(L, t, n):
     return h if es else [x.replace(" %", "%") for x in h]
 
 
+def secciones_88_89(L, t, n):
+    es = L == "es"
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda x: f'<span style="white-space:normal">{x}</span>'        # noqa: E731
+    fu = lambda x: "<strong>" + x + "</strong>"     # noqa: E731
+    pc = lambda x: F(100 * float(x), 0) + " %"     # noqa: E731
+    N = {"PALABRAS": t("Palabras", "Words"), "COSTUMBRE": t("Costumbre", "Habit"), "COPIA": t("Copia", "Copy"), "MIXTA": t("Mixta", "Mixed")}
+    o = {f["analisis"]: f for f in P88}
+    pr = o["principal"]
+    t1 = tabla([t("Análisis", "Analysis"), *N.values(), t("Percentil de encaje", "Fit percentile")],
+               [[W(nom)] + [F(o[k][m]) for m in N] + [F(o[k]["percentil_encaje"], 1)] for k, nom in (
+                   ("principal", fu(t("Principal", "Main"))), ("libros con palabras del Voynich", t("Solo libros con palabras del Voynich", "Only books with Voynich words")),
+                   ("libros con palabras de textos reales", t("Solo libros con palabras de textos reales", "Only books with words from real texts")))])
+    R = ("raras_pliego", "frecuentes_pliego", "forma_pliego", "variantes_pliego")
+    t2 = tabla([t("Fuente", "Source"), t("Raras", "Rare"), t("Frecuentes", "Frequent"), t("Forma", "Form"), t("Variantes", "Variants")],
+               [[W(fu("Voynich") if f["fuente"] == "Voynich" else f"{N[f['fuente']]}, " + (t("palabras del Voynich", "Voynich words") if f["palabras_de"] == "Voynich" else t("textos reales", "real texts")))]
+                + [F(f[r]) for r in R] for f in P88M])
+    ad = {(f["analisis"], f["caso"]): f for f in P88A}
+    t3 = tabla([t("Libros con sentido", "Meaningful books"), t("Libros", "Books"), t("Forma (media)", "Form (mean)"), t("«Costumbre de forma»", "“Habit of form”"), W(t("Como el Voynich: forma sí, vocabulario no", "Like the Voynich: form yes, vocabulary no"))],
+               [[W(nom), ad[k]["n"], F(ad[k]["forma_pliego"]), pc(ad[k]["forma_si"]), pc(ad[k]["como_voynich"])] for k, nom in (
+                   (("una obra", "todas"), t("Una sola obra", "A single work")), (("varias obras", "todas"), t("Varias obras de la misma lengua o dialectos vecinos", "Several works in one language or neighbouring dialects")),
+                   (("varias obras", "dialectos del norte de Italia"), t("De ellos, dialectos del norte de Italia", "Of these, dialects of northern Italy")))])
+    az = {f["rasgo"]: f for f in P88Z}
+    una, dia, var = ad["una obra", "todas"], ad["varias obras", "dialectos del norte de Italia"], ad["varias obras", "todas"]
+    vo = [f for f in P88A if f["analisis"] == "Voynich"]
+    sg = [f for f in P88A if f["analisis"] == "parejas de signos"]
+    s5, sb = sum(float(f["p"]) < .05 for f in sg), sum(float(f["p"]) * len(sg) < .05 for f in sg)
+    h = [f"""<h2 id="p88">{t("Prueba 88: ¿qué une el texto de cada pliego? (predicción registrada)", "Test 88: what unites the text of each bifolium? (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("La forma de las palabras más que un vocabulario propio", "The form of the words rather than a vocabulary of its own")}</span>
+<p>{t(f"Si cada pliego tratara de un asunto distinto, sus dos hojas compartirían sobre todo palabras raras. En el Voynich comparten otra cosa: las mismas preferencias al formar las palabras, también en las que no se repiten. De los 100 libros simulados más parecidos, el {pc(pr['forma'])} tiene costumbre de forma y solo el {pc(pr['vocabulario'])} tiene vocabulario propio. Se cumplen las cuatro predicciones selladas. No demuestra que falte significado: un libro real que reúna textos de dialectos distintos puede dar lo mismo.",
+      f"If each bifolium dealt with a different subject, its two leaves would mostly share rare words. In the Voynich they share something else: the same preferences in how words are formed, even in words that are not repeated. Of the 100 most similar simulated books, {pc(pr['forma'])} have a habit of form and only {pc(pr['vocabulario'])} have a vocabulary of their own. The four sealed predictions hold. It does not show that meaning is missing: a real book gathering texts in different dialects can give the same result.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Se fabricaron 4.160 libros con las páginas del Voynich y una unidad de pliego conocida: pasajes distintos (palabras), preferencia por unas parejas de signos (costumbre), copia de lo ya escrito en el pliego (copia) o costumbre más una de las otras (mixta). En el control, la costumbre se reconoce en el 98-100 % de sus libros y se ve por error en el 1 % de los de palabras y copia; en los mixtos se reconoce menos de la mitad. El diseño se corrigió dos veces durante la calibración, sin mirar el Voynich, porque acertaba por la fuerza de la señal y no por su clase. Ya se sabía, por la prueba 84, que los signos daban más señal que las palabras. Sello: commit local 4f37a38. Semilla 20261288.",
+      "4,160 books were made with the pages of the Voynich and a known bifolium unity: different passages (words), preference for certain glyph pairs (habit), copying from what is already on the bifolium (copy), or habit plus one of the others (mixed). In the control, habit is recognised in 98-100% of its books and seen by mistake in 1% of the word and copy books; in mixed books it is recognised less than half of the time. The design was corrected twice during calibration, without looking at the Voynich, because it was right through the strength of the signal and not its kind. It was already known from test 84 that glyphs gave more signal than words. Seal: local commit 4f37a38. Seed 20261288.")}</p>
+<p>{t("Proporción de los 100 libros más cercanos:", "Share of the 100 nearest books:")}</p>
+{t1}
+<p>{t(f"Parecido entre las dos hojas de un pliego, en libros con una unidad como la del Voynich. «Forma» mide las palabras que las páginas no comparten; «variantes», las que están a un signo de distancia. En el Voynich, las cuatro superan al azar (z {F(az['raras']['z'], 1)}, {F(az['frecuentes']['z'], 1)}, {F(az['forma']['z'], 1)} y {F(az['variantes']['z'], 1)}).",
+      f"Similarity between the two leaves of a bifolium, in books with a unity like the Voynich's. “Form” measures the words that the pages do not share; “variants”, those one glyph apart. In the Voynich, all four exceed chance (z {F(az['raras']['z'], 1)}, {F(az['frecuentes']['z'], 1)}, {F(az['forma']['z'], 1)} and {F(az['variantes']['z'], 1)}).")}</p>
+{t2}
+<p><strong>{t("Añadido tras ver los datos: corrige la calibración.", "Added after seeing the data: it corrects the calibration.")}</strong> {t(f"Con pasajes reales tal cual, y no con palabras sorteadas, una sola obra también se clasifica como «costumbre de forma» el {pc(una['forma_si'])} de las veces. Lo que casi nunca da es el resultado completo del Voynich ({pc(una['como_voynich'])}). Un libro que mezcle dialectos sí lo da, hasta el {pc(dia['como_voynich'])}.",
+      f"With real passages as they are, instead of drawn words, a single work is also classed as “habit of form” {pc(una['forma_si'])} of the time. What it almost never gives is the full Voynich result ({pc(una['como_voynich'])}). A book mixing dialects does give it, up to {pc(dia['como_voynich'])}.")}</p>
+{t3}
+<p>{t(f"El resultado se repite con otras dos transliteraciones, sin los pliegos centrales y en las dos mitades del libro (forma {F(min(float(f['forma']) for f in vo))}; vocabulario, {F(max(float(f['vocabulario']) for f in vo))} como mucho). De {len(sg)} parejas de signos, {s5} varían por pliegos con p &lt; 0,05 y {sb} resisten la corrección de Bonferroni.",
+      f"The result repeats with two other transliterations, without the central bifolia and in both halves of the book (form {F(min(float(f['forma']) for f in vo))}; vocabulary {F(max(float(f['vocabulario']) for f in vo))} at most). Of {len(sg)} glyph pairs, {s5} vary by bifolium with p &lt; 0.05 and {sb} survive the Bonferroni correction.")}</p>
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Lo explicarían una costumbre que cambia de una sesión a otra, una clave que cambia por pliego o fuentes con ortografías distintas; la prueba no las separa. Como las mezclas se reconocen mal, puede quedar una parte de vocabulario propio.",
+      "A habit that changes between sessions, a key that changes by bifolium, or sources with different spellings would all explain it; the test does not separate them. Since mixtures are poorly recognised, some vocabulary of its own may remain.")}</p>"""]
+    k = {f["medida"]: f for f in P89}
+    q = [f for m, f in k.items() if m.startswith("sin el cuadernillo")]
+    ra = lambda c, d: f"{F(min(float(f[c]) for f in q), d)} {t('a', 'to')} {F(max(float(f[c]) for f in q), d)}"     # noqa: E731
+    fi = lambda nom, f: [W(nom), f["pliegos"], f"{F(f['correlacion'])} ({F(f['nulo_medio'])})", F(f["z"], 1), F(f["p_una_cola"], 3)]     # noqa: E731
+    t4 = tabla([t("Medida", "Measure"), t("Pliegos", "Bifolia"), t("Correlación (azar)", "Correlation (chance)"), "z", "p"], [
+        fi(fu(t("Texto y verde", "Text and green")), k["texto y verde"]),
+        [W(t("Quitando un cuadernillo cada vez", "Leaving out one quire at a time")), f"{min(int(f['pliegos']) for f in q)}-{max(int(f['pliegos']) for f in q)}", ra("correlacion", 2), ra("z", 1), ra("p_una_cola", 3)],
+        fi(t("Solo parejas del mismo cuadernillo (secundaria)", "Only pairs from the same quire (secondary)"), k["versión «dentro»"]),
+        fi(t("Texto y color de la prueba 82 (secundaria)", "Text and colour of test 82 (secondary)"), k["texto y color de la prueba 82"]),
+        fi(t("Texto y pergamino (control)", "Text and parchment (control)"), k["texto y pergamino"])])
+    c = {(f["parte_del_texto"], f["parte_del_verde"], f["tandas"]): 100 * float(f["todas"]) for f in P89C}
+    fuerte, moder = [c["0.4", "0.7", x] for x in "47"], [c["0.2", "0.5", x] for x in "47"]
+    en = lambda v: f"{F(min(v), 0)}-{F(max(v), 0)} %"     # noqa: E731
+    p0 = F(k["texto y verde"]["p_una_cola"])
+    h.append(f"""<h2 id="p89">{t("Prueba 89: ¿van juntos el texto y la pintura de los pliegos? (predicción registrada)", "Test 89: do text and paint go together by bifolium? (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto no">{t("Sin vínculo a la vista; solo descarta uno fuerte", "No visible link; only a strong one is ruled out")}</span>
+<p>{t(f"El texto va por pliegos y el verde también. Si cada pliego se hubiera escrito y pintado en la misma tanda, los de texto parecido tendrían verdes parecidos. No se ve (p {p0}), como se había previsto. Con solo 21 pliegos, la prueba descarta un vínculo fuerte, pero uno moderado se habría escapado casi la mitad de las veces.",
+      f"The text goes by bifolium and so does the green. If each bifolium had been written and painted in the same batch, those with similar text would have similar greens. This is not seen (p {p0}), as predicted. With only 21 bifolia, the test rules out a strong link, but a moderate one would have been missed almost half of the time.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t(f"Se correlacionan el parecido del texto y el del verde en las 210 parejas de 21 pliegos del herbario (lengua A, mano 1), sin la media de su cuadernillo y descontando la longitud, frente a 50.000 repartos de los pliegos dentro de su cuadernillo. Con tandas falsas que comparten el 40 % de las palabras y el 70 % del verde, se detecta el {en(fuerte)}; con el 20 % y el 50 %, el {en(moder)}. Sello: commit local 0a18bee. Semilla 20261289.",
+      f"The similarity of the text and that of the green are correlated over the 210 pairs of 21 herbal bifolia (language A, hand 1), without the mean of their quire and removing length, against 50,000 shuffles of the bifolia within their quire. With fake batches sharing 40% of the words and 70% of the green, {en(fuerte)} are detected; with 20% and 50%, {en(moder)}. Seal: local commit 0a18bee. Seed 20261289.")}</p>
+{t4}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("No demuestra que se pintara en otro momento.", "It does not show that the painting was done at another time.")}</p>""")
+    return h if es else [x.replace(" %", "%") for x in h]
+
+
+def secciones_90(L, t, n):
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda x: f'<span style="white-space:normal">{x}</span>'        # noqa: E731
+    fu = lambda x: "<strong>" + x + "</strong>"     # noqa: E731
+    pc = lambda x: F(100 * float(x), 0) + " %"     # noqa: E731
+    ra = lambda v, d: f"{F(min(v), d)} {t('a', 'to')} {F(max(v), d)}"     # noqa: E731
+    o = {f["analisis"]: f for f in P90}
+    pr, ag = o["principal"], o["orden solo en los cuadernillos A a G"]
+    sin = [f for f in P90 if f["analisis"].startswith("orden sin")]
+    nota = lambda f: F(f["nota"], 3) if f["nota"] else ""     # noqa: E731
+    fi = lambda nom, f: [W(nom), f["pliegos"], nota(f), F(f["orden_z"], 1), F(f["orden_p"], 3)]     # noqa: E731
+    t1 = tabla([t("Análisis", "Analysis"), t("Pliegos", "Bifolia"), W(t("Nota de «pocas costumbres» (sí desde 0,675)", "“Few habits” score (yes from 0.675)")), t("Orden: z", "Order: z"), t("Orden: p", "Order: p")], [
+        fi(fu(t("Principal", "Main")), pr),
+        [W(t("Sin cada cuadernillo", "Leaving out each quire")), f"{min(int(f['pliegos']) for f in sin)}-{max(int(f['pliegos']) for f in sin)}", "", ra([float(f["orden_z"]) for f in sin], 1), ra([float(f["orden_p"]) for f in sin], 3)],
+        fi(t("Solo cuadernillos A a G", "Only quires A to G"), ag),
+        fi(t("Sin el primer signo de cada palabra", "Without the first glyph of each word"), o["sin el primer signo de cada palabra"]),
+        fi("Takahashi", o["Takahashi IT2a (EVA)"]), fi("Claston", o["Claston GC2a (v101)"])])
+    sem = [f for f in P90A if f["analisis"] == "otra semilla"]
+    po = {f["caso"]: f for f in P90A if f["analisis"] == "potencia del orden"}
+    gr = po["GRADUAL"]
+    ns = [float(f["nota ZL3b"]) for f in sem]
+    ba = sum(float(f["nota ZL3b"]) < float(f["corte_si"]) for f in sem)
+    en = lambda c: f"{F(100 * min(float(f[c]) for f in sem), 0)}-{F(100 * max(float(f[c]) for f in sem), 0)} %"     # noqa: E731
+    con, sinp = en("libros con pocas costumbres que llegan a esa nota"), en("libros sin pocas costumbres que llegan a esa nota")
+    t2 = tabla([t("Libros fabricados", "Made-up books"), t("Libros", "Books"), W(t("Orden visible (p < 0,05)", "Order seen (p < 0.05)")).replace("p <", "p &lt;"), W(t("Pasa la regla entera", "Passes the full rule")), W(t("Visible solo con A a G", "Seen with A to G only"))],
+               [[W(nom), po[k]["libros"], pc(po[k]["p < 0,05"]), pc(po[k]["regla entera"]), pc(po[k]["solo A-G, p < 0,05"])] for k, nom in (
+                   ("GRADUAL", t("Cambia poco a poco", "Changes gradually")), ("ESTADOS", t("Pocas costumbres, sin orden", "Few habits, no order")), ("PROPIO", t("Cada pliego lo suyo", "Each bifolium its own")))])
+    pg = F(ag["orden_p"])
+    h = [f"""<h2 id="p90">{t("Prueba 90: ¿la forma cambia poco a poco o a saltos? (predicción registrada)", "Test 90: does word form change gradually or in jumps? (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto parcial">{t("No poco a poco; si son pocas costumbres, sin decidir", "Not gradually; whether there are few habits is undecided")}</span>
+<p>{t(f"A cada pliego lo une la forma de sus palabras. Si esa costumbre evolucionara como una mano que cambia, los pliegos cercanos se parecerían más que los lejanos. En el herbario no ocurre: en los cuadernillos A a G no hay rastro (p {pg}), y un cambio gradual se habría visto el {pc(gr['solo A-G, p < 0,05'])} de las veces. La otra opción, unas pocas costumbres que se repiten, queda sin decidir: la regla sellada dio un «sí» por tres milésimas, pero no resiste al repetir el clasificador con otras semillas. Fallan dos de las tres predicciones.",
+      f"Each bifolium is united by the form of its words. If that habit evolved like a changing hand, nearby bifolia would be more alike than distant ones. In the herbal this does not happen: quires A to G show no trace (p {pg}), and gradual change would have been seen {pc(gr['solo A-G, p < 0,05'])} of the time. The other option, a few habits that repeat, remains undecided: the sealed rule gave a “yes” by three thousandths, but it does not hold when the classifier is repeated with other seeds. Two of the three predictions fail.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("Se comparan los 23 pliegos completos del herbario en lengua A y mano 1. Un clasificador aprende con 3.000 libros fabricados y 1.440 de textos reales, y da una nota de «pocas costumbres»; las reconoce el 57-63 % de las veces, con un 5 % de error. Aparte, se mira si el parecido entre pliegos sigue el orden de los cuadernillos, frente a 20.000 repartos al azar: un cambio gradual se ve el 91 % de las veces, y por error el 4 %. Sin mirar del Voynich más que la fuerza de la señal, el diseño se cambió porque el primero fallaba con textos reales. Se predijo que el parecido seguiría el orden del libro, por las pruebas 58 y 76, y que no saldría un «sí» a pocas costumbres. Sello: commit local 77a4735. Semilla 20261290.",
+      "The 23 complete herbal bifolia in language A and hand 1 are compared. A classifier learns from 3,000 made-up books and 1,440 books of real texts, and gives a “few habits” score; it recognises them 57-63% of the time, with 5% error. Separately, the test checks whether the similarity between bifolia follows the order of the quires, against 20,000 random arrangements: gradual change is seen 91% of the time, and by mistake 4%. Having looked at nothing of the Voynich but the strength of the signal, the design was changed because the first one failed with real texts. The prediction was that similarity would follow the order of the book, because of tests 58 and 76, and that “few habits” would not get a “yes”. Seal: local commit 77a4735. Seed 20261290.")}</p>
+{t1}
+<p>{t("La señal de orden del análisis principal viene de los pliegos O y Q, los más alejados, y desaparece sin ellos.", "The order signal in the main analysis comes from bifolia O and Q, the most distant ones, and disappears without them.")}</p>
+<p><strong>{t("Añadido tras ver los datos.", "Added after seeing the data.")}</strong> {t(f"Con otras cinco semillas del clasificador, la nota ({F(min(ns))}-{F(max(ns))}) queda por debajo del corte en {ba} de {len(sem)}. Queda un indicio: llegan a esa nota el {con} de los libros con pocas costumbres y el {sinp} de los demás. La regla del orden no se había calibrado entera antes del sello; esta tabla lo hace:",
+      f"With five other classifier seeds, the score ({F(min(ns))}-{F(max(ns))}) falls below the cutoff in {ba} of {len(sem)}. A hint remains: that score is reached by {con} of the books with few habits and {sinp} of the others. The order rule had not been calibrated in full before the seal; this table does so:")}</p>
+{t2}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Son 23 pliegos de una sola sección. El cambio gradual podría ser más débil que el de los libros fabricados, o seguir otro orden si los pliegos se escribieron sueltos. La prueba no separa una clave de una fuente ni de un dialecto.",
+      "These are 23 bifolia from a single section. Gradual change could be weaker than in the made-up books, or follow another order if the bifolia were written loose. The test does not separate a key from a source or a dialect.")}</p>"""]
+    return h if L == "es" else [x.replace(" %", "%") for x in h]
+
+
+def secciones_91(L, t, n):
+    F = lambda x, d=2: num(x, L, d)     # noqa: E731
+    W = lambda x: f'<span style="white-space:normal">{x}</span>'        # noqa: E731
+    fu = lambda x: "<strong>" + x + "</strong>"     # noqa: E731
+    ra = lambda fs, c, d: f"{F(min(float(f[c]) for f in fs), d)} {t('a', 'to')} {F(max(float(f[c]) for f in fs), d)}"     # noqa: E731
+    T = "todos los pliegos"
+    f = lambda q, m, c=T: next(x for x in P91 if x["pregunta"] == q and x["medida"] == m and x["caso"] == c)     # noqa: E731
+    sin = lambda q: [x for x in P91 if x["pregunta"] == q and x["papel"] == "condición" and x["caso"].startswith("sin el cuadernillo")]     # noqa: E731
+    ti, tx = "tinta sin pergamino ni signos", "signos y tinta"
+    fi = lambda nom, x: [W(nom), x["pliegos"], F(x["z"], 1), F(x["p_una_cola"], 4)]     # noqa: E731
+    va = lambda nom, xs: [W(nom), f"{min(int(x['pliegos']) for x in xs)}-{max(int(x['pliegos']) for x in xs)}", ra(xs, "z", 1), ra(xs, "p_una_cola", 4)]     # noqa: E731
+    t1 = tabla([t("Medida", "Measure"), t("Pliegos", "Bifolia"), "z", "p"], [
+        fi(fu(t("Tinta por pliegos", "Ink by bifolium")), f("pliegos", ti)),
+        fi(t("Sin los pliegos centrales", "Without the central bifolia"), f("pliegos", ti, "sin los pliegos centrales")),
+        fi(t("Descontando la distancia entre hojas", "Allowing for the distance between leaves"), f("pliegos", ti, "descontando la distancia")),
+        va(t("Quitando un cuadernillo cada vez", "Leaving out one quire at a time"), sin("pliegos")),
+        fi(fu(t("Texto y tinta", "Text and ink")), f("texto", tx)),
+        va(t("Quitando un cuadernillo cada vez", "Leaving out one quire at a time"), sin("texto")),
+        fi(t("Verde de la prueba 87 y tinta (secundaria)", "Green of test 87 and ink (secondary)"), f("texto", "verde (87) y tinta"))])
+    R = {x["relacion"]: x for x in P91A if x["rasgos"] == ti}
+    t2 = tabla([t("Páginas que se comparan", "Pages compared"), t("Parejas", "Pairs"), t("Parecido", "Likeness"), "z", "p"],
+               [[W(nom), R[k]["parejas"], F(R[k]["valor"]), F(R[k]["z"], 1), F(R[k]["p"], 3)] for k, nom in (
+                   ("misma hoja, recto y verso", t("Recto y verso de la misma hoja", "Recto and verso of the same leaf")),
+                   ("pliego, misma cara", t("Las dos hojas del pliego, misma cara de la piel", "The two leaves of the bifolium, same side of the skin")),
+                   ("pliego, otra cara", t("Las dos hojas del pliego, caras opuestas", "The two leaves of the bifolium, opposite sides")),
+                   ("enfrentadas en el libro", t("Enfrentadas en el libro, de pliegos distintos", "Facing each other in the book, from different bifolia")))])
+    pp, pt, pc = F(f("pliegos", ti)["p_una_cola"], 4), F(f("texto", tx)["p_una_cola"], 4), F(R["misma cara menos otra cara"]["p"])
+    h = [f"""<h2 id="p91">{t("Prueba 91: ¿cambia la tinta de un pliego a otro? (predicción registrada)", "Test 91: does the ink change between bifolia? (registered prediction)")}</h2>
+<div class="resumen"><span class="veredicto dato">{t("La tinta va por pliegos; su vínculo con el texto, sin resolver", "The ink goes by bifolium; its link with the text is unresolved")}</span>
+<p>{t(f"Las dos hojas de un pliego se parecen en la tinta más que otras del mismo cuadernillo (p {pp}), y tanto como las dos caras de una misma hoja. Las páginas que hoy están enfrentadas en el libro no se parecen. Con el texto y el verde, es la tercera medida que apunta a que el herbario se hizo pliego a pliego. Se cumplen las dos predicciones selladas. No está claro si la forma de las palabras cambia con la tinta (p {pt}): con 21 pliegos, la prueba apenas puede verlo.",
+      f"The two leaves of a bifolium are more alike in their ink than others of the same quire (p {pp}), and as alike as the two sides of a single leaf. Pages that face each other in today's book are not. With the text and the green, this is the third measure suggesting that the herbal was made bifolium by bifolium. Both sealed predictions hold. Whether the form of the words changes with the ink is unclear (p {pt}): with 21 bifolia, the test can hardly see it.")}</p></div>
+<p><strong>{t("Antes de mirar.", "Before looking.")}</strong> {t("En 109 páginas del herbario se mide solo la escritura, sin dibujos ni calcos: el tono del centro del trazo respecto al pergamino de al lado, descontando lo que predicen el pergamino y los signos de cada página. En el control, el tono reconoce que recto y verso son de la misma hoja (z 2,4), y pliegos falsos que comparten el 40 % de la tinta se detectan el 84 % de las veces con la regla entera (el 2 % si no comparten nada). En la pregunta del texto, ni un vínculo fuerte se vería más del 55 % de las veces, así que un negativo no informa. Sello: commit local 87893f9. Semilla 20261291.",
+      "On 109 herbal pages only the writing is measured, without drawings or offsets: the shade at the centre of the stroke relative to the parchment beside it, removing what the parchment and the glyphs of each page predict. In the control, the shade recognises that recto and verso belong to the same leaf (z 2.4), and fake bifolia sharing 40% of the ink are detected 84% of the time with the full rule (2% if they share nothing). For the text question, not even a strong link would be seen more than 55% of the time, so a negative is not informative. Seal: local commit 87893f9. Seed 20261291.")}</p>
+{t1}
+<p><strong>{t("Añadido tras ver los datos: ¿sesiones, o la misma piel?", "Added after seeing the data: sessions, or the same skin?")}</strong> {t(f"Las dos hojas de un pliego son un solo trozo de piel, y eso podría igualar la tinta. Pero compartir la cara de la piel no añade parecido (p {pc}). Parecido de la tinta, menos el medio de su grupo:",
+      f"The two leaves of a bifolium are a single piece of skin, and that could even out the ink. But sharing the same side of the skin adds no likeness (p {pc}). Likeness of the ink, minus the group mean:")}</p>
+{t2}
+<p class="nota"><strong>{t("Límite.", "Caveat.")}</strong> {t("Es la misma sección de las pruebas 82 y 87. Encaja con pliegos escritos cada uno de una vez, pero no descarta que una piel entera absorba la tinta de otra manera. No dice nada del significado.",
+      "This is the same section as in tests 82 and 87. It fits bifolia each written in one go, but it does not rule out that a whole skin takes ink differently. It says nothing about meaning.")}</p>"""]
+    return h if L == "es" else [x.replace(" %", "%") for x in h]
+
+
 def informe(L):
     es = L == "es"
     t = (lambda a, b: a if es else b)
@@ -3132,8 +3301,8 @@ def informe(L):
    "(test 39; described earlier by tavie, 2024). The first sign of each line depends on that of the previous line, which happens in none of the languages measured; it does not reach two lines apart and is weaker than an acrostic: it looks like a scribal alternation rule. The ink, at the available resolution, does not show the pen being reloaded at the start of each line (test 43).")}</p>
 <p><strong>{t("El texto cambia por pliegos", "The text changes by bifolium")}</strong>
 <span class="veredicto dato">{t("dato", "finding")}</span>
-{t("(pruebas 84, 85 y 87). Las dos hojas de un pliego se parecen en el texto más que dos hojas cualesquiera del mismo cuadernillo, escriba y lengua: el escriba parece haber trabajado pliego a pliego, como ya proponían Layfield y Davis (2026). Lo que más se le parece en las simulaciones son pliegos sueltos, y el verde de las plantas también va por pliegos. No dice nada del significado.",
-   "(tests 84, 85 and 87). The two leaves of a bifolium are more alike in their text than any two leaves of the same quire, scribe and language: the scribe seems to have worked bifolium by bifolium, as Layfield and Davis (2026) already proposed. Loose bifolia are the closest match in simulations, and the green of the plants also goes by bifolium. It says nothing about meaning.")}</p>
+{t("(pruebas 84, 85, 87, 88 y 91). Las dos hojas de un pliego se parecen en el texto más que dos hojas cualesquiera del mismo cuadernillo, escriba y lengua: el escriba parece haber trabajado pliego a pliego, como ya proponían Layfield y Davis (2026). Lo que más se le parece en las simulaciones son pliegos sueltos, y el verde de las plantas y la tinta también van por pliegos. Lo que une cada pliego es la forma de las palabras más que un vocabulario propio. No dice nada del significado.",
+   "(tests 84, 85, 87, 88 and 91). The two leaves of a bifolium are more alike in their text than any two leaves of the same quire, scribe and language: the scribe seems to have worked bifolium by bifolium, as Layfield and Davis (2026) already proposed. Loose bifolia are the closest match in simulations, and the green of the plants and the ink also go by bifolium. What unites each bifolium is the form of the words rather than a vocabulary of its own. It says nothing about meaning.")}</p>
 <p>{t("Los generadores de galimatías más simples (cadena de Markov, tablas y rejilla) no reproducen el Voynich. La «autocopia» reproduce varias de sus rarezas; mejorada, gana vocabulario a costa de perder la agrupación de palabras parecidas, y no genera el efecto de línea; con reglas de encaje lo gana (prueba 18), y copiando tramos de palabras gana también el orden (prueba 24), pero a costa de repetir demasiado. El Voynich combina rasgos que no aparecen juntos ni en las lenguas ni en los generadores probados.",
       "The simplest gibberish generators (Markov chain, tables and grille) do not reproduce the Voynich. «Self-citation» reproduces several of its quirks; improved, it gains vocabulary at the cost of losing the clustering of similar words, and it does not produce the line effect; with fit rules it gains it (test 18), and by copying runs of words it also gains the order (test 24), but at the cost of repeating too much. The Voynich combines features that appear together neither in the languages nor in the generators tested.")}</p>
 </div>
@@ -3226,6 +3395,10 @@ def informe(L):
 <li><a href="#p85">{t("Prueba 85: el montaje de los pliegos", "Test 85: how the bifolia were assembled")}</a></li>
 <li><a href="#p86">{t("Prueba 86: la primera palabra de la línea", "Test 86: the first word of the line")}</a></li>
 <li><a href="#p87">{t("Prueba 87: el verde por pliegos", "Test 87: the green by bifolium")}</a></li>
+<li><a href="#p88">{t("Prueba 88: qué une cada pliego", "Test 88: what unites each bifolium")}</a></li>
+<li><a href="#p89">{t("Prueba 89: texto y pintura por pliegos", "Test 89: text and paint by bifolium")}</a></li>
+<li><a href="#p90">{t("Prueba 90: cómo cambia la forma", "Test 90: how word form changes")}</a></li>
+<li><a href="#p91">{t("Prueba 91: la tinta por pliegos", "Test 91: the ink by bifolium")}</a></li>
 <li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
 <li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
 </ol></nav>""")
@@ -4290,6 +4463,9 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
     h.extend(seccion_83(L, t, n))
     h.extend(seccion_84(L, t, n))
     h.extend(secciones_85_87(L, t, n))
+    h.extend(secciones_88_89(L, t, n))
+    h.extend(secciones_90(L, t, n))
+    h.extend(secciones_91(L, t, n))
 
     # ------------------------------------------------------------- legible
     h.append(f"""<h2 id="legible">{t("Lo único legible", "The only readable parts")}</h2>
@@ -4314,7 +4490,7 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
       "Repeatability checked (21/12/2026): 45 tests re-run in a separate copy with <code>analisis/verificar_resultados.py</code>. 24 come out byte-for-byte identical and 19 identical except for the last decimal digit (relative difference ≤ 10⁻¹⁵). Tests 23 and 41 change slightly because the order in which Python walks some sets (PYTHONHASHSEED) decides random draws; over six different orders, the strictest p of test 23 ranges from 0.28 to 0.30 (published 0.30) and the contact of test 41's K3L variant from 0.11 to 0.14 bits (published 0.15), with no verdict changing. Test 4 was repeated identically on 10/12/2026; the slow tests (2, 5, 8-16, 19, 20, 22, 36, 50, 52-54, 60, 67 and 69) have not been repeated.")}</li>
 <li>{t("Organización: índice de pruebas en <code>docs/pruebas.csv</code> (scripts, semillas, resultados y orden de cada una); huellas SHA-256 de todos los resultados en <code>resultados/SHA256SUMS</code>; predicciones registradas y su huella en <code>resultados/PREDICCIONES_SELLADAS.tsv</code>. Las de las pruebas 51, 55, 60 y 67 llegaron a git junto con sus resultados, así que git no prueba que fueran antes; desde la prueba 72 cada predicción se sella con un commit propio antes de comprobarla.",
       "Organisation: test index in <code>docs/pruebas.csv</code> (scripts, seeds, results and command of each); SHA-256 of every result file in <code>resultados/SHA256SUMS</code>; registered predictions and their hashes in <code>resultados/PREDICCIONES_SELLADAS.tsv</code>. Those of tests 51, 55, 60 and 67 reached git together with their results, so git does not prove they came first; from test 72 on, each prediction is sealed in its own commit before it is checked.")}</li>
-<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_tinta_palabras_emparejada.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/prueba_lineas_reales.py</code>, <code>analisis/prueba_cadena_margen.py</code>, <code>analisis/prueba_tinta_margen.py</code>, <code>analisis/prueba_etiquetas_anillos.py</code>, <code>analisis/prueba_ajuste_reglas.py</code>, <code>analisis/prueba_forma_tabla.py</code>, <code>analisis/prueba_columna_mensaje.py</code>, <code>analisis/prueba_tabla_escriba2.py</code>, <code>analisis/prueba_signos_embudo.py</code>, <code>analisis/prueba_tabla_estrellas.py</code>, <code>analisis/prueba_final_anterior.py</code>, <code>analisis/prueba_lineas_q.py</code>, <code>analisis/prueba_segunda_linea.py</code>, <code>analisis/prueba_deriva_tabla.py</code>, <code>analisis/prueba_diccionario_estricto_todas.py</code>, <code>analisis/prueba_aciertos_longitud.py</code>, <code>analisis/prueba_generador_completo.py</code>, <code>analisis/prueba_plantas_finas.py</code>, <code>analisis/prueba_plantas_detalle.py</code>, <code>analisis/prueba_cierre_grupos.py</code>, <code>analisis/prueba_pliegos.py</code>, <code>analisis/prueba_gesto_inicio.py</code> + <code>prueba_gesto_inicio_adicional.py</code>, <code>analisis/prueba_texto_pliegos.py</code> + <code>prueba_texto_pliegos_adicional.py</code>, <code>analisis/prueba_montaje_pliegos.py</code> + <code>prueba_montaje_pliegos_adicional.py</code>, <code>analisis/prueba_eleccion_inicio.py</code>, <code>analisis/prueba_color_pliegos.py</code> + <code>prueba_color_pliegos_adicional.py</code>, <code>analisis/prueba_pliegos_adicional.py</code>, <code>analisis/generar_informes.py</code>, <code>analisis/construir_indice_pruebas.py</code>, <code>analisis/verificar_resultados.py</code>, <code>analisis/sellar_prediccion.py</code>.</li>
+<li>{t("Scripts, con semillas fijas:", "Scripts, with fixed seeds:")} <code>analisis/voynich_analisis.py</code>, <code>analisis/hipotesis_verbosa.py</code> + <code>resumen_verbosa.py</code>, <code>analisis/hipotesis_sin_significado.py</code>, <code>analisis/hipotesis_silabas.py</code>, <code>analisis/hipotesis_autocopia.py</code>, <code>analisis/prueba_etiquetas.py</code>, <code>analisis/prueba_alternativas.py</code>, <code>analisis/preparar_aleman_medieval.py</code>, <code>analisis/preparar_romance_medieval.py</code>, <code>analisis/preparar_hebreo_medieval.py</code>, <code>analisis/prueba_hebreo_prefijos.py</code>, <code>analisis/preparar_arabe_medieval.py</code>, <code>analisis/preparar_catalan_medieval.py</code>, <code>analisis/preparar_norte_italia_medieval.py</code>, <code>analisis/preparar_alpino_medieval.py</code>, <code>analisis/prueba_alpino_diccionario_estricto.py</code>, <code>analisis/preparar_turco_anatolio.py</code>, <code>analisis/prueba_turco_aciertos.py</code>, <code>analisis/prueba_voynich_barajado.py</code>, <code>analisis/prueba_verbosa_nulo_autocopia.py</code>, <code>analisis/prueba_escribas.py</code>, <code>analisis/prueba_copiadora_linea.py</code>, <code>analisis/prueba_clave_apartada.py</code>, <code>analisis/prueba_transliteraciones.py</code>, <code>analisis/preparar_persa_chagatai.py</code>, <code>analisis/prueba_dibujos.py</code>, <code>analisis/prueba_generador_bouchard.py</code>, <code>analisis/prueba_pares_repetidos.py</code>, <code>analisis/prueba_espacios_falsos.py</code>, <code>analisis/prueba_generador_combinado.py</code>, <code>analisis/prueba_lineas.py</code>, <code>analisis/prueba_naibbe.py</code>, <code>analisis/prueba_latin_abreviado.py</code>, <code>analisis/prueba_zodiaco.py</code>, <code>analisis/prueba_clave_por_linea.py</code>, <code>analisis/prueba_autoclave_autocopia.py</code>, <code>analisis/escriba_cifrador.py</code>, <code>analisis/prueba_entradas_cortas.py</code>, <code>analisis/prueba_mecanismos_escriba.py</code>, <code>analisis/prueba_galimatias_humano.py</code>, <code>analisis/prueba_tablero_busqueda.py</code>, <code>analisis/prueba_dos_claves.py</code>, <code>analisis/prueba_linea_por_palabra.py</code>, <code>analisis/prueba_acrostico.py</code>, <code>analisis/prueba_registros.py</code>, <code>analisis/prueba_nomenclator.py</code>, <code>analisis/prueba_numeros.py</code>, <code>analisis/prueba_tinta.py</code>, <code>analisis/prueba_lenguas_inventadas.py</code>, <code>analisis/prueba_chino_tonos.py</code>, <code>analisis/prueba_iniciales_secciones.py</code>, <code>analisis/prueba_escriba_secciones.py</code>, <code>analisis/prueba_tinta_palabras.py</code>, <code>analisis/prueba_tinta_palabras_emparejada.py</code>, <code>analisis/prueba_alternancia_iniciales.py</code>, <code>analisis/prueba_sustitutos_comunes.py</code>, <code>analisis/prueba_iniciales_robustez.py</code>, <code>analisis/prueba_tabla_todas_lineas.py</code>, <code>analisis/prueba_margen_vertical.py</code>, <code>analisis/prueba_barajado_sin_autopareja.py</code>, <code>analisis/prueba_reglas_combinadas.py</code>, <code>analisis/prueba_origen_tabla.py</code>, <code>analisis/prueba_lineas_reales.py</code>, <code>analisis/prueba_cadena_margen.py</code>, <code>analisis/prueba_tinta_margen.py</code>, <code>analisis/prueba_etiquetas_anillos.py</code>, <code>analisis/prueba_ajuste_reglas.py</code>, <code>analisis/prueba_forma_tabla.py</code>, <code>analisis/prueba_columna_mensaje.py</code>, <code>analisis/prueba_tabla_escriba2.py</code>, <code>analisis/prueba_signos_embudo.py</code>, <code>analisis/prueba_tabla_estrellas.py</code>, <code>analisis/prueba_final_anterior.py</code>, <code>analisis/prueba_lineas_q.py</code>, <code>analisis/prueba_segunda_linea.py</code>, <code>analisis/prueba_deriva_tabla.py</code>, <code>analisis/prueba_diccionario_estricto_todas.py</code>, <code>analisis/prueba_aciertos_longitud.py</code>, <code>analisis/prueba_generador_completo.py</code>, <code>analisis/prueba_plantas_finas.py</code>, <code>analisis/prueba_plantas_detalle.py</code>, <code>analisis/prueba_cierre_grupos.py</code>, <code>analisis/prueba_pliegos.py</code>, <code>analisis/prueba_gesto_inicio.py</code> + <code>prueba_gesto_inicio_adicional.py</code>, <code>analisis/prueba_texto_pliegos.py</code> + <code>prueba_texto_pliegos_adicional.py</code>, <code>analisis/prueba_montaje_pliegos.py</code> + <code>prueba_montaje_pliegos_adicional.py</code>, <code>analisis/prueba_eleccion_inicio.py</code>, <code>analisis/prueba_color_pliegos.py</code> + <code>prueba_color_pliegos_adicional.py</code>, <code>analisis/prueba_union_pliegos.py</code> + <code>prueba_union_pliegos_adicional.py</code>, <code>analisis/prueba_texto_color.py</code>, <code>analisis/prueba_cambio_forma.py</code> + <code>prueba_cambio_forma_adicional.py</code>, <code>analisis/prueba_tinta_pliegos.py</code> + <code>prueba_tinta_pliegos_adicional.py</code>, <code>analisis/prueba_pliegos_adicional.py</code>, <code>analisis/generar_informes.py</code>, <code>analisis/construir_indice_pruebas.py</code>, <code>analisis/verificar_resultados.py</code>, <code>analisis/sellar_prediccion.py</code>.</li>
 </ul>
 </main></body></html>""")
     return "\n".join(h)

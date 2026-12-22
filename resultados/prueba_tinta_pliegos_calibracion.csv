@@ -1,0 +1,23 @@
+pregunta,caso,n,z,p,"p < 0,025",regla entera
+control: recto y verso de la misma hoja,tinta tal cual,54,3.7058180176881397,0.0001999600079984003,,
+control: recto y verso de la misma hoja,tinta sin pergamino,54,3.30377781180521,0.0007998400319936012,,
+control: recto y verso de la misma hoja,tinta sin pergamino ni signos,54,2.425223652080664,0.008798240351929614,,
+control: recto y verso de la misma hoja,claridad tal cual,54,3.347562302603207,0.0003999200159968006,,
+control: recto y verso de la misma hoja,claridad sin pergamino,54,3.7494084165247807,0.0001999600079984003,,
+control: recto y verso de la misma hoja,claridad sin pergamino ni signos,54,2.823681187781123,0.0013997200559888023,,
+control: recto y verso de la misma hoja,trazo tal cual,54,0.7428084513613047,0.23035392921415718,,
+control: recto y verso de la misma hoja,trazo sin pergamino,54,0.6508402233418034,0.25834833033393323,,
+control: recto y verso de la misma hoja,trazo sin pergamino ni signos,54,0.6949704993102657,0.2445510897820436,,
+pliegos,"media, comparten el 0% de la tinta",600,,,0.035,0.02
+pliegos,"media, comparten el 30% de la tinta",600,,,0.5883333333333333,0.425
+pliegos,"media, comparten el 40% de la tinta",600,,,0.945,0.8416666666666667
+pliegos,"media, comparten el 50% de la tinta",600,,,0.9966666666666667,0.9716666666666667
+pliegos,"max, comparten el 0% de la tinta",600,,,0.028333333333333335,0.018333333333333333
+pliegos,"max, comparten el 30% de la tinta",600,,,0.4983333333333333,0.3433333333333333
+pliegos,"max, comparten el 40% de la tinta",600,,,0.7999999999999999,0.6383333333333333
+pliegos,"max, comparten el 50% de la tinta",600,,,0.9783333333333332,0.9233333333333335
+texto,4 tandas comparten el 0% de las palabras y el 0% de la tinta,400,,,0.0225,0.015
+texto,4 tandas comparten el 20% de las palabras y el 50% de la tinta,400,,,0.135,0.0825
+texto,4 tandas comparten el 30% de las palabras y el 50% de la tinta,400,,,0.2575,0.165
+texto,4 tandas comparten el 40% de las palabras y el 70% de la tinta,400,,,0.65,0.5475
+texto,7 tandas comparten el 40% de las palabras y el 70% de la tinta,400,,,0.455,0.35

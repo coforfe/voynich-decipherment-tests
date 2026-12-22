@@ -190,6 +190,20 @@ Lo que sí está hecho y comprobado:
 67. **El verde va por pliegos** (prueba 87, predicción registrada): el tono del verde, separado del pergamino, se parece más dentro
     del pliego (p 0,0055) y resiste todas las condiciones. Son las mismas páginas de la prueba 82, no datos nuevos.
 
+68. **La forma, más que el vocabulario** (prueba 88, predicción registrada): lo que une las dos hojas de un pliego es cómo son las
+    palabras (forma 1,00), no unas palabras propias (0,17). Una sola obra real casi nunca lo reproduce (1 %); una mezcla de
+    dialectos, sí (hasta el 55 %). No demuestra que falte significado.
+69. **Texto y pintura, sin vínculo a la vista** (prueba 89, predicción registrada): los pliegos de texto parecido no tienen verdes más
+    parecidos (p 0,14). Solo descarta un vínculo fuerte.
+
+70. **No cambia poco a poco** (prueba 90, predicción registrada, falla): en el herbario A, los pliegos cercanos no se escriben de forma más
+    parecida que los lejanos (p 0,65 en los cuadernillos A a G, donde un cambio gradual se vería el 92 % de las veces). Si son pocas
+    costumbres que se repiten queda sin decidir: la regla dio un sí por tres milésimas que no resiste otras semillas.
+
+71. **La tinta va por pliegos** (prueba 91, predicción registrada): las dos hojas de un pliego se parecen en la tinta más que otras del mismo
+    cuadernillo (p 0,0016), tanto como el recto y el verso de una hoja; las páginas enfrentadas en el libro, no. Con el texto (88) y el
+    verde (87), es la tercera medida que apunta a un trabajo pliego a pliego. El vínculo entre tinta y texto queda sin resolver (p 0,0535).
+
 ## Qué es lo que se ha guardado
 
 El texto no está en ningún alfabeto conocido. La transliteración **EVA** asigna letras latinas arbitrarias a cada
@@ -3148,6 +3162,226 @@ colores se usan. Lo más sencillo es que cada pliego se pintara de una vez, con 
 el color en fotografías, no el pigmento. La humedad o el envejecimiento de cada pliego también podrían cambiar su verde. No dice
 si se pintó al escribir o mucho después.
 
+## Pruebas 88 y 89: qué une cada pliego, y si texto y pintura van juntos (2026-12-21)
+
+### Octogésima octava prueba: ¿qué une el texto de cada pliego? (predicción registrada)
+
+Scripts: [analisis/prueba_union_pliegos.py](analisis/prueba_union_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_union_pliegos_adicional.py](analisis/prueba_union_pliegos_adicional.py). Semilla 20261288. Datos:
+`resultados/prueba_union_pliegos_prediccion.json`, `resultados/prueba_union_pliegos_libros.csv`,
+`resultados/prueba_union_pliegos_calibracion.csv`, `resultados/prueba_union_pliegos_medidas.csv`,
+`resultados/prueba_union_pliegos_azar.csv` y `resultados/prueba_union_pliegos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: las dos hojas de un pliego se parecen más de lo que explica escribirlas sueltas (prueba 85). ¿Las une un vocabulario
+  propio, como cuando cambia el asunto, o una costumbre en la forma de las palabras?
+- *Método*: 4.160 libros con las páginas del Voynich y una unidad de pliego conocida. **PALABRAS**: cada pliego, un pasaje distinto
+  de un texto real. **COSTUMBRE**: palabras al azar, pero cada pliego prefiere unas parejas de signos. **COPIA**: palabras al azar,
+  y una parte copiada de lo ya escrito en el pliego. **MIXTA**: costumbre más una de las otras. La mitad usa las palabras del
+  Voynich y la otra mitad las de 26 textos reales.
+- *Medidas*, entre las dos hojas de un pliego: palabras raras, palabras frecuentes, forma (parejas de signos de las palabras que las
+  páginas no comparten) y variantes (palabras a un signo de distancia).
+- *Control positivo*: ve costumbre de forma en el 98-100 % de los libros de COSTUMBRE y, por error, en el 1 % de los de PALABRAS y
+  COPIA. Ve vocabulario propio en el 98-100 % de estos dos y en el 0,3 % de los de COSTUMBRE. En los de MIXTA reconoce solo la mitad.
+- *Cambios durante la calibración, sin mirar el Voynich*: el primer diseño acertaba por la fuerza de la señal y no por su clase; en el
+  segundo, PALABRAS no tenía variación de hoja. Se añadió MIXTA y se renunció a separar siempre asunto y copia.
+- *Regla*: hay costumbre de forma si COSTUMBRE y MIXTA suman al menos 0,80; hay vocabulario propio si PALABRAS, COPIA y MIXTA suman
+  al menos 0,80, y no lo hay si suman 0,20 o menos.
+- *Lo ya visto*: en la prueba 84, los signos solos daban más señal (z 7,0) que las palabras solas (z 3,5).
+- *Predicción*: hay costumbre de forma; el vocabulario propio no llega a 0,80; gana COSTUMBRE; el ganador encaja.
+- *Sello*: commit local `4f37a38`, antes de comprobar.
+
+**Resultado.** Proporción de los 100 libros más cercanos:
+
+| Análisis | PALABRAS | COSTUMBRE | COPIA | MIXTA | Percentil de encaje |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Principal** | 0,00 | 0,83 | 0,00 | 0,17 | 91,6 |
+| Solo libros con palabras del Voynich | 0,00 | 0,82 | 0,00 | 0,18 | 94,8 |
+| Solo libros con palabras de textos reales | 0,00 | 0,85 | 0,00 | 0,15 | 97,1 |
+
+Según la regla, **hay costumbre de forma y no hay vocabulario propio**. Se cumplen las cuatro predicciones. En libros con una unidad de
+pliego como la del Voynich:
+
+| Fuente | Raras | Frecuentes | Forma | Variantes |
+|:--|:--:|:--:|:--:|:--:|
+| **Voynich** | 0,24 | 0,30 | 0,62 | 0,35 |
+| COSTUMBRE | 0,26-0,27 | 0,43-0,50 | 0,54-0,58 | 0,17-0,26 |
+| PALABRAS | 0,82-0,89 | 0,44-0,96 | −0,38 a 0,18 | −0,01 a 0,03 |
+| COPIA | 0,90-0,97 | 0,33 | 0,00-0,12 | 0,14-0,16 |
+
+Las cuatro medidas superan al azar en el Voynich (z 3,5 las raras; 4,5 las frecuentes; 7,2 la forma; 6,2 las variantes).
+
+*Añadido tras ver los datos* (`resultados/prueba_union_pliegos_adicional.csv` y `resultados/prueba_union_pliegos_miscelanea.csv`). Los
+libros de PALABRAS se fabricaron sorteando palabras de un pasaje. ¿Pasa lo mismo con pasajes reales tal cual, de una obra o de varias
+obras de la misma lengua o de dialectos vecinos?
+
+| Libros con sentido | Libros | Forma (media) | «Costumbre de forma» | Como el Voynich: forma sí, vocabulario no |
+|:--|:--:|:--:|:--:|:--:|
+| Una sola obra | 320 | 0,19 | 56 % | 1 % |
+| Varias obras de la misma lengua o dialectos vecinos | 320 | 0,43 | 86 % | 19 % |
+| De ellos, dialectos del norte de Italia | 40 | 0,72 | 100 % | 55 % |
+
+**Esto corrige la calibración**: la mitad de los libros de una sola obra también se clasifican como «costumbre de forma», no el 1 %. Lo que
+una sola obra casi nunca da es el resultado completo del Voynich, ni una forma tan marcada (0,6 % de los libros). En cambio, un libro que
+reúna textos de dialectos u ortografías distintas sí puede darlo.
+
+El resultado se repite con Takahashi y Claston, sin los pliegos centrales y en las dos mitades del libro (forma 1,00 y vocabulario de 0,12
+a 0,14 en todos). De 66 parejas de signos, 42 varían por pliegos con p < 0,05 y 8 resisten Bonferroni; las que más, «ey», «ok» y las
+iniciales «c» y «d».
+
+**Límite.** Los pliegos se distinguen por cómo son las palabras más que por de qué hablan, pero eso no demuestra que falte significado. Lo
+explicarían una costumbre que cambia de una sesión a otra, una clave que cambia por pliego o fuentes con ortografías distintas. Las mezclas de
+costumbre y vocabulario se reconocen mal, así que puede quedar una parte de vocabulario propio.
+
+### Octogésima novena prueba: ¿van juntos el texto y la pintura de los pliegos? (predicción registrada)
+
+Script: [analisis/prueba_texto_color.py](analisis/prueba_texto_color.py). Semilla 20261289. Datos:
+`resultados/prueba_texto_color_prediccion.json`, `resultados/prueba_texto_color_calibracion.csv` y
+`resultados/prueba_texto_color.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: el texto y el verde van cada uno por pliegos (pruebas 84 y 87). Si cada pliego se escribió y se pintó en la misma tanda,
+  los de texto parecido deberían tener verdes parecidos.
+- *Medida*: correlación entre el parecido del texto y el del verde en las 210 parejas de 21 pliegos del herbario (lengua A, mano 1),
+  sin la media de su cuadernillo y descontando la longitud. Nulo: 50.000 repartos de los pliegos dentro de su cuadernillo.
+- *Control positivo*, con tandas falsas: si comparten el 40 % de las palabras y el 70 % del verde, se detecta el 92-97 % de las veces;
+  con el 20 % y el 50 %, solo el 54-57 %; sin nada en común, el 5 %.
+- *Regla*: van juntos si p < 0,05 y p ≤ 0,10 quitando cada cuadernillo. Un resultado negativo solo descarta un vínculo fuerte.
+- *Predicción*: sin señal, por la poca potencia ante un vínculo moderado.
+- *Sello*: commit local `0a18bee`, antes de comprobar.
+
+**Resultado.**
+
+| Medida | Pliegos | Correlación (azar) | z | p |
+|:--|:--:|:--:|:--:|:--:|
+| **Texto y verde** | 21 | 0,05 (−0,01) | 1,1 | 0,14 |
+| Quitando un cuadernillo cada vez | 17-19 | −0,03 a 0,14 | −0,2 a 1,5 | 0,071 a 0,54 |
+| Solo parejas del mismo cuadernillo (secundaria) | 21 | −0,08 (−0,07) | −0,4 | 0,65 |
+| Texto y color de la prueba 82 (secundaria) | 21 | 0,08 (0,00) | 1,5 | 0,077 |
+| Texto y pergamino (control) | 21 | −0,03 (−0,02) | −0,1 | 0,50 |
+
+**Sin señal**, como se había previsto. No parece que las mismas tandas marquen con fuerza el texto y la pintura.
+
+**Límite.** Con 21 pliegos, un vínculo moderado se habría escapado casi la mitad de las veces: la prueba no demuestra que se pintara en otro
+momento.
+
+## Prueba 90: ¿cómo cambia la costumbre de un pliego a otro? (2026-12-21)
+
+### Nonagésima prueba: ¿la forma cambia poco a poco o a saltos? (predicción registrada)
+
+Scripts: [analisis/prueba_cambio_forma.py](analisis/prueba_cambio_forma.py) y, añadido tras ver el resultado,
+[analisis/prueba_cambio_forma_adicional.py](analisis/prueba_cambio_forma_adicional.py). Semilla 20261290. Datos:
+`resultados/prueba_cambio_forma_prediccion.json`, `resultados/prueba_cambio_forma_libros.csv`,
+`resultados/prueba_cambio_forma_calibracion.csv`, `resultados/prueba_cambio_forma_parecidos.csv` y
+`resultados/prueba_cambio_forma.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: a cada pliego lo une la forma de sus palabras (prueba 88). ¿Esa costumbre evoluciona poco a poco, como una mano que cambia,
+  o son pocas costumbres que se repiten, como unas pocas claves, fuentes o dialectos?
+- *Datos*: los 23 pliegos completos del herbario en lengua A y mano 1 (cuadernillos A a G, O y Q). Es el único grupo con bastantes
+  pliegos de la misma mano, lengua y sección; el resultado vale solo para él.
+- *Medida*: parecido entre pliegos en parejas de signos, multiplicando solo hojas distintas para que el ruido no cuente.
+- *Dos preguntas*:
+  - **pocas costumbres**: un clasificador da una nota de 0 a 1, tras aprender con 3.000 libros fabricados y 1.440 de textos reales
+    (pliegos de 2 o 3 obras, una obra que se convierte en otra, o mezclas propias de cada pliego);
+  - **orden**: ¿se parecen más los pliegos de cuadernillos cercanos? Nulo: 20.000 repartos de los pliegos entre los sitios.
+- *Control positivo*: con libros nuevos o de lenguas no vistas, reconoce las pocas costumbres el 57-63 % de las veces, con un 5 % de
+  error. En el hebreo no las ve (2 %). El orden de un libro que cambia poco a poco se ve el 91 % de las veces, y por error el 4 %.
+- *Cambios durante la calibración, sin mirar del Voynich más que la fuerza de la señal*: el primer diseño aprendía solo de libros
+  fabricados y fallaba con textos reales. Tampoco se distinguían «poco a poco» y «cada pliego lo suyo» sin usar el orden, y se juntaron.
+- *Regla*: pocas costumbres, sí si la nota llega a 0,675 y no si no pasa de 0,147. Orden, sí si p < 0,05 y p ≤ 0,10 sin cada cuadernillo.
+- *Lo ya visto*: en las pruebas 58 y 76, las iniciales del herbario A cambian algo con la distancia (p 0,041 y 0,017).
+- *Predicción*: el parecido sigue el orden del libro; no sale un sí a pocas costumbres; el Voynich encaja entre los libros.
+- *Sello*: commit local `77a4735`, antes de comprobar.
+
+**Resultado.**
+
+| Análisis | Pliegos | Nota de «pocas costumbres» (sí desde 0,675) | Orden: z | Orden: p |
+|:--|:--:|:--:|:--:|:--:|
+| **Principal** | 23 | 0,678 | 2,1 | 0,039 |
+| Sin cada cuadernillo | 19-22 | | 0,4 a 3,9 | 0,005 a 0,28 |
+| Solo cuadernillos A a G | 21 | | −0,5 | 0,65 |
+| Sin el primer signo de cada palabra | 23 | 0,558 | 2,5 | 0,027 |
+| Takahashi | 23 | 0,645 | 2,3 | 0,031 |
+| Claston | 23 | 0,754 | 2,8 | 0,016 |
+
+**Fallan dos de las tres predicciones.** El orden no resiste: depende de los pliegos O y Q, los más alejados. Y la nota da un «sí» a pocas
+costumbres por tres milésimas. El encaje es bueno (percentil 48).
+
+*Añadido tras ver los datos* (`resultados/prueba_cambio_forma_adicional.csv` y `resultados/prueba_cambio_forma_pliegos.csv`):
+- **El «sí» no se sostiene.** Con otras cinco semillas del clasificador, la nota (0,63-0,66) queda por debajo del corte en las cinco. Lo
+  prudente es dejarlo **sin decidir**. Queda un indicio: llegan a esa nota el 62-63 % de los libros con pocas costumbres y el 5-6 % de
+  los demás.
+- **La ausencia de cambio gradual sí es informativa.** La regla del orden no se había calibrado entera. Un libro fabricado que cambia
+  poco a poco la supera el 87 % de las veces, y en los cuadernillos A a G solos se ve el 92 %.
+- Los pliegos A f3-f6, C f17-f24, G f51-f54, G f52-f53, O f87-f90 y Q f93-f96 forman el grupo más separado, igual en las tres
+  transliteraciones. Es una descripción, no una prueba de que sean una clase aparte.
+
+**Límite.** Son 23 pliegos de una sola sección. Se descarta un cambio poco a poco en el orden actual y tan marcado como el de los libros
+fabricados; podría ser más débil, o seguir otro orden si los pliegos se escribieron sueltos (prueba 85). La prueba no separa una clave de
+una fuente ni de un dialecto.
+
+## Prueba 91: la tinta de los pliegos (2026-12-22)
+
+### Nonagésima primera prueba: ¿cambia la tinta de un pliego a otro, y va con el texto? (predicción registrada)
+
+Scripts: [analisis/prueba_tinta_pliegos.py](analisis/prueba_tinta_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_tinta_pliegos_adicional.py](analisis/prueba_tinta_pliegos_adicional.py). Semilla 20261291. Datos:
+`resultados/prueba_tinta_pliegos_prediccion.json`, `resultados/prueba_tinta_pliegos_rasgos.csv`,
+`resultados/prueba_tinta_pliegos_calibracion.csv`, `resultados/prueba_tinta_pliegos.csv` y
+`resultados/prueba_tinta_pliegos_adicional.csv`.
+
+**Antes de mirar.**
+- *Preguntas*: si cada pliego se escribió en una sesión, su tinta debería parecerse más dentro del pliego (**pliegos**). Y si la sesión
+  es lo que cambia la forma de las palabras (prueba 88), los pliegos de texto parecido tendrían tintas parecidas (**texto**).
+- *Medida*: en las 109 páginas del herbario de las pruebas 82 y 87, solo la escritura, sin dibujo, contornos ni calcos. Tono del centro
+  del trazo (claridad, a y b) respecto al pergamino de al lado, a 2000 px. Se descuenta lo que predicen el color del pergamino y, en la
+  primera pregunta, los signos de cada página.
+- *Nulos*: para los pliegos, otros emparejamientos de hojas del mismo cuadernillo y mano; para el texto, los pliegos barajados dentro
+  de su cuadernillo (21 pliegos, lengua A y mano 1).
+- *Control positivo*: el tono reconoce que recto y verso son de la misma hoja (z 2,4; 3,3 sin descontar los signos). Con la regla
+  entera, pliegos falsos que comparten el 40 % de la tinta se detectan el 84 % de las veces; sin nada en común, el 2 %. En la pregunta
+  del texto, un vínculo fuerte se vería solo el 35-55 %: **ahí un resultado negativo no es informativo**.
+- *Cambio durante la calibración, sin mirar pliegos*: se quitó la dispersión de la claridad, que no reconocía la misma hoja (z −0,3).
+- *Regla*: cada pregunta, p < 0,025. Pliegos: además p < 0,05 sin los centrales y descontando la distancia, y p ≤ 0,10 sin cada
+  cuadernillo. Texto: p ≤ 0,10 sin cada cuadernillo.
+- *Lo ya visto*: texto y verde van por pliegos (84, 85, 87 y 88). La tinta (43, 49 y 65) solo se había medido dentro de la página.
+- *Predicción*: la tinta va por pliegos; no se ve vínculo con el texto.
+- *Sello*: commit local `87893f9`, antes de comprobar.
+
+**Resultado.**
+
+| Pregunta | Medida | Pliegos | z | p |
+|:--|:--|:--:|:--:|:--:|
+| **Pliegos** | **Tono de la tinta** | 23 | 3,1 | 0,0016 |
+| Pliegos | Sin los pliegos centrales | 15 | 2,9 | 0,0048 |
+| Pliegos | Descontando la distancia | 23 | 3,2 | 0,0013 |
+| Pliegos | Sin cada cuadernillo | 19-21 | 1,7 a 3,5 | 0,0006 a 0,046 |
+| **Texto** | **Parejas de signos y tinta** | 21 | 1,9 | 0,0535 |
+| Texto | Sin cada cuadernillo | 17-19 | 1,0 a 2,2 | 0,035 a 0,17 |
+| Texto | Verde (87) y tinta (secundaria) | 21 | 0,9 | 0,19 |
+
+**La tinta va por pliegos**, con todas las condiciones cumplidas. Con el texto no llega a verse vínculo; apunta en ese sentido, pero no
+pasa el corte. Se cumplen las dos predicciones.
+
+*Añadido tras ver los datos*: ¿sesiones, o la misma piel? Parecido de la tinta entre páginas, menos el medio de su grupo:
+
+| Páginas que se comparan | Parejas | Parecido | z | p |
+|:--|:--:|:--:|:--:|:--:|
+| Recto y verso de la misma hoja | 54 | 0,13 | 2,4 | 0,007 |
+| Las dos hojas del pliego, misma cara de la piel | 46 | 0,16 | 2,7 | 0,007 |
+| Las dos hojas del pliego, caras opuestas | 46 | 0,20 | 3,2 | 0,001 |
+| Páginas enfrentadas en el libro, de pliegos distintos | 24 | −0,17 | −1,7 | 0,96 |
+
+- Las dos hojas de un pliego se parecen en la tinta tanto como las dos caras de una hoja. Las páginas que hoy están enfrentadas, no.
+- Compartir la cara de la piel no añade parecido (p 0,83), y el color del pergamino tampoco iba por pliegos (prueba 87, p 0,21).
+- De los rasgos sueltos, los que más van por pliegos son la claridad de la tinta (z 3,5) y el grosor del trazo (z 3,1). Pueden ser lo
+  mismo: una tinta más oscura se ve más gruesa.
+
+**Límite.** Es la misma sección y son casi las mismas páginas de las pruebas 82 y 87. Encaja con pliegos escritos cada uno de una vez, pero no
+descarta que una piel absorba la tinta de otra manera en toda su superficie. No dice nada del significado, y no aclara si la costumbre de la
+prueba 88 cambia con la sesión: para eso harían falta más pliegos.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3176,8 +3410,11 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   por su forma, siempre con las mismas líneas y con recto y verso por separado.
 - Arreglar en el generador lo que ya no depende del principio de línea: palabras algo largas, demasiada variedad de letras y
   demasiada agrupación por parecido (prueba 86).
-- Buscar qué da a cada pliego más unidad de la que explica escribirlo suelto (prueba 85): el tema, la sesión o la mano.
-- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84 y 85), con un control de que el
+- Decidir si el herbario A usa pocas costumbres que se repiten (prueba 90, sin decidir): hace falta una medida más potente que la nota
+  del clasificador, o ver si el grupo separado (A f3-f6, C f17-f24, G f51-f54, G f52-f53, O y Q) coincide con algo ajeno al texto.
+- Repetir la tinta y el texto por pliegos (prueba 91) en otras secciones, con permiso de descarga: con más pliegos se podría ver si la
+  forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
+- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84, 85 y 88), con un control de que el
   método recupera un orden conocido.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
   etiquetas y con las entradas de otras secciones que también son cortas.
@@ -3376,6 +3613,13 @@ python3 -I analisis/prueba_montaje_pliegos_adicional.py .       # prueba 85, an�
 python3 -I analisis/prueba_eleccion_inicio.py . comprobar       # prueba 86, 30 segundos con 6 procesos; predicción ya sellada (commit ed46bd3)
 python3 -I analisis/prueba_color_pliegos.py . comprobar         # prueba 87, 25 segundos con 6 procesos; predicción ya sellada (commit b3350b7)
 python3 -I analisis/prueba_color_pliegos_adicional.py .         # prueba 87, análisis añadido, 1 segundo
+python3 -I analisis/prueba_union_pliegos.py . comprobar         # prueba 88, 1 segundo; predicción ya sellada (commit 4f37a38; calibrar, 40 segundos)
+python3 -I analisis/prueba_union_pliegos_adicional.py .         # prueba 88, análisis añadido, 10 segundos con 6 procesos
+python3 -I analisis/prueba_texto_color.py . comprobar           # prueba 89, 2 segundos; predicción ya sellada (commit 0a18bee; calibrar, 25 segundos)
+python3 -I analisis/prueba_cambio_forma.py . comprobar          # prueba 90, 4 segundos; predicción ya sellada (commit 77a4735; calibrar, 55 segundos)
+python3 -I analisis/prueba_cambio_forma_adicional.py .          # prueba 90, análisis añadido, 1 minuto con 6 procesos
+python3 -I analisis/prueba_tinta_pliegos.py . comprobar         # prueba 91, 25 segundos con 6 procesos; predicción ya sellada (commit 87893f9; calibrar, 40 segundos)
+python3 -I analisis/prueba_tinta_pliegos_adicional.py .         # prueba 91, análisis añadido, 1 segundo
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4
