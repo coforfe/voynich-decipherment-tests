@@ -54,3 +54,5 @@ prueba	archivo	sha256	fecha	sellado
 100	resultados/prueba_costumbre_hoja_al_registrar.py.txt	06435162d63e783554912171dc958096fcec573a9eca99d4b9608ed77d152cb2	2026-12-22T17:38:22+01:00	commit local propio, antes de comprobar
 102	resultados/prueba_ajuste_orden_prediccion.json	adfa4c37f55407cb97014301f6ac7ad486bfbc1f10d51941643c7534ad26e4d0	2026-12-22T18:31:36+01:00	commit local propio, antes de comprobar
 102	resultados/prueba_ajuste_orden_al_registrar.py.txt	234d3f97b4c9a82e9ffd6d498eee339e553e0056c6fb4a64fdae99a272ed0530	2026-12-22T18:31:36+01:00	commit local propio, antes de comprobar
+103	resultados/prueba_longitudes_vecinas_prediccion.json	53a59d1bb76e6f602e759847c6e0934d77418dda19911f97b11302d42c3fdf27	2026-12-22T20:04:10+01:00	commit local propio, antes de comprobar
+103	resultados/prueba_longitudes_vecinas_al_registrar.py.txt	50ce6a6c5b0249b4d36504eb3c2f02a01643e7f58a0ae1ba266efb35aa6bfd88	2026-12-22T20:04:10+01:00	commit local propio, antes de comprobar

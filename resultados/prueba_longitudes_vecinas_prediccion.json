@@ -1,0 +1,107 @@
+{
+ "prueba": 103,
+ "fecha": "2026-12-22T20:04:10+01:00",
+ "script_sha256": "50ce6a6c5b0249b4d36504eb3c2f02a01643e7f58a0ae1ba266efb35aa6bfd88",
+ "parametros": {
+  "barajados": 1000,
+  "barajados_calibracion": 300,
+  "alfa": 0.01,
+  "textos_por_control": 20,
+  "subida_plantada": 0.08
+ },
+ "controles": {
+  "21000 palabras · nada": {
+   "nada": 19,
+   "línea": 1
+  },
+  "21000 palabras · página": {
+   "página": 19,
+   "línea": 1
+  },
+  "21000 palabras · línea": {
+   "línea": 20
+  },
+  "21000 palabras · vecinas": {
+   "vecinas": 20
+  },
+  "7000 palabras · nada": {
+   "nada": 20
+  },
+  "7000 palabras · página": {
+   "página": 18,
+   "vecinas": 1,
+   "nada": 1
+  },
+  "7000 palabras · línea": {
+   "línea": 19,
+   "nada": 1
+  },
+  "7000 palabras · vecinas": {
+   "vecinas": 20
+  }
+ },
+ "maximo_de_las_22_lenguas_no_semiticas": {
+  "bloque": [
+   0.022292501328431,
+   "Turco anatolio en verso"
+  ],
+  "página": [
+   0.02004402110851374,
+   "Turco anatolio en verso"
+  ],
+  "línea": [
+   0.028779860160218638,
+   "Latín (César)"
+  ],
+  "línea y letras": [
+   0.020609016791012864,
+   "Latín (César)"
+  ]
+ },
+ "hebreo_y_arabe": {
+  "bloque": [
+   0.01616780781238235,
+   0.05155742020436374
+  ],
+  "página": [
+   0.015911771040949176,
+   0.049305426071112685
+  ],
+  "línea": [
+   -0.004589305175959673,
+   0.034173833354117486
+  ],
+  "línea y letras": [
+   0.011262309091477046,
+   0.024498792294231145
+  ]
+ },
+ "particulas_pegadas": {
+  "bloque": [
+   -0.005272792975118965,
+   0.049828586690627896
+  ],
+  "página": [
+   -0.00573793191991894,
+   0.04692869417771021
+  ],
+  "línea": [
+   -0.009992132202516133,
+   0.032516664032675766
+  ],
+  "línea y letras": [
+   -0.00672199275034906,
+   0.028231340109985632
+  ]
+ },
+ "lo_ya_visto": "Voynich B, nivel de bloque: +0,082 (prueba 102, con la primera y última letra iguales al barajar). En todo el B la información entre longitudes pasa el barajado de página y sitio (prueba 97). El signo positivo del Voynich entero, publicado por Gaskell y Bowern (2022). No se ha mirado: el A, las secciones, el nivel de línea, los espacios dudosos ni otros alfabetos.",
+ "regla": "Voynich B entero y Voynich A entero se clasifican como los controles (alfa 0,01). Secciones del B (estrellas, balneológica, herbario y resto): la relación es general si las cuatro dan positivo en el nivel de página con p < 0,0125. Lengua: el B se sale de las 22 no semíticas si en el nivel de línea supera el máximo de todas ellas. Se describe además si queda dentro de lo que dan el hebreo, el árabe y las lenguas con partículas pegadas.",
+ "prediccion": [
+  "Voynich B: vecinas (pasa el nivel de línea).",
+  "Voynich A: pasa al menos el nivel de página.",
+  "Las cuatro secciones del B dan positivo en el nivel de página.",
+  "En el nivel de línea, el B supera a las 22 lenguas no semíticas."
+ ],
+ "refutaria": "Si el B no pasa el nivel de línea, el rasgo es de líneas o páginas enteras y no de palabras vecinas.",
+ "segundos": 80
+}
