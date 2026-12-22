@@ -27,7 +27,7 @@ ROOT = Path(sys.argv[1]).resolve()
 RES = ROOT / "resultados"
 OUT = ROOT / "informes"
 OUT.mkdir(exist_ok=True)
-FECHA = "2026-12-21"
+FECHA = "2026-12-22"
 
 # ---------------------------------------------------------------------------
 # Datos
@@ -424,6 +424,8 @@ h3{font-size:1.05rem;margin:22px 0 6px}
 .resumen p{margin:.35em 0}
 .veredicto{display:inline-block;font-weight:600;font-size:.85rem;padding:2px 10px;border-radius:12px;margin-bottom:6px}
 .no{background:#fde8e8;color:#9b1c1c}.parcial{background:#fef3c7;color:#8a5a00}.dato{background:#e1effe;color:#1e429f}
+.tanda{border-top:2px solid #c9cfd8;padding:14px 0 6px}
+.tanda h3{font-size:1.15rem;margin:4px 0 8px}.tanda summary{cursor:pointer;font-weight:600}.tanda li{margin:.3em 0}
 .nota{background:var(--warn);padding:10px 14px;border-radius:4px;font-size:.92rem}
 table{border-collapse:collapse;margin:12px auto;font-size:.9rem;width:auto}
 th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:center;vertical-align:middle}
@@ -3947,6 +3949,55 @@ def secciones_113(L, t, n):
     return h if L == "es" else [x.replace(" %", "%") for x in h]
 
 
+def _md(x):
+    """Un trozo de Markdown del README (párrafos, listas de dos niveles, negrita, cursiva y enlaces) en HTML; los números de prueba enlazan con su apartado."""
+    def linea(s):
+        s = s.replace("&", "&amp;").replace("<", "&lt;")
+        s = re.sub(r"\((?:pruebas?|tests?) [^()]*\)", lambda m: re.sub(r"(?<![\w.,])(\d{1,3})(?!\w|\.\d)", r'<a href="#p\1">\1</a>', m.group(0)), s)
+        s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+        return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s))
+    out = []
+    for b in re.split(r"\n\s*\n", x.strip()):
+        if fig := re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", b.strip()):
+            datos = base64.b64encode((ROOT / fig.group(2)).read_bytes()).decode()
+            out.append(f'<figure><img src="data:image/jpeg;base64,{datos}" alt="{html.escape(fig.group(1))}">')
+            continue
+        if out and out[-1].startswith("<figure>") and not out[-1].endswith("</figure>"):
+            out[-1] += f"<figcaption>{linea(' '.join(b.split()).strip('*'))}</figcaption></figure>"
+            continue
+        if not re.match(r"\s*- ", b):
+            out.append(f"<p>{linea(' '.join(b.split()))}</p>")
+            continue
+        puntos = []
+        for k in re.split(r"\n(?=- )", b.strip()):
+            uno, *sub = re.split(r"\n  - ", k[2:])
+            puntos.append(f"<li>{linea(' '.join(uno.split()))}" + (f"<ul>{''.join(f'<li>{linea(chr(32).join(y.split()))}</li>' for y in sub)}</ul>" if sub else "") + "</li>")
+        out.append(f"<ul>{''.join(puntos)}</ul>")
+    return "\n".join(out)
+
+
+def principio(L, t):
+    """Resumen ejecutivo y cambios recientes, tomados del README de cada idioma para que digan lo mismo. La última tanda, abierta; las anteriores, plegadas."""
+    s = (ROOT / ("README.es.md" if L == "es" else "README.md")).read_text(encoding="utf-8")
+    trozo = lambda a, b: s[s.index(a) + len(a):s.index(b)]     # noqa: E731
+    rec, tod = t("## Cambios recientes y conclusiones\n", "## Recent changes and conclusions\n"), t("## Todas las pruebas, en orden\n", "## All the tests, in order\n")
+    res = trozo(t("## Resumen ejecutivo\n", "## Executive summary\n"), rec)
+    res = res[res.index("\n- ") + 1:]
+    res = res[:re.search(r"\n\n(?!- )", res).start()]
+    tandas = [k.split("\n", 1) for k in re.split(r"^### ", re.sub(r"^---$", "", trozo(rec, tod), flags=re.M), flags=re.M)[1:]]
+    h = [f"""<p class="meta">{t("Ir a", "Jump to")}: <a href="#recientes">{t("Cambios recientes", "Recent changes")}</a> · <a href="#hipotesis">{t("Resumen por hipótesis", "Summary by hypothesis")}</a> · <a href="#contenido">{t("Contenido", "Contents")}</a></p>
+<h2 id="resumen">{t("Resumen ejecutivo", "Executive summary")}</h2>
+{_md(res)}
+<h2 id="recientes">{t("Cambios recientes y conclusiones", "Recent changes and conclusions")}</h2>
+<p>{t("Lo último, arriba. Las tandas anteriores se conservan debajo, tal como se escribieron; se abren con un clic.", "Latest first. Earlier batches stay below as they were written; click to open them.")}</p>"""]
+    for k, (tit, cuerpo) in enumerate(tandas):
+        h.append(f'<section class="tanda"><h3>{tit.strip()}</h3>\n{_md(cuerpo)}</section>' if k == 0 else
+                 f'<section class="tanda"><details><summary>{tit.strip()}</summary>\n{_md(cuerpo)}</details></section>')
+    h.append(f"""<h2 id="hipotesis">{t("Resumen por hipótesis", "Summary by hypothesis")}</h2>
+<p>{t("Detalle de las primeras pruebas, hipótesis por hipótesis.", "Detail of the first tests, hypothesis by hypothesis.")}</p>""")
+    return h
+
+
 def informe(L):
     es = L == "es"
     t = (lambda a, b: a if es else b)
@@ -3962,10 +4013,11 @@ def informe(L):
 <div class="meta">{t("Informe vivo, actualizado con cada prueba", "Living report, updated after each test")} ·
 {t("Última actualización", "Last updated")}: {FECHA} · <a href="{otro}">{t("English version", "Versión en español")}</a></div>"""]
 
+    h.extend(principio(L, t))
+
     # ------------------------------------------------------------- resumen general
     h.append(f"""<div class="resumen">
-<p><strong>{t("Resumen ejecutivo.", "Executive summary.")}</strong>
-{t("No se ha conseguido traducir el manuscrito. Tampoco existe ninguna traducción aceptada por los especialistas.",
+<p>{t("No se ha conseguido traducir el manuscrito. Tampoco existe ninguna traducción aceptada por los especialistas.",
    "The manuscript has not been translated, and no translation is accepted by specialists either.")}
 {t("Se han probado cuatro hipótesis, cada una con controles que muestran qué puede detectar el método:",
    "Four hypotheses have been tested, each with controls that show what the method can detect:")}</p>
@@ -4118,7 +4170,7 @@ def informe(L):
 <p>{t("Los generadores de galimatías más simples (cadena de Markov, tablas y rejilla) no reproducen el Voynich. La «autocopia» reproduce varias de sus rarezas; mejorada, gana vocabulario a costa de perder la agrupación de palabras parecidas, y no genera el efecto de línea; con reglas de encaje lo gana (prueba 18), y copiando tramos de palabras gana también el orden (prueba 24), pero a costa de repetir demasiado. El Voynich combina rasgos que no aparecen juntos ni en las lenguas ni en los generadores probados.",
       "The simplest gibberish generators (Markov chain, tables and grille) do not reproduce the Voynich. «Self-citation» reproduces several of its quirks; improved, it gains vocabulary at the cost of losing the clustering of similar words, and it does not produce the line effect; with fit rules it gains it (test 18), and by copying runs of words it also gains the order (test 24), but at the cost of repeating too much. The Voynich combines features that appear together neither in the languages nor in the generators tested.")}</p>
 </div>
-<nav><strong>{t("Contenido", "Contents")}</strong><ol>
+<nav id="contenido"><strong>{t("Contenido", "Contents")}</strong><ol>
 <li><a href="#datos">{t("Datos y estadística básica", "Data and basic statistics")}</a></li>
 <li><a href="#p1">{t("Prueba 1: sustitución simple", "Test 1: simple substitution")}</a></li>
 <li><a href="#p2">{t("Prueba 2: cifrado verboso", "Test 2: verbose cipher")}</a></li>

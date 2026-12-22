@@ -422,3 +422,6 @@ etiquetas. Todos estaban ya guardados. No descargan nada.
 La 109 usa ZL3b y catorce textos que conservan sus párrafos: César, Descartes, Plinio (libro 16, guardado con el repositorio de Naibbe), Quijote, Manzoni, Fontane, Austen, Ackermann, Boccaccio, Muntaner,
 Curial, Albo, Nissim de Gerona e Ibn al-Baytar. La 110 y la 111 usan ZL3b, los escribas de las pruebas 78 y 105 con sus textos, y los 26 textos reales de la prueba 3 y siguientes. La 112 usa los siete textos en
 verso y los manuscritos de CREMMA de las pruebas 62 y 63, y doce textos en prosa. La 113 usa el orden de los pliegos de la 107 y la tinta medida en la 91 sobre fotos ya guardadas. No descargan nada.
+
+Las imágenes de `docs/img/pruebas/` (README e informe) son recortes de fotos ya guardadas de Beinecke MS 408: f75r, f71r, f88r y f103r (`raw/beinecke/secciones_2000/`) y f23r, f33r, f40v, f44v y f57r
+(`raw/beinecke/herbario_2000/`), con marcas añadidas a mano por `analisis/imagenes_readme.py`. Rige la misma advertencia de derechos de Yale. No descargan nada.

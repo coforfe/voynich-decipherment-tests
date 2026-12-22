@@ -18,6 +18,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   - El orden de las palabras es débil.
   - Cada línea funciona como una unidad.
   - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
+  - Los párrafos, en cambio, acaban como en una lengua: en palabras más largas y más raras (prueba 109).
 - **Las iniciales de línea se enlazan.** Lo describió antes tavie, en 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); aquí se
   confirma por separado. La primera letra de cada línea depende de la de la línea
   anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
@@ -32,8 +33,8 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 - **El mejor modelo, por ahora.** Un escriba sistemático que cifra con una clave que vuelve a empezar en cada línea y
   rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Si además elige la inicial de cada línea con la
   tabla común, cumple en textos nuevos cuatro de las cinco predicciones registradas de antemano; la quinta falla solo
-  por falta de muestra. Un generador sin significado con esa regla deja 14,5 de 19 rasgos dentro de lo que da el
-  Voynich, pero todavía no reproduce cómo empieza cada línea.
+  por falta de muestra. Un generador sin mensaje más completo deja 25,2 de 32 rasgos dentro de lo que da el
+  Voynich, pero solo 4,2 de otros ocho que no se le enseñaron (prueba 110).
 - **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
   del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
   predicción sellada de antemano.
@@ -50,7 +51,13 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
 
+---
+
 ### Pruebas 102 a 113 · 22 de diciembre de 2026
+
+![Folio 103r con la última palabra de siete párrafos marcada](docs/img/pruebas/102_113_finales_f103r.jpg)
+
+*Folio 103r. En azul, la palabra que cierra cada párrafo. En todo el libro, y de media, es más larga y más rara que las de en medio de la línea, como en una lengua (pruebas 108 y 109). Beinecke MS 408, Yale University Library.*
 
 **En una frase:** el Voynich sigue sin leerse; un texto sin mensaje puede imitar cada vez más rasgos suyos, pero todavía no todos a la vez, y aparecen dos indicios nuevos: los párrafos acaban como en una lengua y la
 tinta acompaña al orden de los pliegos que sale de las palabras.
@@ -70,7 +77,13 @@ poco. Y la de la 113: se esperaba que la tinta no fuera con el orden.
 
 **Lo siguiente.** Dar al escriba sin mensaje un gesto al cerrar el párrafo y palabras raras en los extremos de la línea, y repetir la relación entre orden y tinta en otra sección.
 
+---
+
 ### Pruebas 92 a 101 · 22 de diciembre de 2026
+
+![Folio 88r con las etiquetas de seis raíces marcadas](docs/img/pruebas/092_101_etiquetas_f88r.jpg)
+
+*Folio 88r, sección de farmacia. En azul, las etiquetas junto a las raíces: se comprobó si eran nombres de plantas del herbario, y no lo parecen (prueba 101). Beinecke MS 408, Yale University Library.*
 
 **En una frase:** el Voynich B guarda un poco de orden entre palabras que los generadores sin significado probados casi alcanzan, pero
 ninguno de los nuevos intentos de leerlo da resultado; el manuscrito sigue sin descifrarse.
@@ -93,7 +106,13 @@ medida. Tampoco que el hebreo o un cifrado por sílabas queden descartados: el m
 
 **Lo siguiente.** Ajustar el generador sin mensaje al orden del Voynich B, para ver si ese orden se explica sin significado.
 
+---
+
 ### Pruebas 85 a 91 · 22 de diciembre de 2026
+
+![Folios 40v y 33r, las dos hojas de un mismo pliego](docs/img/pruebas/085_091_pliego_f40v_f33r.jpg)
+
+*Folios 40v y 33r. Hoy están separados en el libro, pero son la misma pieza de pergamino, doblada: un pliego. Se comprobó si las dos hojas de cada pliego comparten montaje, texto, pintura y tinta (pruebas 85 a 91). Beinecke MS 408, Yale University Library.*
 
 **En una frase:** el texto, la tinta y el verde de las plantas cambian de pliego en pliego, lo que apunta a que el herbario se hizo pliego a
 pliego; el manuscrito sigue sin descifrarse.
@@ -118,7 +137,13 @@ vería uno muy fuerte (pruebas 89 y 91).
 
 **Lo siguiente.** Medir la tinta y el texto por pliegos en otras secciones, para saber si la forma de las palabras cambia con la sesión.
 
+---
+
 ### Pruebas 72 a 84 · 21 de diciembre de 2026
+
+![Folios 23r y 57r, con dos plantas parecidas](docs/img/pruebas/072_084_plantas_f23r_f57r.jpg)
+
+*Folios 23r y 57r, dos plantas parecidas según los rasgos medidos en las fotos. Se comprobó si las páginas con plantas parecidas tienen también textos parecidos, y no es así (pruebas 79 y 80). Beinecke MS 408, Yale University Library.*
 
 **En una frase:** el manuscrito sigue sin descifrarse y no aparece ninguna lengua debajo, pero el texto parece hecho con
 reglas y escrito pliego a pliego.
@@ -146,7 +171,19 @@ pliegos.
 **Lo siguiente.** Entender cómo se elige la primera palabra de cada línea y ver si el parecido entre pliegos permite
 reconstruir su orden original.
 
+---
+
 ## Todas las pruebas, en orden
+
+---
+
+### 1 a 22 · ¿Hay una lengua debajo?
+
+Se comparó el Voynich con lenguas de la época, con cifrados sencillos y con textos sin significado.
+
+![Folio 75r con cinco palabras casi iguales seguidas](docs/img/pruebas/001_022_palabras_repetidas_f75r.jpg)
+
+*Folio 75r. En azul, cinco palabras casi iguales seguidas (qokeedy qokeedy qokedy qokedy qokeedy): ninguna lengua medida repite tanto. Beinecke MS 408, Yale University Library.*
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -172,6 +209,19 @@ reconstruir su orden original.
 | 20 | El Voynich barajado con otras lenguas | El orden no aporta nada |
 | 21 | Otras transliteraciones | La huella se mantiene |
 | 22 | Persa y chagatai | Sin indicios |
+
+---
+
+### 23 a 46 · Dibujos, etiquetas y otras explicaciones
+
+Se buscó relación con los dibujos y se probaron generadores, cifrados con reglas, números y textos raros de la época.
+
+![Folio 71r, una rueda del zodíaco con una etiqueta junto a cada figura](docs/img/pruebas/023_046_zodiaco_f71r.jpg)
+
+*Folio 71r, una rueda del zodíaco. Cada figura lleva una estrella y una etiqueta: se comprobó si eran un calendario numerado, y no lo son (prueba 30). Beinecke MS 408, Yale University Library.*
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 23 | Los dibujos del herbario y su texto | Sin relación detectable |
 | 24 | Un generador al estilo de Bouchard | Imita el orden, pero deja huella |
 | 25 | ¿Espacios falsos? | Explica las letras de contacto, no la forma |
@@ -196,6 +246,19 @@ reconstruir su orden original.
 | 44 | Las «voces mágicas» del Ars notoria | Parecen nombres de una lengua, no Voynich |
 | 45 | La Lingua ignota de Hildegarda | Solo coincide en los finales |
 | 46 | Chino clásico con tonos | Iguala la entropía y las repeticiones, pero no el resto |
+
+---
+
+### 47 a 71 · La primera letra de cada línea
+
+Se estudió por qué la inicial de una línea depende de la de la línea anterior.
+
+![Folio 44v con la primera letra de cada línea marcada](docs/img/pruebas/047_071_iniciales_f44v.jpg)
+
+*Folio 44v. En azul, la primera letra de cada línea: se evita repetir la de la línea anterior y se prefieren ciertas parejas (pruebas 47 a 71). Beinecke MS 408, Yale University Library.*
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 47 | El enlace de las iniciales, por escriba y sección | Lo hacen tres escribas en cuatro secciones |
 | 48 | El escriba ajustado, frente a cada sección y con rasgos nuevos | Pasa el examen de las secciones; falla el de las iniciales |
 | 49 | La tinta palabra a palabra, a 2000 px | No concluyente: no se demuestra recarga al empezar línea |
@@ -221,6 +284,15 @@ reconstruir su orden original.
 | 69 | ¿Es un mensaje la columna de iniciales? | No, en 26 lenguas |
 | 70 | ¿Tiene otra tabla el escriba 2 en el herbario B? | No: la misma tabla, con pocas líneas |
 | 71 | ¿Son q, o y d una clase propia? | No: sobre todo frecuencia; pesa más la q |
+
+---
+
+### 72 a 84 · Reglas del escriba, plantas y primeros pliegos
+
+Se afinó la regla de las iniciales y se midió si el texto va con las plantas o con los pliegos. [Imagen y conclusiones](#pruebas-72-a-84--21-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 72 | ¿Tiene el escriba 3 una tabla propia? (predicción sellada) | No informativa (potencia 0,28); sin indicio de tabla del escriba |
 | 73 | ¿Depende la inicial del final de la línea anterior? | No: regla de margen; en B el final cambia al cerrar párrafo |
 | 74 | ¿Qué tienen en común las líneas que empiezan por q? | Casi nada: son una inicial, no un tipo de línea |
@@ -234,6 +306,15 @@ reconstruir su orden original.
 | 82 | ¿Se reconocen los pliegos solo por los dibujos? (predicción sellada) · *Propuesta: Astra_6.3* | Indicio sin confirmar en el contorno; el color se parece más dentro del pliego |
 | 83 | El generador con un gesto al empezar la línea (predicción sellada) | Arregla el principio de línea, pero estropea el vocabulario |
 | 84 | ¿Cambia el texto por pliegos o por páginas seguidas? (predicción sellada) | Por pliegos, sí; por páginas seguidas, no está claro |
+
+---
+
+### 85 a 91 · Los pliegos
+
+Se comprobó si el herbario se escribió y se pintó pliego a pliego. [Imagen y conclusiones](#pruebas-85-a-91--22-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 85 | ¿Cómo estaban montados los pliegos al escribir? (predicción sellada) | Como pliegos sueltos, no como cuadernillos; el orden concreto no se distingue |
 | 86 | ¿Cómo se elige la primera palabra de cada línea? (predicción sellada) | Elegir y añadir mejora el gesto de la 83, pero no basta |
 | 87 | ¿Se pintó el herbario pliego a pliego? (predicción sellada) | Sí en el tono del verde; son las mismas páginas de la 82 |
@@ -241,6 +322,15 @@ reconstruir su orden original.
 | 89 | ¿Van juntos el texto y la pintura de los pliegos? (predicción sellada) | Sin vínculo a la vista; solo descarta uno fuerte |
 | 90 | ¿La forma cambia de un pliego a otro poco a poco o a saltos? (predicción sellada) | No poco a poco; si son pocas costumbres que se repiten, sin decidir |
 | 91 | ¿Cambia la tinta de un pliego a otro, y va con el texto? (predicción sellada) | La tinta va por pliegos; su vínculo con el texto queda sin resolver |
+
+---
+
+### 92 a 101 · Fabricación, cifrado por piezas y orden de las palabras
+
+Se buscaron huellas de cómo se hizo el libro, se intentó leer el texto por piezas y se midió el orden que guarda. [Imagen y conclusiones](#pruebas-92-a-101--22-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 92 | ¿Estuvieron en contacto las dos caras interiores de cada pliego? (predicción sellada) · *Propuesta: Astra_6.3* | Sin señal: los calcos de pintura son del orden actual del libro |
 | 93 | ¿Se ve en las fotos qué se hizo primero, dibujo, escritura o pintura? (piloto) · *Propuesta: Astra_6.3* | No es viable con fotos; la escritura esquiva la pintura, pero eso no da el orden |
 | 94 | ¿Hay signos equivalentes (homófonos) que se eligen por hoja o por pliego? (predicción sellada) | No son unos pocos: la costumbre de cada hoja mueve muchos signos a la vez y unirlos explica el 18 % del parecido de pliego |
@@ -251,6 +341,15 @@ reconstruir su orden original.
 | 99 | ¿Encaja con occitano, catalán, alemán medio o hebreo, o con piezas de una sílaba? (predicción sellada) | No con las tres primeras; el hebreo y las sílabas quedan sin comprobar, porque el método no recupera sus controles |
 | 100 | ¿Es una sola cosa la costumbre de cada hoja, y va con la tinta? (predicción sellada) | Son varias independientes; el vínculo con la tinta desaparece al descontar los signos y queda sin resolver |
 | 101 | ¿Son nombres de plantas las etiquetas de la farmacia? (predicción sellada) | Sin señal: no coinciden con el principio de las páginas del herbario ni de sus párrafos |
+
+---
+
+### 102 a 113 · ¿Puede un texto sin mensaje imitarlo todo?
+
+Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios que no pudiera dar. [Imagen y conclusiones](#pruebas-102-a-113--22-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
 | 102 | ¿Alcanza un escriba sin mensaje, ajustado, el orden de palabras del Voynich B? (predicción sellada) | Sí, con una de cuatro variantes: el orden deja de apuntar a una lengua; no explica que las palabras largas vayan con largas |
 | 103 | ¿Por qué en el Voynich las palabras largas van con largas? (predicción sellada) | Es la palabra de al lado, en todo el manuscrito, y más del triple que en 26 textos reales; la mitad va con las letras que se tocan |
 | 104 | Letras de contacto y espacios de más, juntos, ¿juntan largas con largas? (predicción sellada) | No bastan: dan una cuarta parte del efecto; sí lo alcanza un escriba sin mensaje que prefiere largos parecidos |

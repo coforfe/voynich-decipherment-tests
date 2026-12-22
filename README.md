@@ -18,6 +18,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   - Word order is weak.
   - Each line works as a unit.
   - Near-identical words repeat far more often than in any language.
+  - Paragraphs, however, end as they do in a language: in longer and rarer words (test 109).
 - **Line initials are linked.** tavie described this earlier, in 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); it is
   confirmed here independently. The first glyph of each line depends on that of the line before: repeats
   are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
@@ -32,8 +33,8 @@ is in [Recent changes](#recent-changes-and-conclusions).*
 - **Best model so far.** A systematic scribe who enciphers with a key that restarts on every line and pads by copying
   words reproduces 9 of 12 features on new texts. If, at the start of each line, it also picks the initial with the
   common table, it meets four of the five predictions registered in advance on new texts; the fifth fails only for
-  lack of sample. A meaningless generator with that rule keeps 14.5 of 19 features within the Voynich's range, but
-  still does not reproduce how each line begins.
+  lack of sample. A fuller generator without a message keeps 25.2 of 32 features within the Voynich's range,
+  but only 4.2 of eight others it was not shown (test 110).
 - **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
   the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
   sealed in advance.
@@ -50,7 +51,13 @@ when it was downloaded and its SHA-256.
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
 
+---
+
 ### Tests 102 to 113 · 22 December 2026
+
+![Folio 103r with the last word of seven paragraphs marked](docs/img/pruebas/102_113_finales_f103r.jpg)
+
+*Folio 103r. In blue, the word that closes each paragraph. Across the book, and on average, it is longer and rarer than those in mid-line, as in a language (tests 108 and 109). Beinecke MS 408, Yale University Library.*
 
 **In one sentence:** the Voynich remains unread; a text without a message can imitate more and more of its features, but not yet all at once, and two new hints appear: paragraphs end as they do in a language, and
 the ink goes with the order of the bifolia obtained from the words.
@@ -70,7 +77,13 @@ narrowly. And that of test 113: the ink was expected not to go with the order.
 
 **Next.** Give the scribe without a message a gesture for closing paragraphs and rare words at the ends of the line, and repeat the relation between order and ink in another section.
 
+---
+
 ### Tests 92 to 101 · 22 December 2026
+
+![Folio 88r with the labels of six roots marked](docs/img/pruebas/092_101_etiquetas_f88r.jpg)
+
+*Folio 88r, pharmacy section. In blue, the labels next to the roots: we checked whether they were names of herbal plants, and they do not seem to be (test 101). Beinecke MS 408, Yale University Library.*
 
 **In one sentence:** Voynich B keeps a little order between words that the meaningless generators tested almost reach, but none of the new
 attempts to read it succeeds; the manuscript remains undeciphered.
@@ -93,7 +106,13 @@ measure. Nor that Hebrew or a syllable cipher is ruled out: the method does not 
 
 **Next.** Tune the generator without a message to Voynich B's order, to see whether that order can be explained without meaning.
 
+---
+
 ### Tests 85 to 91 · 22 December 2026
+
+![Folios 40v and 33r, the two leaves of one bifolium](docs/img/pruebas/085_091_pliego_f40v_f33r.jpg)
+
+*Folios 40v and 33r. Today they are apart in the book, but they are one folded piece of parchment: a bifolium. We checked whether the two leaves of each bifolium share assembly, text, paint and ink (tests 85 to 91). Beinecke MS 408, Yale University Library.*
 
 **In one sentence:** the text, the ink and the green of the plants all change from bifolium to bifolium, which suggests that the herbal was
 made bifolium by bifolium; the manuscript remains undeciphered.
@@ -117,7 +136,13 @@ show (tests 89 and 91).
 
 **Next.** Measure ink and text by bifolium in other sections, to find out whether the form of the words changes with the session.
 
+---
+
 ### Tests 72 to 84 · 21 December 2026
+
+![Folios 23r and 57r, with two similar plants](docs/img/pruebas/072_084_plantas_f23r_f57r.jpg)
+
+*Folios 23r and 57r, two plants that are alike in the features measured on the photographs. We checked whether pages with similar plants also have similar texts, and they do not (tests 79 and 80). Beinecke MS 408, Yale University Library.*
 
 **In one sentence:** the manuscript remains undeciphered and no language shows up underneath, but the text looks made with
 rules and written bifolium by bifolium.
@@ -145,7 +170,19 @@ result as an invented text copied from the bifolium at hand. Nor is the original
 **Next.** Understand how the first word of each line is chosen, and see whether the likeness between bifolia allows their
 original order to be reconstructed.
 
+---
+
 ## All the tests, in order
+
+---
+
+### 1 to 22 · Is there a language underneath?
+
+The Voynich was compared with languages of the period, with simple ciphers and with meaningless texts.
+
+![Folio 75r with five nearly identical words in a row](docs/img/pruebas/001_022_palabras_repetidas_f75r.jpg)
+
+*Folio 75r. In blue, five nearly identical words in a row (qokeedy qokeedy qokedy qokedy qokeedy): no language measured repeats this much. Beinecke MS 408, Yale University Library.*
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -164,6 +201,19 @@ original order to be reconstructed.
 | 20 | The shuffled Voynich with other languages | Order adds nothing |
 | 21 | Other transliterations | The fingerprint holds |
 | 22 | Persian and Chagatai | No sign |
+
+---
+
+### 23 to 46 · Drawings, labels and other explanations
+
+We looked for a link with the drawings and tried generators, rule-based ciphers, numbers and unusual texts of the period.
+
+![Folio 71r, a zodiac wheel with a label next to each figure](docs/img/pruebas/023_046_zodiaco_f71r.jpg)
+
+*Folio 71r, a zodiac wheel. Each figure has a star and a label: we checked whether they were a numbered calendar, and they are not (test 30). Beinecke MS 408, Yale University Library.*
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 23 | The herbal drawings and their text | No detectable link |
 | 24 | A generator in the style of Bouchard | Mimics the order, but leaves a trace |
 | 25 | False spaces? | Explains the contact letters, not the shape |
@@ -188,6 +238,19 @@ original order to be reconstructed.
 | 44 | The «magical words» of the *Ars notoria* | They look like names in a language, not like Voynich |
 | 45 | Hildegard of Bingen's *Lingua ignota* | Matches only in the endings |
 | 46 | Classical Chinese with tones | Matches entropy and repeats, not the rest |
+
+---
+
+### 47 to 71 · The first letter of each line
+
+We studied why the initial of a line depends on that of the line before.
+
+![Folio 44v with the first letter of each line marked](docs/img/pruebas/047_071_iniciales_f44v.jpg)
+
+*Folio 44v. In blue, the first letter of each line: repeating that of the line before is avoided and certain pairs are preferred (tests 47 to 71). Beinecke MS 408, Yale University Library.*
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 47 | The initials link, by scribe and section | Three scribes do it, in four sections |
 | 48 | The tuned scribe against each section | Passes the section exam; fails the initials one |
 | 49 | Ink word by word (2000 px) | Inconclusive: no refill shown at the line start |
@@ -213,6 +276,15 @@ original order to be reconstructed.
 | 69 | Is the column of initials a message? | No, in 26 languages |
 | 70 | Does scribe 2 in herbal B have another table? | No: same table, too few lines |
 | 71 | Are q, o and d a class of their own? | No: mostly frequency; q weighs most |
+
+---
+
+### 72 to 84 · Scribal rules, plants and first bifolia
+
+The rule of initials was refined, and we measured whether the text goes with the plants or with the bifolia. [Image and conclusions](#tests-72-to-84--21-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 72 | Does scribe 3 have a table of its own? (sealed prediction) | Not informative (power 0.28); no sign of a scribe table |
 | 73 | Does the initial depend on how the previous line ends? | No: margin rule; in B the ending changes at paragraph end |
 | 74 | What do lines starting with q have in common? | Almost nothing: an initial, not a kind of line |
@@ -226,6 +298,15 @@ original order to be reconstructed.
 | 82 | Can the bifolia be recognised from the drawings alone? (sealed prediction) · *Proposed by: Astra_6.3* | Unconfirmed hint in the outlines; colour is more alike within a bifolium |
 | 83 | The generator with a line-start gesture (sealed prediction) | Fixes the line start but spoils the vocabulary |
 | 84 | Does the text change by bifolium or by consecutive pages? (sealed prediction) | By bifolium, yes; by consecutive pages, unclear |
+
+---
+
+### 85 to 91 · The bifolia
+
+We checked whether the herbal was written and painted bifolium by bifolium. [Image and conclusions](#tests-85-to-91--22-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 85 | How were the bifolia assembled when written? (sealed prediction) | As loose bifolia, not as quires; the exact order cannot be told |
 | 86 | How is the first word of each line chosen? (sealed prediction) | Choosing and adding improves on test 83's gesture, but is not enough |
 | 87 | Was the herbal painted bifolium by bifolium? (sealed prediction) | Yes for the shade of green; same pages as test 82 |
@@ -233,6 +314,15 @@ original order to be reconstructed.
 | 89 | Do text and paint go together by bifolium? (sealed prediction) | No visible link; only a strong one is ruled out |
 | 90 | Does word form change between bifolia gradually or in jumps? (sealed prediction) | Not gradually; whether a few habits repeat is undecided |
 | 91 | Does the ink change between bifolia, and does it go with the text? (sealed prediction) | The ink goes by bifolium; its link with the text is unresolved |
+
+---
+
+### 92 to 101 · Making of the book, piecewise ciphers and word order
+
+We looked for traces of how the book was made, tried to read the text piece by piece and measured the order it keeps. [Image and conclusions](#tests-92-to-101--22-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 92 | Were the two inner faces of each bifolium ever in contact? (sealed prediction) · *Proposed by: Astra_6.3* | No signal: the paint offsets come from today's page order |
 | 93 | Do the photos show what was done first, drawing, writing or painting? (pilot) · *Proposed by: Astra_6.3* | Not feasible with photos; the writing avoids the paint, but that does not give the order |
 | 94 | Are there equivalent glyphs (homophones) chosen by leaf or by bifolium? (sealed prediction) | Not a few: each leaf's habit moves many glyphs at once, and merging them explains 18% of the bifolium similarity |
@@ -243,6 +333,15 @@ original order to be reconstructed.
 | 99 | Does it fit Occitan, Catalan, Middle High German or Hebrew, or pieces worth a syllable? (sealed prediction) | Not the first three; Hebrew and syllables remain untested, because the method does not recover their controls |
 | 100 | Is each leaf's habit a single thing, and does it go with the ink? (sealed prediction) | Several independent habits; the link with the ink disappears once the glyphs are accounted for and stays unresolved |
 | 101 | Are the pharmacy labels plant names? (sealed prediction) | No sign: they do not match the openings of the herbal pages or of their own paragraphs |
+
+---
+
+### 102 to 113 · Can a text without a message imitate everything?
+
+A scribe without a message was tested, feature by feature, and we looked for hints it could not give. [Image and conclusions](#tests-102-to-113--22-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
 | 102 | Can a tuned scribe without a message reach Voynich B's word order? (sealed prediction) | Yes, with one of four variants: the order no longer points to a language; it does not explain why long words go with long words |
 | 103 | Why do long words go with long words in the Voynich? (sealed prediction) | It is the next word, throughout the manuscript, and more than three times the size in 26 real texts; half goes with the letters that touch |
 | 104 | Do touching letters and extra spaces together put long words with long words? (sealed prediction) | Not enough: they give a quarter of the effect; a scribe without a message who prefers similar lengths does reach it |
