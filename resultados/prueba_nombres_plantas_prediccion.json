@@ -1,0 +1,59 @@
+{
+ "prueba": 101,
+ "fecha": "2026-12-22T17:36:42+01:00",
+ "script_sha256": "2076f93de81b83a5f651a3b34bd0b2e97f6ac77cfd3c95de35c6801bfc3ccfaf",
+ "correspondencias": 31,
+ "con_etiquetas_de_su_fila": 15,
+ "paginas_herbario": 128,
+ "paginas_farmacia": 15,
+ "potencia": [
+  {
+   "parte_con_nombre": 0.0,
+   "simulaciones": 200,
+   "misma planta": 0.015,
+   "herbario": 0.0,
+   "su página": 0.0
+  },
+  {
+   "parte_con_nombre": 0.1,
+   "simulaciones": 200,
+   "misma planta": 0.48,
+   "herbario": 0.005,
+   "su página": 0.5
+  },
+  {
+   "parte_con_nombre": 0.2,
+   "simulaciones": 200,
+   "misma planta": 0.875,
+   "herbario": 0.225,
+   "su página": 0.9
+  },
+  {
+   "parte_con_nombre": 0.3,
+   "simulaciones": 200,
+   "misma planta": 0.975,
+   "herbario": 0.9,
+   "su página": 0.99
+  },
+  {
+   "parte_con_nombre": 0.5,
+   "simulaciones": 200,
+   "misma planta": 1.0,
+   "herbario": 1.0,
+   "su página": 1.0
+  }
+ ],
+ "parte_minima_detectable_80": {
+  "misma planta": 0.2,
+  "herbario": 0.3,
+  "su página": 0.2
+ },
+ "lo_ya_visto": "Prueba 6: las etiquetas de la farmacia salen en el texto de su página tanto como en el de otra (5,7 % frente a 4,7 %); la primera palabra de cada página del herbario es única el 55 % de las veces. Recuento de la farmacia: las correspondencias, sin mirar sus etiquetas. Al preparar esta prueba se han visto en pantalla unas 20 etiquetas, no comparadas con nada.",
+ "regla": "Hay relación en una pregunta si p < 0,0167 (tres preguntas). Sin ella, se descarta solo la parte de nombres que se detecta el 80 % de las veces.",
+ "prediccion": [
+  "1. Misma planta: sin relación.",
+  "2. Herbario: sin relación.",
+  "3. Su página: sin relación."
+ ],
+ "segundos": 55
+}

@@ -46,3 +46,5 @@ prueba	archivo	sha256	fecha	sellado
 97	resultados/prueba_orden_generador_al_registrar.py.txt	33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b	2026-12-22T17:23:58+01:00	commit local propio, antes de comprobar
 98	resultados/prueba_orden_origen_prediccion.json	2fd860df82ee6c33574c1c8fbb799f1a69e035d6481c7541440ce8c68ef9f812	2026-12-22T17:23:58+01:00	commit local propio, antes de comprobar
 98	resultados/prueba_orden_origen_al_registrar.py.txt	c36a75e6f836b87165f2ca3e39068166ce5c25c5570f959d90e05a9b3cdf5674	2026-12-22T17:23:58+01:00	commit local propio, antes de comprobar
+101	resultados/prueba_nombres_plantas_prediccion.json	ff2a924606a1471d52318ee69eeb5ddf62f96bcc234b12041270f6d5ab70df38	2026-12-22T17:36:48+01:00	commit local propio, antes de comprobar
+101	resultados/prueba_nombres_plantas_al_registrar.py.txt	2076f93de81b83a5f651a3b34bd0b2e97f6ac77cfd3c95de35c6801bfc3ccfaf	2026-12-22T17:36:48+01:00	commit local propio, antes de comprobar
