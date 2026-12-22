@@ -1,0 +1,11 @@
+plantado,parte,detecta_formula,detecta_etiqueta
+fórmula en y,0.0,0.03,0.05
+fórmula en y,0.1,0.12,0.06
+fórmula en y,0.15,0.37,0.095
+fórmula en y,0.2,0.8,0.04
+fórmula en y,0.3,0.995,0.06
+etiqueta,0.0,0.06,0.045
+etiqueta,0.1,0.1,0.375
+etiqueta,0.15,0.38,0.735
+etiqueta,0.2,0.5,0.945
+etiqueta,0.3,0.925,0.995

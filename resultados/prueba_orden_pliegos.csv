@@ -1,0 +1,7 @@
+parte,version,nota,fuerza,percentil_encaje,dice,prediccion,se_cumple,p
+cadena,ZL (EVA),0.46827741039171555,0.0315219022823866,39.263803680981596,sin decidir,1,True,
+cadena,ZL sin el primer signo,0.5160032495913515,0.03364104707349862,34.66257668711656,sin decidir,,,
+cadena,Takahashi IT2a (EVA),0.4953521114129642,0.03127637559970446,24.079754601226995,sin decidir,,,
+cadena,Claston GC2a (v101),0.4502301431404109,0.038754521318145024,41.717791411042946,sin decidir,,,
+de A hacia B,ZL (EVA),0.039464690180889515,,,no,2,True,0.16943521594684385
+orden recuperado frente al de hoy,ZL (EVA),0.3221343873517787,,,,,,0.13394330283485825

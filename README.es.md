@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 103 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 108 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -42,7 +42,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 103 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 108 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -233,6 +233,11 @@ reconstruir su orden original.
 | 101 | ¿Son nombres de plantas las etiquetas de la farmacia? (predicción sellada) | Sin señal: no coinciden con el principio de las páginas del herbario ni de sus párrafos |
 | 102 | ¿Alcanza un escriba sin mensaje, ajustado, el orden de palabras del Voynich B? (predicción sellada) | Sí, con una de cuatro variantes: el orden deja de apuntar a una lengua; no explica que las palabras largas vayan con largas |
 | 103 | ¿Por qué en el Voynich las palabras largas van con largas? (predicción sellada) | Es la palabra de al lado, en todo el manuscrito, y más del triple que en 26 textos reales; la mitad va con las letras que se tocan |
+| 104 | Letras de contacto y espacios de más, juntos, ¿juntan largas con largas? (predicción sellada) | No bastan: dan una cuarta parte del efecto; sí lo alcanza un escriba sin mensaje que prefiere largos parecidos |
+| 105 | ¿Puede un escriba sin mensaje imitar todos los rasgos a la vez? (predicción sellada) | Casi en los 24 que se afinan (21,5), pero no en los 8 reservados (3,8): repite demasiado las palabras raras |
+| 106 | ¿Usa el herbario A unas pocas costumbres de escritura que se repiten? (predicción sellada) | Sigue sin decidirse: la medida nueva acierta lo mismo que la de la prueba 90 |
+| 107 | ¿Se parecen unos pliegos a otros siguiendo algún orden? (predicción sellada) | Con el texto solo no se puede saber; tampoco se ve que el herbario A se acerque al B |
+| 108 | Los finales de las estrellas, ¿son la fórmula de una lista de entradas? (predicción sellada) | La palabra final es distinta, pero en todo el libro: no apunta a una lista (fallan las tres predicciones) |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -275,10 +280,14 @@ reconstruir su orden original.
      lo alcanza sin perder los demás rasgos: esa cantidad de orden no señala una lengua (prueba 102).
    - Una palabra larga atrae a otra larga justo al lado, y una corta a otra corta, en A, en B y en todas las secciones de B. El signo ya lo
      publicaron Gaskell y Bowern (2022); lo nuevo es que no viene de la página ni de la línea, y que su tamaño es más del triple que en
-     26 textos reales. La mitad va con las letras que se tocan (prueba 103).
+     26 textos reales. La mitad va con las letras que se tocan (prueba 103). Un texto sin mensaje puede alcanzarlo, pero solo con un gesto puesto a
+     propósito: preferir palabras de largo parecido a la anterior (prueba 104).
+   - Afinar el generador sin mensaje con 24 rasgos a la vista no lo acerca al Voynich en otros ocho que no se le enseñaron: acierta 3,8, casi como antes.
+     Sobre todo, repite demasiado las palabras raras (prueba 105). Eso no prueba que haya mensaje: otro mecanismo podría hacerlo mejor.
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
    - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
-     (pruebas 73 y 81).
+     (pruebas 73 y 81). La última palabra de cada párrafo es más rara que las de en medio de línea y empieza y acaba de otra manera, pero en todo el
+     libro: no indica que las estrellas sean una lista de entradas (prueba 108).
 4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
    - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
@@ -342,7 +351,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 103 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 108 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |

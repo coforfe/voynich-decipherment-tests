@@ -1,0 +1,4 @@
+prediccion,dato,p,hay,se_cumple
+1,"fórmula de entrada (p menor de tres, umbral 0,0167)",9.999000099990002e-05,True,False
+2,la m final va con el ancho,0.07949205079492051,False,False
+3,parecido a las etiquetas,0.00019998000199980003,True,False

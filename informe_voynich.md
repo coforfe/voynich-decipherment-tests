@@ -172,6 +172,7 @@ Lo que sí está hecho y comprobado:
 61. **El cierre de párrafo es de las estrellas** (prueba 81): el cambio del último signo al cerrar párrafo (más «y»,
     menos «m») solo resiste la corrección en las estrellas del escriba 3 (z 5,3); en el resto de B va en la misma
     dirección sin significación y en el herbario A no aparece. No hay pruebas de que sea un hábito compartido.
+    Matizado por la prueba 108: la palabra de cierre es distinta de las de en medio de línea en todo el libro.
 62. **Los pliegos, por sus dibujos** (prueba 82, propuesta de Astra_6.3, predicción registrada): el contorno de las plantas
     se parece algo más dentro del pliego (p 0,027, contra la predicción), pero no resiste sin los pliegos centrales
     (p 0,082) y depende de uno solo: indicio sin confirmar. El color, medida secundaria, es más estable (p 0,006) y
@@ -242,6 +243,18 @@ Lo que sí está hecho y comprobado:
 83. **En todo el Voynich, una palabra larga atrae a otra larga justo al lado** (prueba 103, predicción registrada): el signo ya estaba publicado;
     lo nuevo es que no viene de la página ni de la línea, sino de la palabra vecina. El tamaño (+0,11 en el B) es más del triple que en cualquiera de
     los 26 textos reales. La mitad va con las letras que se tocan.
+84. **Las causas sencillas no bastan para que largas vayan con largas** (prueba 104, predicción registrada): letras de contacto y espacios de más, juntos, dan una
+    cuarta parte del efecto del Voynich B. Un texto sin mensaje sí lo alcanza si quien escribe prefiere palabras de largo parecido: el rasgo no distingue
+    una lengua de un texto sin significado.
+85. **Un escriba sin mensaje afinado a la lista de rasgos no se parece más al Voynich en lo que no se le enseñó** (prueba 105, predicción registrada): acierta 21,5 de los 24
+    rasgos que se afinan, pero 3,8 de 8 reservados, casi como sin afinar (3,5). El fallo mayor: en el Voynich dos de cada tres palabras distintas salen
+    una sola vez; en el generador, menos de la mitad.
+86. **Con la forma de las palabras no se puede decidir si el herbario A usa pocas costumbres** (prueba 106, predicción registrada): dos medidas distintas llegan al mismo
+    tope de aciertos con 23 pliegos.
+87. **El orden en que se escribieron los pliegos no se puede demostrar solo con el texto** (prueba 107, predicción registrada): si lo hubo, el método lo recuperaría
+    bastante bien, pero no puede probar que lo hubiera. Tampoco se ve que el herbario A vaya acercándose al B.
+88. **La última palabra de cada párrafo es distinta en todo el libro** (prueba 108; fallan las tres predicciones): más rara y con otro principio y otro final que las de en medio
+    de línea. No es propio de las estrellas, así que no apunta a una lista de entradas. La «y» de más de la prueba 81 es la frecuencia normal de en medio de la línea.
 
 ## Qué es lo que se ha guardado
 
@@ -4060,6 +4073,219 @@ personas. Gaskell y Bowern lo miden texto a texto y de otra manera, así que est
 explicar mucho más. Pegar partículas es una imitación tosca de cómo escriben otras lenguas. Los textos reales están cortados en líneas como las del Voynich, no como en sus
 manuscritos. Del foro solo se ha podido leer la parte abierta.
 
+## Pruebas 104 a 108: un texto sin mensaje más completo, los pliegos y las estrellas (2026-12-22)
+
+### Centésima cuarta prueba: letras de contacto y espacios de más, juntos, ¿juntan largas con largas? (predicción registrada)
+
+Script: [analisis/prueba_dos_causas.py](analisis/prueba_dos_causas.py), con el generador de [analisis/escriba_completo.py](analisis/escriba_completo.py). Semilla
+20261304. Datos: `resultados/prueba_dos_causas_prediccion.json`, `prueba_dos_causas_calibracion.csv`, `prueba_dos_causas.csv` y
+`prueba_dos_causas_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 103 dejó dos explicaciones sencillas para que las palabras largas vayan con largas: que las letras que se tocan se elijan, y que haya
+  espacios de más. Por separado no bastaban. ¿Y juntas?
+- *Método*: se añaden al escriba sin mensaje de la 78 dos mandos. *Contacto*: piensa seis palabras y prefiere la que empieza como suele empezar en el
+  Voynich B tras esa última letra. *Espacios*: parte en dos algunas palabras. Se ajustan solo con las letras de contacto y el largo medio de
+  palabra del B, sin mirar las longitudes vecinas, y se comprueba con seis textos nuevos (24 ejecuciones de 10.000 palabras por sistema).
+- *Regla*: explica el rasgo si el B cae en su intervalo de predicción del 95 %, en los niveles de página y de línea, sin perder más de uno de los 19
+  rasgos de la 78.
+- *Control positivo*: el mismo escriba con un gesto puesto a propósito, preferir palabras de largo parecido a la anterior («inercia»). Tiene que alcanzar al B.
+- *Lo ya visto*: los valores del B (prueba 103). En un piloto, la rejilla de ajuste daba como mucho +0,07 y +0,05.
+- *Predicción*: juntas dan más que por separado; juntas dan menos de la mitad del B en el nivel de línea; y tampoco basta el punto de la rejilla que más da.
+- *Qué la refutaría*: que el B cayera en el intervalo de «las dos».
+- *Sello*: commit local `cc8cb22`, antes de comprobar.
+
+**Resultado.**
+
+| Sistema | Página | Línea | Letras de contacto (bits) | Largo medio | Rasgos (de 19) | ¿Alcanza al B? |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| **Voynich B** | **+0,14** | **+0,11** | **0,26** | **5,07** | – | – |
+| Sin causas | 0,00 | 0,00 | 0,15 | 5,36 | 14,1 | No |
+| Solo contacto | +0,01 | 0,00 | 0,27 | 5,36 | 14,2 | No |
+| Solo espacios (3 %) | +0,03 | +0,02 | 0,16 | 5,15 | 15,0 | No |
+| **Las dos** | **+0,03** | **+0,03** | **0,29** | **5,15** | **14,6** | **No** |
+| El punto que más da (contacto doble, 12 % de espacios) | +0,06 | +0,04 | 0,53 | 4,65 | 13,7 | No |
+| Control: inercia | +0,17 | +0,12 | 0,15 | 5,38 | 13,4 | Sí |
+
+**No bastan ni juntas.** Se cumplen las tres predicciones. Ajustadas al Voynich, las dos causas dan una cuarta parte de su efecto en el nivel de línea.
+Forzadas al máximo dan dos quintas partes, y entonces el texto ya no se parece: el doble de letras de contacto y palabras demasiado cortas. Casi
+todo lo que aportan viene de los espacios; elegir la letra de contacto, por sí sola, no junta largas con largas.
+
+**Sí basta con un gesto dirigido al largo.** Si el escriba prefiere palabras de largo parecido a la que acaba de escribir, alcanza al B. Eso muestra que un texto sin
+mensaje puede tener el rasgo, así que por sí solo **no distingue una lengua de un texto sin significado**. Queda sin saber por qué alguien escribiría así.
+
+**Límite.** Vale para estas dos causas tal como están puestas. El control se reconoce a sí mismo el 89 % de las veces, algo por debajo del 95 %. La inercia es un
+gesto hecho a medida: demuestra que se puede, no que ocurriera.
+
+
+### Centésima quinta prueba: ¿puede un escriba sin mensaje imitar todos los rasgos a la vez? (predicción registrada)
+
+Script: [analisis/prueba_generador_afinado.py](analisis/prueba_generador_afinado.py), con el generador de
+[analisis/escriba_completo.py](analisis/escriba_completo.py). Semilla 20261305. Datos: `resultados/prueba_generador_afinado_prediccion.json`,
+`prueba_generador_afinado_calibracion.csv`, `prueba_generador_afinado.csv`, `prueba_generador_afinado_rasgos.csv` y
+`prueba_generador_afinado_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: el escriba de la 78 falla en el largo de las palabras, la variedad de letras y el parecido entre palabras cercanas. ¿Se arregla afinando todos sus
+  mandos a la vez?
+- *Método*: 14 mandos (contacto, espacios, seguir, elegir y añadir al principio de línea, inercia, copia, retoque…) se buscan con cuatro textos para meter
+  **24 rasgos** en las bandas del Voynich: los 19 de la 78 y cinco de las pruebas 97, 102 y 103. Se prueban 300 ajustes al azar y 210 cercanos a los mejores.
+- *El examen de verdad son ocho rasgos reservados* que la búsqueda no mira. Con tantos mandos se puede acertar por fuerza lo que se está mirando.
+- *Referencia*: 40 muestras de páginas del propio Voynich B. El corte es lo que supera el 95 % de ellas: 22 de los 24 y 7 de los 8.
+- *Regla*: solo si llega a los dos cortes con textos nuevos se dirá que imita al Voynich en todo lo medido aquí.
+- *Lo ya visto*: en los textos de ajuste, el elegido mete 20,9 de los 24. Los ocho reservados no se habían mirado en él.
+- *Predicción*: gana al menos dos rasgos al de la 78; no llega al corte de los 24; no llega al de los reservados.
+- *Qué la refutaría*: que llegara a cualquiera de los dos cortes.
+- *Sello*: commit local `3c54956`, antes de comprobar.
+
+**Resultado** (24 ejecuciones con seis textos nuevos).
+
+| Sistema | De los 24 que se afinan | De los 8 reservados |
+|:--|:--:|:--:|
+| Corte | 22 | 7 |
+| Muestras del Voynich B | 23,6 | 7,9 |
+| **Escriba afinado** | **21,5** | **3,8** |
+| Escriba de la 78 | 17,0 | 3,5 |
+
+**Afinar arregla lo que se mira y casi nada de lo que no se mira.** Se cumplen las tres predicciones. El afinado gana 4,5 rasgos en los 24 y se queda a medio rasgo del corte; una de sus
+24 ejecuciones los acierta todos. Pero en los reservados está como antes de afinar. Es la señal de que se ajusta a la lista, no de que se parezca más al Voynich.
+
+| Rasgo que falla | Banda del Voynich | Afinado | Escriba de la 78 | Aciertos del afinado |
+|:--|:--:|:--:|:--:|:--:|
+| Palabras que salen una sola vez (% del vocabulario), reservado | de 66,4 a 70,6 | 47,9 | 55,8 | 0 de 24 |
+| Variación del largo de las palabras (letras), reservado | de 1,71 a 1,81 | 1,65 | 1,62 | 3 de 24 |
+| Penúltima letra con la segunda de la siguiente (bits), reservado | de 0,027 a 0,069 | 0,019 | 0,027 | 4 de 24 |
+| Variedad de letras sabiendo las dos anteriores (bits), reservado | de 1,30 a 1,45 | 1,49 | 1,45 | 5 de 24 |
+| Variedad de letras sabiendo la anterior (bits) | de 1,91 a 2,17 | 2,24 | 2,18 | 4 de 24 |
+| Inicial de línea con la primera de dentro (bits) | de 0,057 a 0,126 | 0,041 | 0,092 | 6 de 24 |
+
+**El fallo más grande es el de las palabras únicas.** Dos de cada tres palabras distintas del Voynich salen una sola vez; en el generador, menos de la mitad, y afinar lo empeora. Copiar
+de lo ya escrito, que es lo que da a este escriba casi todo su parecido, repite demasiado las palabras raras.
+
+Lo que sí mejora con textos nuevos: el largo de las palabras (5,04), el parecido entre palabras cercanas, el principio de línea y las longitudes vecinas. Quitar un gesto cuesta entre 0,7 y 2,0
+rasgos; el que más, la inercia.
+
+**Límite.** Vale para este generador y esta búsqueda; otro mecanismo podría hacerlo mejor. Que falle **no prueba que el Voynich tenga mensaje**. Las bandas se hacen en parte con las
+mismas 40 muestras del Voynich, así que su 7,9 sale alto por construcción. Los rasgos reservados quedan ya vistos: otra prueba necesitará otros.
+
+### Centésima sexta prueba: ¿usa el herbario A unas pocas costumbres de escritura que se repiten? (predicción registrada)
+
+Script: [analisis/prueba_pocas_costumbres.py](analisis/prueba_pocas_costumbres.py), con los libros de
+[analisis/pliegos_fabricados.py](analisis/pliegos_fabricados.py). Semilla 20261306. Datos: `resultados/pliegos_fabricados_libros.csv`,
+`prueba_pocas_costumbres_prediccion.json`, `prueba_pocas_costumbres_calibracion.csv` y `prueba_pocas_costumbres.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 90 no pudo decidir si los 23 pliegos del herbario A usan unas pocas costumbres que se repiten. ¿Se puede con una medida mejor?
+- *Medida*: a los rasgos de la 90 se añaden otros pensados para ver montones: si el centro de un montón predice hojas que no ha visto y si varias nubes explican los
+  pliegos mejor que una. Un clasificador aprende con 3.600 libros fabricados y 960 de textos reales, y da una nota.
+- *Regla*: cortes con un 5 % de error a cada lado, examinados con libros nuevos y con lenguas que no ha visto. Entre los dos cortes, «sin decidir». Un sí necesita
+  además otra transliteración.
+- *Lo que ya decía la calibración*: la medida nueva **no es más potente**. Reconoce las pocas costumbres en el 63 % de los libros fabricados y el
+  73 % de los reales; la de la 90, con los mismos libros, en el 64 % y el 69 %. Con 92 pliegos, cuatro veces más, el sí apenas mejoraría
+  (73 % de los fabricados); el no, mucho (del 20-42 % al 58-96 %).
+- *Lo ya visto*: el resultado de la 90, casi en el corte. Aquí, del Voynich solo se miró la fuerza de la unidad de pliego.
+- *Predicción*: no sale un sí.
+- *Sello*: commit local `2c9b281`, antes de comprobar.
+
+**Resultado.**
+
+| Versión del texto | Nota | Dice |
+|:--|:--:|:--:|
+| **ZL (EVA), la principal** | **0,46** | **Sin decidir** |
+| ZL sin el primer signo de cada palabra | 0,28 | Sin decidir |
+| Takahashi (EVA) | 0,43 | Sin decidir |
+| Claston (v101) | 0,56 | Sí, por muy poco |
+
+Cortes: sí desde 0,55; no hasta 0,09.
+
+**Sigue sin decidirse.** Se cumple la predicción, pero dice poco. Dos medidas distintas llegan al mismo tope, así que **el límite parece estar en los datos**, no en la
+medida: 23 pliegos, y diferencias de forma pequeñas entre ellos. La nota queda en la zona donde caen tanto libros con pocas costumbres como sin ellas.
+
+**Límite.** Los aciertos dependen de cómo se fabrican los libros: con más parte propia en cada pliego bajarían. Con 92 pliegos solo se ha
+probado con libros fabricados. No conviene repetir esta pregunta sin datos de otro tipo, como la tinta o el pergamino.
+
+### Centésima séptima prueba: ¿se parecen unos pliegos a otros siguiendo algún orden? (predicción registrada)
+
+Script: [analisis/prueba_orden_pliegos.py](analisis/prueba_orden_pliegos.py), con los mismos libros que la 106. Semilla 20261307. Datos:
+`resultados/prueba_orden_pliegos_prediccion.json`, `prueba_orden_pliegos_calibracion.csv`, `prueba_orden_pliegos.csv` y
+`prueba_orden_pliegos_seriacion.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si la costumbre de escribir cambió poco a poco, los pliegos forman una cadena. ¿Se ve, aunque el orden no sea el de hoy?
+- *Control: ¿se recupera un orden conocido?* En libros de textos reales donde una obra se va convirtiendo en otra, el orden recuperado se parece al verdadero
+  (correlación media 0,78; al azar, 0,17). Si es una sola obra copiada seguida, solo 0,39.
+- *Pero saber si ese orden existe es otra cosa.* El clasificador reconoce una cadena solo el 15-17 % de las veces. Hay una razón: unos pliegos repartidos al azar
+  entre dos costumbres y otros escritos mientras se pasaba de una a otra dejan los mismos parecidos.
+- *De A hacia B*: según una idea conocida, la escritura fue del tipo A al tipo B. Entonces las diferencias entre estos pliegos irían en la dirección que
+  separa el herbario A del B. Se compara con 300 libros con diferencias en direcciones al azar. Si hasta un 40 % de las palabras fueran cambiando a las de
+  B se vería el 59 % de las veces; con un 20 %, el 18 %.
+- *Regla*: si la cadena no sale, no se dirá que no hay orden, porque la prueba falla la mayoría de las veces.
+- *Predicción*: no sale un sí a la cadena, ni la dirección de A hacia B destaca.
+- *Sello*: commit local `59630d4`, antes de comprobar.
+
+**Resultado.**
+
+| Pregunta | Valor | Corte | Dice |
+|:--|:--:|:--:|:--:|
+| ¿Forman una cadena? (nota) | 0,47 | sí desde 0,62; no hasta 0,24 | Sin decidir |
+| Lo mismo, en otras tres versiones del texto | de 0,45 a 0,52 | los mismos | Sin decidir |
+| ¿Van sus diferencias de A hacia B? (parte de la variación) | 3,9 % | 6,9 % | No (p = 0,17) |
+| ¿Se parece el orden recuperado al de hoy? (correlación) | 0,32 | – | No (p = 0,13) |
+
+**No se puede saber solo con el texto.** Se cumplen las dos predicciones. El método ordenaría bien los pliegos si supiéramos que hay un orden, pero no puede
+demostrar que lo haya. Por eso no se propone ningún orden de escritura: el que sale está guardado en `prueba_orden_pliegos_seriacion.csv` solo para poder
+compararlo con pistas ajenas al texto, como la tinta o las manchas.
+
+**Tampoco se ve que el herbario A vaya acercándose al B**, aunque un cambio pequeño se escaparía casi siempre.
+
+**Límite.** Solo 23 pliegos de una mano y una sección. La dirección de A hacia B se mide con parejas de signos; un cambio de vocabulario sin cambio de
+forma no se vería.
+
+### Centésima octava prueba: los finales de las estrellas, ¿son la fórmula de una lista de entradas? (predicción registrada)
+
+Script: [analisis/prueba_cierre_estrellas.py](analisis/prueba_cierre_estrellas.py) y, añadido después,
+[analisis/prueba_cierre_estrellas_adicional.py](analisis/prueba_cierre_estrellas_adicional.py). Semilla 20261308. Datos:
+`resultados/prueba_cierre_estrellas_prediccion.json`, `prueba_cierre_estrellas_calibracion.csv`, `prueba_cierre_estrellas.csv`,
+`prueba_cierre_estrellas_resumen.csv` y `prueba_cierre_estrellas_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 81 vio que en las estrellas la última línea de cada párrafo acaba más en «y» y menos en «m» que las demás. ¿Es una fórmula de cierre, o es que
+  esas líneas no llegan al margen?
+- *Medida*: la última palabra de los 236 cierres cortos (menos del 85 % del ancho normal) se compara con palabras de en medio de línea que están en el
+  mismo sitio de la misma página: último signo, primer signo y largo. También, si se parecen más a las etiquetas del libro, y si la «m» final va con el ancho.
+- *Potencia*: una fórmula en uno de cada cinco cierres se vería el 80 % de las veces; sin fórmula, salta el 3-6 %.
+- *Predicción*: no hay fórmula; la «m» va con el ancho; no se parecen más a las etiquetas.
+- *Qué la refutaría*: que alguna de las tres medidas diera p < 0,0167.
+- *Sello*: commit local `3bba887`, antes de comprobar.
+
+**Resultado. Las tres predicciones fallan.**
+
+| Última palabra de los párrafos | Estrellas | Resto del B | Currier A |
+|:--|:--:|:--:|:--:|
+| Cierres cortos comparados | 236 | 152 | 183 |
+| Último signo distinto al de en medio (p) | 0,0001 | 0,0001 | 0,0001 |
+| Primer signo distinto (p) | 0,0001 | 0,0012 | 0,0001 |
+| Largo distinto (p) | 0,0001 | 0,10 | 0,0001 |
+| Más parecida a las etiquetas (p) | 0,0002 | 0,0012 | 0,0002 |
+| «m» final más frecuente si la línea llega al margen (p) | 0,08 | 0,01 | 0,19 |
+
+La predicción era solo para las estrellas; las otras dos columnas son descriptivas.
+
+**La palabra que cierra un párrafo es distinta, pero en todo el libro.** No es cosa de las estrellas, así que **no sirve como prueba de que esa sección sea una lista
+de entradas**. El margen no lo explica: la diferencia está también en las líneas que acaban lejos de él.
+
+**La «y» de la prueba 81 sí queda explicada.** En los cierres más cortos (menos del 60 % del ancho) acaban en «y» el 40,2 % de las palabras, igual que en medio de la
+línea (39,7 %). Lo raro son los finales de las líneas que siguen, donde baja al 31,2 %. La «m» no se explica así: es el 8,7 % en esos cierres y el 0,5 % en medio.
+
+*Añadido tras ver los datos* (cierres cortos de las estrellas; en las otras dos partes va en el mismo sentido):
+- La palabra de cierre es **más rara y más larga**: el 22 % no aparece en ningún otro sitio del libro (en medio, el 9 %) y mide 5,7 letras (en medio, 5,2).
+- Empieza mucho menos por «q»: 8 % frente a 20 %.
+- El parecido con las etiquetas no viene de que sean palabras raras: se mantiene al comparar con palabras igual de frecuentes. Pero tampoco es propio de los cierres:
+  los finales de las líneas que siguen se parecen aún más a las etiquetas.
+
+**Límite.** No se ha medido si en un texto real la última palabra de los párrafos también es más larga y más rara; sin eso no se puede decir si apunta a una lengua. Solo 36
+cierres de las estrellas llegan al margen, pocos para la pregunta de la «m».
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -4086,25 +4312,23 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
   por su forma, siempre con las mismas líneas y con recto y verso por separado.
-- Arreglar en el generador lo que ya no depende del principio de línea: palabras algo largas, demasiada variedad de letras y
-  demasiada agrupación por parecido (prueba 86).
-- Decidir si el herbario A usa pocas costumbres que se repiten (prueba 90, sin decidir): hace falta una medida más potente que la nota
-  del clasificador, o ver si el grupo separado (A f3-f6, C f17-f24, G f51-f54, G f52-f53, O y Q) coincide con algo ajeno al texto.
+- Buscar un mecanismo sin mensaje que invente palabras raras tanto como el Voynich (dos de cada tres palabras distintas salen una vez) sin perder el parecido entre
+  palabras cercanas, y examinarlo con rasgos reservados nuevos (prueba 105).
+- Ver si el grupo separado del herbario A (A f3-f6, C f17-f24, G f51-f54, G f52-f53, O y Q) o el orden recuperado en la prueba 107 coinciden con algo ajeno al
+  texto, como la tinta de la prueba 91. Solo con la forma de las palabras no se puede decidir (pruebas 90, 106 y 107).
 - Repetir la tinta y el texto por pliegos (prueba 91) en otras secciones, con permiso de descarga: con más pliegos se podría ver si la
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
-- Añadir al generador las letras de contacto y espacios de más a la vez, con predicción sellada, y ver si así las palabras largas van con largas tanto
-  como en el Voynich (prueba 103). Por separado, cada cosa da como mucho la mitad.
+- Buscar qué textos escritos por personas juntan palabras de largo parecido tanto como el Voynich (pruebas 103 y 104): listas, tablas, versos o copias
+  de memoria. Ningún texto real medido se acerca.
 - Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
 - Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
   (prueba 100).
 - El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
   microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
-- Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84, 85 y 88), con un control de que el
-  método recupera un orden conocido.
-- Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
-  etiquetas y con las entradas de otras secciones que también son cortas.
+- Medir en textos reales, con sus párrafos, si la última palabra también es más rara y más larga que las de en medio de línea, como en el Voynich
+  (prueba 108).
 - Relacionar las etiquetas del zodíaco con nombres de estrellas. Con las plantas identificadas no hay señal (prueba 101).
 - Repetir el color por pliegos (prueba 87) en páginas no usadas, como la farmacia o las estrellas, con permiso de descarga, y hacer
   la versión de la prueba 82 con observadores humanos que proponía Astra_6.3.
@@ -4325,6 +4549,13 @@ python3 -I analisis/prueba_ajuste_orden.py . comprobar          # prueba 102, 45
 python3 -I analisis/prueba_ajuste_orden_adicional.py .          # prueba 102, análisis añadido, 1 minuto con 10 procesos
 python3 -I analisis/prueba_longitudes_vecinas.py . comprobar    # prueba 103, 15 segundos con 10 procesos; predicción ya sellada (commit ec0f049; calibrar, 80 segundos)
 python3 -I analisis/prueba_longitudes_vecinas_adicional.py .    # prueba 103, análisis añadido, 10 segundos con 10 procesos
+python3 -I analisis/prueba_dos_causas.py . comprobar            # prueba 104, 50 segundos con 10 procesos; predicción ya sellada (commit cc8cb22; calibrar, 20 segundos)
+python3 -I analisis/prueba_generador_afinado.py . comprobar     # prueba 105, 1 minuto con 10 procesos; predicción ya sellada (commit 3c54956; calibrar, 6 minutos y medio)
+python3 -I analisis/pliegos_fabricados.py . generar             # libros de las pruebas 106 y 107, 100 segundos con 10 procesos
+python3 -I analisis/prueba_pocas_costumbres.py . comprobar      # prueba 106, 4 segundos; predicción ya sellada (commit 2c9b281; calibrar, 2 minutos)
+python3 -I analisis/prueba_orden_pliegos.py . comprobar         # prueba 107, 5 segundos; predicción ya sellada (commit 59630d4; calibrar, 15 segundos)
+python3 -I analisis/prueba_cierre_estrellas.py . comprobar      # prueba 108, 10 segundos; predicción ya sellada (commit 3bba887; calibrar, 4 segundos)
+python3 -I analisis/prueba_cierre_estrellas_adicional.py .      # prueba 108, análisis añadido, 10 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

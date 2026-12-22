@@ -1,4 +1,4 @@
-# Voynich Manuscript: 103 reproducible decipherment tests
+# Voynich Manuscript: 108 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -42,7 +42,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 103 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 108 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -225,6 +225,11 @@ original order to be reconstructed.
 | 101 | Are the pharmacy labels plant names? (sealed prediction) | No sign: they do not match the openings of the herbal pages or of their own paragraphs |
 | 102 | Can a tuned scribe without a message reach Voynich B's word order? (sealed prediction) | Yes, with one of four variants: the order no longer points to a language; it does not explain why long words go with long words |
 | 103 | Why do long words go with long words in the Voynich? (sealed prediction) | It is the next word, throughout the manuscript, and more than three times the size in 26 real texts; half goes with the letters that touch |
+| 104 | Do touching letters and extra spaces together put long words with long words? (sealed prediction) | Not enough: they give a quarter of the effect; a scribe without a message who prefers similar lengths does reach it |
+| 105 | Can a scribe without a message imitate every feature at once? (sealed prediction) | Nearly, for the 24 it is tuned on (21.5), but not for the 8 held back (3.8): it repeats rare words too often |
+| 106 | Does herbal A use a few writing habits that recur? (sealed prediction) | Still undecided: the new measure is right as often as that of test 90 |
+| 107 | Do the bifolia resemble one another following some order? (sealed prediction) | The text alone cannot tell; nor is herbal A seen moving towards B |
+| 108 | Are the endings in the stars section the formula of a list of entries? (sealed prediction) | The last word is different, but throughout the book: it does not point to a list (the three predictions fail) |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -266,10 +271,15 @@ original order to be reconstructed.
      amount of order does not point to a language (test 102).
    - A long word attracts another long one right next to it, and a short one another short one, in A, in B and in every section of B. The sign
      was already published by Gaskell and Bowern (2022); what is new is that it comes neither from the page nor from the line, and that it is
-     more than three times the size found in 26 real texts. Half of it goes with the letters that touch (test 103).
+     more than three times the size found in 26 real texts. Half of it goes with the letters that touch (test 103). A text without a message can reach it, but only
+     with a gesture added on purpose: preferring words about as long as the previous one (test 104).
+   - Tuning the generator without a message on 24 visible features does not bring it closer to the Voynich in eight others it was not shown: it gets
+     3.8 right, about the same as before. Above all, it repeats rare words too often (test 105). That does not prove there is a message: another
+     mechanism might do better.
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
-     (tests 73 and 81).
+     (tests 73 and 81). The last word of each paragraph is rarer than mid-line words and begins and ends differently, but throughout the book:
+     it does not indicate that the stars are a list of entries (test 108).
 4. **Line initials are linked** (tests 39 and 47–76). tavie described the effect earlier, in August 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); until 21 December 2026 this README wrongly called it «new».
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
@@ -333,7 +343,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 103 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 108 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

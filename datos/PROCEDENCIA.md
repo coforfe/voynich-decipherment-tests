@@ -409,3 +409,10 @@ La 103 usa ZL3b, IT2a y GC2a (Currier A y B), los 26 textos reales, el escriba d
 ya estaban guardados. Para los antecedentes se consultó en línea, sin incorporarlo al proyecto, el artículo de Gaskell y Bowern
 (https://ceur-ws.org/Vol-3313/paper4.pdf) y la parte abierta de un hilo de Voynich Ninja
 (https://www.voynich.ninja/archive/index.php/thread-4910.html).
+
+## Usados el 2026-12-22 sin descargas (pruebas 104 a 108)
+
+La 104 y la 105 usan ZL3b (Currier A y B), el escriba de la prueba 78 y, como letras que se barajan, los textos de las pruebas 78 y 83: César, Dante, trovadores
+occitanos y Nibelungos para ajustar; Boccaccio, *Curial e Güelfa*, Justinger, Chiampel, Saadi y Sayf Sarayi para comprobar. La 106 y la 107 usan ZL3b, IT2a y GC2a
+(herbario A y, para la dirección hacia B, herbario B del escriba 2) y los 18 textos reales con los que la prueba 90 hacía sus libros. La 108 usa ZL3b: párrafos y
+etiquetas. Todos estaban ya guardados. No descargan nada.
