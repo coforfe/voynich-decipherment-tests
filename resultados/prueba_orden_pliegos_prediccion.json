@@ -1,0 +1,60 @@
+{
+ "prueba": 107,
+ "fecha": "2026-12-22T21:08:45+01:00",
+ "script_sha256": "4e6f5efca544d2ba8a1d01709f9ae3e1f35a6a517927e3a282c44a1f4e49916a",
+ "script_106_sha256": "759f89c19901b6c977e380a03a08de3c3bc3c96334da693c57963d0848abe043",
+ "motor_sha256": "b14a373d567fa27c5e5854e2ba6bec403a94fe108525b76b0d61608b45eb4b33",
+ "libros_sha256": "1cdd6cfdc6695627ba7fd1ead9fc0c7ac10d7660afe7ffe91af711a8ae7bd1dc",
+ "corte_si": 0.6215762921628585,
+ "corte_no": 0.2421091926908213,
+ "orden_al_azar": {
+  "media": 0.17237569169960476,
+  "q95": 0.42198616600790445
+ },
+ "recupera": [
+  {
+   "parte": "recuperar el orden",
+   "libros": "fabricados",
+   "clase": "GRADUAL",
+   "n": 300,
+   "acierto_medio": 0.6147430850000001,
+   "acierto_mediano": 0.6778655,
+   "supera_el_azar": 0.7666666666666667,
+   "acierto_alto_0,7": 0.47333333333333333
+  },
+  {
+   "parte": "recuperar el orden",
+   "libros": "textos reales",
+   "clase": "GRADUAL",
+   "n": 320,
+   "acierto_medio": 0.7774888718749999,
+   "acierto_mediano": 0.869565,
+   "supera_el_azar": 0.903125,
+   "acierto_alto_0,7": 0.734375
+  },
+  {
+   "parte": "recuperar el orden",
+   "libros": "textos reales",
+   "clase": "SEGUIDO",
+   "n": 320,
+   "acierto_medio": 0.39323742240625,
+   "acierto_mediano": 0.393281,
+   "supera_el_azar": 0.453125,
+   "acierto_alto_0,7": 0.1
+  }
+ ],
+ "corte_hacia_b": 0.06934614000000001,
+ "potencia_hacia_b": {
+  "0.0": 0.05,
+  "0.1": 0.07,
+  "0.2": 0.17666666666666667,
+  "0.4": 0.5933333333333334
+ },
+ "lo_ya_visto": "Pruebas 84 y 90: el parecido no va con el orden de hoy. Prueba 100: las costumbres de cada hoja no van juntas. Del Voynich, aquí solo se ha mirado la fuerza de la unidad de pliego.",
+ "regla": "Cadena: sí si la nota llega a corte_si y también en al menos una de las otras dos transliteraciones; no si no pasa de corte_no; entre medias, sin decidir. Como reconoce menos de la mitad de las cadenas, si no sale sí no se dirá que no hay orden. Solo si sale sí se da el orden recuperado como posible orden de escritura. De A hacia B: sí si la parte supera corte_hacia_b.",
+ "prediccion": [
+  "No sale un sí a la cadena.",
+  "La variación entre pliegos no va de A hacia B más que en direcciones al azar."
+ ],
+ "segundos": 13
+}
