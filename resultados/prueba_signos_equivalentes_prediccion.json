@@ -1,0 +1,45 @@
+{
+ "prueba": 94,
+ "fecha": "2026-12-22T13:01:19+01:00",
+ "script_sha256": "8306c829551d73e699facce282bcb7330ae4e761c1d85aef22031da2c283071c",
+ "controles": {
+  "negativo": {
+   "libros": 5,
+   "gemelos_encontrados": 0,
+   "gemelos_puestos": 0,
+   "parejas_falsas": 3,
+   "baja_senal_84_media": NaN
+  },
+  "Beta(2, 2) por pliego": {
+   "libros": 5,
+   "gemelos_encontrados": 15,
+   "gemelos_puestos": 15,
+   "parejas_falsas": 2,
+   "baja_senal_84_media": 0.7403360129835905
+  },
+  "Beta(5, 5) por pliego": {
+   "libros": 5,
+   "gemelos_encontrados": 14,
+   "gemelos_puestos": 15,
+   "parejas_falsas": 1,
+   "baja_senal_84_media": null
+  },
+  "Beta(2, 2) por hoja": {
+   "libros": 5,
+   "gemelos_encontrados": 15,
+   "gemelos_puestos": 15,
+   "parejas_falsas": 3,
+   "baja_senal_84_media": null
+  }
+ },
+ "informativa": true,
+ "lo_ya_visto": "Prueba 88: de 66 parejas de signos, 42 varían por pliegos con p < 0,05 y 8 resisten Bonferroni; las que más, «ey», «ok» y las que llevan e. Pruebas 84 y 85: el texto se parece por pliegos (z 6,7). Prueba 37: A y B difieren en la ortografía interna. Se sabe por la bibliografía que k y t, p y f, ch y sh se han propuesto como variantes (NO VERIFICADO aquí). No se ha medido ninguna pareja de signos del Voynich con este método.",
+ "regla": "Una pareja es equivalente si p < 0,05 / parejas medidas (aproximación normal, una cola) y ninguna permutación la iguala, con al menos 300 elecciones. La prueba es informativa si en los controles Beta(2, 2) por pliego se encuentra al menos el 80 % de los gemelos y en los negativos hay como mucho una pareja falsa por libro de media. Para cada pareja equivalente del Voynich se informa si la comparten las dos hojas del pliego (p < 0,05). Unirlas «explica» el parecido de pliego si el exceso de la medida A de la 84 sobre su nulo baja al menos a la mitad y más que con uniones al azar (p < 0,05).",
+ "prediccion": [
+  "Se encuentra al menos una pareja equivalente en el Voynich (la preferencia se mantiene en toda la hoja).",
+  "Entre ellas está k/t (o ok/ot, por la prueba 88).",
+  "Unirlas no explica el parecido de pliego: el exceso de la medida A de la 84 baja menos de la mitad.",
+  "No se predice si las dos hojas del pliego comparten la preferencia."
+ ],
+ "segundos": 28
+}
