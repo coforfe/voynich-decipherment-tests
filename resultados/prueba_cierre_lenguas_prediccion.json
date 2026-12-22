@@ -1,0 +1,592 @@
+{
+ "prueba": 109,
+ "fecha": "2026-12-22T22:02:16+01:00",
+ "script_sha256": "9bc59f02bf8d96038c8f8654ce8f78af599af7b8998e5ecaae241d8036f16eac",
+ "motor_sha256": "07714fed5948691a80fdd4eaea0d26b955642f28c99d988c462a864b365998c2",
+ "potencia": [
+  {
+   "texto": "Latín (César)",
+   "palabras": 19565,
+   "parrafos": 209,
+   "cierres": 147,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.02
+  },
+  {
+   "texto": "Latín (César)",
+   "palabras": 19565,
+   "parrafos": 209,
+   "cierres": 147,
+   "plantadas": 0.1,
+   "detecta_rara": 0.51,
+   "detecta_larga": 0.09
+  },
+  {
+   "texto": "Latín (César)",
+   "palabras": 19565,
+   "parrafos": 209,
+   "cierres": 147,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.36
+  },
+  {
+   "texto": "Latín (César)",
+   "palabras": 19565,
+   "parrafos": 209,
+   "cierres": 147,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.77
+  },
+  {
+   "texto": "Latín (Descartes)",
+   "palabras": 19815,
+   "parrafos": 160,
+   "cierres": 115,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Latín (Descartes)",
+   "palabras": 19815,
+   "parrafos": 160,
+   "cierres": 115,
+   "plantadas": 0.1,
+   "detecta_rara": 0.49,
+   "detecta_larga": 0.14
+  },
+  {
+   "texto": "Latín (Descartes)",
+   "palabras": 19815,
+   "parrafos": 160,
+   "cierres": 115,
+   "plantadas": 0.2,
+   "detecta_rara": 0.98,
+   "detecta_larga": 0.45
+  },
+  {
+   "texto": "Latín (Descartes)",
+   "palabras": 19815,
+   "parrafos": 160,
+   "cierres": 115,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.74
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "palabras": 8745,
+   "parrafos": 176,
+   "cierres": 134,
+   "plantadas": 0.0,
+   "detecta_rara": 0.01,
+   "detecta_larga": 0.0
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "palabras": 8745,
+   "parrafos": 176,
+   "cierres": 134,
+   "plantadas": 0.1,
+   "detecta_rara": 0.22,
+   "detecta_larga": 0.09
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "palabras": 8745,
+   "parrafos": 176,
+   "cierres": 134,
+   "plantadas": 0.2,
+   "detecta_rara": 0.85,
+   "detecta_larga": 0.29
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "palabras": 8745,
+   "parrafos": 176,
+   "cierres": 134,
+   "plantadas": 0.3,
+   "detecta_rara": 0.99,
+   "detecta_larga": 0.64
+  },
+  {
+   "texto": "Español (Quijote)",
+   "palabras": 25214,
+   "parrafos": 295,
+   "cierres": 220,
+   "plantadas": 0.0,
+   "detecta_rara": 0.01,
+   "detecta_larga": 0.0
+  },
+  {
+   "texto": "Español (Quijote)",
+   "palabras": 25214,
+   "parrafos": 295,
+   "cierres": 220,
+   "plantadas": 0.1,
+   "detecta_rara": 0.94,
+   "detecta_larga": 0.42
+  },
+  {
+   "texto": "Español (Quijote)",
+   "palabras": 25214,
+   "parrafos": 295,
+   "cierres": 220,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.88
+  },
+  {
+   "texto": "Español (Quijote)",
+   "palabras": 25214,
+   "parrafos": 295,
+   "cierres": 220,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.99
+  },
+  {
+   "texto": "Italiano (Manzoni)",
+   "palabras": 25006,
+   "parrafos": 258,
+   "cierres": 190,
+   "plantadas": 0.0,
+   "detecta_rara": 0.01,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Italiano (Manzoni)",
+   "palabras": 25006,
+   "parrafos": 258,
+   "cierres": 190,
+   "plantadas": 0.1,
+   "detecta_rara": 0.87,
+   "detecta_larga": 0.36
+  },
+  {
+   "texto": "Italiano (Manzoni)",
+   "palabras": 25006,
+   "parrafos": 258,
+   "cierres": 190,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.89
+  },
+  {
+   "texto": "Italiano (Manzoni)",
+   "palabras": 25006,
+   "parrafos": 258,
+   "cierres": 190,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 1.0
+  },
+  {
+   "texto": "Alemán (Fontane)",
+   "palabras": 25012,
+   "parrafos": 279,
+   "cierres": 204,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.0
+  },
+  {
+   "texto": "Alemán (Fontane)",
+   "palabras": 25012,
+   "parrafos": 279,
+   "cierres": 204,
+   "plantadas": 0.1,
+   "detecta_rara": 0.85,
+   "detecta_larga": 0.37
+  },
+  {
+   "texto": "Alemán (Fontane)",
+   "palabras": 25012,
+   "parrafos": 279,
+   "cierres": 204,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.94
+  },
+  {
+   "texto": "Alemán (Fontane)",
+   "palabras": 25012,
+   "parrafos": 279,
+   "cierres": 204,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 1.0
+  },
+  {
+   "texto": "Inglés (Austen)",
+   "palabras": 25022,
+   "parrafos": 440,
+   "cierres": 321,
+   "plantadas": 0.0,
+   "detecta_rara": 0.04,
+   "detecta_larga": 0.02
+  },
+  {
+   "texto": "Inglés (Austen)",
+   "palabras": 25022,
+   "parrafos": 440,
+   "cierres": 321,
+   "plantadas": 0.1,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.6
+  },
+  {
+   "texto": "Inglés (Austen)",
+   "palabras": 25022,
+   "parrafos": 440,
+   "cierres": 321,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.98
+  },
+  {
+   "texto": "Inglés (Austen)",
+   "palabras": 25022,
+   "parrafos": 440,
+   "cierres": 321,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 1.0
+  },
+  {
+   "texto": "Alemán temprano (Ackermann)",
+   "palabras": 3846,
+   "parrafos": 47,
+   "cierres": 31,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Alemán temprano (Ackermann)",
+   "palabras": 3846,
+   "parrafos": 47,
+   "cierres": 31,
+   "plantadas": 0.1,
+   "detecta_rara": 0.07,
+   "detecta_larga": 0.04
+  },
+  {
+   "texto": "Alemán temprano (Ackermann)",
+   "palabras": 3846,
+   "parrafos": 47,
+   "cierres": 31,
+   "plantadas": 0.2,
+   "detecta_rara": 0.18,
+   "detecta_larga": 0.04
+  },
+  {
+   "texto": "Alemán temprano (Ackermann)",
+   "palabras": 3846,
+   "parrafos": 47,
+   "cierres": 31,
+   "plantadas": 0.3,
+   "detecta_rara": 0.51,
+   "detecta_larga": 0.2
+  },
+  {
+   "texto": "Italiano antiguo (Boccaccio)",
+   "palabras": 25293,
+   "parrafos": 126,
+   "cierres": 89,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.0
+  },
+  {
+   "texto": "Italiano antiguo (Boccaccio)",
+   "palabras": 25293,
+   "parrafos": 126,
+   "cierres": 89,
+   "plantadas": 0.1,
+   "detecta_rara": 0.62,
+   "detecta_larga": 0.06
+  },
+  {
+   "texto": "Italiano antiguo (Boccaccio)",
+   "palabras": 25293,
+   "parrafos": 126,
+   "cierres": 89,
+   "plantadas": 0.2,
+   "detecta_rara": 0.98,
+   "detecta_larga": 0.45
+  },
+  {
+   "texto": "Italiano antiguo (Boccaccio)",
+   "palabras": 25293,
+   "parrafos": 126,
+   "cierres": 89,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.87
+  },
+  {
+   "texto": "Catalán (Muntaner)",
+   "palabras": 25244,
+   "parrafos": 210,
+   "cierres": 167,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Catalán (Muntaner)",
+   "palabras": 25244,
+   "parrafos": 210,
+   "cierres": 167,
+   "plantadas": 0.1,
+   "detecta_rara": 0.97,
+   "detecta_larga": 0.22
+  },
+  {
+   "texto": "Catalán (Muntaner)",
+   "palabras": 25244,
+   "parrafos": 210,
+   "cierres": 167,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.77
+  },
+  {
+   "texto": "Catalán (Muntaner)",
+   "palabras": 25244,
+   "parrafos": 210,
+   "cierres": 167,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.97
+  },
+  {
+   "texto": "Catalán (Curial e Güelfa)",
+   "palabras": 25383,
+   "parrafos": 33,
+   "cierres": 24,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Catalán (Curial e Güelfa)",
+   "palabras": 25383,
+   "parrafos": 33,
+   "cierres": 24,
+   "plantadas": 0.1,
+   "detecta_rara": 0.13,
+   "detecta_larga": 0.03
+  },
+  {
+   "texto": "Catalán (Curial e Güelfa)",
+   "palabras": 25383,
+   "parrafos": 33,
+   "cierres": 24,
+   "plantadas": 0.2,
+   "detecta_rara": 0.51,
+   "detecta_larga": 0.18
+  },
+  {
+   "texto": "Catalán (Curial e Güelfa)",
+   "palabras": 25383,
+   "parrafos": 33,
+   "cierres": 24,
+   "plantadas": 0.3,
+   "detecta_rara": 0.77,
+   "detecta_larga": 0.29
+  },
+  {
+   "texto": "Hebreo (Albo)",
+   "palabras": 25022,
+   "parrafos": 315,
+   "cierres": 251,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.0
+  },
+  {
+   "texto": "Hebreo (Albo)",
+   "palabras": 25022,
+   "parrafos": 315,
+   "cierres": 251,
+   "plantadas": 0.1,
+   "detecta_rara": 0.9,
+   "detecta_larga": 0.09
+  },
+  {
+   "texto": "Hebreo (Albo)",
+   "palabras": 25022,
+   "parrafos": 315,
+   "cierres": 251,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.4
+  },
+  {
+   "texto": "Hebreo (Albo)",
+   "palabras": 25022,
+   "parrafos": 315,
+   "cierres": 251,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.88
+  },
+  {
+   "texto": "Hebreo (Nissim de Gerona)",
+   "palabras": 25051,
+   "parrafos": 185,
+   "cierres": 138,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Hebreo (Nissim de Gerona)",
+   "palabras": 25051,
+   "parrafos": 185,
+   "cierres": 138,
+   "plantadas": 0.1,
+   "detecta_rara": 0.55,
+   "detecta_larga": 0.06
+  },
+  {
+   "texto": "Hebreo (Nissim de Gerona)",
+   "palabras": 25051,
+   "parrafos": 185,
+   "cierres": 138,
+   "plantadas": 0.2,
+   "detecta_rara": 0.98,
+   "detecta_larga": 0.42
+  },
+  {
+   "texto": "Hebreo (Nissim de Gerona)",
+   "palabras": 25051,
+   "parrafos": 185,
+   "cierres": 138,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.79
+  },
+  {
+   "texto": "Árabe (Ibn al-Baytar, plantas)",
+   "palabras": 25052,
+   "parrafos": 154,
+   "cierres": 116,
+   "plantadas": 0.0,
+   "detecta_rara": 0.01,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "Árabe (Ibn al-Baytar, plantas)",
+   "palabras": 25052,
+   "parrafos": 154,
+   "cierres": 116,
+   "plantadas": 0.1,
+   "detecta_rara": 0.38,
+   "detecta_larga": 0.05
+  },
+  {
+   "texto": "Árabe (Ibn al-Baytar, plantas)",
+   "palabras": 25052,
+   "parrafos": 154,
+   "cierres": 116,
+   "plantadas": 0.2,
+   "detecta_rara": 0.94,
+   "detecta_larga": 0.22
+  },
+  {
+   "texto": "Árabe (Ibn al-Baytar, plantas)",
+   "palabras": 25052,
+   "parrafos": 154,
+   "cierres": 116,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.53
+  },
+  {
+   "texto": "escriba de la 78",
+   "palabras": 23005,
+   "parrafos": 551,
+   "cierres": 150,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.01
+  },
+  {
+   "texto": "escriba de la 78",
+   "palabras": 23005,
+   "parrafos": 551,
+   "cierres": 150,
+   "plantadas": 0.1,
+   "detecta_rara": 0.74,
+   "detecta_larga": 0.04
+  },
+  {
+   "texto": "escriba de la 78",
+   "palabras": 23005,
+   "parrafos": 551,
+   "cierres": 150,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.17
+  },
+  {
+   "texto": "escriba de la 78",
+   "palabras": 23005,
+   "parrafos": 551,
+   "cierres": 150,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.46
+  },
+  {
+   "texto": "escriba afinado de la 105",
+   "palabras": 23003,
+   "parrafos": 550,
+   "cierres": 149,
+   "plantadas": 0.0,
+   "detecta_rara": 0.0,
+   "detecta_larga": 0.03
+  },
+  {
+   "texto": "escriba afinado de la 105",
+   "palabras": 23003,
+   "parrafos": 550,
+   "cierres": 149,
+   "plantadas": 0.1,
+   "detecta_rara": 0.78,
+   "detecta_larga": 0.06
+  },
+  {
+   "texto": "escriba afinado de la 105",
+   "palabras": 23003,
+   "parrafos": 550,
+   "cierres": 149,
+   "plantadas": 0.2,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.2
+  },
+  {
+   "texto": "escriba afinado de la 105",
+   "palabras": 23003,
+   "parrafos": 550,
+   "cierres": 149,
+   "plantadas": 0.3,
+   "detecta_rara": 1.0,
+   "detecta_larga": 0.54
+  }
+ ],
+ "lo_ya_visto": "Prueba 108: en el Voynich, únicas en todo el libro, 22,0 % de los cierres de las estrellas y 8,7 % en medio (22,4 y 7,6 en el resto del B; 30,1 y 12,2 en el A); largo 5,7 y 5,2 en las estrellas. En los textos reales y en los escribas no se han mirado los finales de párrafo.",
+ "regla": "Un texto tiene el rasgo si p < 0,01. El Voynich queda dentro de los textos reales si su valor cae entre el menor y el mayor de los que cuentan (doce, con 80 cierres o más).",
+ "prediccion": [
+  "En al menos nueve de los doce textos reales que cuentan la palabra final del párrafo es más rara que las de en medio.",
+  "En al menos nueve de los doce es más larga.",
+  "Ninguno de los dos escribas sin mensaje tiene los dos rasgos.",
+  "El Voynich B queda dentro de los textos reales en las dos cosas: veces más raras y diferencia de largo."
+ ]
+}
