@@ -1,0 +1,192 @@
+{
+ "prueba": 92,
+ "propuesta": "Astra_6.3",
+ "seed": 20261292,
+ "fecha": "2026-12-22T02:16:27+01:00",
+ "script_sha256": "60dfa6f19bcc3fc1657e72b836c93946d642528fce920a75e3aaff235182d5bd",
+ "parejas": [
+  "1v-8r",
+  "2v-7r",
+  "3v-6r",
+  "9v-16r",
+  "10v-15r",
+  "11v-14r",
+  "17v-24r",
+  "18v-23r",
+  "19v-22r",
+  "25v-32r",
+  "26v-31r",
+  "27v-30r",
+  "33v-40r",
+  "34v-39r",
+  "35v-38r",
+  "41v-48r",
+  "42v-47r",
+  "43v-46r",
+  "49v-56r",
+  "50v-55r",
+  "51v-54r"
+ ],
+ "calibracion": [
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, en espejo",
+   "n": 55,
+   "nota": 2.0212618223586443,
+   "p": 9.99990000099999e-06,
+   "parte > percentil 95 del fondo": 0.8
+  },
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, sin espejo",
+   "n": 55,
+   "nota": 0.10346281437730852,
+   "p": 0.06633933660663394,
+   "parte > percentil 95 del fondo": 0.10909090909090909
+  },
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, cambio de cuadernillo, en espejo",
+   "n": 7,
+   "nota": 2.631271363447631,
+   "p": 9.99990000099999e-06,
+   "parte > percentil 95 del fondo": 0.8571428571428571
+  },
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, cambio de cuadernillo, sin espejo",
+   "n": 7,
+   "nota": 0.2255207347717521,
+   "p": 0.12151878481215188,
+   "parte > percentil 95 del fondo": 0.14285714285714285
+  },
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, centro del cuadernillo, en espejo",
+   "n": 6,
+   "nota": 1.2322712236200497,
+   "p": 9.99990000099999e-06,
+   "parte > percentil 95 del fondo": 0.8333333333333334
+  },
+  {
+   "analisis": "control",
+   "caso": "se tocan hoy, centro del cuadernillo, sin espejo",
+   "n": 6,
+   "nota": 0.040767689414005805,
+   "p": 0.41784582154178457,
+   "parte > percentil 95 del fondo": 0.16666666666666666
+  },
+  {
+   "analisis": "control",
+   "caso": "cercanas que no se tocan (dos hojas), en espejo",
+   "n": 52,
+   "nota": -0.0029738470234900237,
+   "p": 0.5170648293517065,
+   "parte > percentil 95 del fondo": 0.07692307692307693
+  },
+  {
+   "analisis": "control",
+   "caso": "cercanas que no se tocan (dos hojas), sin espejo",
+   "n": 52,
+   "nota": 0.09321425048346382,
+   "p": 0.09341906580934191,
+   "parte > percentil 95 del fondo": 0.15384615384615385
+  },
+  {
+   "analisis": "control",
+   "caso": "correlación entre la nota y el solape de las dos plantas, páginas lejanas",
+   "n": 2179,
+   "nota": 0.10037808835673846
+  },
+  {
+   "analisis": "control",
+   "caso": "registro con el reverso, r mediana",
+   "n": 108,
+   "nota": 0.2927390784025192
+  },
+  {
+   "analisis": "potencia",
+   "caso": "0% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.043,
+   "regla entera": 0.011
+  },
+  {
+   "analisis": "potencia",
+   "caso": "10% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.254,
+   "regla entera": 0.159
+  },
+  {
+   "analisis": "potencia",
+   "caso": "20% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.573,
+   "regla entera": 0.415
+  },
+  {
+   "analisis": "potencia",
+   "caso": "30% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.773,
+   "regla entera": 0.655
+  },
+  {
+   "analisis": "potencia",
+   "caso": "50% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.97,
+   "regla entera": 0.871
+  },
+  {
+   "analisis": "potencia",
+   "caso": "100% de los pliegos con calcos al 100% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 1.0,
+   "regla entera": 0.942
+  },
+  {
+   "analisis": "potencia",
+   "caso": "10% de los pliegos con calcos al 50% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.161,
+   "regla entera": 0.075
+  },
+  {
+   "analisis": "potencia",
+   "caso": "20% de los pliegos con calcos al 50% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.353,
+   "regla entera": 0.212
+  },
+  {
+   "analisis": "potencia",
+   "caso": "30% de los pliegos con calcos al 50% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.507,
+   "regla entera": 0.379
+  },
+  {
+   "analisis": "potencia",
+   "caso": "50% de los pliegos con calcos al 50% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 0.837,
+   "regla entera": 0.7
+  },
+  {
+   "analisis": "potencia",
+   "caso": "100% de los pliegos con calcos al 50% de los de hoy",
+   "n": 1000,
+   "p < 0,05": 1.0,
+   "regla entera": 0.952
+  }
+ ],
+ "lo_ya_visto": "Los calcos entre páginas que hoy se tocan y entre versos y rectos separados por dos hojas, usados para ajustar el detector. Stolfi y Pelling ya describen calcos entre páginas enfrentadas. Las parejas interiores no centrales no se han mirado.",
+ "regla": "Sí si p < 0,05 con el nulo dentro del cuadernillo, p < 0,05 frente a páginas lejanas, p <= 0,10 quitando cada cuadernillo y p >= 0,05 sin espejo. Si solo se cumple lo primero, indicio sin confirmar. Lo secundario (caras exteriores, otras parejas del cuadernillo, parejas sueltas) no cambia el veredicto. Una pareja suelta solo se señala si su p frente al fondo queda por debajo de 0,05 dividido por las parejas de su tipo. Un resultado negativo solo descarta calcos como los de hoy en la mitad o más de los pliegos; no descarta que estuvieran sueltos sin dejar marca, ni pintados después.",
+ "prediccion": [
+  "P1: sin señal en las caras interiores: los calcos que se ven son del orden actual.",
+  "P2: sin señal en las caras exteriores (p >= 0,05).",
+  "P3: sin señal en las demás parejas verso-recto del cuadernillo que hoy no se tocan (p >= 0,05)."
+ ]
+}

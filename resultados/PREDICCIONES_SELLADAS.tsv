@@ -34,3 +34,5 @@ prueba	archivo	sha256	fecha	sellado
 90	resultados/prueba_cambio_forma_al_registrar.py.txt	74bd4b2252852874ad3d5ac4080723fcd42f433e63f46f576b0b6b119ca91cfa	2026-12-21T23:42:18+01:00	commit local propio, antes de comprobar
 91	resultados/prueba_tinta_pliegos_prediccion.json	8862417dd4f04aeb4f6ee5b72c65bd41f4a5c6730a7653fb3c4641237d237b72	2026-12-22T00:13:26+01:00	commit local propio, antes de comprobar
 91	resultados/prueba_tinta_pliegos_al_registrar.py.txt	a77c219fded2bd36e59f6d6b002a282ca483e9d72e761552ddacfdfae9587fef	2026-12-22T00:13:26+01:00	commit local propio, antes de comprobar
+92	resultados/prueba_calcos_pliegos_prediccion.json	3d4bf952f370b5e06c46210755e63057dce269f8c60fa24483d0e914c043df0b	2026-12-22T02:16:27+01:00	commit local propio, antes de comprobar
+92	resultados/prueba_calcos_pliegos_al_registrar.py.txt	60dfa6f19bcc3fc1657e72b836c93946d642528fce920a75e3aaff235182d5bd	2026-12-22T02:16:27+01:00	commit local propio, antes de comprobar
