@@ -1,4 +1,4 @@
-# Voynich Manuscript: 108 reproducible decipherment tests
+# Voynich Manuscript: 113 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-*Last updated: 22 December 2026, after test 101. This summary is revised as the analysis progresses; the latest
+*Last updated: 22 December 2026, after test 113. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
@@ -39,16 +39,36 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   sealed in advance.
 - **The herbal seems to have been made bifolium by bifolium.** The two leaves of a bifolium are more alike than others of the same quire
   in three things measured separately: the text, the ink and the green of the plants. In the text, the form of the words unites them
-  rather than a vocabulary of their own. This does not tell whether there is meaning.
+  rather than a vocabulary of their own. And the ink changes along the order obtained from the words. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 108 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 113 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+### Tests 102 to 113 · 22 December 2026
+
+**In one sentence:** the Voynich remains unread; a text without a message can imitate more and more of its features, but not yet all at once, and two new hints appear: paragraphs end as they do in a language, and
+the ink goes with the order of the bifolia obtained from the words.
+
+- **Several features no longer point to a language.** A scribe without a message can give the word order of Voynich B (test 102), put long words with long words if it prefers similar lengths (test 104)
+  and have as many words used only once (test 110).
+- **No scribe without a message imitates it whole.** The best gets 4.2 of 8 features it was not shown; samples of the Voynich itself, 7.8 (tests 105 and 110).
+- **Long words go with long words**, and this is not seen in any of the real texts measured, nor in verse or in manuscripts with their own lines (tests 103 and 112).
+- **Nearly half of the rare words are variants of common words**: one letter changed or two words joined. This fits copying with alterations and also enciphering with a table (test 111).
+- **Paragraphs end as they do in a language**, with longer and rarer words. The generators tested do not do this, but they had no gesture for it either (tests 108 and 109).
+- **The ink changes along the order of the bifolia obtained from the words** in herbal A. This fits work done in stages; it does not show that this is the order of writing (tests 107 and 113).
+
+**Predictions that failed.** The three of test 108: the stars were expected to close their paragraphs with nothing special, and the last word is different throughout the book. Two of the four of test 109, very
+narrowly. And that of test 113: the ink was expected not to go with the order.
+
+**What cannot be claimed.** That there is a message, or that there is none. Nor whether herbal A uses a few recurring habits (test 106, undecided).
+
+**Next.** Give the scribe without a message a gesture for closing paragraphs and rare words at the ends of the line, and repeat the relation between order and ink in another section.
 
 ### Tests 92 to 101 · 22 December 2026
 
@@ -230,6 +250,11 @@ original order to be reconstructed.
 | 106 | Does herbal A use a few writing habits that recur? (sealed prediction) | Still undecided: the new measure is right as often as that of test 90 |
 | 107 | Do the bifolia resemble one another following some order? (sealed prediction) | The text alone cannot tell; nor is herbal A seen moving towards B |
 | 108 | Are the endings in the stars section the formula of a list of entries? (sealed prediction) | The last word is different, but throughout the book: it does not point to a list (the three predictions fail) |
+| 109 | In real texts, is the last word of a paragraph also rarer and longer? (sealed prediction) | Yes: here the Voynich behaves like a language, and the generators tested do not (two of four predictions fail, narrowly) |
+| 110 | Is there a scribe without a message who gives as many words used once as the Voynich? (sealed prediction) | Yes, but it still does not imitate the Voynich: 4.2 of 8 held-back features |
+| 111 | Where are the words used only once, and which words do they resemble? (sealed prediction) | Nearly half are variants of common words, far more than in any real text measured |
+| 112 | Does verse put words of similar length together more than prose? (sealed prediction) | No: neither verse nor manuscripts with their own lines come close to the Voynich |
+| 113 | Does the order of the bifolia recovered in test 107 go with the ink? (sealed prediction) | Yes: the ink changes along that order (the prediction fails); it does not show that this is the order of writing |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -272,14 +297,17 @@ original order to be reconstructed.
    - A long word attracts another long one right next to it, and a short one another short one, in A, in B and in every section of B. The sign
      was already published by Gaskell and Bowern (2022); what is new is that it comes neither from the page nor from the line, and that it is
      more than three times the size found in 26 real texts. Half of it goes with the letters that touch (test 103). A text without a message can reach it, but only
-     with a gesture added on purpose: preferring words about as long as the previous one (test 104).
+     with a gesture added on purpose: preferring words about as long as the previous one (test 104). Verse and manuscripts with their own lines do not come close either (test 112).
    - Tuning the generator without a message on 24 visible features does not bring it closer to the Voynich in eight others it was not shown: it gets
-     3.8 right, about the same as before. Above all, it repeats rare words too often (test 105). That does not prove there is a message: another
-     mechanism might do better.
+     3.8 right, about the same as before. Above all, it repeats rare words too often (test 105). Another scribe without a message does give as many
+     words used once, but it still fails half of the features it was not shown (test 110).
+   - Nearly half of the words used once are a common word with one letter changed or two common ones joined; in real texts, one in four at most. This fits copying with
+     alterations and also enciphering with a table (test 111).
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
      (tests 73 and 81). The last word of each paragraph is rarer than mid-line words and begins and ends differently, but throughout the book:
-     it does not indicate that the stars are a list of entries (test 108).
+     it does not indicate that the stars are a list of entries (test 108). Something similar happens in real texts, and not in the generators
+     without a message tested (test 109).
 4. **Line initials are linked** (tests 39 and 47–76). tavie described the effect earlier, in August 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); until 21 December 2026 this README wrongly called it «new».
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
@@ -343,7 +371,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 108 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 113 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

@@ -1,0 +1,5 @@
+prediccion,dato,valor,se_cumple
+1,"textos reales con final más raro, de 12",8,False
+2,"textos reales con final más largo, de 12",12,True
+3,"escribas con los dos rasgos, de 2",0,True
+4,"Voynich B dentro de los textos reales: veces_mas_raras 1.28 a 2.60, B 2.60; diferencia_de_largo 0.21 a 0.98, B 0.26",1,False

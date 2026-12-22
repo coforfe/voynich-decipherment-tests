@@ -416,3 +416,9 @@ La 104 y la 105 usan ZL3b (Currier A y B), el escriba de la prueba 78 y, como le
 occitanos y Nibelungos para ajustar; Boccaccio, *Curial e Güelfa*, Justinger, Chiampel, Saadi y Sayf Sarayi para comprobar. La 106 y la 107 usan ZL3b, IT2a y GC2a
 (herbario A y, para la dirección hacia B, herbario B del escriba 2) y los 18 textos reales con los que la prueba 90 hacía sus libros. La 108 usa ZL3b: párrafos y
 etiquetas. Todos estaban ya guardados. No descargan nada.
+
+## Usados el 2026-12-22 sin descargas (pruebas 109 a 113)
+
+La 109 usa ZL3b y catorce textos que conservan sus párrafos: César, Descartes, Plinio (libro 16, guardado con el repositorio de Naibbe), Quijote, Manzoni, Fontane, Austen, Ackermann, Boccaccio, Muntaner,
+Curial, Albo, Nissim de Gerona e Ibn al-Baytar. La 110 y la 111 usan ZL3b, los escribas de las pruebas 78 y 105 con sus textos, y los 26 textos reales de la prueba 3 y siguientes. La 112 usa los siete textos en
+verso y los manuscritos de CREMMA de las pruebas 62 y 63, y doce textos en prosa. La 113 usa el orden de los pliegos de la 107 y la tinta medida en la 91 sobre fotos ya guardadas. No descargan nada.

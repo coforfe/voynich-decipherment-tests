@@ -255,6 +255,15 @@ Lo que sí está hecho y comprobado:
     bastante bien, pero no puede probar que lo hubiera. Tampoco se ve que el herbario A vaya acercándose al B.
 88. **La última palabra de cada párrafo es distinta en todo el libro** (prueba 108; fallan las tres predicciones): más rara y con otro principio y otro final que las de en medio
     de línea. No es propio de las estrellas, así que no apunta a una lista de entradas. La «y» de más de la prueba 81 es la frecuencia normal de en medio de la línea.
+89. **En una lengua los párrafos también acaban en palabras más largas y casi siempre más raras** (prueba 109, predicción registrada; se cumplen dos de cuatro, y las otras fallan por muy poco):
+    el Voynich lo hace y los generadores sin mensaje probados no. Es un indicio a favor de una lengua, no una prueba.
+90. **Tener tantas palabras de un solo uso no es señal de un mensaje** (prueba 110, predicción registrada): un escriba sin mensaje las da si copia lo que le es familiar, lo retoca y junta mitades. Ese
+    escriba sigue lejos del Voynich en el conjunto de los rasgos.
+91. **Casi la mitad de las palabras de un solo uso son variantes de palabras comunes** (prueba 111, predicción registrada): ningún texto real se acerca. Encaja con copiar retocando y también con cifrar con una
+    tabla.
+92. **El verso y los manuscritos con sus líneas tampoco juntan palabras largas con largas** (prueba 112, predicción registrada).
+93. **La tinta cambia a lo largo del orden de los pliegos que sale de las palabras** (prueba 113; la predicción falla): es la primera pista ajena al texto que acompaña a ese orden. No demuestra que sea el
+    de escritura.
 
 ## Qué es lo que se ha guardado
 
@@ -4286,6 +4295,213 @@ línea (39,7 %). Lo raro son los finales de las líneas que siguen, donde baja a
 **Límite.** No se ha medido si en un texto real la última palabra de los párrafos también es más larga y más rara; sin eso no se puede decir si apunta a una lengua. Solo 36
 cierres de las estrellas llegan al margen, pocos para la pregunta de la «m».
 
+## Pruebas 109 a 113: finales de párrafo, palabras raras, verso y tinta (2026-12-22)
+
+### Centésima novena prueba: en textos reales, ¿la última palabra del párrafo también es más rara y más larga? (predicción registrada)
+
+Script: [analisis/prueba_cierre_lenguas.py](analisis/prueba_cierre_lenguas.py) y, añadido después,
+[analisis/prueba_cierre_lenguas_adicional.py](analisis/prueba_cierre_lenguas_adicional.py). Semilla 20261309. Datos: `resultados/prueba_cierre_lenguas_prediccion.json`,
+`prueba_cierre_lenguas_calibracion.csv`, `prueba_cierre_lenguas.csv`, `prueba_cierre_lenguas_resumen.csv` y `prueba_cierre_lenguas_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 108 vio que la palabra que cierra el párrafo es más rara y más larga que las de en medio de línea. ¿Pasa eso en una lengua? ¿Y en un texto sin mensaje?
+- *Medida*: la de la 108, en catorce textos reales que conservan sus párrafos, cortados en líneas como las del Voynich, y en los escribas sin mensaje de las pruebas 78 y 105. Rara: parte de
+  palabras que salen una sola vez en la muestra. Larga: letras. Se compara con palabras de en medio de línea, del mismo sitio y página; cuenta p < 0,01.
+- *Controles*: con el último lugar ocupado por una palabra cualquiera, saltan del 0 al 4 % de las veces. Con dos de cada diez cierres cambiados por palabras únicas, «rara» se ve del 85 al 100 % en
+  los doce textos con 80 cierres o más. Ackermann (31 cierres) y Curial (24) se dan, pero no cuentan.
+- *Lo ya visto*: los valores del Voynich (prueba 108). No se había mirado ningún final de párrafo en los textos reales ni en los escribas.
+- *Predicción*: más rara en al menos nueve de los doce; más larga en al menos nueve; ningún escriba sin mensaje con las dos cosas; el Voynich B, dentro de los doce textos en ambas.
+- *Sello*: commit local `dc182ac`, antes de comprobar.
+
+**Resultado. Se cumplen dos predicciones y fallan dos, las dos por muy poco.**
+
+| Última palabra del párrafo | Únicas en el cierre | Únicas en medio | Veces más raras | Letras en el cierre | Letras en medio |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Voynich B** | 25 % | 10 % | 2,60 | 5,6 | 5,2 |
+| **Voynich A** | 35 % | 15 % | 2,32 | 5,6 | 4,9 |
+| Doce textos reales (de menor a mayor) | 11 a 55 % | 6 a 33 % | 1,28 a 2,60 | 4,3 a 8,4 | 4,0 a 6,1 |
+| Escriba de la 78, sin mensaje | 9 % | 12 % | 0,79 | 5,0 | 5,2 |
+| Escriba de la 105, sin mensaje | 11 % | 9 % | 1,24 | 5,0 | 4,9 |
+
+- **Más larga: en los doce textos reales** (predicción cumplida). **Más rara: en ocho de doce** (falla: se pedían nueve). En los otros cuatro (Muntaner, los dos hebreos y el árabe) va en el mismo
+  sentido, con p de 0,017 a 0,086.
+- **Los dos escribas sin mensaje no hacen ninguna de las dos cosas** (predicción cumplida).
+- El Voynich B cae dentro de los textos reales en el largo, y en la rareza se sale por milésimas (2,603 frente a 2,599 en Descartes): la predicción falla.
+
+**El Voynich trata el final del párrafo como una lengua, y los generadores probados no.** En una lengua se entiende: las frases no suelen acabar en «de» o «que». Es un indicio, no una prueba: no
+demuestra que haya mensaje, porque quien escribe sin sentido también puede cuidar cómo acaba un párrafo, y los escribas probados no tienen ningún gesto para eso.
+
+*Añadido tras ver los datos*:
+- En el Voynich **la rareza no es solo del final de párrafo**: al final de cualquier línea también hay más únicas (20 % en el B, 28 % en el A; en medio, 8 y 14 %). En los textos reales no pasa,
+  pero sus líneas son artificiales. Lo que sí es propio del final de párrafo es el largo: al final de las líneas que siguen, las palabras del B son más cortas que en medio (4,5 letras frente a 5,0).
+- En el B la palabra de cierre es más larga *porque* es más rara: comparada con palabras igual de frecuentes, la diferencia desaparece (5,59 y 5,52; p 0,23). En nueve de los doce textos
+  reales, y en el A, sigue siendo más larga también así.
+- En el Voynich B, la penúltima apenas cambia y la antepenúltima nada: es cosa de la última palabra.
+
+**Límite.** Cinco de los catorce textos son posteriores a 1600, y en los medievales los párrafos los han puesto a menudo los editores. Que un gesto al cerrar párrafo baste para
+imitar esto en un texto sin mensaje no se ha probado.
+
+### Centésima décima prueba: ¿hay un escriba sin mensaje que dé tantas palabras de un solo uso como el Voynich? (predicción registrada)
+
+Script: [analisis/prueba_vocabulario_inventado.py](analisis/prueba_vocabulario_inventado.py), con el generador de [analisis/escriba_habito.py](analisis/escriba_habito.py). Semilla
+20261310. Datos: `resultados/prueba_vocabulario_inventado_prediccion.json`, `prueba_vocabulario_inventado_calibracion.csv`, `prueba_vocabulario_inventado.csv`,
+`prueba_vocabulario_inventado_rasgos.csv` y `prueba_vocabulario_inventado_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: en 10.000 palabras del Voynich, unas dos de cada tres palabras distintas salen una sola vez; el escriba afinado de la 105 se queda en el 48 %. ¿Es un fallo de ese escriba o de cualquiera sin
+  mensaje?
+- *Lo ya visto*: la prueba 5 encontró el problema de fondo: al inventar más palabras suben las únicas, pero las palabras cercanas dejan de parecerse. También se conocían los 32 rasgos de la 105.
+- *Mecanismo*: dos gestos nuevos. **Hábito**: al copiar, el escriba prefiere las palabras que ya le son familiares, así que las raras se quedan en un uso. **Mitades**: a veces junta el principio de
+  una palabra con el final de otra que tiene a la vista.
+- *Ajuste*: 500 configuraciones con los cuatro textos de calibrar, y vecinas de las mejores. Hubo dos ensayos previos con esos textos: en el primero la búsqueda no daba peso al vocabulario y no usaba
+  los gestos nuevos; por eso en la definitiva las únicas y el parecido entre cercanas pesan el triple.
+- *Examen*: los 32 rasgos y **ocho reservados nuevos**, medidos en el Voynich para fijar sus bandas, pero en ningún escriba. Corte: el 5 % más bajo de 40 muestras del propio Voynich.
+- *Predicción*: da a la vez las únicas y el parecido entre cercanas; no llega al corte en los 32 rasgos; tampoco en los ocho reservados.
+- *Sello*: commit local `1a94b87`, antes de comprobar con seis textos nuevos.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Sistema | Únicas | Parecido entre cercanas | Rasgos dentro, de 32 | Reservados dentro, de 8 |
+|:--|:--:|:--:|:--:|:--:|
+| **Escriba nuevo** | **67,1 %** | **1,34** | 25,2 | 4,2 |
+| Escriba de la 105 | 47,6 % | 1,33 | 24,5 | 2,2 |
+| Nuevo, sin hábito | 70,3 % | 1,46 | 24,4 | 2,0 |
+| Nuevo, sin mitades | 56,9 % | 1,39 | 23,8 | 3,1 |
+| Banda del Voynich, o media de 40 muestras suyas | 66,4 a 70,6 % | 1,27 a 1,45 | 31,4 (corte, 30) | 7,8 (corte, 7) |
+
+**Tantas palabras únicas no son señal de un mensaje.** Un escriba que copia lo que le es familiar, lo retoca y junta mitades da las mismas, sin perder el parecido entre palabras cercanas. Es lo que ningún
+generador anterior había conseguido.
+
+**Pero sigue sin imitar al Voynich.** Gana poco en el conjunto y falla en la mitad de los rasgos reservados. En las 24 ejecuciones se le escapan tres: tiene demasiadas palabras de dos usos (15,9 %; banda, 9,1 a
+13,8), las únicas no se juntan lo bastante al final de línea (1,18 veces; banda, 1,52 a 2,14) y son poco más largas que las comunes (1,0 letras; banda, 1,4 a 1,8). También le salen demasiadas palabras
+distintas.
+
+**Límite.** Es un ajuste hecho para conseguir ese rasgo: demuestra que se puede, no que se hiciera así. Los fallos son de este generador, no de todo texto sin mensaje.
+
+### Centésima undécima prueba: ¿dónde están las palabras de un solo uso y a cuáles se parecen? (predicción registrada)
+
+Script: [analisis/prueba_palabras_unicas.py](analisis/prueba_palabras_unicas.py) y, añadido después, [analisis/prueba_palabras_unicas_adicional.py](analisis/prueba_palabras_unicas_adicional.py).
+Semilla 20261311. Datos: `resultados/prueba_palabras_unicas_prediccion.json`, `prueba_palabras_unicas_referencia.csv`, `prueba_palabras_unicas.csv`,
+`prueba_palabras_unicas_lista.csv` (la clase de cada palabra única del B) y `prueba_palabras_unicas_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: las palabras que salen una sola vez, ¿son vocabulario propio o variantes de palabras comunes?
+- *Medida*: cada única es **retoque** si está a una letra de una palabra común (10 usos o más en unas 23.000 palabras), **pegada** si son dos palabras comunes juntas, o **propia**. Como con pocas letras todo se
+  parece, se resta lo que dan palabras falsas del mismo largo hechas con los tríos de letras del mismo vocabulario: eso es el **exceso**. Se mira también si la única tiene cerca, en su
+  página, una palabra parecida, y en qué sitio de la línea está.
+- *Comparación*: 26 textos reales y los escribas sin mensaje de la 78, la 105 y la 110, medidos al calibrar. Con las palabras barajadas, la cercanía vuelve a 1 (salta 1 de 29 textos).
+- *Lo ya visto*: en la 108 y la 110, que las únicas abundan al final de línea y que del 36 al 48 % están a una letra de otra con cinco usos. En los textos reales la cercanía también pasa de lo
+  esperado, porque el tema se repite.
+- *Predicción*: el exceso del Voynich B pasa del de todos los textos reales; la cercanía es real, pero no mayor que en ellos; también las propias abundan al final de línea (1,3 veces o más).
+- *Sello*: commit local `fdb9a2e`, antes de medir el Voynich.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Texto | Retoque | Pegada | Propia | Exceso sobre palabras falsas | Cercanía |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Voynich B** | 33 % | 14 % | 52 % | **12,5 puntos** | 1,31 veces |
+| **Voynich A** | 31 % | 12 % | 57 % | **13,3 puntos** | 1,65 veces |
+| 26 textos reales | 3 a 23 % | 0 a 5 % | 75 a 96 % | −5,3 a 4,0 puntos | 1,18 a 2,35 veces |
+| Tres escribas sin mensaje | 36 a 45 % | 2 a 4 % | 50 a 62 % | 7,9 a 10,6 puntos | 1,28 a 2,03 veces |
+
+**Casi la mitad de las palabras únicas del Voynich son variantes de palabras comunes**: una letra cambiada o dos palabras juntas. En los textos reales lo es, como mucho, una de cada cuatro, y casi nada más de
+lo que daría el azar. En esto el Voynich se parece a los escribas que copian y retocan.
+
+**La cercanía no distingue nada**: en un texto real, las palabras parecidas también se juntan.
+
+**Las únicas abundan en los dos extremos de la línea**, también las propias: en el B, 16 de cada 100 palabras al principio y 13 al final, frente a 5 en medio.
+
+*Añadido tras ver los datos*:
+- **No hace falta copiar para que pase.** La tabla de cifrado de Naibbe, sola, sin copiar nada, ya da un exceso de 6,5 puntos (5,0 con palabras falsas más fieles, de cuatro letras seguidas). Así que esto no
+  distingue un texto sin mensaje de uno cifrado con una tabla. Sí lo aleja de una lengua escrita tal cual.
+- Con esas palabras falsas más fieles el exceso del Voynich no baja (13,0 en el B y 14,2 en el A).
+- **Las pegadas son cosa del Voynich**: 14 % en el B y 12 % en el A; en los textos reales y en los escribas, menos del 5 %. Casi ninguna parece un espacio olvidado: sus dos trozos salen seguidos en otro
+  sitio el 26 % de las veces, y emparejados al azar, el 22 % (p 0,008; en el A, p 0,14).
+
+**Límite.** «Una letra» depende de la transliteración: en EVA algunos signos del manuscrito son dos letras. La muestra del A es la mitad que las demás, así que su columna no se compara igual de bien.
+
+### Centésima duodécima prueba: ¿junta el verso palabras de largo parecido más que la prosa? (predicción registrada)
+
+Script: [analisis/prueba_largos_verso.py](analisis/prueba_largos_verso.py). Semilla 20261312. Datos: `resultados/prueba_largos_verso_prediccion.json`,
+`prueba_largos_verso_calibracion.csv` y `prueba_largos_verso.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: en el Voynich una palabra larga atrae a otra larga justo al lado (103), y en 26 textos reales no; pero todos se habían cortado en líneas artificiales. ¿Pasa en el verso, que
+  tiene un número fijo de sílabas, o en las líneas de verdad de los manuscritos?
+- *Medida*: la de la 103 (relación entre los largos de palabras vecinas, quitado lo que se debe a la línea), en siete textos en verso con sus versos, los mismos cortados como el Voynich, el latín
+  con abreviaturas de los manuscritos de CREMMA y doce textos en prosa. Un texto alcanza al Voynich B si llega a la mitad de su valor con p < 0,01.
+- *Control*: con las palabras barajadas, salta 1 de 80 veces. Al acercar a propósito palabras de largo parecido (relación de unos 0,055, la mitad que en el Voynich B), se ve en 74 de 80; los fallos vienen
+  de los textos cortos, sobre todo del chagatai (718 parejas).
+- *Lo ya visto*: Voynich B, 0,110; los 26 textos cortados artificialmente, como mucho 0,034.
+- *Predicción*: ningún verso alcanza al Voynich B; tampoco los manuscritos; y en cinco de los siete, los versos reales no añaden 0,03 a los mismos versos cortados de otra manera.
+- *Sello*: commit local `ec32d0c`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Texto | Con sus líneas | Cortado como el Voynich |
+|:--|:--:|:--:|
+| **Voynich B** | **0,110** | |
+| **Voynich A** | **0,063** | |
+| Chagatai, gacelas de Atayi (718 parejas) | 0,049 | 0,050 |
+| Turco anatolio en verso | 0,005 | −0,001 |
+| Persa, Hafez | −0,029 | −0,003 |
+| Alemán medio, Nibelungos | −0,049 | −0,062 |
+| Occitano, Peire Raimon | −0,060 | −0,065 |
+| Italiano, Dante | −0,105 | −0,101 |
+| Occitano, trovadores | −0,120 | −0,093 |
+| Latín de los manuscritos de CREMMA | −0,042 | |
+| Doce textos en prosa | | de −0,172 a 0,034 |
+
+**El verso no se parece al Voynich en esto.** En casi todos los textos pasa lo contrario: junto a una palabra larga suele ir una corta, como un artículo o una preposición. Las líneas de verdad casi
+no cambian nada. El único valor alto, el del chagatai, sale de muy pocas parejas (p 0,034) y no permite decidir.
+
+Con esto, el rasgo sigue sin aparecer en ningún texto real medido, mientras que un escriba sin mensaje lo alcanza si prefiere largos parecidos (prueba 104).
+
+**Límite.** No se han medido listas, recetas ni tablas, que podrían tener menos artículos y preposiciones. Los manuscritos son de una sola lengua y una colección.
+
+### Centésima decimotercera prueba: ¿va con la tinta el orden de los pliegos recuperado en la 107? (predicción registrada)
+
+Script: [analisis/prueba_orden_tinta.py](analisis/prueba_orden_tinta.py) y, añadido después, [analisis/prueba_orden_tinta_adicional.py](analisis/prueba_orden_tinta_adicional.py).
+Semilla 20261313. Datos: `resultados/prueba_orden_tinta_prediccion.json`, `prueba_orden_tinta_calibracion.csv`, `prueba_orden_tinta.csv`, `prueba_orden_tinta_adicional.csv` y
+`prueba_orden_tinta_pliegos.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 107 ordenó los pliegos del herbario A solo por la forma de las palabras, y no podía demostrar que ese orden significara algo. Si es el de escritura y la tinta fue cambiando, la tinta irá
+  con él.
+- *Medida*: tinta de la prueba 91 (claridad y dos ejes de color), media de cada pliego, quitado lo que explica el pergamino. Hay fotos de 21 de los 23 pliegos. Dos cuentas: **tendencia** (parte
+  del puesto que explican los tres tonos juntos) y **cadena** (parecido entre pliegos seguidos).
+- *Regla*: sí, si alguna da p < 0,025 repartiendo los pliegos al azar y además p ≤ 0,10 repartiéndolos solo dentro de su cuadernillo.
+- *Potencia*: si una quinta parte de la tinta siguiera el orden, cambiando siempre en el mismo sentido, se vería el 84 % de las veces (el 23 % si fuera y volviera); sin
+  relación, salta el 4-6 %.
+- *Lo ya visto*: en la 91, la tinta y los signos de los pliegos iban algo juntos sin llegar al corte (p 0,0535). Son los mismos datos, así que esto no es una confirmación independiente de aquello.
+- *Predicción*: el orden recuperado no va con la tinta.
+- *Sello*: commit local `28e1914`, antes de comprobar.
+
+**Resultado. La predicción falla: la tinta sí va con el orden recuperado.**
+
+| Comparación | Tendencia | Al azar | p | p dentro del cuadernillo |
+|:--|:--:|:--:|:--:|:--:|
+| **Orden recuperado y tinta** | **59 %** | 15 % | **0,0015** | **0,013** |
+| Orden recuperado y solo la claridad | 2 % | 5 % | 0,56 | 0,47 |
+| Orden recuperado y color del pergamino | 3 % | 10 % | 0,76 | 0,58 |
+| Orden de hoy y tinta | 16 % | 15 % | 0,38 | 0,64 |
+
+La otra cuenta, la cadena, no da nada (p 0,57): los pliegos seguidos no tienen tintas más parecidas. Hay un cambio general de un extremo al otro, no un paso de pliego a pliego.
+
+**Es la primera pista ajena al texto que acompaña a ese orden.** El orden sale solo de las palabras, y la tinta, solo de las fotos.
+
+*Añadido tras ver los datos*:
+- **No es que la tinta se aclare.** Ningún tono por separado va con el orden; va la combinación, es decir, el matiz de la tinta a igual claridad.
+- **Aguanta casi todo lo que se le quita**: cualquier cuadernillo (p de 0,001 a 0,011), cualquier pliego (p máxima 0,004) y el grupo aparte de la prueba 90 (p 0,022).
+- **Se repite en las dos mitades de los datos**: con una sola hoja de cada pliego (p 0,021 y 0,010). El matiz aprendido en una hoja y medido en la otra también va con el orden (correlación 0,57;
+  p 0,009).
+- **No parece un efecto de los signos.** Unos signos podrían dejar más tinta que otros, y el orden sale de los signos. Descontando cuánto cambia la tinta con los signos entre las dos caras de una misma
+  hoja, el resultado no baja (62-75 %).
+- **Punto débil**: al descontar el sitio que cada pliego ocupa hoy, baja al 36 % (p 0,053; dentro del cuadernillo, 0,025).
+
+**Límite.** Son 21 pliegos y una medida de tinta hecha sobre fotos. Que las dos cosas vayan juntas es compatible con un trabajo por etapas, en las que cambiaran a la vez la costumbre y la tinta, pero no
+demuestra que ese sea el orden de escritura ni en qué sentido fue. Hace falta repetirlo con otra sección.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -4312,23 +4528,20 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
   por su forma, siempre con las mismas líneas y con recto y verso por separado.
-- Buscar un mecanismo sin mensaje que invente palabras raras tanto como el Voynich (dos de cada tres palabras distintas salen una vez) sin perder el parecido entre
-  palabras cercanas, y examinarlo con rasgos reservados nuevos (prueba 105).
-- Ver si el grupo separado del herbario A (A f3-f6, C f17-f24, G f51-f54, G f52-f53, O y Q) o el orden recuperado en la prueba 107 coinciden con algo ajeno al
-  texto, como la tinta de la prueba 91. Solo con la forma de las palabras no se puede decidir (pruebas 90, 106 y 107).
+- Dar al escriba de la prueba 110 lo que le falta: palabras raras en los dos extremos de la línea, más largas, y un gesto al cerrar el párrafo (pruebas 109 y 111).
+- Repetir la relación entre el orden de los pliegos y la tinta (prueba 113) en otra sección, con permiso de descarga para las fotos, y en el herbario con el trazo o los dibujos.
 - Repetir la tinta y el texto por pliegos (prueba 91) en otras secciones, con permiso de descarga: con más pliegos se podría ver si la
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
-- Buscar qué textos escritos por personas juntan palabras de largo parecido tanto como el Voynich (pruebas 103 y 104): listas, tablas, versos o copias
-  de memoria. Ningún texto real medido se acerca.
+- Buscar qué textos escritos por personas juntan palabras de largo parecido tanto como el Voynich (pruebas 103 y 104): listas, recetas, tablas o copias
+  de memoria. Ningún texto real medido se acerca, tampoco el verso (prueba 112).
 - Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
 - Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
   (prueba 100).
 - El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
   microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
-- Medir en textos reales, con sus párrafos, si la última palabra también es más rara y más larga que las de en medio de línea, como en el Voynich
-  (prueba 108).
+- Ver si las palabras formadas por dos comunes juntas (prueba 111) siguen alguna regla: qué trozos se juntan y dónde.
 - Relacionar las etiquetas del zodíaco con nombres de estrellas. Con las plantas identificadas no hay señal (prueba 101).
 - Repetir el color por pliegos (prueba 87) en páginas no usadas, como la farmacia o las estrellas, con permiso de descarga, y hacer
   la versión de la prueba 82 con observadores humanos que proponía Astra_6.3.
@@ -4556,6 +4769,14 @@ python3 -I analisis/prueba_pocas_costumbres.py . comprobar      # prueba 106, 4 
 python3 -I analisis/prueba_orden_pliegos.py . comprobar         # prueba 107, 5 segundos; predicción ya sellada (commit 59630d4; calibrar, 15 segundos)
 python3 -I analisis/prueba_cierre_estrellas.py . comprobar      # prueba 108, 10 segundos; predicción ya sellada (commit 3bba887; calibrar, 4 segundos)
 python3 -I analisis/prueba_cierre_estrellas_adicional.py .      # prueba 108, análisis añadido, 10 segundos
+python3 -I analisis/prueba_cierre_lenguas.py . comprobar        # prueba 109, 5 segundos; predicción ya sellada (commit dc182ac; calibrar, 5 segundos)
+python3 -I analisis/prueba_cierre_lenguas_adicional.py .        # prueba 109, análisis añadido, 10 segundos
+python3 -I analisis/prueba_vocabulario_inventado.py . comprobar # prueba 110, 45 segundos con 10 procesos; predicción ya sellada (commit 1a94b87; calibrar, 7 minutos)
+python3 -I analisis/prueba_palabras_unicas.py . comprobar       # prueba 111, 20 segundos; predicción ya sellada (commit fdb9a2e; calibrar, 2,5 minutos)
+python3 -I analisis/prueba_palabras_unicas_adicional.py .       # prueba 111, análisis añadido, 55 segundos con 9 procesos
+python3 -I analisis/prueba_largos_verso.py . comprobar          # prueba 112, 90 segundos con 10 procesos; predicción ya sellada (commit ec32d0c; calibrar, 20 segundos)
+python3 -I analisis/prueba_orden_tinta.py . comprobar           # prueba 113, 1 segundo; predicción ya sellada (commit 28e1914; calibrar, 12 segundos)
+python3 -I analisis/prueba_orden_tinta_adicional.py .           # prueba 113, análisis añadido, 4 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4
