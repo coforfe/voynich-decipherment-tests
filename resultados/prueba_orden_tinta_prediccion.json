@@ -1,0 +1,85 @@
+{
+ "prueba": 113,
+ "fecha": "2026-12-22T21:57:18+01:00",
+ "script_sha256": "dd7357a88645daa4f1161324f6e79887f6975fb2d72d9ae60cfd481c6900f6db",
+ "pliegos": 21,
+ "seriacion_sha256": "34ab15dc752b4217c5cd9ba8a09fc293c9c44e9096715a80891f0b828538f50c",
+ "tinta_sha256": "074f73da6fc9105539d1349cfbf72c9c75a76ab9312022c8bd0115f0173ba7d8",
+ "potencia": [
+  {
+   "cambio": "tendencia",
+   "parte_de_la_tinta": 0.0,
+   "tendencia": 0.01,
+   "cadena": 0.0275,
+   "alguna": 0.0375
+  },
+  {
+   "cambio": "tendencia",
+   "parte_de_la_tinta": 0.2,
+   "tendencia": 0.825,
+   "cadena": 0.2175,
+   "alguna": 0.8425
+  },
+  {
+   "cambio": "tendencia",
+   "parte_de_la_tinta": 0.35,
+   "tendencia": 0.885,
+   "cadena": 0.4975,
+   "alguna": 0.91
+  },
+  {
+   "cambio": "tendencia",
+   "parte_de_la_tinta": 0.5,
+   "tendencia": 0.975,
+   "cadena": 0.88,
+   "alguna": 0.9875
+  },
+  {
+   "cambio": "tendencia",
+   "parte_de_la_tinta": 0.7,
+   "tendencia": 1.0,
+   "cadena": 0.9975,
+   "alguna": 1.0
+  },
+  {
+   "cambio": "ida y vuelta",
+   "parte_de_la_tinta": 0.0,
+   "tendencia": 0.0275,
+   "cadena": 0.0275,
+   "alguna": 0.055
+  },
+  {
+   "cambio": "ida y vuelta",
+   "parte_de_la_tinta": 0.2,
+   "tendencia": 0.005,
+   "cadena": 0.225,
+   "alguna": 0.2275
+  },
+  {
+   "cambio": "ida y vuelta",
+   "parte_de_la_tinta": 0.35,
+   "tendencia": 0.0075,
+   "cadena": 0.6075,
+   "alguna": 0.6075
+  },
+  {
+   "cambio": "ida y vuelta",
+   "parte_de_la_tinta": 0.5,
+   "tendencia": 0.005,
+   "cadena": 0.9475,
+   "alguna": 0.9475
+  },
+  {
+   "cambio": "ida y vuelta",
+   "parte_de_la_tinta": 0.7,
+   "tendencia": 0.0125,
+   "cadena": 1.0,
+   "alguna": 1.0
+  }
+ ],
+ "lo_ya_visto": "Prueba 91: la tinta va por pliegos, y los pliegos de signos parecidos tienen tintas algo parecidas dentro del cuadernillo sin llegar al corte (p 0,0535). Con esos mismos datos, una relación débil es posible. No se ha cruzado la tinta con el orden recuperado.",
+ "regla": "Sí si alguna de las dos medidas da p < 0,025 con el reparto libre y p <= 0,10 dentro de los cuadernillos. Un no solo descarta que la tinta siga ese orden con la fuerza que la calibración detecta.",
+ "prediccion": [
+  "El orden recuperado no va con la tinta (ninguna medida pasa la regla)."
+ ]
+}
