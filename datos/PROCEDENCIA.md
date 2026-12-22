@@ -368,3 +368,15 @@ La 90 usa ZL3b, 18 de los textos reales ya guardados (8 familias de lenguas) y, 
 
 La 91 usa las imágenes del herbario ya guardadas (`raw/beinecke/herbario_full/` para separar la escritura del dibujo y
 `raw/beinecke/herbario_2000/` para medir la tinta), ZL3b y los rasgos de pergamino y de verde de la 87. No descarga nada.
+
+## Usados el 2026-12-22 sin descargas (prueba 92)
+
+La 92 usa las imágenes del herbario a resolución completa ya guardadas (`raw/beinecke/herbario_full/`) y las cabeceras de ZL3b. No
+descarga nada. Como antecedentes se consultaron, leídas por una herramienta automática y sin guardar copia,
+`https://www.ic.unicamp.br/~stolfi/voynich/Notes/087/report/report_087.html` (J. Stolfi, calcos en los cambios de cuadernillo) y
+`https://ciphermysteries.com/?p=272` (N. Pelling, leída solo en parte).
+
+## Usados el 2026-12-22 sin descargas (prueba 93)
+
+La 93 usa las imágenes del herbario a resolución completa ya guardadas (`raw/beinecke/herbario_full/`) y las cabeceras de ZL3b. No
+descarga nada ni consulta fuentes externas.

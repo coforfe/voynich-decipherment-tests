@@ -204,6 +204,14 @@ Lo que sí está hecho y comprobado:
     cuadernillo (p 0,0016), tanto como el recto y el verso de una hoja; las páginas enfrentadas en el libro, no. Con el texto (88) y el
     verde (87), es la tercera medida que apunta a un trabajo pliego a pliego. El vínculo entre tinta y texto queda sin resolver (p 0,0535).
 
+72. **Los calcos son del orden actual** (prueba 92, propuesta de Astra_6.3, predicción registrada): la pintura dejó marca en la página que hoy
+    tiene enfrente (nota 2,02), pero no entre las dos caras interiores de los pliegos no centrales (0,02; p 0,15), que se tocarían si
+    hubieran pasado tiempo sueltos y doblados tras pintarse. No descarta que se escribieran sueltos.
+
+73. **Las fotos no muestran si se pintó antes o después de escribir** (prueba 93, propuesta de Astra_6.3, piloto): hay solo 11 cruces limpios de
+    trazo y pintura en 120 páginas y dos páginas donde la pintura parece tapar una letra. Sí se ve que la escritura esquiva la pintura (la sexta
+    parte de los solapes esperados), pero eso no dice qué se hizo primero.
+
 ## Qué es lo que se ha guardado
 
 El texto no está en ningún alfabeto conocido. La transliteración **EVA** asigna letras latinas arbitrarias a cada
@@ -3382,6 +3390,120 @@ pasa el corte. Se cumplen las dos predicciones.
 descarta que una piel absorba la tinta de otra manera en toda su superficie. No dice nada del significado, y no aclara si la costumbre de la
 prueba 88 cambia con la sesión: para eso harían falta más pliegos.
 
+## Prueba 92: calcos entre las caras interiores de los pliegos (2026-12-22)
+
+**Propuesta: Astra_6.3** (`Codex_contribution/2026-12-22_00-12_plan_fabricacion_voynich.md`, propuesta 1). Diseño acotado y ejecución: Claude.
+
+### Nonagésima segunda prueba: ¿estuvieron en contacto las dos caras interiores de cada pliego? (predicción registrada)
+
+Scripts: [analisis/prueba_calcos_pliegos.py](analisis/prueba_calcos_pliegos.py) y, añadido tras ver el resultado,
+[analisis/prueba_calcos_pliegos_adicional.py](analisis/prueba_calcos_pliegos_adicional.py). Semilla 20261292. Datos:
+`resultados/prueba_calcos_pliegos_prediccion.json`, `resultados/prueba_calcos_pliegos_calibracion.csv`,
+`resultados/prueba_calcos_pliegos.csv`, `resultados/prueba_calcos_pliegos_parejas.csv` y
+`resultados/prueba_calcos_pliegos_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: un pliego suelto y doblado tiene en contacto sus dos caras interiores (en el primero, 1v y 8r). En el libro de hoy solo se
+  tocan las del pliego central de cada cuadernillo. Si los demás pasaron tiempo sueltos, la pintura de una cara pudo dejar un calco en la otra.
+- *Qué cambia frente a la propuesta*: pedía buscar en todo el libro. Aquí hay una sola candidata por página: 21 parejas, tres por
+  cuadernillo de A a G.
+- *Medida*: en el pergamino libre de cada página, el tono sin sus cambios suaves, descontando el reverso, que se transparenta, y el halo del
+  propio dibujo. La nota dice cuánto encaja con la pintura de la otra página, en espejo, frente a páginas a más de ocho hojas (fondo: 0).
+- *Control positivo*: las páginas que hoy se tocan dan 2,02, y el 80 % supera el percentil 95 del fondo. Sin espejo, 0,10. Las
+  que están cerca pero no se tocan, 0,00. El detector mide contacto, no cercanía.
+- *Regla*: sí si p < 0,05 frente a otros repartos dentro del cuadernillo, p < 0,05 frente a páginas lejanas, p ≤ 0,10 sin cada cuadernillo
+  y p ≥ 0,05 sin espejo. Con calcos como los de hoy en la mitad de los pliegos se cumple el 87 % de las veces (el 42 % si son uno de cada
+  cinco); sin ninguno, el 1 %.
+- *Lo ya visto*: los calcos entre páginas que hoy se tocan, usados para ajustar el detector y ya descritos a ojo por J. Stolfi y N. Pelling.
+  Un primer sondeo, a menos resolución, casi no los veía.
+- *Predicción*: sin señal en las caras interiores, ni en las exteriores, ni en las demás parejas del cuadernillo.
+- *Sello*: commit local `f99575f`, antes de comprobar.
+
+**Resultado.**
+
+| Parejas de páginas | Parejas | Nota | p |
+|:--|:--:|:--:|:--:|
+| **Caras interiores del pliego, frente a otros repartos** | 21 | 0,02 | 0,15 |
+| Caras interiores, frente a páginas lejanas | 21 | 0,02 | 0,41 |
+| Caras interiores, sin cada cuadernillo | 18 | −0,05 a 0,13 | 0,035 a 0,42 |
+| Caras exteriores del pliego (secundaria) | 26 | 0,18 | 0,041 |
+| Otras parejas del cuadernillo que no se tocan (secundaria) | 302 | 0,00 | 0,43 |
+| Páginas que hoy se tocan (referencia) | 55 | 2,02 | < 0,0001 |
+
+**Sin señal en las caras interiores.** Los calcos que se ven son los del orden actual, también entre un cuadernillo y el siguiente (2,63 en
+siete cambios). Se cumplen dos de las tres predicciones; falla la de las caras exteriores.
+
+*Añadido tras ver los datos*:
+- **Cuánto cabe todavía.** El exceso de nota de las caras interiores es el 1 % del de las páginas que se tocan, con un límite superior del 95 %
+  en el 13 %.
+- **Las caras exteriores quedan en indicio débil.** No están corregidas por comparaciones. La pareja que más pesaba, 44r-45v, no resiste un
+  detector más estricto, que solo admite el desplazamiento vertical que muestran los contactos reales (nota 0,06). El conjunto se queda en
+  0,20 (p 0,022), menos de una décima parte de un contacto de hoy (2,37). Sin los pliegos centrales, p 0,066.
+- **Candidatas sueltas.** Con ese detector, las mejores son 50v-55r (interior, p 0,0018) y 27r-30v (exterior, p 0,0005). Salen de elegir
+  la mejor de 21 y de 26 tras ver los datos: sirven para mirarlas, no como prueba.
+- La hoja 12 falta, y por eso hoy se tocan 11v y 13r. Su nota es baja (0,39; solo el 11 % de las páginas que se tocan la tiene igual o
+  menor). Encaja con que los calcos se formaran cuando la hoja 12 seguía ahí, pero es un solo caso.
+
+**Límite.** No demuestra que los pliegos no estuvieran sueltos. Pudieron estarlo sin dejar marca, por poco tiempo, en seco o antes de pintarse.
+Lo que dice es que el contacto que dejó huella fue el del libro ya ordenado como hoy. No contradice la prueba 85, que habla de cómo se
+escribió. Solo mide pintura, en el herbario y con fotos.
+
+## Prueba 93: orden de dibujo, escritura y pintura, piloto (2026-12-22)
+
+**Propuesta: Astra_6.3** (`Codex_contribution/2026-12-22_00-12_plan_fabricacion_voynich.md`, propuesta 2). Piloto y ejecución: Claude.
+
+### Nonagésima tercera prueba: ¿se ve en las fotos qué se hizo primero? (piloto, sin predicción sellada)
+
+Script: [analisis/prueba_orden_trazos.py](analisis/prueba_orden_trazos.py). Semilla 20261293. Datos: `resultados/prueba_orden_trazos.csv`,
+`resultados/prueba_orden_trazos_cruces.csv` y `resultados/prueba_orden_trazos_paginas.csv` (incluye la lectura a ojo).
+
+**Antes de mirar.**
+- *Pregunta*: la propuesta pide clasificar cruces de trazos, letras y pintura para saber qué se hizo primero. El piloto pregunta algo previo:
+  si las fotos permiten distinguirlo y si hay encuentros suficientes.
+- *Material*: 120 páginas del herbario a resolución completa, unos 17 píxeles por milímetro.
+- *Medida*: en los trazos que entran en línea recta desde el pergamino en la pintura, el contraste de dentro entre el de fuera. Pintura
+  opaca encima del trazo: cerca de 0. Pintura transparente, o tinta encima: cerca de 1.
+- *Controles*: los mismos trazos con la pintura de otra página como plantilla, donde no hay ninguna capa; y «tinta encima» simulada,
+  multiplicando el pergamino por el color de esa pintura.
+- *Lo que falta*: un control positivo de orden conocido. La propuesta pedía muestras modernas y no las hay.
+- *Lo ya visto*: la medida se ajustó mirando recortes de estas mismas páginas, y el criterio de viabilidad se escribió después. Es un piloto
+  exploratorio: no hay predicción ni sello. Una primera versión confundía «tinta encima» con «pintura encima» (0,47 y 0,41) y se descartó.
+  También se probó un control con la pintura del reverso, que solo daba 11 cruces.
+
+**Resultado.**
+
+| Cruces de trazo y pintura | Cruces | Páginas | Contraste dentro / fuera (mediana) | 5 % a 95 % |
+|:--|:--:|:--:|:--:|:--:|
+| Trazos que entran en la pintura | 11 | 11 | 0,38 | 0,09 a 1,28 |
+| Control: sin ninguna capa | 485 | 110 | 0,94 | 0,31 a 1,63 |
+| Control: tinta encima, simulada | 28 | 25 | 0,82 | 0,10 a 1,73 |
+
+**No es viable con estas fotos.** Tres razones:
+- **Hay muy pocos cruces.** La pintura rellena hasta el contorno y rara vez lo pasa: 11 cruces limpios en 120 páginas.
+- **El error es demasiado grande.** La tinta cambia de tono dentro de un mismo trazo. Para notar una capa en un cruce suelto, tendría que tapar
+  más de dos tercios del contraste (69 %). En la simulación con tinta encima, 5 de 28 cruces dan un valor igual de bajo sin que nada los tape.
+- **Mirados uno a uno, no resuelven el orden.** Los valores bajos son sobre todo trazos que acaban en el borde de la pintura. Donde el trazo
+  sigue dentro (54r, 87r, 39r), se ve casi igual de oscuro, y eso vale para los dos órdenes.
+
+**Letras y pintura.** De 366 sitios donde un trazo del tamaño de una letra toca pintura, casi todos son partes del dibujo. A ojo quedan 25
+páginas con letras que tocan o casi tocan color:
+
+| Lo que se ve | Páginas |
+|:--|:--:|
+| La pintura parece tapar una letra (4r, 49r) | 2 |
+| Se solapan, pero no se sabe qué va encima | 7 |
+| Solo se rozan | 16 |
+
+En 4r es un goterón azul, no el relleno de un dibujo. En 49r, el trazo cortado puede ser del contorno de la flor.
+
+**La escritura esquiva la pintura.** Caen sobre ella 331 trazos con tamaño de letra. Al desplazar la pintura de 10 a 29 mm caerían 2.017
+de media: la sexta parte (0,16; intervalo del 95 % por pliegos u hojas, 0,13 a 0,21), y pasa en 117 de 120 páginas. Texto y dibujo están
+encajados uno con otro, pero la medida no dice cuál se adaptó a cuál.
+
+**Límite.** No dice que no haya un orden, sino que estas fotos no lo muestran. La lectura a ojo es de un solo lector, sin cegar. El cociente de
+la esquiva puede ser algo mayor, porque una letra pegada a un contorno se cuenta como dibujo; y menor, porque entre las 331 hay detalles
+del dibujo. Harían falta microscopio, luz rasante o imágenes multiespectrales.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3414,6 +3536,10 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   del clasificador, o ver si el grupo separado (A f3-f6, C f17-f24, G f51-f54, G f52-f53, O y Q) coincide con algo ajeno al texto.
 - Repetir la tinta y el texto por pliegos (prueba 91) en otras secciones, con permiso de descarga: con más pliegos se podría ver si la
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
+- Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
+  páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
+- El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
+  microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
 - Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84, 85 y 88), con un control de que el
   método recupera un orden conocido.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
@@ -3620,6 +3746,9 @@ python3 -I analisis/prueba_cambio_forma.py . comprobar          # prueba 90, 4 s
 python3 -I analisis/prueba_cambio_forma_adicional.py .          # prueba 90, análisis añadido, 1 minuto con 6 procesos
 python3 -I analisis/prueba_tinta_pliegos.py . comprobar         # prueba 91, 25 segundos con 6 procesos; predicción ya sellada (commit 87893f9; calibrar, 40 segundos)
 python3 -I analisis/prueba_tinta_pliegos_adicional.py .         # prueba 91, análisis añadido, 1 segundo
+python3 -I analisis/prueba_calcos_pliegos.py . comprobar        # prueba 92, 40 segundos con 8 procesos; predicción ya sellada (commit f99575f; calibrar, 40 segundos)
+python3 -I analisis/prueba_calcos_pliegos_adicional.py .        # prueba 92, análisis añadido, algo más de 1 minuto con 8 procesos
+python3 -I analisis/prueba_orden_trazos.py .                    # prueba 93, menos de 2 minutos con 8 procesos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

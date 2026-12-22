@@ -1,4 +1,4 @@
-# Voynich Manuscript: 91 reproducible decipherment tests
+# Voynich Manuscript: 93 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -42,7 +42,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 91 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 93 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -190,6 +190,8 @@ original order to be reconstructed.
 | 89 | Do text and paint go together by bifolium? (sealed prediction) | No visible link; only a strong one is ruled out |
 | 90 | Does word form change between bifolia gradually or in jumps? (sealed prediction) | Not gradually; whether a few habits repeat is undecided |
 | 91 | Does the ink change between bifolia, and does it go with the text? (sealed prediction) | The ink goes by bifolium; its link with the text is unresolved |
+| 92 | Were the two inner faces of each bifolium ever in contact? (sealed prediction) · *Proposed by: Astra_6.3* | No signal: the paint offsets come from today's page order |
+| 93 | Do the photos show what was done first, drawing, writing or painting? (pilot) · *Proposed by: Astra_6.3* | Not feasible with photos; the writing avoids the paint, but that does not give the order |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -271,6 +273,9 @@ original order to be reconstructed.
      and 91).
    - The form of the words unites them rather than a vocabulary of their own (test 88), and that form does not change gradually
      (test 90).
+   - The paint offsets are those of today's page order: none are seen between the inner faces of bifolia that do not touch today
+     (test 92). This does not rule out that they were written loose.
+   - The writing avoids the paint, but the photos do not show which was done first (test 93, pilot).
 
 ![Line initials are linked: folio 44v](docs/img/initials.jpg)
 
@@ -282,7 +287,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 91 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 93 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

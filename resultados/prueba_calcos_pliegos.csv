@@ -1,0 +1,14 @@
+papel,caso,parejas,nota,nulo,p,veredicto
+principal,"caras interiores, nulo dentro del cuadernillo",21,0.023692,-0.067224,0.152939,sin señal
+condición,caras interiores frente a páginas lejanas,21,0.023692,0.0,0.414856,
+condición,sin el cuadernillo A,18,0.132128,-0.029846,0.035237,
+condición,sin el cuadernillo B,18,-0.035308,-0.060474,0.422754,
+condición,sin el cuadernillo C,18,-0.04825,-0.090601,0.299554,
+condición,sin el cuadernillo D,18,0.017096,-0.07971,0.167824,
+condición,sin el cuadernillo E,18,0.006531,-0.069275,0.228288,
+condición,sin el cuadernillo F,18,0.068938,-0.053358,0.112161,
+condición,sin el cuadernillo G,18,0.024709,-0.087301,0.129587,
+condición,"sin espejo, frente a páginas lejanas",21,-0.013135,-0.0,0.543195,
+secundaria,caras exteriores del pliego,26,0.1763,0.0,0.04065,
+secundaria,otras parejas verso-recto del cuadernillo que hoy no se tocan,302,0.004937,0.0,0.431876,
+referencia,páginas que hoy se tocan,55,2.021262,0.0,1e-05,

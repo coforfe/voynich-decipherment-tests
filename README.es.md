@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 91 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 93 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -42,7 +42,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 91 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 93 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -198,6 +198,8 @@ reconstruir su orden original.
 | 89 | ¿Van juntos el texto y la pintura de los pliegos? (predicción sellada) | Sin vínculo a la vista; solo descarta uno fuerte |
 | 90 | ¿La forma cambia de un pliego a otro poco a poco o a saltos? (predicción sellada) | No poco a poco; si son pocas costumbres que se repiten, sin decidir |
 | 91 | ¿Cambia la tinta de un pliego a otro, y va con el texto? (predicción sellada) | La tinta va por pliegos; su vínculo con el texto queda sin resolver |
+| 92 | ¿Estuvieron en contacto las dos caras interiores de cada pliego? (predicción sellada) · *Propuesta: Astra_6.3* | Sin señal: los calcos de pintura son del orden actual del libro |
+| 93 | ¿Se ve en las fotos qué se hizo primero, dibujo, escritura o pintura? (piloto) · *Propuesta: Astra_6.3* | No es viable con fotos; la escritura esquiva la pintura, pero eso no da el orden |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -280,6 +282,9 @@ reconstruir su orden original.
    - En las simulaciones, lo que más se le parece son pliegos sueltos, no cuadernillos (prueba 85). El verde y la tinta también van
      por pliegos (pruebas 87 y 91).
    - Los une la forma de las palabras más que un vocabulario propio (prueba 88), y esa forma no cambia poco a poco (prueba 90).
+   - Los calcos de pintura son los del orden actual del libro: no se ven entre las caras interiores de los pliegos que hoy no se tocan
+     (prueba 92). No descarta que se escribieran sueltos.
+   - La escritura esquiva la pintura, pero las fotos no muestran cuál se hizo primero (prueba 93, piloto).
 
 ![Las iniciales de línea se enlazan: folio 44v](docs/img/es/initials.jpg)
 
@@ -290,7 +295,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 91 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 93 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |

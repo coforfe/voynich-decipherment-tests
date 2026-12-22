@@ -1,0 +1,14 @@
+medida,n,paginas,mediana,p5,p95
+cruces: pintura,11,11,0.3769,0.0918,1.2824
+cruces: pergamino,485,110,0.9413,0.3128,1.6323
+cruces: encima,28,25,0.8232,0.1016,1.7346
+opacidad mínima para ver un cruce suelto (1 - p5 de pergamino),,,0.6872,,
+lectura: cubre,,2,,,
+lectura: indeterminado,,7,,,
+lectura: roce,,16,,,
+candidatos junto a pintura,366,,,,
+letras en renglón,39742,,,,
+esquiva: letras sobre la pintura,331,,,,
+esquiva: letras sobre la pintura desplazada (media),,,2017.2,,
+esquiva: cociente real / desplazada (IC 95 % por pliegos),35,,0.1641,0.1257,0.2098
+esquiva: pliegos con menos letras de lo esperado,34,35,,,

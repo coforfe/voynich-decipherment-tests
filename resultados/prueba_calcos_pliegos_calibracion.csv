@@ -1,0 +1,22 @@
+analisis,caso,n,nota,p,parte > percentil 95 del fondo,"p < 0,05",regla entera
+control,"se tocan hoy, en espejo",55,2.021262,1e-05,0.8,,
+control,"se tocan hoy, sin espejo",55,0.103463,0.066339,0.109091,,
+control,"se tocan hoy, cambio de cuadernillo, en espejo",7,2.631271,1e-05,0.857143,,
+control,"se tocan hoy, cambio de cuadernillo, sin espejo",7,0.225521,0.121519,0.142857,,
+control,"se tocan hoy, centro del cuadernillo, en espejo",6,1.232271,1e-05,0.833333,,
+control,"se tocan hoy, centro del cuadernillo, sin espejo",6,0.040768,0.417846,0.166667,,
+control,"cercanas que no se tocan (dos hojas), en espejo",52,-0.002974,0.517065,0.076923,,
+control,"cercanas que no se tocan (dos hojas), sin espejo",52,0.093214,0.093419,0.153846,,
+control,"correlación entre la nota y el solape de las dos plantas, páginas lejanas",2179,0.100378,,,,
+control,"registro con el reverso, r mediana",108,0.292739,,,,
+potencia,0% de los pliegos con calcos al 100% de los de hoy,1000,,,,0.043,0.011
+potencia,10% de los pliegos con calcos al 100% de los de hoy,1000,,,,0.254,0.159
+potencia,20% de los pliegos con calcos al 100% de los de hoy,1000,,,,0.573,0.415
+potencia,30% de los pliegos con calcos al 100% de los de hoy,1000,,,,0.773,0.655
+potencia,50% de los pliegos con calcos al 100% de los de hoy,1000,,,,0.97,0.871
+potencia,100% de los pliegos con calcos al 100% de los de hoy,1000,,,,1.0,0.942
+potencia,10% de los pliegos con calcos al 50% de los de hoy,1000,,,,0.161,0.075
+potencia,20% de los pliegos con calcos al 50% de los de hoy,1000,,,,0.353,0.212
+potencia,30% de los pliegos con calcos al 50% de los de hoy,1000,,,,0.507,0.379
+potencia,50% de los pliegos con calcos al 50% de los de hoy,1000,,,,0.837,0.7
+potencia,100% de los pliegos con calcos al 50% de los de hoy,1000,,,,1.0,0.952
