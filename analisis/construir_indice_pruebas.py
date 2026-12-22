@@ -27,6 +27,8 @@ def ordinal(n):
     """Ordinal femenino tal como lo escribe el registro (p. ej. «Vigesimoctava», «Trigésima primera»)."""
     if n in ESPECIALES:
         return ESPECIALES[n]
+    if 100 <= n < 200:                       # centésima, centésima primera…
+        return ("centésima " + ordinal(n - 100)).strip() if n > 100 else "centésima"
     d, u = divmod(n, 10)
     if d == 0:
         return UNIDADES[u]

@@ -1,0 +1,29 @@
+analisis,dato,valor,media_generador,p95,parte_que_llega,z,parejas,esperado
+"Voynich, 1000 barajados","B, ventana 1",0.07597914681357665,,,,,,
+"Voynich, 1000 barajados","B, ventana 2",0.05306520254654412,,,,,,
+"Voynich, 1000 barajados","B, ventana 3",0.0707270547093577,,,,,,
+"Voynich, 1000 barajados","A, ventana 1",0.020433267493515928,,,,,,
+"B, ventanas 2 y 3 frente a 200 ventanas nuevas",autocopia,0.06189612862795091,0.01241214432303634,0.026117702404792276,0.0,,,
+"B, ventanas 2 y 3 frente a 200 ventanas nuevas",copiadora,0.06189612862795091,0.014868426579369896,0.033140960609769454,0.00085,,,
+"B, ventanas 2 y 3 frente a 200 ventanas nuevas",escriba,0.06189612862795091,0.036472873687476245,0.06001740264626498,0.03565,,,
+"B, ventanas 2 y 3 frente a 200 ventanas nuevas",escriba barajado,0.06189612862795091,0.039176250784054276,0.06087134475993894,0.041,,,
+"B, las tres ventanas frente a 200 ventanas nuevas",autocopia,0.06659046802315949,0.01241214432303634,0.023512096320188764,0.0,,,
+"B, las tres ventanas frente a 200 ventanas nuevas",copiadora,0.06659046802315949,0.014868426579369896,0.030022750573824492,0.0,,,
+"B, las tres ventanas frente a 200 ventanas nuevas",escriba,0.06659046802315949,0.036472873687476245,0.055479206552416414,0.0027,,,
+"B, las tres ventanas frente a 200 ventanas nuevas",escriba barajado,0.06659046802315949,0.039176250784054276,0.05706986327572169,0.0059,,,
+"rasgos (todo el B, barajado de posición)",palabra entera,0.07216244184900766,,,,9.530469161125751,14891,
+"rasgos (todo el B, barajado de posición)",longitudes,0.012837442344098846,,,,10.442319181397597,14891,
+"rasgos (todo el B, barajado de posición)",penúltima letra y segunda letra,0.034190964009809116,,,,16.88801595808279,14891,
+"rasgos (todo el B, barajado de posición)",gallow en las dos,0.0006931003043828892,,,,6.334371510837953,14891,
+parejas más repetidas de lo esperado,chedy qokeey,19,,,,,,8.84
+parejas más repetidas de lo esperado,or aiin,40,,,,,,24.13
+parejas más repetidas de lo esperado,ol sheey,9,,,,,,3.555
+parejas más repetidas de lo esperado,aiin otar,9,,,,,,3.6
+parejas más repetidas de lo esperado,sheedy qokeedy,9,,,,,,3.62
+parejas más repetidas de lo esperado,or aiiin,9,,,,,,3.75
+parejas más repetidas de lo esperado,ol shedy,22,,,,,,12.625
+parejas más repetidas de lo esperado,l chedy,11,,,,,,5.18
+parejas más repetidas de lo esperado,qokedy shedy,9,,,,,,4.325
+parejas más repetidas de lo esperado,qokain chckhy,9,,,,,,4.42
+parejas más repetidas de lo esperado,ol cheey,9,,,,,,4.46
+parejas más repetidas de lo esperado,chedy qokar,10,,,,,,5.145

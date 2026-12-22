@@ -1,4 +1,4 @@
-# Voynich Manuscript: 96 reproducible decipherment tests
+# Voynich Manuscript: 101 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-*Last updated: 22 December 2026, after test 91. This summary is revised as the analysis progresses; the latest
+*Last updated: 22 December 2026, after test 101. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
@@ -42,13 +42,36 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 96 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 101 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+### Tests 92 to 101 · 22 December 2026
+
+**In one sentence:** Voynich B keeps a little order between words that the meaningless generators tested almost reach, but none of the new
+attempts to read it succeeds; the manuscript remains undeciphered.
+
+- **It is not a piece-by-piece cipher in the languages that could be tested.** If each piece of a word were a letter, the method would recover
+  texts in Latin, Italian, Occitan, Catalan and Middle High German; in the Voynich it finds nothing (tests 96 and 99).
+- **Voynich B has a remnant of order of its own**, half that of a typical language. It lies in the word sequence itself and in all its
+  sections. The best generator without a message falls just short (tests 95, 97 and 98).
+- **Each leaf has several independent habits.** It prefers some glyphs to others in many pairs, but one preference does not predict the
+  rest. They are not a few equivalent glyphs (tests 94 and 100).
+- **The pharmacy labels do not look like plant names** shared with the herbal (test 101).
+- **The photos are not enough to tell how it was made.** The paint offsets come from today's page order, and it is not visible what was done
+  first, drawing, writing or painting (tests 92 and 93, proposed by Astra_6.3).
+
+**Predictions that failed.** Test 100 expected the habits of a leaf to be related to each other and the ink not to be related to them: it came
+out the other way round. The link with the ink disappears once each page's glyphs are accounted for, and stays unresolved.
+
+**What cannot be claimed.** That Voynich B's remnant of order is a language: its margin over the generators is smaller than the noise of the
+measure. Nor that Hebrew or a syllable cipher is ruled out: the method does not recover its own controls (test 99).
+
+**Next.** Tune the generator without a message to Voynich B's order, to see whether that order can be explained without meaning.
 
 ### Tests 85 to 91 · 22 December 2026
 
@@ -195,6 +218,11 @@ original order to be reconstructed.
 | 94 | Are there equivalent glyphs (homophones) chosen by leaf or by bifolium? (sealed prediction) | Not a few: each leaf's habit moves many glyphs at once, and merging them explains 18% of the bifolium similarity |
 | 95 | Does a language appear when the words that look copied are removed? (sealed prediction) | No: order drops after filtering; Voynich B already had some order beyond the contact letters |
 | 96 | Does the Voynich break if attacked as a Naibbe, in Latin or Italian? (sealed prediction) | No: the attack breaks two test Naibbe texts (92-94% of words), but not the Voynich |
+| 97 | Does a meaningless generator reproduce Voynich B's word order? (sealed prediction) | None of the four, but by a hair: the scribe of test 78 reaches it in 4% of its texts |
+| 98 | Where does that order lie: in the page, the place in the line or a section? (sealed prediction) | In the word sequence itself, throughout B |
+| 99 | Does it fit Occitan, Catalan, Middle High German or Hebrew, or pieces worth a syllable? (sealed prediction) | Not the first three; Hebrew and syllables remain untested, because the method does not recover their controls |
+| 100 | Is each leaf's habit a single thing, and does it go with the ink? (sealed prediction) | Several independent habits; the link with the ink disappears once the glyphs are accounted for and stays unresolved |
+| 101 | Are the pharmacy labels plant names? (sealed prediction) | No sign: they do not match the openings of the herbal pages or of their own paragraphs |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -221,6 +249,9 @@ original order to be reconstructed.
      - Persian and Chagatai.
    - Attacked as a Naibbe cipher in Latin or Old Italian, it does not break, although the same attack breaks texts enciphered that way
      (test 96). Removing the words that look like copied filler does not reveal a language either (test 95).
+   - The same model does not fit Occitan, Catalan or Middle High German either. Hebrew and pieces worth a syllable could not be tested
+     (test 99).
+   - The pharmacy labels do not match the words that open the herbal pages, as they would if both were plant names (test 101).
 2. **It looks like a language, almost.** Word frequencies follow Zipf's law, but:
    - letters are far too predictable (2.11 bits against 3.04–3.32 in real languages);
    - the same word repeats immediately about 20 times more often;
@@ -228,6 +259,8 @@ original order to be reconstructed.
 3. **The line is a unit.**
    - Word order carries only 0.06–0.14 bits, against 0.09–0.54 in languages.
    - Almost all of that order is in the letters that touch between neighbouring words.
+   - Currier B has a little more, half that of a typical language: it lies in the word sequence itself and across its sections. The
+     meaningless generators tested fall just short (tests 97 and 98).
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
      (tests 73 and 81).
@@ -294,7 +327,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 96 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 101 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -321,7 +354,7 @@ Script names, comments and the working log are in Spanish. The English report ex
 ## Reproduce
 
 **Requirements:**
-- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1.
+- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1; test 99 also needs numba 0.65.
 - Test 46 also needs pypinyin 0.56.
 - The videos need ffmpeg and the macOS `say` command.
 

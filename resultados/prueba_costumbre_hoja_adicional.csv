@@ -1,0 +1,23 @@
+analisis,tono,pliegos,suma_r2,p
+dos caras juntas,tinta tal cual,23,1.1843464785576805,0.0044995500449955
+dos caras juntas,tinta sin pergamino,23,1.222464246289081,0.0028997100289971
+dos caras juntas,tinta sin pergamino ni signos,23,0.6121873867244314,0.30186981301869814
+caras cruzadas,tinta tal cual,23,1.2202069193852123,0.0031996800319968005
+caras cruzadas,tinta sin pergamino,23,1.2488868590605051,0.0021997800219978004
+caras cruzadas,tinta sin pergamino ni signos,23,0.607407599656801,0.3043695630436956
+"dos caras, sin la posición en el cuadernillo",tinta tal cual,23,1.2475453592268257,0.0036996300369963003
+"dos caras, sin la posición en el cuadernillo",tinta sin pergamino,23,1.3657646337306508,0.0010998900109989002
+"dos caras, sin la posición en el cuadernillo",tinta sin pergamino ni signos,23,0.8866579073133753,0.028997100289971003
+"caras cruzadas, sin la posición",tinta sin pergamino ni signos,23,0.8821551598024019,0.0287971202879712
+"dos caras, sin el cuadernillo A",tinta sin pergamino ni signos,19,0.5895012557560433,0.5873412658734126
+"dos caras, sin el cuadernillo B",tinta sin pergamino ni signos,20,1.0336487208146168,0.059994000599940006
+"dos caras, sin el cuadernillo C",tinta sin pergamino ni signos,19,0.9089018973332916,0.04989501049895011
+"dos caras, sin el cuadernillo D",tinta sin pergamino ni signos,20,0.6084860075782372,0.40995900409959
+"dos caras, sin el cuadernillo E",tinta sin pergamino ni signos,19,0.7525919101029706,0.29357064293570645
+"dos caras, sin el cuadernillo F",tinta sin pergamino ni signos,21,0.5182410136945538,0.5364463553644635
+"dos caras, sin el cuadernillo G",tinta sin pergamino ni signos,20,0.6154120815349555,0.42615738426157385
+"dos caras, solo C/d",tinta sin pergamino ni signos,23,0.3005568118318992,0.051094890510948905
+"dos caras, solo k/t",tinta sin pergamino ni signos,23,0.02529638028437916,0.8776122387761224
+"dos caras, solo r/s",tinta sin pergamino ni signos,23,0.05373350650506744,0.6497350264973503
+"dos caras, solo a/o",tinta sin pergamino ni signos,23,0.13160828739978722,0.36776322367763226
+"dos caras, solo T/e",tinta sin pergamino ni signos,23,0.1009924007032983,0.25407459254074594

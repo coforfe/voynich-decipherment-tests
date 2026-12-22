@@ -223,6 +223,19 @@ Lo que sí está hecho y comprobado:
 76. **El Voynich no se rompe como un Naibbe** (prueba 96, predicción registrada): el ataque sin clave rompe un Naibbe latino y uno italiano
     (92 % y 94 % de palabras), pero con el Voynich no llega al umbral en ninguna lengua. El B encaja algo mejor en su orden que barajado
     (0,05 bits, frente a 0,30-0,60 en los controles), lo mismo que en la prueba 95.
+77. **El orden de palabras del Voynich B no lo da ningún generador sin mensaje probado, pero por muy poco** (prueba 97, predicción
+    registrada): 0,062 bits, frente a un techo de 0,062 y a 0,129 en una lengua típica. El escriba de la prueba 78 llega en el 4 % de sus
+    textos. No demuestra que haya una lengua.
+78. **Ese orden está en la propia sucesión de palabras** (prueba 98, predicción registrada): queda el 88 % al respetar la página y el 93 % al
+    respetar también el sitio en la línea, y está en todas las secciones del B.
+79. **Tampoco encaja con occitano, catalán ni alemán medio escritos por piezas** (prueba 99, predicción registrada): los controles se
+    recuperan (90-94 % de palabras) y el Voynich queda lejos del umbral. El hebreo y las piezas de una sílaba quedan sin comprobar, porque el
+    método no recupera sus controles.
+80. **La costumbre de cada hoja son varias independientes** (prueba 100, predicción registrada, fallida en parte): saber qué signo de una
+    pareja prefiere una hoja no dice nada de las otras. Su relación con la tinta (p 0,0045) desaparece al descontar los signos de la
+    página (p 0,30) y queda sin resolver.
+81. **Las etiquetas de la farmacia no son los nombres con que empieza el herbario** (prueba 101, predicción registrada): no coinciden ni en
+    las 31 plantas emparejadas, ni en el conjunto del herbario, ni en su propia página. Se habría visto si fueran el 20-30 %.
 
 ## Qué es lo que se ha guardado
 
@@ -3683,6 +3696,225 @@ de verdad cifrado así, y no hace legible nada.
 abreviaturas, o piezas que valen más de una letra, este ataque no lo vería. Con 10.000 palabras, la búsqueda tiene ruido (la autocopia
 con italiano pasó de −0,033 a −0,153 al cambiar los arranques).
 
+## Pruebas 97 a 101: el orden de las palabras, más lenguas, la costumbre de la hoja y las etiquetas (2026-12-22)
+
+Cinco preguntas que dejaron abiertas las pruebas 6, 91 y 94 a 96, sin descargas. Cada una con controles y predicción sellada antes de
+mirar el Voynich. El sello de la 101 es anterior a los de la 99 y la 100 porque se terminó antes.
+
+### Nonagésima séptima prueba: ¿reproduce un generador sin significado el orden de palabras del Voynich B? (predicción registrada)
+
+Script: [analisis/prueba_orden_generador.py](analisis/prueba_orden_generador.py) y, añadido después,
+[analisis/prueba_orden_generador_adicional.py](analisis/prueba_orden_generador_adicional.py). Semilla 20261297. Datos:
+`resultados/prueba_orden_generador_prediccion.json`, `prueba_orden_generador_calibracion.csv`, `prueba_orden_generador.csv`,
+`prueba_orden_generador_resumen.csv` y `prueba_orden_generador_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 95 vio que el Voynich B tiene algo de orden entre palabras vecinas más allá de las letras que se tocan. ¿Lo da
+  también un texto sin mensaje?
+- *Medida*: la de la 95, en ventanas de 7.000 palabras: información entre parejas de palabras vecinas del interior de la línea, sin
+  las casi iguales, menos la de 50 barajados que solo cambian entre sí palabras con la misma primera y última letra en bloques de
+  unas 1.000.
+- *Generadores*, 48 ventanas de cada uno: la autocopia (prueba 5), la copiadora por línea (prueba 21), el escriba de la prueba 78 con
+  mensaje y el mismo escriba con el mensaje barajado.
+- *Control positivo*: ocho lenguas reales. Dan de 0,043 a 0,271 bits (mediana 0,129), y siete de las ocho pasan el techo de los
+  generadores (0,062 bits, el mayor de los cuatro percentiles 95): la prueba es informativa.
+- *Regla*: un generador reproduce el orden si al menos el 5 % de las medias de dos ventanas suyas llegan al valor del Voynich B.
+- *Lo ya visto*: la ventana 1 del B y la del A (prueba 95). Por eso el dato principal son las ventanas 2 y 3 del B.
+- *Predicción*: el B queda por encima del techo; el A, dentro de lo que dan los generadores; el B, por debajo de la mediana de las lenguas.
+- *Sello*: commit local `0e61f2d`, antes de comprobar.
+
+**Resultado.**
+
+| Texto | Orden (bits) | Autocopia | Copiadora | Escriba con mensaje | Escriba sin mensaje |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Generadores: media (percentil 95) | — | 0,013 (0,026) | 0,015 (0,037) | 0,036 (0,062) | 0,031 (0,049) |
+| **Voynich B, ventanas 2 y 3** | **0,062** | 0 % | 0 % | 4,3 % | 0 % |
+| Voynich B, ventana 1 (ya vista) | 0,070 | 0 % | 0 % | 6,2 % | 0 % |
+| Voynich A, ventana 1 (ya vista) | 0,022 | 27 % | 33 % | 73 % | 67 % |
+
+Los porcentajes son la parte de los textos del generador que llega al valor del Voynich.
+
+**Ninguno lo reproduce, pero por muy poco.** Se cumplen las tres predicciones. El Voynich B pasa el techo por menos de 0,001 bits, que es
+menos que el ruido del barajado, y el escriba se queda a siete décimas del 5 %. Con la ventana 1, ya
+vista, el escriba con mensaje sí llega a la regla (6,2 %).
+
+*Añadido tras ver los datos* (1.000 barajados y 200 ventanas nuevas de cada generador): el B da 0,076, 0,053 y 0,071.
+- Con las ventanas 2 y 3 llegan el 3,6 % de los textos del escriba con mensaje y el 4,1 % de los del escriba sin él. Con las tres
+  ventanas, el 0,3 % y el 0,6 %, aunque la primera ya se había visto.
+- En todo el B, lo que se ordena no son solo las palabras: también las longitudes (0,013 bits; z 10), la penúltima letra con la
+  segunda de la siguiente (0,034; z 17) y las «gallows» (0,0007; z 6).
+- Parejas más frecuentes de lo esperado: «or aiin» (40 frente a 24), «ol shedy» (22 frente a 13), «chedy qokeey» (19 frente a 9).
+
+**Límite.** El B tiene la mitad del orden de una lengua típica. Un escriba sin mensaje ya da la mitad del orden del B sin haberse ajustado para
+ello, así que una variante podría alcanzarlo. Esto no demuestra que haya una lengua: dice que ninguno de estos cuatro generadores basta.
+
+### Nonagésima octava prueba: ¿dónde está ese orden? (predicción registrada)
+
+Script: [analisis/prueba_orden_origen.py](analisis/prueba_orden_origen.py). Semilla 20261298. Datos:
+`resultados/prueba_orden_origen_prediccion.json`, `prueba_orden_origen_calibracion.csv`, `prueba_orden_origen.csv` y
+`prueba_orden_origen_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: ¿el orden del Voynich B viene del vocabulario de cada página, del sitio en la línea, de una sección, o de la propia
+  sucesión de palabras?
+- *Medida*: la de la 97, en cuatro ventanas de 5.000 palabras del B (dos de estrellas, balneológica y resto), con barajados cada vez más
+  estrictos: por bloque, dentro de la página, y dentro de la página y del sitio (abre párrafo, segunda, penúltima u otra). Si el orden
+  viene de algo que el barajado respeta, desaparece.
+- *Controles*: ocho lenguas; 40 textos sin mensaje, para el techo; y seis mezclas con vocabulario propio de cada página y sin orden, que
+  no pasan ningún techo (como mucho, 0,027).
+- *Quitado antes de sellar*: un cuarto barajado, que respeta las dos letras de cada extremo, no es informativo (0 de 8 lenguas pasan su
+  techo). Se da solo como descripción.
+- *Predicción*: el B pasa el techo con el barajado de bloque; con el de página conserva una parte menor que cualquier lengua; ninguna
+  sección se separa de las otras.
+- *Sello*: commit local `89caebf`, antes de comprobar.
+
+**Resultado.**
+
+| Barajado | Voynich B (bits) | Techo sin mensaje | ¿Pasa? | Parte que queda | Mínimo en las lenguas |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Por bloque | 0,053 | 0,046 | Sí | 1 | 1 |
+| Dentro de la página | 0,047 | 0,042 | Sí | 0,88 | 0,73 |
+| Página y sitio en la línea | 0,049 | 0,037 | Sí | 0,93 | 0,61 |
+| Dos letras de cada extremo (no informativo) | 0,028 | 0,034 | No | 0,53 | — |
+
+Por secciones, con el barajado de bloque: estrellas 0,032 y 0,079 (dos ventanas), balneológica 0,053, resto 0,049.
+
+**Está en la propia sucesión de palabras y repartido por todo el B.** Se cumplen la primera predicción y la tercera (|z| ≤ 0,16 entre
+secciones). La segunda falla: al respetar la página o el sitio queda casi todo el orden, como en las lenguas.
+
+**Límite.** Las dos ventanas de estrellas difieren entre sí (0,032 y 0,079) más que las secciones: con este tamaño solo se vería una sección
+muy distinta. No se han medido por separado los escribas ni cada posición de la línea. En B, la sección de estrellas es del escriba 3 y la
+balneológica del 2, así que escriba y sección van juntos.
+
+### Nonagésima novena prueba: ¿encaja con otras lenguas, o con piezas que valgan una sílaba? (predicción registrada)
+
+Script: [analisis/prueba_piezas_lenguas.py](analisis/prueba_piezas_lenguas.py) (usa numba). Semilla 20261299. Datos:
+`resultados/prueba_piezas_lenguas_prediccion.json`, `prueba_piezas_lenguas_calibracion.csv`,
+`prueba_piezas_lenguas_calibracion_resumen.csv`, `prueba_piezas_lenguas.csv` y `prueba_piezas_lenguas_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 96 ajustó al Voynich una sustitución por piezas de palabra con latín e italiano antiguo, una letra por pieza.
+  ¿Cambia algo con occitano, catalán, alemán medio o hebreo, o si cada pieza vale una sílaba?
+- *Medida*: la de la 96: lo bien que encaja la mejor clave con el orden real de las palabras menos lo bien que encaja con las palabras
+  barajadas, en bits por letra (o por sílaba). Diez arranques de 2 millones de pasos con letras; cuatro de 8 millones con sílabas (las 300
+  más frecuentes).
+- *Control positivo*: un texto de cada lengua cifrado igual, que el modelo no ha visto. *Negativos*: la autocopia y dos textos del escriba de
+  la 78 sin mensaje.
+- *Regla*: encaja si llega a la mitad de la diferencia del control y supera en 0,05 bits al mayor negativo. Un modelo es informativo si su
+  control supera al mayor negativo en 0,1 bits.
+- *Lo ya visto*: en la 96, el B da 0,05-0,06 bits y el A, 0,00. El piloto, solo con textos cifrados aquí, ya mostró que ni el hebreo
+  ni las sílabas se recuperan, ni con diez veces más pasos.
+- *Predicción*: ni el B ni el A encajan con ningún modelo informativo; el B da más que el A en la mayoría de los modelos de letras.
+- *Sello*: commit local `7401c39`, antes de comprobar.
+
+**Resultado.**
+
+| Modelo | Control: palabras recuperadas | Control (bits) | Mayor negativo | Umbral | Voynich B | Voynich A |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Occitano, letras | 94 % | 0,554 | 0,034 | 0,277 | **0,082** | **0,024** |
+| Catalán, letras | 90 % | 0,516 | 0,049 | 0,258 | **0,087** | **0,029** |
+| Alemán medio, letras | 92 % | 1,093 | 0,044 | 0,546 | **0,069** | **0,034** |
+| Italiano, sílabas (se recupera mal) | 38 % | 0,279 | 0,085 | 0,140 | 0,051 | 0,032 |
+| Hebreo, letras (no informativo) | 4 % | 0,006 | 0,009 | 0,059 | 0,030 | 0,003 |
+| Latín, sílabas (no informativo) | 11 % | 0,116 | 0,061 | 0,111 | 0,096 | 0,008 |
+
+**No encaja con ninguna de las tres lenguas que se podían comprobar.** Se cumplen las tres predicciones. En occitano, catalán y alemán
+medio los controles se recuperan casi enteros, y el Voynich B se queda entre la octava parte y la tercera parte del umbral. El B da más que
+el A en los cuatro modelos de letras y supera al mayor negativo por poco (0,02-0,05 bits), lo que cuadra con el resto de orden de las pruebas 95 a 98.
+
+**Límite.** El hebreo y las sílabas quedan **sin comprobar**: el método no recupera sus propios controles, así que no dice nada del Voynich. El
+italiano por sílabas cumple la regla de informativo, pero su control solo se lee en un 38 %, y no se cuenta como descarte. Sigue fuera
+cualquier cifrado con abreviaturas o con palabras nulas. El hebreo ya se había probado con otro método (prueba 10).
+
+### Centésima prueba: ¿es una sola cosa la costumbre de cada hoja, y va con la tinta? (predicción registrada)
+
+Script: [analisis/prueba_costumbre_hoja.py](analisis/prueba_costumbre_hoja.py) y, añadido después,
+[analisis/prueba_costumbre_hoja_adicional.py](analisis/prueba_costumbre_hoja_adicional.py). Semilla 20261300. Datos:
+`resultados/prueba_costumbre_hoja_prediccion.json`, `prueba_costumbre_hoja_calibracion.csv`, `prueba_costumbre_hoja.csv` y
+`prueba_costumbre_hoja_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 94 vio que cada hoja prefiere unos signos a otros en muchas parejas a la vez. ¿Se mueven todas juntas, como si
+  hubiera un solo estado de fondo, o cada una por su lado?
+- *Medida*: cinco parejas de la 94 sin signos repetidos (ch/d, k/t, r/s, a/o y cth/e). Se compara la preferencia de cada hoja en el recto con
+  la del verso, que son textos distintos, dentro de cada grupo de cuadernillo, escriba y lengua. *Q* vale 1 si las cinco siguen una sola
+  costumbre y 0 si son independientes.
+- *Controles*: cinco textos reales en las mismas hojas, con cinco letras duplicadas que dependen de un solo número por pliego (Q de 0,81 a
+  1,30) o de cinco números independientes (Q de −0,01 a 0,10). Se distinguen siempre.
+- *Corregido antes de sellar*: al principio se barajaban hojas sueltas y el control de costumbres independientes daba falsos positivos
+  (del 25 % al 58 %), porque las dos hojas de un pliego comparten costumbre. Se pasó a mover pliegos enteros: del 0 % al 3 %.
+- *Tinta*: en los 23 pliegos del herbario con tinta medida (prueba 91), relación entre las cinco preferencias y el tono. Solo tiene
+  potencia para relaciones fuertes (82 % con correlación 0,7; 30 % con 0,5).
+- *Regla*: una sola costumbre si Q ≥ 0,87 y p < 0,05; independientes si Q ≤ 0,08 y p ≥ 0,05; en otro caso, relacionadas pero más de una.
+- *Predicción*: están relacionadas; son más de una; la tinta no muestra relación.
+- *Sello*: commit local `f0f70f0`, antes de comprobar.
+
+**Resultado.**
+
+| Medida | Valor | p | Lectura |
+|:--|:--:|:--:|:--|
+| Q entre las cinco parejas | −0,19 | 0,98 | Independientes |
+| Relación con la tinta (suma de r²) | 1,18 | 0,0045 | Hay relación, sin corregir los signos |
+
+**No es una sola costumbre: son varias, y van por libre.** Las cinco parejas tienen costumbre propia (recto y verso van en el mismo sentido en todas), pero
+ninguna predice a las demás. Fallan la primera predicción y la tercera; la segunda se cumple.
+
+**La relación con la tinta queda sin resolver.** La prueba registrada la da (p 0,0045), pero usó el tono sin corregir, y la 91 ya advertía
+de que unos signos dejan más tinta que otros. *Añadido tras ver los datos*:
+
+| Tono de la tinta | Las dos caras | Costumbre de una cara y tinta de la otra | Sin la posición en el cuadernillo |
+|:--|:--:|:--:|:--:|
+| Tal cual | p 0,0045 | p 0,003 | p 0,004 |
+| Sin el pergamino | p 0,003 | p 0,002 | p 0,001 |
+| Sin el pergamino ni los signos de la página | p 0,30 | p 0,30 | p 0,03 |
+
+No la explican el pergamino ni la posición. Desaparece al descontar los signos de la página, y eso admite dos lecturas: que era un efecto
+de los signos sobre la medida, o que la corrección quita también la señal, porque la costumbre consiste precisamente en usar unos signos más
+que otros. Con estos datos no se separan.
+
+**Límite.** Que las costumbres sean independientes no excluye una causa común que mueva cada pareja en un sentido distinto cada vez (por
+ejemplo, copiar de páginas distintas). Cinco parejas de signos, y tinta solo en 23 pliegos del herbario.
+
+### Centésima primera prueba: ¿son nombres de plantas las etiquetas de la farmacia? (predicción registrada)
+
+Script: [analisis/prueba_nombres_plantas.py](analisis/prueba_nombres_plantas.py). Semilla 20261301. Datos:
+`resultados/prueba_nombres_plantas_prediccion.json`, `prueba_nombres_plantas_potencia.csv`, `prueba_nombres_plantas.csv` y
+`prueba_nombres_plantas_correspondencias.csv`.
+
+**Antes de mirar.**
+- *Cambio sobre lo propuesto*: la idea era comparar las etiquetas de las plantas con las primeras palabras de su página. El herbario
+  casi no tiene etiquetas y la farmacia ya se había comparado con su texto en la prueba 6. Se compara la farmacia con el herbario.
+- *Pregunta*: si la etiqueta de un fragmento de planta de la farmacia fuera su nombre, y la primera palabra de una página del herbario el
+  nombre de la suya, deberían coincidir. Tres preguntas, cada una con p < 0,0167:
+  1. *Misma planta*: en 31 correspondencias publicadas entre un fragmento y una planta del herbario (R. Zandbergen, Th. Petersen y J. Stolfi),
+     ¿se parece la etiqueta a la primera palabra de esa página más que a la de otras?
+  2. *Herbario*: ¿coinciden las primeras palabras de las 128 páginas del herbario, sin la «gallow» inicial, con alguna etiqueta, más que
+     otras palabras de la página y más que con palabras sueltas del texto de la farmacia?
+  3. *Su página*: ¿empiezan los párrafos de la farmacia con una etiqueta de su misma página más que con las de otra?
+- *Control positivo*: con nombres puestos a propósito, la mitad con un signo cambiado, cada pregunta los detecta al menos el 80 % de las veces
+  si son el 20 % (1 y 3) o el 30 % (2) de los casos. Sin nombres, los falsos positivos son del 0 % al 1,5 %.
+- *Lo ya visto*: las etiquetas de la farmacia no salen en su página más que en otra (prueba 6). Unas 20 etiquetas, sin comparar con nada.
+- *Predicción*: sin relación en las tres.
+- *Sello*: commit local `f3591f4`, antes de comprobar.
+
+**Resultado.**
+
+| Pregunta | Casos | Valor | Al azar | p |
+|:--|:--:|:--:|:--:|:--:|
+| 1. Misma planta: parecido con la primera palabra | 31 | 0,33 | 0,35 | 0,75 |
+| 2. Herbario: páginas que empiezan como una etiqueta | 128 | 38 % | 35 % y 48 % | 0,99 |
+| 3. Farmacia: párrafos que empiezan como una etiqueta de su página | 41 | 0 % | 5 % | 1 |
+| 1, secundaria: cualquier palabra de la página | 31 | 0,70 | 0,71 | 0,66 |
+| 1, secundaria: solo las nueve «misma planta» seguras | 9 | 0,23 | 0,24 | 0,70 |
+
+**No hay señal de que sean nombres compartidos.** Se cumple la predicción en las tres. En la segunda, el primer azar cambia la primera
+palabra por otra de su página y el segundo cambia las etiquetas por palabras del texto de la farmacia: las etiquetas se parecen a las
+primeras palabras menos que un texto cualquiera.
+
+**Límite.** Solo se descarta que coincidan en el 20-30 % de los casos o más. Las etiquetas podrían nombrar la parte usada, la preparación o la planta en
+otra forma, y la primera palabra del herbario podría no ser el nombre. En 16 de las 31 correspondencias no se sabe a qué fila corresponde
+la etiqueta y se usan todas las de la página, y las correspondencias son parecidos entre dibujos, seguros solo en nueve.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3717,16 +3949,18 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
-- Atacar el Voynich B con otros cifrados de piezas (una pieza por sílaba, o con abreviaturas) y otras lenguas: es la única parte del
-  texto con algo de orden más allá del contacto (pruebas 95 y 96).
-- Ver si la costumbre por hoja que mueve muchos signos a la vez (prueba 94) es una sola dimensión, como la mano o la pluma, o varias.
+- Ajustar el escriba de la prueba 78 al orden de palabras del Voynich B (pruebas 97 y 98): se queda a las puertas sin haberse
+  afinado para ello. Si llega sin estropear lo demás, ese orden deja de ser un argumento a favor de una lengua.
+- Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
+- Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
+  (prueba 100).
 - El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
   microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
 - Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84, 85 y 88), con un control de que el
   método recupera un orden conocido.
 - Ver si el cierre de las estrellas (prueba 81) es el de una entrada: comparar el final de cada estrella con las
   etiquetas y con las entradas de otras secciones que también son cortas.
-- Relacionar las etiquetas con plantas identificadas o nombres de estrellas.
+- Relacionar las etiquetas del zodíaco con nombres de estrellas. Con las plantas identificadas no hay señal (prueba 101).
 - Repetir el color por pliegos (prueba 87) en páginas no usadas, como la farmacia o las estrellas, con permiso de descarga, y hacer
   la versión de la prueba 82 con observadores humanos que proponía Astra_6.3.
 - Propuesta 2 de Astra_6.3 (farmacia como índice del herbario): inviable con las correspondencias conocidas (ver el
@@ -3935,6 +4169,13 @@ python3 -I analisis/prueba_signos_equivalentes.py . comprobar  # prueba 94, 30 s
 python3 -I analisis/prueba_quitar_relleno.py . comprobar        # prueba 95, 2 segundos; predicción ya sellada (commit cc60803; calibrar, unos segundos con 10 procesos)
 python3 -I analisis/prueba_naibbe_inverso.py . comprobar        # prueba 96, unos 16 minutos con 12 procesos; predicción ya sellada (commit 7244f15; calibrar, 15 minutos)
 # Al repetir la 96, resultados/prueba_naibbe_inverso.csv solo cambia en la columna segundos_por_arranque (tiempo de cálculo); el resto, idéntico.
+python3 -I analisis/prueba_orden_generador.py . comprobar       # prueba 97, unos segundos; predicción ya sellada (commit 0e61f2d; calibrar, 15 segundos con 10 procesos)
+python3 -I analisis/prueba_orden_generador_adicional.py .       # prueba 97, análisis añadido, algo más de 1 minuto con 10 procesos
+python3 -I analisis/prueba_orden_origen.py . comprobar          # prueba 98, unos segundos; predicción ya sellada (commit 89caebf; calibrar, 30 segundos)
+python3 -I analisis/prueba_piezas_lenguas.py . comprobar        # prueba 99, unos 4 minutos con 10 procesos (necesita numba); predicción ya sellada (commit 7401c39; calibrar, 6 minutos)
+python3 -I analisis/prueba_costumbre_hoja.py . comprobar        # prueba 100, 2 segundos; predicción ya sellada (commit f0f70f0; calibrar, 25 segundos con 10 procesos)
+python3 -I analisis/prueba_costumbre_hoja_adicional.py .        # prueba 100, análisis añadido, 5 segundos con 10 procesos
+python3 -I analisis/prueba_nombres_plantas.py . comprobar       # prueba 101, 20 segundos; predicción ya sellada (commit f3591f4; calibrar, 1 minuto con 6 procesos)
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

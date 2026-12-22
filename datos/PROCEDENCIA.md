@@ -389,3 +389,10 @@ reales ya guardados (César, Dante, Boccaccio, trovadores occitanos, Muntaner, *
 La 96 usa ZL3b, César y Descartes (`datos/referencia/`), Dante y Boccaccio (`datos/derivados/`), el libro 16 de Plinio del repositorio Naibbe ya
 guardado para la prueba 28 (`datos/raw/naibbe/repo/input/examples/nathist_book16.txt`) y la autocopia G4. No descargan nada.
 
+## Usados el 2026-12-22 sin descargas (pruebas 97 a 101)
+
+La 97 y la 98 usan ZL3b, los ocho textos reales de la 95 y los generadores de las pruebas 5, 21 y 78. La 99 usa ZL3b, los trovadores occitanos,
+Muntaner, *Curial e Güelfa*, los Nibelungos, Albo, Nissim de Gerona, César, Descartes, Dante, Boccaccio y el Plinio del repositorio Naibbe, todos
+ya guardados. La 100 usa ZL3b, los cinco textos de control de la 94 y los rasgos de tinta de la 91
+(`resultados/prueba_tinta_pliegos_rasgos.csv`). La 101 usa ZL3b y las correspondencias entre farmacia y herbario del recuento previo
+(`resultados/recuento_farmacia_correspondencias.csv`; R. Zandbergen, Th. Petersen y J. Stolfi, voynich.nu). No descargan nada.

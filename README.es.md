@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 96 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 101 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -7,7 +7,7 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 22 de diciembre de 2026, tras la prueba 91. Este resumen se revisa a medida que avanza el análisis; lo más
+*Última actualización: 22 de diciembre de 2026, tras la prueba 101. Este resumen se revisa a medida que avanza el análisis; lo más
 nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
@@ -42,13 +42,36 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 96 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 101 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+### Pruebas 92 a 101 · 22 de diciembre de 2026
+
+**En una frase:** el Voynich B guarda un poco de orden entre palabras que los generadores sin significado probados casi alcanzan, pero
+ninguno de los nuevos intentos de leerlo da resultado; el manuscrito sigue sin descifrarse.
+
+- **No es un cifrado por piezas en las lenguas que se pudieron comprobar.** Si cada trozo de palabra fuera una letra, el método recuperaría
+  textos en latín, italiano, occitano, catalán y alemán medio; con el Voynich no encuentra nada (pruebas 96 y 99).
+- **El Voynich B tiene un resto de orden propio**, la mitad que una lengua típica. Está en la propia sucesión de palabras y en todas
+  sus secciones. El mejor generador sin mensaje se queda a las puertas (pruebas 95, 97 y 98).
+- **Cada hoja tiene varias costumbres independientes.** Prefiere unos signos a otros en muchas parejas, pero una preferencia no predice las
+  demás. No son unos pocos signos equivalentes (pruebas 94 y 100).
+- **Las etiquetas de la farmacia no parecen nombres de plantas** compartidos con el herbario (prueba 101).
+- **Las fotos no bastan para saber cómo se fabricó.** Los calcos de pintura son del orden actual del libro, y no se ve qué se hizo primero,
+  si el dibujo, la escritura o la pintura (pruebas 92 y 93, propuestas por Astra_6.3).
+
+**Predicciones que fallaron.** En la prueba 100 se esperaba que las costumbres de la hoja estuvieran relacionadas y que la tinta no lo estuviera con
+ellas: salió al revés. El vínculo con la tinta desaparece al descontar los signos de cada página y queda sin resolver.
+
+**Lo que no se puede afirmar.** Que el resto de orden del Voynich B sea una lengua: el margen sobre los generadores es menor que el ruido de la
+medida. Tampoco que el hebreo o un cifrado por sílabas queden descartados: el método no recupera sus propios controles (prueba 99).
+
+**Lo siguiente.** Ajustar el generador sin mensaje al orden del Voynich B, para ver si ese orden se explica sin significado.
 
 ### Pruebas 85 a 91 · 22 de diciembre de 2026
 
@@ -203,6 +226,11 @@ reconstruir su orden original.
 | 94 | ¿Hay signos equivalentes (homófonos) que se eligen por hoja o por pliego? (predicción sellada) | No son unos pocos: la costumbre de cada hoja mueve muchos signos a la vez y unirlos explica el 18 % del parecido de pliego |
 | 95 | ¿Aparece una lengua al quitar las palabras que parecen copiadas? (predicción sellada) | No: el orden baja al filtrar; el Voynich B ya tenía algo de orden más allá de las letras de contacto |
 | 96 | ¿Se rompe el Voynich si se ataca como un Naibbe, en latín o italiano? (predicción sellada) | No: el ataque rompe dos Naibbe de prueba (92-94 % de palabras), pero no el Voynich |
+| 97 | ¿Reproduce un generador sin significado el orden de palabras del Voynich B? (predicción sellada) | Ninguno de los cuatro, pero por muy poco: el escriba de la prueba 78 llega en el 4 % de sus textos |
+| 98 | ¿Dónde está ese orden: en la página, en el sitio de la línea o en una sección? (predicción sellada) | En la propia sucesión de palabras y por todo el B |
+| 99 | ¿Encaja con occitano, catalán, alemán medio o hebreo, o con piezas de una sílaba? (predicción sellada) | No con las tres primeras; el hebreo y las sílabas quedan sin comprobar, porque el método no recupera sus controles |
+| 100 | ¿Es una sola cosa la costumbre de cada hoja, y va con la tinta? (predicción sellada) | Son varias independientes; el vínculo con la tinta desaparece al descontar los signos y queda sin resolver |
+| 101 | ¿Son nombres de plantas las etiquetas de la farmacia? (predicción sellada) | Sin señal: no coinciden con el principio de las páginas del herbario ni de sus párrafos |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -229,6 +257,10 @@ reconstruir su orden original.
      - persa y chagatai.
    - Atacado como un cifrado Naibbe en latín o italiano antiguo, no se rompe, aunque el mismo ataque rompe textos cifrados así
      (prueba 96). Quitar las palabras que parecen relleno copiado tampoco deja ver una lengua (prueba 95).
+   - El mismo modelo tampoco encaja con occitano, catalán ni alemán medio. Con hebreo y con piezas de una sílaba no se pudo comprobar
+     (prueba 99).
+   - Las etiquetas de la farmacia no coinciden con las palabras que abren las páginas del herbario, como harían si las dos fueran
+     nombres de plantas (prueba 101).
 2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
    - las letras son demasiado predecibles (2,11 bits, frente a 3,04-3,32 en las lenguas reales);
    - la misma palabra se repite seguida unas 20 veces más;
@@ -236,6 +268,8 @@ reconstruir su orden original.
 3. **La línea es una unidad.**
    - El orden de las palabras aporta solo 0,06-0,14 bits, frente a 0,09-0,54 en las lenguas.
    - Casi todo ese orden está en las letras que se tocan entre palabras vecinas.
+   - En Currier B queda algo más, la mitad que en una lengua típica: está en la propia sucesión de palabras y por todas sus
+     secciones. Los generadores sin significado probados se quedan a las puertas (pruebas 97 y 98).
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
    - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
      (pruebas 73 y 81).
@@ -302,7 +336,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 96 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 101 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -328,7 +362,7 @@ video/         Infografía de contexto (original en español y traducción al in
 ## Cómo reproducirlo
 
 **Requisitos:**
-- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1.
+- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1; la prueba 99 necesita además numba 0.65.
 - La prueba 46 necesita además pypinyin 0.56.
 - Los vídeos necesitan ffmpeg y la orden `say` de macOS.
 

@@ -1,0 +1,193 @@
+caso,modo,lengua,orden,arranque,unidades,nota
+Voynich B,sílabas,latín,real,0,1363,0.07782981961473645
+Voynich B,sílabas,latín,real,1,1363,0.09288923234665258
+Voynich B,sílabas,latín,real,2,1363,0.06939946068050062
+Voynich B,sílabas,latín,real,3,1363,0.11585752003825966
+Voynich B,sílabas,latín,barajado,0,1363,0.019383295869273454
+Voynich B,sílabas,latín,barajado,1,1363,0.017901879442812074
+Voynich B,sílabas,latín,barajado,2,1363,0.007187527116451875
+Voynich B,sílabas,latín,barajado,3,1363,0.009276382650466708
+Voynich B,sílabas,italiano,real,0,1363,0.23083699916753542
+Voynich B,sílabas,italiano,real,1,1363,0.23440940614878425
+Voynich B,sílabas,italiano,real,2,1363,0.2470956056613982
+Voynich B,sílabas,italiano,real,3,1363,0.23959468352675728
+Voynich B,sílabas,italiano,barajado,0,1363,0.17929455397084482
+Voynich B,sílabas,italiano,barajado,1,1363,0.1664269174241273
+Voynich B,sílabas,italiano,barajado,2,1363,0.18917968174356758
+Voynich B,sílabas,italiano,barajado,3,1363,0.1957393518644288
+Voynich A,sílabas,latín,real,0,1418,0.0697884339419268
+Voynich A,sílabas,latín,real,1,1418,0.06924783355120923
+Voynich A,sílabas,latín,real,2,1418,0.07313925488429618
+Voynich A,sílabas,latín,real,3,1418,0.060604325729848085
+Voynich A,sílabas,latín,barajado,0,1418,0.03480186237823801
+Voynich A,sílabas,latín,barajado,1,1418,0.06130377266489084
+Voynich A,sílabas,latín,barajado,2,1418,0.021463996352578896
+Voynich A,sílabas,latín,barajado,3,1418,0.06528137566951653
+Voynich A,sílabas,italiano,real,0,1418,0.11150113675560291
+Voynich A,sílabas,italiano,real,1,1418,0.12970805980075006
+Voynich A,sílabas,italiano,real,2,1418,0.09303000246802284
+Voynich A,sílabas,italiano,real,3,1418,0.10644475961177058
+Voynich A,sílabas,italiano,barajado,0,1418,0.07575374344790564
+Voynich A,sílabas,italiano,barajado,1,1418,0.0850162403986996
+Voynich A,sílabas,italiano,barajado,2,1418,0.0972188224169992
+Voynich A,sílabas,italiano,barajado,3,1418,0.09202477222547856
+Voynich B,letras,occitano,real,0,1363,-3.8792480613359546
+Voynich B,letras,occitano,real,1,1363,-3.874983707559405
+Voynich B,letras,occitano,real,2,1363,-3.8853021389538878
+Voynich B,letras,occitano,real,3,1363,-3.877785853186716
+Voynich B,letras,occitano,real,4,1363,-3.8768213048709823
+Voynich B,letras,occitano,real,5,1363,-3.8721067757569014
+Voynich B,letras,occitano,real,6,1363,-3.879718369135117
+Voynich B,letras,occitano,real,7,1363,-3.8906430272850945
+Voynich B,letras,occitano,real,8,1363,-3.8897416026061427
+Voynich B,letras,occitano,real,9,1363,-3.8839760234994953
+Voynich B,letras,occitano,barajado,0,1363,-3.9735749442179475
+Voynich B,letras,occitano,barajado,1,1363,-3.961461341121253
+Voynich B,letras,occitano,barajado,2,1363,-3.969174597152651
+Voynich B,letras,occitano,barajado,3,1363,-3.96434215126009
+Voynich B,letras,occitano,barajado,4,1363,-3.9780307372682353
+Voynich B,letras,occitano,barajado,5,1363,-3.965601479962107
+Voynich B,letras,occitano,barajado,6,1363,-3.9698847925289154
+Voynich B,letras,occitano,barajado,7,1363,-3.9673108013147416
+Voynich B,letras,occitano,barajado,8,1363,-3.989967600808079
+Voynich B,letras,occitano,barajado,9,1363,-3.9541419421898594
+Voynich B,letras,catalán,real,0,1363,-3.914313117412886
+Voynich B,letras,catalán,real,1,1363,-3.8987005024820407
+Voynich B,letras,catalán,real,2,1363,-3.9073697316885796
+Voynich B,letras,catalán,real,3,1363,-3.912951923270728
+Voynich B,letras,catalán,real,4,1363,-3.9249726960493354
+Voynich B,letras,catalán,real,5,1363,-3.9077956461642906
+Voynich B,letras,catalán,real,6,1363,-3.914866730475764
+Voynich B,letras,catalán,real,7,1363,-3.9216088652196
+Voynich B,letras,catalán,real,8,1363,-3.914849912609525
+Voynich B,letras,catalán,real,9,1363,-3.905845572909227
+Voynich B,letras,catalán,barajado,0,1363,-3.9878250013882273
+Voynich B,letras,catalán,barajado,1,1363,-4.009314332574905
+Voynich B,letras,catalán,barajado,2,1363,-3.992127190472929
+Voynich B,letras,catalán,barajado,3,1363,-4.003690805968784
+Voynich B,letras,catalán,barajado,4,1363,-3.9857834856247676
+Voynich B,letras,catalán,barajado,5,1363,-4.013347587430075
+Voynich B,letras,catalán,barajado,6,1363,-4.000552892157225
+Voynich B,letras,catalán,barajado,7,1363,-3.9919360662738463
+Voynich B,letras,catalán,barajado,8,1363,-3.9946086662554166
+Voynich B,letras,catalán,barajado,9,1363,-4.020744374997205
+Voynich B,letras,alemán medio,real,0,1363,-3.9527633970682166
+Voynich B,letras,alemán medio,real,1,1363,-3.960328936652969
+Voynich B,letras,alemán medio,real,2,1363,-3.968990759812317
+Voynich B,letras,alemán medio,real,3,1363,-3.9694788046012075
+Voynich B,letras,alemán medio,real,4,1363,-3.9767648635155504
+Voynich B,letras,alemán medio,real,5,1363,-3.986880210767784
+Voynich B,letras,alemán medio,real,6,1363,-3.9514658969051313
+Voynich B,letras,alemán medio,real,7,1363,-3.9726786006522414
+Voynich B,letras,alemán medio,real,8,1363,-3.9625311832988457
+Voynich B,letras,alemán medio,real,9,1363,-3.9605510348045936
+Voynich B,letras,alemán medio,barajado,0,1363,-4.027431784326746
+Voynich B,letras,alemán medio,barajado,1,1363,-4.028226953701691
+Voynich B,letras,alemán medio,barajado,2,1363,-4.050697431558244
+Voynich B,letras,alemán medio,barajado,3,1363,-4.041901596876428
+Voynich B,letras,alemán medio,barajado,4,1363,-4.047270550679519
+Voynich B,letras,alemán medio,barajado,5,1363,-4.037934888123796
+Voynich B,letras,alemán medio,barajado,6,1363,-4.0209620573940885
+Voynich B,letras,alemán medio,barajado,7,1363,-4.0364923572234535
+Voynich B,letras,alemán medio,barajado,8,1363,-4.044179850341937
+Voynich B,letras,alemán medio,barajado,9,1363,-4.0561677885204155
+Voynich B,letras,hebreo,real,0,1363,-3.8700179098587015
+Voynich B,letras,hebreo,real,1,1363,-3.873069956291211
+Voynich B,letras,hebreo,real,2,1363,-3.8928553996906947
+Voynich B,letras,hebreo,real,3,1363,-3.8748474221183926
+Voynich B,letras,hebreo,real,4,1363,-3.854147952996968
+Voynich B,letras,hebreo,real,5,1363,-3.8894568033323815
+Voynich B,letras,hebreo,real,6,1363,-3.8452501287734524
+Voynich B,letras,hebreo,real,7,1363,-3.8800137876757326
+Voynich B,letras,hebreo,real,8,1363,-3.834289923148533
+Voynich B,letras,hebreo,real,9,1363,-3.8756623524578067
+Voynich B,letras,hebreo,barajado,0,1363,-3.90080167146106
+Voynich B,letras,hebreo,barajado,1,1363,-3.8644223306099192
+Voynich B,letras,hebreo,barajado,2,1363,-3.8805424019395116
+Voynich B,letras,hebreo,barajado,3,1363,-3.9130261169790543
+Voynich B,letras,hebreo,barajado,4,1363,-3.912321491813531
+Voynich B,letras,hebreo,barajado,5,1363,-3.8680481661265707
+Voynich B,letras,hebreo,barajado,6,1363,-3.8723669721127014
+Voynich B,letras,hebreo,barajado,7,1363,-3.9129917466131543
+Voynich B,letras,hebreo,barajado,8,1363,-3.9044284326741994
+Voynich B,letras,hebreo,barajado,9,1363,-3.8722573276982666
+Voynich A,letras,occitano,real,0,1418,-3.8012087256313367
+Voynich A,letras,occitano,real,1,1418,-3.8013007705364337
+Voynich A,letras,occitano,real,2,1418,-3.8120082853572175
+Voynich A,letras,occitano,real,3,1418,-3.8082974939449787
+Voynich A,letras,occitano,real,4,1418,-3.8094884026273292
+Voynich A,letras,occitano,real,5,1418,-3.803479304930643
+Voynich A,letras,occitano,real,6,1418,-3.8158859115617876
+Voynich A,letras,occitano,real,7,1418,-3.8072843042897078
+Voynich A,letras,occitano,real,8,1418,-3.8280719381519575
+Voynich A,letras,occitano,real,9,1418,-3.7936592826108835
+Voynich A,letras,occitano,barajado,0,1418,-3.838517739047938
+Voynich A,letras,occitano,barajado,1,1418,-3.826174818398153
+Voynich A,letras,occitano,barajado,2,1418,-3.8180346472981235
+Voynich A,letras,occitano,barajado,3,1418,-3.8320560372070376
+Voynich A,letras,occitano,barajado,4,1418,-3.8173139049754585
+Voynich A,letras,occitano,barajado,5,1418,-3.8278547453540517
+Voynich A,letras,occitano,barajado,6,1418,-3.82306109215459
+Voynich A,letras,occitano,barajado,7,1418,-3.8298894997032
+Voynich A,letras,occitano,barajado,8,1418,-3.828199842488212
+Voynich A,letras,occitano,barajado,9,1418,-3.8333098956297236
+Voynich A,letras,catalán,real,0,1418,-3.8646826227129636
+Voynich A,letras,catalán,real,1,1418,-3.8870093537405657
+Voynich A,letras,catalán,real,2,1418,-3.887981071464536
+Voynich A,letras,catalán,real,3,1418,-3.862669827906986
+Voynich A,letras,catalán,real,4,1418,-3.8608931917760816
+Voynich A,letras,catalán,real,5,1418,-3.8588434398056766
+Voynich A,letras,catalán,real,6,1418,-3.891382179153592
+Voynich A,letras,catalán,real,7,1418,-3.8744461217999513
+Voynich A,letras,catalán,real,8,1418,-3.8696088338785004
+Voynich A,letras,catalán,real,9,1418,-3.875860146218203
+Voynich A,letras,catalán,barajado,0,1418,-3.8873717043766214
+Voynich A,letras,catalán,barajado,1,1418,-3.93045318860304
+Voynich A,letras,catalán,barajado,2,1418,-3.928560632893313
+Voynich A,letras,catalán,barajado,3,1418,-3.9036044469108324
+Voynich A,letras,catalán,barajado,4,1418,-3.9228680606222195
+Voynich A,letras,catalán,barajado,5,1418,-3.8944928562615515
+Voynich A,letras,catalán,barajado,6,1418,-3.918751563061726
+Voynich A,letras,catalán,barajado,7,1418,-3.919241031402735
+Voynich A,letras,catalán,barajado,8,1418,-3.927792031409231
+Voynich A,letras,catalán,barajado,9,1418,-3.9056108384597925
+Voynich A,letras,alemán medio,real,0,1418,-3.88020017257067
+Voynich A,letras,alemán medio,real,1,1418,-3.8668897510927933
+Voynich A,letras,alemán medio,real,2,1418,-3.8665909777103904
+Voynich A,letras,alemán medio,real,3,1418,-3.8588525252303914
+Voynich A,letras,alemán medio,real,4,1418,-3.857786159358103
+Voynich A,letras,alemán medio,real,5,1418,-3.8698887325828992
+Voynich A,letras,alemán medio,real,6,1418,-3.853970907911329
+Voynich A,letras,alemán medio,real,7,1418,-3.8697475932853416
+Voynich A,letras,alemán medio,real,8,1418,-3.8755756841042834
+Voynich A,letras,alemán medio,real,9,1418,-3.8785891422404144
+Voynich A,letras,alemán medio,barajado,0,1418,-3.9197500926461792
+Voynich A,letras,alemán medio,barajado,1,1418,-3.9052426018555386
+Voynich A,letras,alemán medio,barajado,2,1418,-3.893577446193289
+Voynich A,letras,alemán medio,barajado,3,1418,-3.888359424125473
+Voynich A,letras,alemán medio,barajado,4,1418,-3.9033513317798447
+Voynich A,letras,alemán medio,barajado,5,1418,-3.914389977236965
+Voynich A,letras,alemán medio,barajado,6,1418,-3.902262942276254
+Voynich A,letras,alemán medio,barajado,7,1418,-3.9087275918034963
+Voynich A,letras,alemán medio,barajado,8,1418,-3.9113864256933035
+Voynich A,letras,alemán medio,barajado,9,1418,-3.9023923868481
+Voynich A,letras,hebreo,real,0,1418,-3.880150101366568
+Voynich A,letras,hebreo,real,1,1418,-3.9004174842117574
+Voynich A,letras,hebreo,real,2,1418,-3.9073898964180875
+Voynich A,letras,hebreo,real,3,1418,-3.9162852082698896
+Voynich A,letras,hebreo,real,4,1418,-3.918473378552195
+Voynich A,letras,hebreo,real,5,1418,-3.9153030704307668
+Voynich A,letras,hebreo,real,6,1418,-3.9149369922946935
+Voynich A,letras,hebreo,real,7,1418,-3.917218636745095
+Voynich A,letras,hebreo,real,8,1418,-3.9287630182327327
+Voynich A,letras,hebreo,real,9,1418,-3.904879030593891
+Voynich A,letras,hebreo,barajado,0,1418,-3.9034411597668632
+Voynich A,letras,hebreo,barajado,1,1418,-3.9082891185955164
+Voynich A,letras,hebreo,barajado,2,1418,-3.907547736617055
+Voynich A,letras,hebreo,barajado,3,1418,-3.9374401890558874
+Voynich A,letras,hebreo,barajado,4,1418,-3.912341283842424
+Voynich A,letras,hebreo,barajado,5,1418,-3.928664595258189
+Voynich A,letras,hebreo,barajado,6,1418,-3.883145624285428
+Voynich A,letras,hebreo,barajado,7,1418,-3.9156472263712767
+Voynich A,letras,hebreo,barajado,8,1418,-3.9087969834728455
+Voynich A,letras,hebreo,barajado,9,1418,-3.9343288912380014

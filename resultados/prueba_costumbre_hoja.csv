@@ -1,0 +1,18 @@
+analisis,Q,p,parejas_con_costumbre,veredicto,suma_r2,pliegos,pareja,valor
+costumbre,-0.19348454067480886,0.9760119940029985,5,independientes,,,,
+tinta,,0.004497751124437781,,,1.1843464785577738,23,,
+covarianza recto-verso,,,,,,,C/d,0.08598868115999402
+relación entre parejas,,,,,,,C/d con k/t,-0.21887962467127528
+relación entre parejas,,,,,,,C/d con r/s,0.3833099728841437
+relación entre parejas,,,,,,,C/d con a/o,0.17971331636513674
+relación entre parejas,,,,,,,C/d con T/e,-0.0619674250143603
+covarianza recto-verso,,,,,,,k/t,0.12152892115797391
+relación entre parejas,,,,,,,k/t con r/s,0.26256055369605896
+relación entre parejas,,,,,,,k/t con a/o,0.40550307626769155
+relación entre parejas,,,,,,,k/t con T/e,-0.5896674050364774
+covarianza recto-verso,,,,,,,r/s,0.10851615772607832
+relación entre parejas,,,,,,,r/s con a/o,0.3778061462073124
+relación entre parejas,,,,,,,r/s con T/e,-0.11750749308289303
+covarianza recto-verso,,,,,,,a/o,0.03558132538435258
+relación entre parejas,,,,,,,a/o con T/e,-0.6701712347457347
+covarianza recto-verso,,,,,,,T/e,0.07130825955964208
