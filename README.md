@@ -2,6 +2,8 @@
 
 **English** · [Español](README.es.md)
 
+**[Intro: what the Voynich manuscript is and what has been tested](docs/intro.md)**
+
 **Jump to:** [Recent changes](#recent-changes-and-conclusions) · [All the tests](#all-the-tests-in-order) ·
 [Findings by topic](#key-findings) · [Full reports](#read-the-results)
 
@@ -468,6 +470,7 @@ A scribe without a message was tested, feature by feature, and we looked for hin
 
 | File | What it is |
 |:--|:--|
+| [`docs/intro.md`](docs/intro.md) | Introduction: the manuscript, its history, the hypotheses and all the tests; a good place to start |
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 113 tests, method, tables and figures (self-contained HTML) |

@@ -35,12 +35,17 @@ def juntas(ims, alto=1100, hueco=0):
 
 
 def guardar(nombre, im):
-    im = im.resize((ANCHO, round(im.height * ANCHO / im.width)), Image.LANCZOS)
+    ancho = 1600 if nombre.startswith("../") else ANCHO
+    im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
     im.save(OUT / f"{nombre}.jpg", quality=82, optimize=True, progressive=True)
     print(nombre, im.size, f"{(OUT / f'{nombre}.jpg').stat().st_size // 1024} KB")
 
 
 OUT.mkdir(parents=True, exist_ok=True)
+
+# Portada de la introducción: cinco páginas enteras, una por sección (f2r, f71r, f78r, f88r, f103r)
+guardar("../intro_secciones", juntas([foto("herbario_2000", "f2r", (60, 60, 1840, 2700)), foto("secciones_2000", "f71r", (30, 60, 1850, 2600)),
+        *[foto("secciones_2000", f, (60, 60, 1840, 2640)) for f in ("f78r", "f88r", "f103r")]], hueco=14))
 
 # 1 a 22: ¿hay una lengua debajo? f75r, línea 38: qokeedy qokeedy qokedy qokedy qokeedy
 guardar("001_022_palabras_repetidas_f75r", foto("secciones_2000", "f75r", (240, 1575, 1860, 2300),

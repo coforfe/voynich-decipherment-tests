@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español**
 
+**[Intro: qué es el manuscrito Voynich y qué se ha probado](docs/intro.es.md)**
+
 **Ir a:** [Cambios recientes](#cambios-recientes-y-conclusiones) · [Todas las pruebas](#todas-las-pruebas-en-orden) ·
 [Hallazgos por temas](#hallazgos-principales) · [Informes completos](#dónde-leer-los-resultados)
 
@@ -478,6 +480,7 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
 
 | Archivo | Qué es |
 |:--|:--|
+| [`docs/intro.es.md`](docs/intro.es.md) | Introducción: el manuscrito, su historia, las hipótesis y todas las pruebas, para empezar por aquí |
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 113 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
