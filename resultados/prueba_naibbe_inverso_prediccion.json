@@ -1,0 +1,68 @@
+{
+ "prueba": 96,
+ "fecha": "2026-12-22T13:16:54+01:00",
+ "script_sha256": "2dce10d4c9b629919593649c67f7112ef34827fdd36f0af9ee131bdf799c6505",
+ "parametros": {
+  "orden_modelo": 4,
+  "umbral_unidad": 12,
+  "pasos": 1500000,
+  "t0": 60.0,
+  "t1": 1.0,
+  "lambda": 1.0,
+  "arranques": 12,
+  "palabras": 10000
+ },
+ "controles": [
+  {
+   "caso": "Naibbe de Descartes (latín)",
+   "lengua": "latín",
+   "diferencia_bits_letra": 0.2969676493761777,
+   "real_bits_letra": -3.2947747782506984,
+   "barajado_bits_letra": -3.591742427626876,
+   "acuerdo_real": 0.9864864864864865,
+   "acierto_palabras_real": 0.9213,
+   "tipo": "diferencia"
+  },
+  {
+   "caso": "Naibbe de Boccaccio (italiano antiguo)",
+   "lengua": "italiano",
+   "diferencia_bits_letra": 0.5968384390394093,
+   "real_bits_letra": -3.2111352431455793,
+   "barajado_bits_letra": -3.8079736821849886,
+   "acuerdo_real": 0.9936491478193248,
+   "acierto_palabras_real": 0.9386,
+   "tipo": "diferencia"
+  },
+  {
+   "caso": "Autocopia G4 (sin significado)",
+   "lengua": "latín",
+   "diferencia_bits_letra": -0.014878640506065466,
+   "real_bits_letra": -3.439687973879044,
+   "barajado_bits_letra": -3.4248093333729783,
+   "acuerdo_real": 0.5527082466258398,
+   "acierto_palabras_real": "",
+   "tipo": "diferencia"
+  },
+  {
+   "caso": "Autocopia G4 (sin significado)",
+   "lengua": "italiano",
+   "diferencia_bits_letra": -0.1527295897508325,
+   "real_bits_letra": -3.688464250936608,
+   "barajado_bits_letra": -3.5357346611857756,
+   "acuerdo_real": 0.4600154587074142,
+   "acierto_palabras_real": "",
+   "tipo": "diferencia"
+  }
+ ],
+ "umbral_diferencia_bits_letra": 0.14848382468808885,
+ "informativa": true,
+ "lo_ya_visto": "Prueba 28: el Naibbe reproduce la forma de las palabras del Voynich, pero no su secuencia (pocas repeticiones, sin efecto de línea ni letras de contacto). Pruebas 1, 2 y 7: ni la sustitución simple ni el cifrado verboso de las lenguas probadas descifran el Voynich. En el piloto (con textos cifrados, no con el Voynich) se fijaron el umbral de unidad entera (12), el modelo de cuatro letras, la penalización de frecuencias y la temperatura. No se ha pasado el ataque por el Voynich.",
+ "regla": "La prueba es informativa si el mejor arranque descifra al menos el 80 % de las palabras de los dos controles positivos. El Voynich se rompe con una lengua si su diferencia (mejor real menos mejor barajado) llega al umbral (la mayor de: la mitad de la menor diferencia de los controles positivos, y la mayor de los negativos más 0,05 bits). Si no, no se rompe. La coincidencia entre los dos mejores arranques solo se describe: en la primera calibración, con seis arranques, el control latino se rompió en uno solo y la coincidencia fue baja.",
+ "prediccion": [
+  "Los dos controles positivos se rompen (al menos el 80 % de palabras exactas).",
+  "El Voynich B no se rompe ni con latín ni con italiano antiguo: diferencia por debajo del umbral.",
+  "El Voynich A tampoco.",
+  "La diferencia del Voynich, sea cual sea su signo, queda dentro de lo que da la autocopia sin significado (menos de 0,05 bits por encima de su valor con la misma lengua)."
+ ],
+ "segundos": 912
+}
