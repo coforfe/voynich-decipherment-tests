@@ -1,0 +1,86 @@
+{
+ "prueba": 99,
+ "fecha": "2026-12-22T17:37:28+01:00",
+ "script_sha256": "637be17deea9f243c9b4294700997831ec954ccef4749f8595a4771b69c8225a",
+ "script_prueba_96_sha256": "2dce10d4c9b629919593649c67f7112ef34827fdd36f0af9ee131bdf799c6505",
+ "script_prueba_97_sha256": "33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b",
+ "parametros": {
+  "ajuste": {
+   "letras": {
+    "orden": 4,
+    "pasos": 2000000,
+    "t0": 60.0,
+    "mu": 1.0,
+    "arranques": 10
+   },
+   "sílabas": {
+    "orden": 2,
+    "pasos": 8000000,
+    "t0": 25.0,
+    "mu": 0.0,
+    "arranques": 4
+   }
+  },
+  "t1": 1.0,
+  "silabas": 300,
+  "palabras": 10000
+ },
+ "reglas": {
+  "letras · occitano": {
+   "control": 0.5542896386582519,
+   "acierto_control": 0.9438,
+   "mayor_negativo": 0.03445430907281244,
+   "umbral": 0.27714481932912594,
+   "informativa": true,
+   "se_lee_el_control": true
+  },
+  "letras · catalán": {
+   "control": 0.5155115489451121,
+   "acierto_control": 0.8962,
+   "mayor_negativo": 0.04926061221928313,
+   "umbral": 0.25775577447255604,
+   "informativa": true,
+   "se_lee_el_control": true
+  },
+  "letras · alemán medio": {
+   "control": 1.0928169658452531,
+   "acierto_control": 0.9209,
+   "mayor_negativo": 0.043808750646474603,
+   "umbral": 0.5464084829226266,
+   "informativa": true,
+   "se_lee_el_control": true
+  },
+  "letras · hebreo": {
+   "control": 0.005866513202255064,
+   "acierto_control": 0.0431,
+   "mayor_negativo": 0.009478917094690509,
+   "umbral": 0.05947891709469051,
+   "informativa": false,
+   "se_lee_el_control": false
+  },
+  "sílabas · latín": {
+   "control": 0.11586820931133879,
+   "acierto_control": 0.1073,
+   "mayor_negativo": 0.06092932287727937,
+   "umbral": 0.11092932287727937,
+   "informativa": false,
+   "se_lee_el_control": false
+  },
+  "sílabas · italiano": {
+   "control": 0.27900658169529446,
+   "acierto_control": 0.3826,
+   "mayor_negativo": 0.0848345994341777,
+   "umbral": 0.13950329084764723,
+   "informativa": true,
+   "se_lee_el_control": false
+  }
+ },
+ "lo_ya_visto": "Prueba 96: con latín e italiano, letra a letra, el Voynich B da 0,05-0,06 bits de diferencia y el A 0,00; no llega al umbral. Prueba 97: el B tiene algo más de orden de palabras que los generadores. En el piloto, solo con textos cifrados, se vio que en hebreo y en sílabas la búsqueda no llega a la clave verdadera, ni con diez veces más pasos.",
+ "regla": "Para cada modelo (modo y lengua), el Voynich encaja si su diferencia llega al umbral: la mayor de la mitad de la del control y la mayor de los tres negativos más 0,05 bits. Un modelo es informativo si su control supera al mayor negativo en 0,1 bits o más; los demás se dan pero no cuentan.",
+ "prediccion": [
+  "El Voynich B no encaja con ningún modelo informativo.",
+  "El Voynich A tampoco.",
+  "La diferencia del Voynich B es mayor que la del A en la mayoría de los modelos de letras."
+ ],
+ "segundos": 350
+}
