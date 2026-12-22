@@ -1,0 +1,82 @@
+{
+ "prueba": 108,
+ "fecha": "2026-12-22T20:54:57+01:00",
+ "script_sha256": "3a91171a2d9df5209268e45cc772129b3da741136a4c6c26356056f20e4fbc8a",
+ "recuento": {
+  "cierres": 272,
+  "cortas para comparar": 236,
+  "llegan al margen": 36,
+  "menos del 60 %": 127,
+  "etiquetas": 804
+ },
+ "potencia": [
+  {
+   "plantado": "fórmula en y",
+   "parte": 0.0,
+   "detecta_formula": 0.03,
+   "detecta_etiqueta": 0.05
+  },
+  {
+   "plantado": "fórmula en y",
+   "parte": 0.1,
+   "detecta_formula": 0.12,
+   "detecta_etiqueta": 0.06
+  },
+  {
+   "plantado": "fórmula en y",
+   "parte": 0.15,
+   "detecta_formula": 0.37,
+   "detecta_etiqueta": 0.095
+  },
+  {
+   "plantado": "fórmula en y",
+   "parte": 0.2,
+   "detecta_formula": 0.8,
+   "detecta_etiqueta": 0.04
+  },
+  {
+   "plantado": "fórmula en y",
+   "parte": 0.3,
+   "detecta_formula": 0.995,
+   "detecta_etiqueta": 0.06
+  },
+  {
+   "plantado": "etiqueta",
+   "parte": 0.0,
+   "detecta_formula": 0.06,
+   "detecta_etiqueta": 0.045
+  },
+  {
+   "plantado": "etiqueta",
+   "parte": 0.1,
+   "detecta_formula": 0.1,
+   "detecta_etiqueta": 0.375
+  },
+  {
+   "plantado": "etiqueta",
+   "parte": 0.15,
+   "detecta_formula": 0.38,
+   "detecta_etiqueta": 0.735
+  },
+  {
+   "plantado": "etiqueta",
+   "parte": 0.2,
+   "detecta_formula": 0.5,
+   "detecta_etiqueta": 0.945
+  },
+  {
+   "plantado": "etiqueta",
+   "parte": 0.3,
+   "detecta_formula": 0.925,
+   "detecta_etiqueta": 0.995
+  }
+ ],
+ "lo_ya_visto": "Prueba 81: en las estrellas acaban en «y» el 45,6 % de los cierres y el 30,3 % de las líneas que siguen; en «m», el 9,2 % y el 29,5 %. No se ha mirado cómo acaban las palabras de en medio, ni los cierres según su ancho, ni las etiquetas.",
+ "regla": "Fórmula de entrada: sí si alguna de las tres medidas da p < 0,05/3 en los cierres cortos. Margen: sí si la «m» final es más frecuente en los cierres que llegan al margen que en los cortos, p < 0,05. Etiqueta: sí si la nota se aparta con p < 0,05. Si no hay fórmula y sí margen, el efecto de la 81 se da por explicado por el margen.",
+ "prediccion": [
+  "No hay fórmula: los cierres cortos no se distinguen de las palabras de en medio.",
+  "La «m» final va con el ancho de la línea.",
+  "Los cierres no se parecen más a las etiquetas."
+ ],
+ "segundos": 3
+}
