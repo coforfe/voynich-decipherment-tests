@@ -1,0 +1,101 @@
+analisis,texto,página,sin lo que va con las letras,p,dato,parejas,veces lo esperado,línea,línea y letras,corta + corta,larga + larga
+contacto,Voynich B,0.15045875467850803,0.06971015799113589,0.0033222591362126247,,,,,,,
+tramos,Voynich B,,,,corta + corta,478,1.2902064870214585,,,,
+tramos,Voynich B,,,,corta + media,1286,1.1068332176198208,,,,
+tramos,Voynich B,,,,corta + larga,636,0.6914271011882545,,,,
+tramos,Voynich B,,,,media + corta,1175,1.010138639737278,,,,
+tramos,Voynich B,,,,media + media,2614,1.0073256544341211,,,,
+tramos,Voynich B,,,,media + larga,2573,1.0055691255495847,,,,
+tramos,Voynich B,,,,larga + corta,762,0.828999760656237,,,,
+tramos,Voynich B,,,,larga + media,2460,0.9610100762818026,,,,
+tramos,Voynich B,,,,larga + larga,2827,1.103064545078545,,,,
+contacto,Voynich A,0.0948796949233057,0.04794488503366739,0.0033222591362126247,,,,,,,
+tramos,Voynich A,,,,corta + corta,293,1.1365693449533218,,,,
+tramos,Voynich A,,,,corta + media,653,0.9748063076287675,,,,
+tramos,Voynich A,,,,corta + larga,323,0.8520928596552937,,,,
+tramos,Voynich A,,,,media + corta,661,0.9871024585471724,,,,
+tramos,Voynich A,,,,media + media,1368,0.9949669798970122,,,,
+tramos,Voynich A,,,,media + larga,894,1.0211191191419857,,,,
+tramos,Voynich A,,,,larga + corta,365,0.9630606860158312,,,,
+tramos,Voynich A,,,,larga + media,864,0.9866317488352264,,,,
+tramos,Voynich A,,,,larga + larga,640,1.0571290137867242,,,,
+contacto,Escriba sin mensaje,-0.009449452351411489,-0.011559736084160506,0.9435215946843853,,,,,,,
+tramos,Escriba sin mensaje,,,,corta + corta,270,1.0015208279238845,,,,
+tramos,Escriba sin mensaje,,,,corta + media,862,1.0076489360458547,,,,
+tramos,Escriba sin mensaje,,,,corta + larga,867,1.003661957700337,,,,
+tramos,Escriba sin mensaje,,,,media + corta,862,1.0084584157141687,,,,
+tramos,Escriba sin mensaje,,,,media + media,2422,0.9964112191569862,,,,
+tramos,Escriba sin mensaje,,,,media + larga,2558,1.0035399827120164,,,,
+tramos,Escriba sin mensaje,,,,larga + corta,906,1.04669298161163,,,,
+tramos,Escriba sin mensaje,,,,larga + media,2517,0.9884102969550522,,,,
+tramos,Escriba sin mensaje,,,,larga + larga,2478,0.9853091649392167,,,,
+contacto,Latín (César),0.006405130754166859,0.00811614979177052,0.08305647840531562,,,,,,,
+tramos,Latín (César),,,,corta + corta,682,1.0996511859141456,,,,
+tramos,Latín (César),,,,corta + media,748,1.046324575105495,,,,
+tramos,Latín (César),,,,corta + larga,1747,0.9648362208464271,,,,
+tramos,Latín (César),,,,media + corta,697,0.9755665144142168,,,,
+tramos,Latín (César),,,,media + media,673,1.0325253145136546,,,,
+tramos,Latín (César),,,,media + larga,1666,0.9833511063191819,,,,
+tramos,Latín (César),,,,larga + corta,1793,0.9900971874539832,,,,
+tramos,Latín (César),,,,larga + media,1635,0.9654998651646468,,,,
+tramos,Latín (César),,,,larga + larga,4157,1.0278079282388806,,,,
+contacto,Italiano antiguo (Dante),-0.12437300440027822,-0.044303456175687456,1.0,,,,,,,
+tramos,Italiano antiguo (Dante),,,,corta + corta,2760,0.9406290399903665,,,,
+tramos,Italiano antiguo (Dante),,,,corta + media,2191,1.1270305582513451,,,,
+tramos,Italiano antiguo (Dante),,,,corta + larga,1927,1.0879322512350036,,,,
+tramos,Italiano antiguo (Dante),,,,media + corta,2098,1.0790386372636924,,,,
+tramos,Italiano antiguo (Dante),,,,media + media,800,0.8703819888953764,,,,
+tramos,Italiano antiguo (Dante),,,,media + larga,845,0.9736556062974585,,,,
+tramos,Italiano antiguo (Dante),,,,larga + corta,2015,1.1373877899680327,,,,
+tramos,Italiano antiguo (Dante),,,,larga + media,712,0.8204025195882624,,,,
+tramos,Italiano antiguo (Dante),,,,larga + larga,622,0.839062731855156,,,,
+contacto,Hebreo (Albo),0.0498772082756113,0.012418861473898892,0.026578073089700997,,,,,,,
+tramos,Hebreo (Albo),,,,corta + corta,1881,1.0098027636707216,,,,
+tramos,Hebreo (Albo),,,,corta + media,2535,1.0432556710308272,,,,
+tramos,Hebreo (Albo),,,,corta + larga,853,0.9410856134157105,,,,
+tramos,Hebreo (Albo),,,,media + corta,2446,1.0070485161885314,,,,
+tramos,Hebreo (Albo),,,,media + media,2844,1.0105017806955312,,,,
+tramos,Hebreo (Albo),,,,media + larga,1039,0.9828838828485659,,,,
+tramos,Hebreo (Albo),,,,larga + corta,937,1.0293762221782787,,,,
+tramos,Hebreo (Albo),,,,larga + media,975,0.9242699057718681,,,,
+tramos,Hebreo (Albo),,,,larga + larga,562,1.133513960508535,,,,
+contacto,Árabe (Ibn Battuta),0.045961204925354666,0.028359359465724848,0.0033222591362126247,,,,,,,
+tramos,Árabe (Ibn Battuta),,,,corta + corta,1273,0.9914304479998753,,,,
+tramos,Árabe (Ibn Battuta),,,,corta + media,2031,1.0877365867243651,,,,
+tramos,Árabe (Ibn Battuta),,,,corta + larga,1016,0.9161351599930267,,,,
+tramos,Árabe (Ibn Battuta),,,,media + corta,1915,1.0266922103637832,,,,
+tramos,Árabe (Ibn Battuta),,,,media + media,2522,0.9786662148021001,,,,
+tramos,Árabe (Ibn Battuta),,,,media + larga,1644,1.0541840333440204,,,,
+tramos,Árabe (Ibn Battuta),,,,larga + corta,1154,1.0402269148948957,,,,
+tramos,Árabe (Ibn Battuta),,,,larga + media,1449,0.929688435676767,,,,
+tramos,Árabe (Ibn Battuta),,,,larga + larga,1128,1.031229430264024,,,,
+contacto,"Catalán (Muntaner), partículas pegadas",0.04673305478216643,0.03824443213201622,0.0033222591362126247,,,,,,,
+tramos,"Catalán (Muntaner), partículas pegadas",,,,media + media,586,1.0205740293516627,,,,
+tramos,"Catalán (Muntaner), partículas pegadas",,,,media + larga,2318,1.0037775176353922,,,,
+tramos,"Catalán (Muntaner), partículas pegadas",,,,larga + media,2279,0.9875790662704987,,,,
+tramos,"Catalán (Muntaner), partículas pegadas",,,,larga + larga,9076,1.0043796826694338,,,,
+contacto,"Occitano (trovadores), partículas pegadas",0.04338722335645074,0.033048521406421755,0.0033222591362126247,,,,,,,
+tramos,"Occitano (trovadores), partículas pegadas",,,,media + media,727,1.0570855265071102,,,,
+tramos,"Occitano (trovadores), partículas pegadas",,,,media + larga,2332,0.97993623971179,,,,
+tramos,"Occitano (trovadores), partículas pegadas",,,,larga + media,2384,1.0014197982038293,,,,
+tramos,"Occitano (trovadores), partículas pegadas",,,,larga + larga,8022,1.0029639656460045,,,,
+palabras partidas al azar,Escriba sin mensaje,-0.009510092953184168,,,0.0,,,-0.008035589629101236,-0.011674444393692569,0.9979179243307174,0.9857441930016948
+palabras partidas al azar,Escriba sin mensaje,0.07038302319173625,,,0.1,,,0.049055449340603144,-0.009139735142363162,1.1912258217457978,1.0277362736774198
+palabras partidas al azar,Escriba sin mensaje,0.07104320012786217,,,0.2,,,0.056084645179162444,-0.0022322523802278324,1.1276379354182557,1.081551369782726
+palabras partidas al azar,Escriba sin mensaje,0.05044931486324142,,,0.3,,,0.04147308633704308,-0.010990258342911542,1.0842396954792934,1.144231306973883
+palabras partidas al azar,Escriba sin mensaje,0.02455408236230238,,,0.4,,,0.027357463586474916,-0.007703495986789197,1.0667395188988824,1.184922065528576
+palabras partidas al azar,Latín (César),0.005397154047643463,,,0.0,,,0.029383045787015723,0.02011982206667745,1.097533499983907,1.0272491616688042
+palabras partidas al azar,Latín (César),0.025228223553600257,,,0.1,,,0.03284609080961111,0.020644478197458047,1.0566458569170936,1.0425858876317369
+palabras partidas al azar,Latín (César),0.036089904749369475,,,0.2,,,0.04825117938963758,0.025384179535793996,1.0167205881483146,1.0571978985572583
+palabras partidas al azar,Latín (César),0.008464488162313811,,,0.3,,,0.01268250161282266,-0.0004143361342773891,0.9691172333196268,1.0397303613216429
+palabras partidas al azar,Latín (César),-0.007158469526934351,,,0.4,,,0.0024313318094057387,-0.011835293327617416,0.9750003539021248,1.0537428947621954
+palabras partidas al azar,Italiano antiguo (Dante),-0.12525259300347505,,,0.0,,,-0.09212996435243091,-0.03506538890561101,0.9396139185418282,0.8424227101993643
+palabras partidas al azar,Italiano antiguo (Dante),-0.11261271617902034,,,0.1,,,-0.08309077080576119,-0.03859410569720322,0.9658075466184091,0.8260033062700647
+palabras partidas al azar,Italiano antiguo (Dante),-0.09995908818953327,,,0.2,,,-0.07825615909047394,-0.04066247098574035,0.9820456655550995,0.8450582151214862
+palabras partidas al azar,Italiano antiguo (Dante),-0.09744021329547364,,,0.3,,,-0.07564878130028845,-0.05117340155874762,0.9962247812822422,0.8440264389478526
+palabras partidas al azar,Italiano antiguo (Dante),-0.10672466602095648,,,0.4,,,-0.08263237970229789,-0.060061763702735645,1.0005030013236227,0.8323949057896142
+palabras partidas al azar,Hebreo (Albo),0.049349108238526444,,,0.0,,,0.03421991531780015,0.012458309216150243,1.0104211431027073,1.1379820055751668
+palabras partidas al azar,Hebreo (Albo),0.06715071582202135,,,0.1,,,0.05127193888259714,0.02709706226877466,1.0368022960327663,1.195510310623858
+palabras partidas al azar,Hebreo (Albo),0.06548452068781246,,,0.2,,,0.05511430743013354,0.03222003753796014,1.0518089450704111,1.199864592083652
+palabras partidas al azar,Hebreo (Albo),0.044067607248201655,,,0.3,,,0.036827594320317056,0.014461270198990826,1.0435867643415992,1.28012172733738
+palabras partidas al azar,Hebreo (Albo),0.0008078714880357107,,,0.4,,,0.0002512616061002629,-0.02374789531530999,1.0339014460870761,1.2643303313849936

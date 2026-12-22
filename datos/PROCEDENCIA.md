@@ -402,3 +402,10 @@ ya guardados. La 100 usa ZL3b, los cinco textos de control de la 94 y los rasgos
 La 102 usa ZL3b (Currier B), los ocho textos reales de la 95, el escriba de la prueba 78 y, como letras que se barajan, los textos de las pruebas 78 y 83:
 César, Dante, trovadores occitanos y Nibelungos para ajustar; Boccaccio, *Curial e Güelfa*, Justinger, Chiampel, Saadi y Sayf Sarayi para comprobar.
 Todos estaban ya guardados. No descarga nada.
+
+## Usados el 2026-12-22 sin descargar datos (prueba 103)
+
+La 103 usa ZL3b, IT2a y GC2a (Currier A y B), los 26 textos reales, el escriba de la prueba 78 y los 38 textos de galimatías humano de Gaskell y Bowern (2022), que
+ya estaban guardados. Para los antecedentes se consultó en línea, sin incorporarlo al proyecto, el artículo de Gaskell y Bowern
+(https://ceur-ws.org/Vol-3313/paper4.pdf) y la parte abierta de un hilo de Voynich Ninja
+(https://www.voynich.ninja/archive/index.php/thread-4910.html).

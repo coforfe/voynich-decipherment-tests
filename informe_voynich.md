@@ -239,6 +239,9 @@ Lo que sí está hecho y comprobado:
 82. **Un escriba sin mensaje puede dar tanto orden como el Voynich B** (prueba 102, predicción registrada): basta con que, según cómo acaba
     una palabra, repita otra que ya siguió a esa terminación. La cantidad de orden deja de apuntar a una lengua. Queda sin explicar que las
     palabras largas vayan con largas (+0,08), al revés que en seis de las ocho lenguas medidas.
+83. **En todo el Voynich, una palabra larga atrae a otra larga justo al lado** (prueba 103, predicción registrada): el signo ya estaba publicado;
+    lo nuevo es que no viene de la página ni de la línea, sino de la palabra vecina. El tamaño (+0,11 en el B) es más del triple que en cualquiera de
+    los 26 textos reales. La mitad va con las letras que se tocan.
 
 ## Qué es lo que se ha guardado
 
@@ -3985,6 +3988,78 @@ no demuestra que se usara. El escriba sigue fallando en lo de siempre: el efecto
 variedad de letras. Lo de las longitudes se ha visto después y en ocho textos: hace falta una prueba propia con predicción sellada, y no se han
 buscado antecedentes.
 
+## Prueba 103: por qué las palabras largas van con largas (2026-12-22)
+
+### Centésima tercera prueba: ¿por qué en el Voynich las palabras largas van con largas? (predicción registrada)
+
+Script: [analisis/prueba_longitudes_vecinas.py](analisis/prueba_longitudes_vecinas.py) y, añadido después,
+[analisis/prueba_longitudes_vecinas_adicional.py](analisis/prueba_longitudes_vecinas_adicional.py). Semilla 20261303. Datos:
+`resultados/prueba_longitudes_vecinas_prediccion.json`, `prueba_longitudes_vecinas_calibracion.csv`, `prueba_longitudes_vecinas.csv`,
+`prueba_longitudes_vecinas_resumen.csv` y `prueba_longitudes_vecinas_adicional.csv`.
+
+**Antecedentes.** El signo ya estaba publicado. Gaskell y Bowern (2022) encuentran que las longitudes seguidas se parecen en el Voynich y en
+muchos galimatías escritos por personas, y que en la mayoría de las lenguas ocurre lo contrario; citan un trabajo anterior (Matlach, Janečková y Dostál, 2022;
+no lo hemos leído). Usan el índice de Moran sobre el texto seguido, que no separa si el parecido viene de la página, de la línea o de la palabra de al
+lado. En un foro (Voynich Ninja, «Word length autocorrelation», septiembre de 2025) se discute un valor negativo, −0,07, al calcular línea a línea.
+Lo nuevo aquí es separar las causas.
+
+**Antes de mirar.**
+- *Medida*: correlación entre las longitudes de dos palabras seguidas de la línea, sin la primera ni la última y sin parejas casi iguales, menos
+  la media de barajar las palabras. Cuatro niveles, cada vez más estrictos:
+  1. *bloque*: se baraja dentro de unas 1.000 palabras;
+  2. *página*: se baraja dentro de la página. Lo que queda ya no es que unas páginas tengan palabras más largas;
+  3. *línea*: se baraja dentro de la línea, descontando el sitio en ella. Lo que queda es de las palabras vecinas;
+  4. *línea y letras*: además se descuentan la primera y la última letra de cada palabra.
+- *Regla*: la causa es «vecinas» si pasa el nivel de línea (p < 0,01); si no, «línea» o «página», según el último nivel que pase.
+- *Controles*: 160 textos del escriba sin mensaje, con una sola causa plantada o con ninguna. Se clasifican bien 155 (en el tamaño del Voynich B, 78 de
+  80). Referencias: 26 textos reales, seis de ellos también sin vocales y con las partículas cortas pegadas a la palabra siguiente, los
+  generadores y el galimatías humano.
+- *Lo ya visto*: el valor del B en bloques (prueba 102), que la relación pasaba el barajado de página (prueba 97) y el signo publicado.
+- *Predicción*: en el B la causa son las vecinas; el A pasa al menos el nivel de página; las cuatro secciones del B dan positivo; y en el
+  nivel de línea el B supera a las 22 lenguas que no son hebreo ni árabe.
+- *Qué la refutaría*: que el B no pasara el nivel de línea.
+- *Sello*: commit local `ec0f049`, antes de comprobar.
+
+**Resultado.**
+
+| Texto | Página | Línea | Línea y letras | Causa |
+|:--|:--:|:--:|:--:|:--:|
+| **Voynich B** | **+0,15** | **+0,11** | **+0,03** | **Vecinas** |
+| Voynich B, por secciones (cuatro) | de +0,12 a +0,17 | de +0,08 a +0,12 | de +0,02 a +0,05 | Vecinas en las cuatro |
+| **Voynich A** | **+0,09** | **+0,06** | **+0,03** | **Vecinas** |
+| Hebreo y árabe (cuatro textos) | de +0,02 a +0,05 | de 0,00 a +0,03 | de +0,01 a +0,02 | Vecinas en los dos hebreos |
+| Las otras 22 lenguas | de −0,21 a +0,02 | de −0,17 a +0,03 | de −0,07 a +0,02 | Vecinas solo en latín |
+| Seis de ellas con las partículas pegadas | de −0,01 a +0,05 | de −0,01 a +0,03 | de −0,01 a +0,03 | Vecinas en tres |
+| Generadores sin significado (cuatro) | de −0,01 a +0,02 | de −0,01 a +0,02 | de −0,01 a +0,01 | Ninguno en vecinas |
+| Galimatías humano (38 textos) | 0,00 | −0,01 | 0,00 | Página: cada mano escribe palabras de un largo |
+
+**Es la palabra de al lado, y en todo el manuscrito.** Se cumplen las cuatro predicciones. En el B el efecto es más del triple que en cualquier texto real medido.
+A dos palabras de distancia casi desaparece (+0,01 en el nivel de página; p = 0,06). Sale igual con la transliteración de Takahashi, con la de
+Claston y contando signos trazados en vez de letras.
+
+**Las lenguas dan negativo por sus palabras cortas.** Artículos y preposiciones se alternan con palabras largas. Al pegarlos a la palabra
+siguiente, el catalán de Muntaner pasa de −0,21 a +0,05 en el nivel de página. El hebreo y el árabe los escriben ya pegados y dan positivo. Así que el
+signo positivo no excluye una lengua; lo que no da ninguna es el tamaño.
+
+**El valor negativo del foro es un efecto del cálculo.** Con líneas tan cortas, hacer la correlación de cada línea y promediar da negativo aunque
+no haya nada. Con esa cuenta el B da −0,06, pero con las palabras de cada línea barajadas da −0,16: el orden real sigue siendo positivo.
+
+**En el galimatías humano no vemos ese efecto entre vecinas.** Los 38 textos juntos dan +0,07 en bloques y nada dentro de cada página: la diferencia está entre
+personas. Gaskell y Bowern lo miden texto a texto y de otra manera, así que esto matiza su comparación, no la desmiente.
+
+*Añadido tras ver los datos*:
+- **La mitad va con las letras que se tocan.** Si solo se cambian de sitio palabras con la misma primera y última letra, el B baja de +0,15 a +0,07 en el nivel de
+  página, y el A de +0,09 a +0,05.
+- Lo que más se aparta de lo esperado es que se evita juntar cortas y largas: corta seguida de larga aparece 0,69 veces lo esperado, y larga seguida
+  de corta, 0,83. Corta con corta, 1,29; larga con larga, 1,10.
+- **Partir palabras no basta.** Si al copiar se metieran espacios de más, quedarían trozos cortos juntos. Partir al azar entre el 10 % y el
+  40 % de las palabras del escriba sin mensaje da como mucho +0,06 en el nivel de línea, la mitad que el B. En el propio Voynich B, unir
+  los espacios dudosos lo baja de +0,11 a +0,07: una parte puede venir de ahí.
+
+**Límite.** Dice dónde está el efecto, no quién lo produce. Las dos causas añadidas se han probado por separado y después de ver los datos; juntas podrían
+explicar mucho más. Pegar partículas es una imitación tosca de cómo escriben otras lenguas. Los textos reales están cortados en líneas como las del Voynich, no como en sus
+manuscritos. Del foro solo se ha podido leer la parte abierta.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -4019,8 +4094,8 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
-- Medir con predicción sellada por qué en el Voynich B las palabras largas van con largas y las cortas con cortas (prueba 102): si pasa también en
-  el A, en todas las secciones y dentro de cada página, y en más lenguas. Ni las lenguas medidas ni el generador lo hacen.
+- Añadir al generador las letras de contacto y espacios de más a la vez, con predicción sellada, y ver si así las palabras largas van con largas tanto
+  como en el Voynich (prueba 103). Por separado, cada cosa da como mucho la mitad.
 - Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
 - Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
   (prueba 100).
@@ -4248,6 +4323,8 @@ python3 -I analisis/prueba_costumbre_hoja_adicional.py .        # prueba 100, an
 python3 -I analisis/prueba_nombres_plantas.py . comprobar       # prueba 101, 20 segundos; predicción ya sellada (commit f3591f4; calibrar, 1 minuto con 6 procesos)
 python3 -I analisis/prueba_ajuste_orden.py . comprobar          # prueba 102, 45 segundos con 10 procesos; predicción ya sellada (commit 2b73168; calibrar, 1 minuto)
 python3 -I analisis/prueba_ajuste_orden_adicional.py .          # prueba 102, análisis añadido, 1 minuto con 10 procesos
+python3 -I analisis/prueba_longitudes_vecinas.py . comprobar    # prueba 103, 15 segundos con 10 procesos; predicción ya sellada (commit ec0f049; calibrar, 80 segundos)
+python3 -I analisis/prueba_longitudes_vecinas_adicional.py .    # prueba 103, análisis añadido, 10 segundos con 10 procesos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

@@ -1,0 +1,5 @@
+prediccion,dato,valor,se_cumple
+1,causa en el Voynich B,vecinas,True
+2,causa en el Voynich A,vecinas,True
+3,"secciones del B con p < 0,0125 en el nivel de página",4,True
+4,B en el nivel de línea frente al máximo de 22 lenguas (Latín (César)),0.110 frente a 0.029,True

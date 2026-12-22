@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 102 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 103 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -42,7 +42,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 102 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 103 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
@@ -232,6 +232,7 @@ reconstruir su orden original.
 | 100 | ¿Es una sola cosa la costumbre de cada hoja, y va con la tinta? (predicción sellada) | Son varias independientes; el vínculo con la tinta desaparece al descontar los signos y queda sin resolver |
 | 101 | ¿Son nombres de plantas las etiquetas de la farmacia? (predicción sellada) | Sin señal: no coinciden con el principio de las páginas del herbario ni de sus párrafos |
 | 102 | ¿Alcanza un escriba sin mensaje, ajustado, el orden de palabras del Voynich B? (predicción sellada) | Sí, con una de cuatro variantes: el orden deja de apuntar a una lengua; no explica que las palabras largas vayan con largas |
+| 103 | ¿Por qué en el Voynich las palabras largas van con largas? (predicción sellada) | Es la palabra de al lado, en todo el manuscrito, y más del triple que en 26 textos reales; la mitad va con las letras que se tocan |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
@@ -272,8 +273,9 @@ reconstruir su orden original.
    - En Currier B queda algo más, la mitad que en una lengua típica: está en la propia sucesión de palabras y por todas sus
      secciones. Los generadores sin significado probados se quedan a las puertas (pruebas 97 y 98), pero uno ajustado
      lo alcanza sin perder los demás rasgos: esa cantidad de orden no señala una lengua (prueba 102).
-   - En Currier B las palabras largas van con largas y las cortas con cortas; en seis de ocho lenguas medidas es al revés, y el generador
-     no lo reproduce (visto en la prueba 102, pendiente de una prueba propia).
+   - Una palabra larga atrae a otra larga justo al lado, y una corta a otra corta, en A, en B y en todas las secciones de B. El signo ya lo
+     publicaron Gaskell y Bowern (2022); lo nuevo es que no viene de la página ni de la línea, y que su tamaño es más del triple que en
+     26 textos reales. La mitad va con las letras que se tocan (prueba 103).
    - La dependencia más fuerte entre palabras está dentro de la línea. Entre una línea y la siguiente no hay ninguna.
    - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
      (pruebas 73 y 81).
@@ -340,7 +342,7 @@ reconstruir su orden original.
 | Archivo | Qué es |
 |:--|:--|
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 102 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 103 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
