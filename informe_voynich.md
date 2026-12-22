@@ -236,6 +236,9 @@ Lo que sí está hecho y comprobado:
     página (p 0,30) y queda sin resolver.
 81. **Las etiquetas de la farmacia no son los nombres con que empieza el herbario** (prueba 101, predicción registrada): no coinciden ni en
     las 31 plantas emparejadas, ni en el conjunto del herbario, ni en su propia página. Se habría visto si fueran el 20-30 %.
+82. **Un escriba sin mensaje puede dar tanto orden como el Voynich B** (prueba 102, predicción registrada): basta con que, según cómo acaba
+    una palabra, repita otra que ya siguió a esa terminación. La cantidad de orden deja de apuntar a una lengua. Queda sin explicar que las
+    palabras largas vayan con largas (+0,08), al revés que en seis de las ocho lenguas medidas.
 
 ## Qué es lo que se ha guardado
 
@@ -3915,6 +3918,73 @@ primeras palabras menos que un texto cualquiera.
 otra forma, y la primera palabra del herbario podría no ser el nombre. En 16 de las 31 correspondencias no se sabe a qué fila corresponde
 la etiqueta y se usan todas las de la página, y las correspondencias son parecidos entre dibujos, seguros solo en nueve.
 
+## Prueba 102: ajustar el generador al orden del Voynich B (2026-12-22)
+
+### Centésima segunda prueba: ¿alcanza un escriba sin mensaje el orden de palabras del Voynich B? (predicción registrada)
+
+Script: [analisis/prueba_ajuste_orden.py](analisis/prueba_ajuste_orden.py) y, añadido después,
+[analisis/prueba_ajuste_orden_adicional.py](analisis/prueba_ajuste_orden_adicional.py). Semilla 20261302. Datos:
+`resultados/prueba_ajuste_orden_prediccion.json`, `prueba_ajuste_orden_calibracion.csv`, `prueba_ajuste_orden.csv`,
+`prueba_ajuste_orden_resumen.csv` y `prueba_ajuste_orden_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: en la prueba 97 el escriba de la 78 se quedó a las puertas del orden del Voynich B sin haberse ajustado para ello. ¿Lo alcanza con
+  un gesto más, sin estropear lo demás?
+- *Gesto*, con un solo parámetro *p*: cuando va a copiar una palabra de relleno, con probabilidad *p* copia la que ya siguió, en lo escrito, a una
+  palabra como la que acaba de poner. Cuatro variantes: «como» es la misma palabra o una con las mismas dos últimas letras; y se busca cerca (las
+  últimas 50 palabras) o en todo lo escrito. El texto llano son letras barajadas: no hay mensaje.
+- *Ajuste*: *p* se elige para llegar a la media de las tres ventanas del B (0,067 bits), ya conocida. Nada más se ajusta.
+- *Regla*, con 24 textos por variante hechos sobre seis textos que el ajuste no usa. Una variante explica el orden si cumple las tres:
+  1. *orden*: el valor del B está en su intervalo de predicción del 90 %;
+  2. *rasgos*: de los 19 de la prueba 78 conserva, de media, como mucho uno menos que el escriba sin el gesto;
+  3. *cerca y lejos*: cuántas veces más de lo esperado se repite una pareja de palabras vecinas en el mismo bloque de 1.000 palabras y en
+     bloques alejados. Los dos valores del B, en sus intervalos del 95 %. No se usa en el ajuste ni se había medido en el Voynich.
+- *Controles*: tratada como si fuera el Voynich, cada variante se reconoce a sí misma entre el 86 % y el 93 % de las veces en la condición 3. De
+  las ocho lenguas, la condición 3 rechaza las ocho con «misma palabra, cerca», seis con las dos de «dos últimas letras» y solo dos con «misma palabra, en todo lo
+  escrito».
+- *Corregido antes de sellar*: la primera banda, de percentiles, era demasiado estrecha (se reconocía a sí misma del 52 % al 78 %).
+- *Lo ya visto*: el orden del B, los 19 rasgos, y que copiar parejas exactas da orden pero repite demasiadas en la página (prueba 26, con otro
+  generador).
+- *Predicción*: las cuatro alcanzan el orden; ninguna de las que miran cerca lo explica; al menos una de las que miran todo lo escrito, sí.
+- *Sello*: commit local `2b73168`, antes de comprobar.
+
+**Resultado.**
+
+| Texto | *p* | Orden (bits) | Cerca | Lejos | Rasgos (de 19) | ¿Explica? |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| **Voynich B** | — | **0,067** | **1,49** | **1,46** | — | — |
+| Escriba sin el gesto | 0 | 0,034 | 1,65 | 1,60 | 14,3 | No llega al orden |
+| Misma palabra, cerca | 0,15 | 0,064 | 3,31 | 1,56 | 14,1 | No |
+| Misma palabra, en todo lo escrito | 0,10 | 0,080 | 2,60 | 1,94 | 15,1 | No |
+| Dos últimas letras, cerca | 0,30 | 0,066 | 2,62 | 1,59 | 14,5 | No |
+| **Dos últimas letras, en todo lo escrito** | 0,40 | 0,074 | 1,87 | 1,68 | 15,0 | **Sí** |
+
+**Sí: un escriba sin mensaje puede dar tanto orden como el Voynich B.** Se cumplen las tres predicciones. Lo consigue la variante que, según cómo
+acaba una palabra, escribe otra que ya siguió a una terminación igual. Conserva, de media, tantos rasgos como
+sin el gesto (15,0 y 14,3 de 19). Copiar parejas de palabras
+enteras no sirve: las repite demasiado cerca, y en el Voynich B se repiten igual cerca que lejos. Pasa la condición de «cerca» por poco (el
+mínimo era 1,46).
+
+Por tanto, la cantidad de orden del B deja de ser un argumento a favor de una lengua. Tampoco lo es en contra.
+
+*Añadido tras ver los datos* (72 ventanas nuevas por variante):
+- La variante se mantiene en cerca y lejos: 1,50 y 1,48 en el B, dentro de 1,41-2,22 y 1,36-2,04.
+- También da la relación entre la penúltima letra y la segunda de la palabra siguiente (0,047 bits; B, 0,052).
+- **No da la relación entre las longitudes de dos palabras vecinas.** En el B vale 0,017 bits y en las variantes, 0,001-0,002. Además, su signo es
+  raro:
+
+| Texto | Correlación entre las longitudes de dos palabras vecinas |
+|:--|:--:|
+| **Voynich B** | **+0,08**: largas con largas, cortas con cortas |
+| Seis de las ocho lenguas (italiano, occitano, catalán, alemán medio) | de −0,09 a −0,05: largas con cortas |
+| Hebreo (Albo) y latín (César) | +0,02 y +0,01 |
+| Escriba sin mensaje, las cinco versiones | de 0,00 a +0,01 |
+
+**Límite.** Son cuatro intentos a favor del generador, con un parámetro ajustado al propio valor del B, y uno pasa por poco. Que un mecanismo pueda dar ese orden
+no demuestra que se usara. El escriba sigue fallando en lo de siempre: el efecto de principio de línea, la longitud de las palabras y la
+variedad de letras. Lo de las longitudes se ha visto después y en ocho textos: hace falta una prueba propia con predicción sellada, y no se han
+buscado antecedentes.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3949,8 +4019,8 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
-- Ajustar el escriba de la prueba 78 al orden de palabras del Voynich B (pruebas 97 y 98): se queda a las puertas sin haberse
-  afinado para ello. Si llega sin estropear lo demás, ese orden deja de ser un argumento a favor de una lengua.
+- Medir con predicción sellada por qué en el Voynich B las palabras largas van con largas y las cortas con cortas (prueba 102): si pasa también en
+  el A, en todas las secciones y dentro de cada página, y en más lenguas. Ni las lenguas medidas ni el generador lo hacen.
 - Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
 - Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
   (prueba 100).
@@ -4176,6 +4246,8 @@ python3 -I analisis/prueba_piezas_lenguas.py . comprobar        # prueba 99, uno
 python3 -I analisis/prueba_costumbre_hoja.py . comprobar        # prueba 100, 2 segundos; predicción ya sellada (commit f0f70f0; calibrar, 25 segundos con 10 procesos)
 python3 -I analisis/prueba_costumbre_hoja_adicional.py .        # prueba 100, análisis añadido, 5 segundos con 10 procesos
 python3 -I analisis/prueba_nombres_plantas.py . comprobar       # prueba 101, 20 segundos; predicción ya sellada (commit f3591f4; calibrar, 1 minuto con 6 procesos)
+python3 -I analisis/prueba_ajuste_orden.py . comprobar          # prueba 102, 45 segundos con 10 procesos; predicción ya sellada (commit 2b73168; calibrar, 1 minuto)
+python3 -I analisis/prueba_ajuste_orden_adicional.py .          # prueba 102, análisis añadido, 1 minuto con 10 procesos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

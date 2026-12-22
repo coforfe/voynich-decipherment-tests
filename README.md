@@ -1,4 +1,4 @@
-# Voynich Manuscript: 101 reproducible decipherment tests
+# Voynich Manuscript: 102 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -42,7 +42,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 101 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 102 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
@@ -223,6 +223,7 @@ original order to be reconstructed.
 | 99 | Does it fit Occitan, Catalan, Middle High German or Hebrew, or pieces worth a syllable? (sealed prediction) | Not the first three; Hebrew and syllables remain untested, because the method does not recover their controls |
 | 100 | Is each leaf's habit a single thing, and does it go with the ink? (sealed prediction) | Several independent habits; the link with the ink disappears once the glyphs are accounted for and stays unresolved |
 | 101 | Are the pharmacy labels plant names? (sealed prediction) | No sign: they do not match the openings of the herbal pages or of their own paragraphs |
+| 102 | Can a tuned scribe without a message reach Voynich B's word order? (sealed prediction) | Yes, with one of four variants: the order no longer points to a language; it does not explain why long words go with long words |
 
 ![What remains](docs/img/remains.jpg)
 
@@ -260,7 +261,10 @@ original order to be reconstructed.
    - Word order carries only 0.06–0.14 bits, against 0.09–0.54 in languages.
    - Almost all of that order is in the letters that touch between neighbouring words.
    - Currier B has a little more, half that of a typical language: it lies in the word sequence itself and across its sections. The
-     meaningless generators tested fall just short (tests 97 and 98).
+     meaningless generators tested fall just short (tests 97 and 98), but a tuned one reaches it without losing the other features: that
+     amount of order does not point to a language (test 102).
+   - In Currier B long words go with long words and short with short; in six of eight languages measured it is the other way round, and the
+     generator does not reproduce it (seen in test 102, awaiting a test of its own).
    - The strongest dependence between words is inside a line. Between one line and the next there is none.
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
      (tests 73 and 81).
@@ -327,7 +331,7 @@ original order to be reconstructed.
 |:--|:--|
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 101 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 102 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

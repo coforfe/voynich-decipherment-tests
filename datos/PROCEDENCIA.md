@@ -396,3 +396,9 @@ Muntaner, *Curial e Güelfa*, los Nibelungos, Albo, Nissim de Gerona, César, De
 ya guardados. La 100 usa ZL3b, los cinco textos de control de la 94 y los rasgos de tinta de la 91
 (`resultados/prueba_tinta_pliegos_rasgos.csv`). La 101 usa ZL3b y las correspondencias entre farmacia y herbario del recuento previo
 (`resultados/recuento_farmacia_correspondencias.csv`; R. Zandbergen, Th. Petersen y J. Stolfi, voynich.nu). No descargan nada.
+
+## Usados el 2026-12-22 sin descargas (prueba 102)
+
+La 102 usa ZL3b (Currier B), los ocho textos reales de la 95, el escriba de la prueba 78 y, como letras que se barajan, los textos de las pruebas 78 y 83:
+César, Dante, trovadores occitanos y Nibelungos para ajustar; Boccaccio, *Curial e Güelfa*, Justinger, Chiampel, Saadi y Sayf Sarayi para comprobar.
+Todos estaban ya guardados. No descarga nada.
