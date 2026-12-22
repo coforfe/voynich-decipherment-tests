@@ -1,0 +1,128 @@
+{
+ "prueba": 102,
+ "fecha": "2026-12-22T18:31:36+01:00",
+ "script_sha256": "234d3f97b4c9a82e9ffd6d498eee339e553e0056c6fb4a64fdae99a272ed0530",
+ "script_prueba_97_sha256": "33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b",
+ "objetivo_bits": 0.0666,
+ "elegido": {
+  "palabra · cerca": {
+   "p": 0.15,
+   "orden_medio": 0.06427358973089407,
+   "llega": true
+  },
+  "palabra · todo": {
+   "p": 0.1,
+   "orden_medio": 0.06722279863528431,
+   "llega": true
+  },
+  "final · cerca": {
+   "p": 0.3,
+   "orden_medio": 0.07001716684993202,
+   "llega": true
+  },
+  "final · todo": {
+   "p": 0.4,
+   "orden_medio": 0.07271033677883576,
+   "llega": true
+  }
+ },
+ "control_se_reconoce_a_si_misma": {
+  "palabra · cerca": 0.93,
+  "palabra · todo": 0.86,
+  "final · cerca": 0.89,
+  "final · todo": 0.91
+ },
+ "control_lenguas": {
+  "Latín (César)": {
+   "orden_bits": 0.082308496390612,
+   "cerca": 3.219856852563124,
+   "lejos": 2.9868817213666876,
+   "ventanas": 2,
+   "variantes_que_la_explican": []
+  },
+  "Italiano antiguo (Dante)": {
+   "orden_bits": 0.04969328598603114,
+   "cerca": 1.8648042477413667,
+   "lejos": 1.793314592177163,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo",
+    "final · cerca",
+    "final · todo"
+   ]
+  },
+  "Italiano antiguo (Boccaccio)": {
+   "orden_bits": 0.10436784939236077,
+   "cerca": 2.1323716188959385,
+   "lejos": 2.121270683629678,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo"
+   ]
+  },
+  "Occitano (trovadores)": {
+   "orden_bits": 0.08329522644401018,
+   "cerca": 1.662546134411719,
+   "lejos": 1.2776010874298573,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo",
+    "final · cerca",
+    "final · todo"
+   ]
+  },
+  "Catalán (Muntaner)": {
+   "orden_bits": 0.2299965072721125,
+   "cerca": 1.4166629715574215,
+   "lejos": 1.3546883510318373,
+   "ventanas": 3,
+   "variantes_que_la_explican": []
+  },
+  "Catalán (Curial e Güelfa)": {
+   "orden_bits": 0.16226620908185266,
+   "cerca": 1.7664316684336612,
+   "lejos": 1.6428358510939698,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo"
+   ]
+  },
+  "Alemán medio (Nibelungos)": {
+   "orden_bits": 0.15805445926860587,
+   "cerca": 1.9458702545120157,
+   "lejos": 1.9040379501377191,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo"
+   ]
+  },
+  "Hebreo (Albo)": {
+   "orden_bits": 0.26290684810873294,
+   "cerca": 3.7037114485215787,
+   "lejos": 3.31381226847305,
+   "ventanas": 3,
+   "variantes_que_la_explican": [
+    "palabra · todo"
+   ]
+  }
+ },
+ "lenguas_rechazadas_por_variante_de_8": {
+  "palabra · cerca": 8,
+  "palabra · todo": 2,
+  "final · cerca": 6,
+  "final · todo": 6
+ },
+ "sin_gesto": {
+  "orden_bits": 0.03236932015163315,
+  "cerca": 1.5058141243401637,
+  "lejos": 1.4076877373006953
+ },
+ "lo_ya_visto": "El orden de las tres ventanas del Voynich B (pruebas 95, 97 y 98), que es el objetivo del ajuste, y sus 19 rasgos, entre ellos las parejas repetidas en la misma página (1,6-2,4 %). La prueba 26 ya vio, con otro generador, que copiar parejas exactas da orden pero repite demasiadas en la página. Cerca y lejos no se han medido en el Voynich.",
+ "regla": "Una variante explica el orden si cumple las condiciones 1, 2 y 3 de la cabecera del script. El orden del Voynich B deja de ser un argumento a favor de una lengua si al menos una variante las cumple. Son cuatro intentos a favor del generador: no se corrigen, y se dirá. Cumplirlas no demuestra que no haya mensaje: la variante «palabra · todo» imita también a la mayoría de las lenguas en la condición 3 (ver control_lenguas).",
+ "prediccion": [
+  "Las cuatro variantes alcanzan el orden del Voynich B en textos nuevos (condición 1).",
+  "Ninguna de las dos que copian de cerca lo explica: repiten demasiado cerca (condición 3).",
+  "Al menos una de las dos que miran todo lo escrito cumple las tres condiciones."
+ ],
+ "segundos": 53
+}
