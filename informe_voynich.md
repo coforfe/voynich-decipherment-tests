@@ -212,6 +212,18 @@ Lo que sí está hecho y comprobado:
     trazo y pintura en 120 páginas y dos páginas donde la pintura parece tapar una letra. Sí se ve que la escritura esquiva la pintura (la sexta
     parte de los solapes esperados), pero eso no dice qué se hizo primero.
 
+74. **No son unos pocos signos equivalentes** (prueba 94, predicción registrada): diez parejas de signos se eligen por costumbre de cada
+    hoja, y siguen saliendo tras unir ocho, casi todas con ch. Un texto con unos pocos homófonos daría unos pocos y se detendría. Unirlas
+    explica solo el 18 % del parecido de los pliegos: cada hoja tiene una costumbre que mueve muchos signos a la vez.
+
+75. **Quitar el relleno copiado no saca una lengua** (prueba 95, predicción registrada): el filtro se lleva del 20 % al 27 % de las
+    palabras y el orden que queda baja, no sube. El Voynich B sí tiene algo de orden de palabras más allá de las letras de contacto
+    (0,078 bits, al nivel del latín de César); la mitad se va con las palabras casi copiadas.
+
+76. **El Voynich no se rompe como un Naibbe** (prueba 96, predicción registrada): el ataque sin clave rompe un Naibbe latino y uno italiano
+    (92 % y 94 % de palabras), pero con el Voynich no llega al umbral en ninguna lengua. El B encaja algo mejor en su orden que barajado
+    (0,05 bits, frente a 0,30-0,60 en los controles), lo mismo que en la prueba 95.
+
 ## Qué es lo que se ha guardado
 
 El texto no está en ningún alfabeto conocido. La transliteración **EVA** asigna letras latinas arbitrarias a cada
@@ -3504,6 +3516,173 @@ encajados uno con otro, pero la medida no dice cuál se adaptó a cuál.
 la esquiva puede ser algo mayor, porque una letra pegada a un contorno se cuenta como dibujo; y menor, porque entre las 331 hay detalles
 del dibujo. Harían falta microscopio, luz rasante o imágenes multiespectrales.
 
+## Pruebas 94 a 96: signos equivalentes, relleno copiado y el Naibbe al revés (2026-12-22)
+
+Tres intentos de avanzar en el descifrado con lo que ya se tiene, sin descargas ni el manuscrito delante. Cada uno con su control
+positivo (un texto real escondido de esa manera, que el método debe recuperar) y su predicción sellada antes de mirar el Voynich.
+
+### Nonagésima cuarta prueba: ¿hay signos equivalentes que se eligen por hoja o por pliego? (predicción registrada)
+
+Script: [analisis/prueba_signos_equivalentes.py](analisis/prueba_signos_equivalentes.py). Semilla 20261294. Datos:
+`resultados/prueba_signos_equivalentes_prediccion.json`, `resultados/prueba_signos_equivalentes_calibracion.csv`,
+`resultados/prueba_signos_equivalentes_calibracion_resumen.csv`, `resultados/prueba_signos_equivalentes.csv` y
+`resultados/prueba_signos_equivalentes_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: el texto cambia de pliego en pliego sobre todo en la forma de las palabras (pruebas 84 y 88). ¿Lo explican unos pocos signos
+  que serían dos maneras de escribir lo mismo (homófonos), elegidos por costumbre o por una clave que cambia en cada sesión?
+- *Medida*: para cada pareja de signos (ch, sh y las «gallows» con pedestal cuentan como uno; 19 signos con al menos el 0,5 %), los
+  *marcos* son palabras con un hueco donde caben los dos y dan dos palabras que existen. Cada aparición es una elección; se le resta la
+  proporción de su marco en su grupo (cuadernillo, escriba y lengua). Los marcos se parten en dos mitades al azar y se mide si la hoja que
+  prefiere un signo en unas palabras lo prefiere también en las otras (correlación entre hojas del mismo grupo; cuatro repartos; nulo, 2.000
+  permutaciones de hojas dentro del grupo). Equivalente si p < 0,05 / parejas medidas, con 300 elecciones y 20 hojas como mínimo.
+- *Rondas*: la pareja más fuerte se une y se vuelve a medir, hasta que no quede ninguna (como mucho ocho). Hace falta porque, en el piloto,
+  cualquier letra emparejada con un gemelo heredaba su costumbre.
+- *Control positivo*: cinco textos reales (Dante, Boccaccio, Muntaner, Curial e Güelfa y los Nibelungos) en las mismas hojas, grupos y
+  pliegos del Voynich, con el mismo número de palabras por hoja. Tres letras frecuentes reciben un signo gemelo, con una costumbre por
+  pliego. Encuentra 15 de 15 con costumbre fuerte, Beta(2, 2), 14 de 15 con costumbre débil, Beta(5, 5), y 15 de 15 si la costumbre es de
+  cada hoja. Al unirlos, el exceso de parecido de pliego de la prueba 84 baja un 74 % de media (55 % a 91 %); con uniones al azar, un 8 % a
+  un 19 %.
+- *Control negativo*: los mismos textos sin gemelos dan 3 parejas en 5 libros (Boccaccio c/s y s/t; Curial d/t).
+- *Regla*: informativa si encuentra el 80 % de los gemelos fuertes y como mucho una pareja falsa por libro; se cumple. Unir las parejas
+  «explica» el parecido de pliego si su exceso baja al menos a la mitad y más que con uniones al azar.
+- *Lo ya visto*: en la 88, 42 de 66 parejas de signos variaban por pliegos (8 tras Bonferroni). k y t, p y f, ch y sh se han propuesto como
+  variantes (NO VERIFICADO aquí). En la calibración se cambió una cosa antes de sellar: la bajada del parecido se mide sobre su exceso
+  respecto al nulo, porque sobre el valor bruto ni los controles pasaban del 45 %.
+- *Predicción*: al menos una pareja equivalente; entre ellas, k/t; unirlas no explica el parecido de pliego (baja menos de la mitad).
+- *Sello*: commit local `15267ff`, antes de comprobar.
+
+**Resultado.**
+
+| Libro | Parejas unidas | ¿Se detiene? | Bajada del parecido de pliego al unirlas |
+|:--|:--:|:--:|:--:|
+| **Voynich** | **8** | **No: llega al tope de ocho rondas** | **18 %** (al azar, 0,4 %; p 0,024) |
+| Textos con gemelos, Beta(2, 2) (5) | 3 a 4 | Sí | 55 % a 91 % (al azar, 8 % a 19 %) |
+| Textos sin gemelos (5) | 0 a 2 | Sí | — |
+
+En la primera ronda, el Voynich tiene 10 parejas equivalentes de 123 medidas.
+
+Uniones, por orden: ch/d, ch/e, ch/r, a/o, ch/k, ch/l, ch/a y ch/sh. Comparten la costumbre las dos hojas del pliego en ch/d (p 0,0015),
+a/o (0,007), ch/a (0,0015) y ch/sh (0,031); en las demás, no.
+
+**No son unos pocos homófonos.** Se cumplen la primera y la tercera predicción. La segunda, según la regla, no: k/t es equivalente en la
+primera ronda (z 4,0) y en la segunda (3,7), pero no llega a unirse porque antes la k se une a ch. Lo importante es lo que no se predijo:
+el Voynich no se parece a ningún control. Un texto con homófonos da tantas parejas como homófonos tiene y se detiene; uno sin ellos da
+cero, una o dos. El Voynich da diez en la primera ronda y sigue dando parejas tras ocho uniones, casi todas con ch. Cada hoja tiene una
+costumbre que mueve a la vez muchos signos, y unir ocho parejas explica solo el 18 % del parecido de pliego.
+
+*Añadido tras ver los datos*: la cadena de uniones con ch es efecto de unir de una en una: cuando una pareja ya unida tiene costumbre, el
+signo resultante la hereda. Las parejas fuertes de la primera ronda son ch/d, ckh/q, ch/sh, k/t, d/e, r/s, a/o y n/r.
+
+**Límite.** Mide la costumbre por hoja dentro de cuadernillo, escriba y lengua, no qué letra representa cada signo. Un texto real con la
+ortografía de varias manos o de varias épocas también daría parejas (los negativos dan alguna). Con ocho rondas como tope no se sabe dónde
+pararía.
+
+### Nonagésima quinta prueba: ¿aparece una lengua al quitar las palabras que parecen copiadas? (predicción registrada)
+
+Script: [analisis/prueba_quitar_relleno.py](analisis/prueba_quitar_relleno.py). Semilla 20261295. Datos:
+`resultados/prueba_quitar_relleno_prediccion.json`, `resultados/prueba_quitar_relleno_calibracion.csv` y
+`resultados/prueba_quitar_relleno.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: los cifrados que más se acercaban al Voynich (pruebas 7 y 32-36) mezclan el mensaje con nulas copiadas de lo ya escrito.
+  Si se quita lo que parece copiado, ¿queda un orden de palabras de lengua?
+- *Filtro*: se quita una palabra de cuatro signos o más que sea igual, o a un signo, de otra de la línea anterior o de lo que va de la
+  suya. El mínimo de cuatro signos se eligió en el piloto, con lenguas y controles: sin él, el filtro se llevaba palabras cortas que una
+  lengua repite de verdad.
+- *Medida*: orden de palabras más allá del contacto. Información mutua entre palabras vecinas (sin la primera ni la última de la línea ni
+  parejas casi iguales) frente a barajados que solo cambian de sitio palabras con la misma primera y última letra, en bloques de unas 1.000
+  palabras: las letras de contacto no cambian. En 7.000 palabras antes y después del filtro. Una primera versión (información mutua
+  condicionada al contacto) daba negativa en todas las lenguas por el sesgo de la estimación y se descartó en el piloto.
+- *Controles*: ocho textos reales (latín, italiano antiguo dos veces, occitano, catalán dos veces, alemán medio, hebreo) tal cual, y con un
+  40 % de nulas copiadas de dos maneras: como el escriba de la prueba 32 (casi todas de lejos) o todas de la línea anterior. Sin significado:
+  la autocopia G4, tres veces.
+- *Calibración*: tal cual, las lenguas dan de 0,036 (occitano) a 0,273 (hebreo); la autocopia, de 0,003 a 0,016. Techo sin significado
+  (la autocopia después del filtro, más 0,02): 0,038. Después del filtro pasan el techo el 62 % de las lenguas con nulas de la línea
+  anterior y el 25 % con las del escriba: el relleno que se copia de lejos no se puede quitar, y para ese caso la prueba no es informativa.
+- *Regla*: aparece orden de lengua si, después del filtro, el orden más allá del contacto pasa el techo.
+- *Lo ya visto*: el orden del Voynich es débil y casi todo de contacto (pruebas 16, 17 y 24). No se había medido esta cantidad en el Voynich.
+- *Predicción*: ni en A ni en B aparece orden de lengua después del filtro; antes del filtro, los dos por debajo del techo; el filtro quita
+  en el Voynich más que en cualquier lengua.
+- *Sello*: commit local `cc60803`, antes de comprobar.
+
+**Resultado.**
+
+| Texto | Palabras quitadas | Orden más allá del contacto, antes | Después del filtro | Contacto (antes → después) |
+|:--|:--:|:--:|:--:|:--:|
+| **Voynich B** | **27 %** | **0,078** | **0,039** | 0,213 → 0,133 |
+| **Voynich A** | **20 %** | **0,023** | **−0,015** | 0,111 → 0,098 |
+| Lenguas tal cual (8) | 2 % a 8 % | 0,036 a 0,273 | 0,033 a 0,231 | — |
+| Lenguas con nulas de la línea anterior (8) | 17 % a 30 % | 0,005 a 0,107 | 0,009 a 0,145 | — |
+| Autocopia G4 (3) | 21 % | 0,003 a 0,016 | −0,010 a 0,018 | — |
+
+Techo sin significado: 0,038.
+
+**Quitar el relleno no saca una lengua; el Voynich B ya tenía algo de orden.** Por la letra de la regla, el Voynich B «pasa» después del
+filtro (0,039 frente a 0,038), pero por una milésima y bajando: el filtro le quita la mitad del orden que tenía, al revés de lo que haría
+con una lengua escondida bajo nulas. El A queda por debajo antes y después. Se cumple la tercera predicción (el filtro quita del 20 % al
+27 %, frente a un 8 % como mucho en las lenguas), falla la segunda en B, y la primera se cumple en A y en B falla por la letra de la regla.
+
+*Añadido tras ver los datos*: lo nuevo es que el Voynich B tiene orden de palabras más allá de las letras de contacto (0,078), por encima
+de la autocopia y al nivel del latín de César (0,089) o del Boccaccio (0,085). La mitad desaparece al quitar las
+palabras que repiten, casi igual, una de la línea anterior o de la misma; en las lenguas, el filtro quita mucho menos y el orden apenas baja.
+
+**Límite.** Con una sola ventana de cada lengua de Currier, el ruido de la medida es de unos ±0,03 bits. El filtro solo ve copias cercanas:
+si el relleno se copió de lejos, esta prueba no puede quitarlo (potencia del 25 %).
+
+### Nonagésima sexta prueba: ¿se rompe el Voynich si se ataca como un Naibbe? (predicción registrada)
+
+Script: [analisis/prueba_naibbe_inverso.py](analisis/prueba_naibbe_inverso.py). Semilla 20261296. Datos:
+`resultados/prueba_naibbe_inverso_prediccion.json`, `resultados/prueba_naibbe_inverso_calibracion.csv`,
+`resultados/prueba_naibbe_inverso.csv` y `resultados/prueba_naibbe_inverso_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: el Naibbe (prueba 28) cifra cada letra con un trozo de palabra: un principio o un final, sacados de unas tablas. Reproduce
+  la forma de las palabras del Voynich. Si el Voynich fuera un cifrado de ese tipo, ¿se podría romper sin conocer las tablas?
+- *Ataque*: sin saber nada de la clave, se parten las palabras en piezas (las que aparecen 12 veces o más, enteras; el resto, en principio y final,
+  con un inventario lo más corto posible). Después se busca con recocido simulado (1,5 millones de pasos, doce arranques) la clave que
+  asigna una letra a cada pieza y hace el texto más probable en latín (César y Plinio) o en italiano antiguo (Dante), con un modelo de
+  cuatro letras y una penalización si las frecuencias de las letras se alejan de las de la lengua.
+- *Medida*: lo bien que encaja la mejor clave con el orden real de las palabras, menos lo bien que encaja con las palabras barajadas, en
+  bits por letra. Una lengua cifrada encaja mucho mejor en su orden; un texto sin significado, igual.
+- *Control positivo*: un Naibbe de Descartes (latín) y otro del Decamerón (italiano), cifrados aquí, se rompen: el 92 % y el 94 % de las
+  palabras exactas, con diferencias de 0,30 y 0,60 bits. *Negativo*: la autocopia G4 da −0,015 (latín) y −0,153 (italiano). Umbral:
+  0,148 bits.
+- *Ajuste antes de sellar*: en la primera calibración, con seis arranques, el control latino se rompió en uno solo; se subió a doce y se
+  quitó la condición de que coincidieran los dos mejores arranques. El Voynich no se había atacado.
+- *Lo ya visto*: el Naibbe reproduce la forma de las palabras del Voynich pero no su secuencia (prueba 28); ni la sustitución simple ni el
+  cifrado verboso descifran el Voynich (pruebas 1, 2 y 7).
+- *Predicción*: los controles se rompen; ni el Voynich B ni el A se rompen con latín ni con italiano; la diferencia del Voynich no pasa en
+  más de 0,05 bits la de la autocopia con la misma lengua.
+- *Sello*: commit local `7244f15`, antes de comprobar.
+
+**Resultado.**
+
+| Texto (10.000 palabras) | Lengua | Orden real | Barajado | Diferencia (bits por letra) |
+|:--|:--:|:--:|:--:|:--:|
+| **Voynich B** | latín | −3,702 | −3,760 | **0,058** |
+| **Voynich B** | italiano | −3,841 | −3,893 | **0,052** |
+| **Voynich A** | latín | −3,649 | −3,651 | **0,002** |
+| **Voynich A** | italiano | −3,771 | −3,766 | **−0,005** |
+| Naibbe de Descartes (control) | latín | −3,295 | −3,592 | 0,297 |
+| Naibbe del Decamerón (control) | italiano | −3,211 | −3,808 | 0,597 |
+| Autocopia G4 (sin significado) | latín / italiano | — | — | −0,015 / −0,153 |
+
+Umbral para romperse: 0,148.
+
+**No se rompe.** Se cumplen las tres primeras predicciones: ni el A ni el B llegan al umbral con ninguna de las dos lenguas, y lo que sale
+no se lee («pitetitubicietquirificieae…»). La cuarta falla en tres de los cuatro casos: el Voynich B da 0,05-0,06 con las dos lenguas, más
+que la autocopia con latín (−0,015 + 0,05); y el valor de la autocopia con italiano (−0,153) sale de un solo arranque con suerte en el
+barajado, y por eso deja fuera también al Voynich A con italiano.
+
+*Añadido tras ver los datos*: el Voynich B encaja algo mejor en su orden real que barajado con las dos lenguas, lo mismo que la prueba 95
+encontró por otro camino (orden de palabras más allá de las letras de contacto). Es una quinta o una décima parte de lo que da un texto
+de verdad cifrado así, y no hace legible nada.
+
+**Límite.** Solo latín e italiano antiguo, y solo el cifrado de tipo Naibbe con una letra por pieza. Si el Voynich usara otra lengua,
+abreviaturas, o piezas que valen más de una letra, este ataque no lo vería. Con 10.000 palabras, la búsqueda tiene ruido (la autocopia
+con italiano pasó de −0,033 a −0,153 al cambiar los arranques).
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -3538,6 +3717,9 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
 - Usar el detector de calcos (prueba 92) en las demás secciones y en los cambios de cuadernillo, con permiso de descarga: los contactos entre
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
+- Atacar el Voynich B con otros cifrados de piezas (una pieza por sílaba, o con abreviaturas) y otras lenguas: es la única parte del
+  texto con algo de orden más allá del contacto (pruebas 95 y 96).
+- Ver si la costumbre por hoja que mueve muchos signos a la vez (prueba 94) es una sola dimensión, como la mano o la pluma, o varias.
 - El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
   microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
 - Ver si los pliegos se parecen a otros pliegos en algún orden (continuación de las pruebas 84, 85 y 88), con un control de que el
@@ -3749,6 +3931,10 @@ python3 -I analisis/prueba_tinta_pliegos_adicional.py .         # prueba 91, an�
 python3 -I analisis/prueba_calcos_pliegos.py . comprobar        # prueba 92, 40 segundos con 8 procesos; predicción ya sellada (commit f99575f; calibrar, 40 segundos)
 python3 -I analisis/prueba_calcos_pliegos_adicional.py .        # prueba 92, análisis añadido, algo más de 1 minuto con 8 procesos
 python3 -I analisis/prueba_orden_trazos.py .                    # prueba 93, menos de 2 minutos con 8 procesos
+python3 -I analisis/prueba_signos_equivalentes.py . comprobar  # prueba 94, 30 segundos; predicción ya sellada (commit 15267ff; calibrar, 30 segundos con 10 procesos)
+python3 -I analisis/prueba_quitar_relleno.py . comprobar        # prueba 95, 2 segundos; predicción ya sellada (commit cc60803; calibrar, unos segundos con 10 procesos)
+python3 -I analisis/prueba_naibbe_inverso.py . comprobar        # prueba 96, unos 16 minutos con 12 procesos; predicción ya sellada (commit 7244f15; calibrar, 15 minutos)
+# Al repetir la 96, resultados/prueba_naibbe_inverso.csv solo cambia en la columna segundos_por_arranque (tiempo de cálculo); el resto, idéntico.
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

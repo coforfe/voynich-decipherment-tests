@@ -380,3 +380,12 @@ descarga nada. Como antecedentes se consultaron, leídas por una herramienta aut
 
 La 93 usa las imágenes del herbario a resolución completa ya guardadas (`raw/beinecke/herbario_full/`) y las cabeceras de ZL3b. No
 descarga nada ni consulta fuentes externas.
+
+## Usados el 2026-12-22 sin descargas (pruebas 94 a 96)
+
+La 94 usa ZL3b con las hojas, pliegos y grupos de la prueba 84, y como controles cinco textos reales ya guardados
+(`datos/derivados/`: Dante, Boccaccio, Muntaner, *Curial e Güelfa* y los Nibelungos). La 95 usa ZL3b (Currier A y B), ocho textos
+reales ya guardados (César, Dante, Boccaccio, trovadores occitanos, Muntaner, *Curial e Güelfa*, Nibelungos y Albo) y la autocopia G4.
+La 96 usa ZL3b, César y Descartes (`datos/referencia/`), Dante y Boccaccio (`datos/derivados/`), el libro 16 de Plinio del repositorio Naibbe ya
+guardado para la prueba 28 (`datos/raw/naibbe/repo/input/examples/nathist_book16.txt`) y la autocopia G4. No descargan nada.
+
