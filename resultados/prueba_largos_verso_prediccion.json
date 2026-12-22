@@ -1,0 +1,24 @@
+{
+ "prueba": 112,
+ "fecha": "2026-12-22T21:57:34+01:00",
+ "script_sha256": "530657830f7253752f6497081e902d83a44458645ca24a90148612478e3e1499",
+ "control": [
+  {
+   "plantado": "nada",
+   "textos": 80,
+   "lo ve": 1
+  },
+  {
+   "plantado": "vecinas",
+   "textos": 80,
+   "lo ve": 74
+  }
+ ],
+ "lo_ya_visto": "Prueba 103: Voynich B, 0,110 en el nivel de línea con líneas de cinco palabras o más; los 26 textos reales, cortados en líneas artificiales, como mucho 0,034. No se ha medido ningún texto con sus líneas de verdad.",
+ "regla": "Un texto alcanza al Voynich B si en el nivel de línea llega a la mitad del valor del B, medido igual, con p < 0,01.",
+ "prediccion": [
+  "Ningún texto en verso, con sus versos reales, alcanza al Voynich B.",
+  "Tampoco el latín de los manuscritos con sus líneas y abreviaturas.",
+  "En al menos cinco de los siete, el verso con sus líneas no da más que los mismos versos cortados como el Voynich, con una diferencia de 0,03 o más."
+ ]
+}
