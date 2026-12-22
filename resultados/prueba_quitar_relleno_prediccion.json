@@ -1,0 +1,199 @@
+{
+ "prueba": 95,
+ "fecha": "2026-12-22T13:01:17+01:00",
+ "script_sha256": "04cf159f5c33897a107cc5e61df963d1498d1ad621a4201beb52ac21b82b1b12",
+ "parametros": {
+  "palabras": 7000,
+  "entrada": 20000,
+  "minimo_signos_filtro": 4,
+  "bloque": 1000,
+  "barajados": 10
+ },
+ "lenguas": {
+  "Latín (César)": {
+   "antes": 0.08929515074465044,
+   "despues": 0.07588390306814308,
+   "quitadas_pct": 2.735
+  },
+  "Italiano antiguo (Dante)": {
+   "antes": 0.047589916001246735,
+   "despues": 0.04737071645701718,
+   "quitadas_pct": 2.03
+  },
+  "Italiano antiguo (Boccaccio)": {
+   "antes": 0.08480576180859423,
+   "despues": 0.06352550329994067,
+   "quitadas_pct": 3.08
+  },
+  "Occitano (trovadores)": {
+   "antes": 0.03594656322448753,
+   "despues": 0.03346198793364863,
+   "quitadas_pct": 2.115
+  },
+  "Catalán (Muntaner)": {
+   "antes": 0.1963519218072216,
+   "despues": 0.16697957041562717,
+   "quitadas_pct": 3.825
+  },
+  "Catalán (Curial e Güelfa)": {
+   "antes": 0.1645290749775059,
+   "despues": 0.15805454560962584,
+   "quitadas_pct": 2.525
+  },
+  "Alemán medio (Nibelungos)": {
+   "antes": 0.16450752586127937,
+   "despues": 0.14272706268641056,
+   "quitadas_pct": 3.765
+  },
+  "Hebreo (Albo)": {
+   "antes": 0.2729382975863297,
+   "despues": 0.23091206637206163,
+   "quitadas_pct": 8.33
+  }
+ },
+ "con_relleno": {
+  "Con relleno (escriba) · Latín (César)": {
+   "antes": -0.004538672823818146,
+   "despues": 0.020758478529580238,
+   "sin_nulas": 0.09171556469460551,
+   "precision": 0.8917514124293785,
+   "exhaustividad": 0.3008998017386
+  },
+  "Con relleno (línea anterior) · Latín (César)": {
+   "antes": 0.05335769935895307,
+   "despues": 0.06654927722391513,
+   "sin_nulas": 0.026305209074727998,
+   "precision": 0.9585927463188062,
+   "exhaustividad": 0.7285016898235073
+  },
+  "Con relleno (escriba) · Italiano antiguo (Dante)": {
+   "antes": -0.006946602422303272,
+   "despues": -0.007492202388516667,
+   "sin_nulas": 0.04216947805773863,
+   "precision": 0.9062722736992159,
+   "exhaustividad": 0.19025886577884185
+  },
+  "Con relleno (línea anterior) · Italiano antiguo (Dante)": {
+   "antes": 0.005195856936217602,
+   "despues": 0.02793239980893425,
+   "sin_nulas": 0.049293598200960353,
+   "precision": 0.9560121765601217,
+   "exhaustividad": 0.4791364711267068
+  },
+  "Con relleno (escriba) · Italiano antiguo (Boccaccio)": {
+   "antes": 0.015283270571764263,
+   "despues": 0.018441084565168353,
+   "sin_nulas": 0.06744301824429044,
+   "precision": 0.8618946248004258,
+   "exhaustividad": 0.24289463817022872
+  },
+  "Con relleno (línea anterior) · Italiano antiguo (Boccaccio)": {
+   "antes": 0.025173483713047062,
+   "despues": 0.021481969993763173,
+   "sin_nulas": 0.05644060931454309,
+   "precision": 0.9369634535197449,
+   "exhaustividad": 0.5825834985511666
+  },
+  "Con relleno (escriba) · Occitano (trovadores)": {
+   "antes": -0.015223575227840236,
+   "despues": -0.004532002564499926,
+   "sin_nulas": 0.03426143290805683,
+   "precision": 0.8676982591876209,
+   "exhaustividad": 0.1701691829148016
+  },
+  "Con relleno (línea anterior) · Occitano (trovadores)": {
+   "antes": 0.018657707430473458,
+   "despues": 0.00915697494369816,
+   "sin_nulas": 0.03822547334416182,
+   "precision": 0.9406456091634849,
+   "exhaustividad": 0.4097059490513266
+  },
+  "Con relleno (escriba) · Catalán (Muntaner)": {
+   "antes": 0.05312337793476196,
+   "despues": 0.06668059388936864,
+   "sin_nulas": 0.1564052077938909,
+   "precision": 0.8079369887912754,
+   "exhaustividad": 0.19913387590532367
+  },
+  "Con relleno (línea anterior) · Catalán (Muntaner)": {
+   "antes": 0.05793978299639413,
+   "despues": 0.09373453711670088,
+   "sin_nulas": 0.17549080030740516,
+   "precision": 0.9101039000150579,
+   "exhaustividad": 0.46560357445497264
+  },
+  "Con relleno (escriba) · Catalán (Curial e Güelfa)": {
+   "antes": 0.021515213319181825,
+   "despues": 0.03726957591503144,
+   "sin_nulas": 0.13649322494510585,
+   "precision": 0.8650744416873449,
+   "exhaustividad": 0.208945160323644
+  },
+  "Con relleno (línea anterior) · Catalán (Curial e Güelfa)": {
+   "antes": 0.039651521031811576,
+   "despues": 0.09223412389008523,
+   "sin_nulas": 0.16311614535886143,
+   "precision": 0.9425141242937853,
+   "exhaustividad": 0.5043839758125472
+  },
+  "Con relleno (escriba) · Alemán medio (Nibelungos)": {
+   "antes": 0.01435536803149784,
+   "despues": 0.0069415177103664405,
+   "sin_nulas": 0.09326409145909587,
+   "precision": 0.8268445412469371,
+   "exhaustividad": 0.22910380205190103
+  },
+  "Con relleno (línea anterior) · Alemán medio (Nibelungos)": {
+   "antes": 0.05145664101747727,
+   "despues": 0.08962774451667332,
+   "sin_nulas": 0.1398384040762206,
+   "precision": 0.9303741280913126,
+   "exhaustividad": 0.5399278722308088
+  },
+  "Con relleno (escriba) · Hebreo (Albo)": {
+   "antes": 0.06153336253401687,
+   "despues": 0.06635415655013599,
+   "sin_nulas": 0.21305839671337168,
+   "precision": 0.7182773109243697,
+   "exhaustividad": 0.25438988095238096
+  },
+  "Con relleno (línea anterior) · Hebreo (Albo)": {
+   "antes": 0.1070319931178263,
+   "despues": 0.14457424633401939,
+   "sin_nulas": 0.22636355123220664,
+   "precision": 0.8598698944225232,
+   "exhaustividad": 0.592736896272881
+  }
+ },
+ "autocopia": {
+  "Autocopia G4 #1": {
+   "antes": 0.015513849038814698,
+   "despues": 0.01799465308238446,
+   "quitadas_pct": 20.615876824635073
+  },
+  "Autocopia G4 #2": {
+   "antes": 0.003043740440668685,
+   "despues": 0.0002039756895193534,
+   "quitadas_pct": 20.612938706129388
+  },
+  "Autocopia G4 #3": {
+   "antes": 0.009301272782165526,
+   "despues": -0.010048046510481967,
+   "quitadas_pct": 21.168941552922355
+  }
+ },
+ "techo_sin_significado_bits": 0.037994653082384464,
+ "potencia": {
+  "escriba": 0.25,
+  "línea anterior": 0.625
+ },
+ "informativa": true,
+ "lo_ya_visto": "Pruebas 16, 17 y 24: el orden de las palabras del Voynich es débil y casi todo está en las letras de contacto (en el Voynich B, el contacto da 0,22-0,25 bits y el orden controlado 0,10-0,14). Prueba 32: un 40 % de nulas copiadas diluye las letras de contacto. Prueba 41: un nomenclátor sin nulas conserva el orden de la lengua. En el piloto (lenguas, controles y autocopia, no el Voynich) se vio que el relleno del escriba, que copia sobre todo de lejos, apenas se puede quitar. No se ha medido el orden más allá del contacto en el Voynich ni se ha pasado el filtro por él.",
+ "regla": "Techo sin significado: el mayor orden más allá del contacto de la autocopia después del filtro, más 0,02 bits. Potencia: parte de los controles con relleno que pasan el techo después del filtro; la prueba es informativa si alguna de las dos versiones llega al 50 %, y solo para esa versión. Para cada lengua de Currier (A y B): aparece orden de lengua al quitar el relleno si, después del filtro, su orden más allá del contacto pasa el techo. Si no lo pasa, no aparece (con la potencia medida).",
+ "prediccion": [
+  "Ni en A ni en B aparece orden de lengua al quitar el relleno: después del filtro quedan por debajo del techo.",
+  "Antes del filtro también están por debajo del techo: el orden del Voynich es de contacto.",
+  "El filtro quita en el Voynich más palabras que en cualquiera de las ocho lenguas tal cual."
+ ],
+ "segundos": 6
+}

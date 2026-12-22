@@ -38,3 +38,5 @@ prueba	archivo	sha256	fecha	sellado
 92	resultados/prueba_calcos_pliegos_al_registrar.py.txt	60dfa6f19bcc3fc1657e72b836c93946d642528fce920a75e3aaff235182d5bd	2026-12-22T02:16:27+01:00	commit local propio, antes de comprobar
 94	resultados/prueba_signos_equivalentes_prediccion.json	cfb32a36cdaf066967f804aad2a39bbed60d90eb5469b0dc6a95a099228a2c6b	2026-12-22T13:01:38+01:00	commit local propio, antes de comprobar
 94	resultados/prueba_signos_equivalentes_al_registrar.py.txt	8306c829551d73e699facce282bcb7330ae4e761c1d85aef22031da2c283071c	2026-12-22T13:01:38+01:00	commit local propio, antes de comprobar
+95	resultados/prueba_quitar_relleno_prediccion.json	37f374e8da76f3de1949f7e80310624935a70c67bb44cbae42bdf1fcedbdf4b2	2026-12-22T13:01:38+01:00	commit local propio, antes de comprobar
+95	resultados/prueba_quitar_relleno_al_registrar.py.txt	04cf159f5c33897a107cc5e61df963d1498d1ad621a4201beb52ac21b82b1b12	2026-12-22T13:01:38+01:00	commit local propio, antes de comprobar
