@@ -1,0 +1,87 @@
+{
+ "prueba": 98,
+ "fecha": "2026-12-22T17:23:58+01:00",
+ "script_sha256": "c36a75e6f836b87165f2ca3e39068166ce5c25c5570f959d90e05a9b3cdf5674",
+ "script_prueba_97_sha256": "33a01c99c9872d2b875c31a1d7219b947f713676b71cf42e9f21dd1ad5d0be4b",
+ "parametros": {
+  "palabras": 5000,
+  "ventanas": 4,
+  "barajados": 50,
+  "textos_sin_mensaje": 40
+ },
+ "techo_sin_mensaje_bits": {
+  "bloque": 0.04616278561688181,
+  "página": 0.04206483569454611,
+  "posición": 0.03730452296661446,
+  "dos letras": 0.03381946701782379
+ },
+ "lenguas_sobre_techo_de_8": {
+  "bloque": 7,
+  "página": 7,
+  "posición": 7,
+  "dos letras": 0
+ },
+ "mezclas_sobre_techo_de_6": {
+  "bloque": 0,
+  "página": 0,
+  "posición": 0,
+  "dos letras": 0
+ },
+ "parte_que_queda": {
+  "lengua": {
+   "página": [
+    0.776421272152647,
+    1.0896981732999846,
+    0.8689914879813383,
+    0.7869911454202663,
+    0.7318102439043762,
+    0.8144778186277155,
+    0.8243244921224118,
+    0.8131203136267653
+   ],
+   "posición": [
+    0.6126675523456072,
+    0.856085323308411,
+    0.7332117333679616,
+    0.688841307706372,
+    0.6198464923602365,
+    0.6376340634221743,
+    0.7435775940274829,
+    0.7007447378784764
+   ]
+  },
+  "solo página": {
+   "página": [
+    0.2729243715954648,
+    0.6291246661665773,
+    0.32045540854093985,
+    -0.714679167130793,
+    0.9842443309958441,
+    -0.017363246781511747
+   ],
+   "posición": [
+    0.0019215701981175853,
+    0.38668413994655865,
+    -0.02028724320909494,
+    1.3909228839525836,
+    0.022761729730864995,
+    0.6643116431526608
+   ]
+  }
+ },
+ "sd_entre_ventanas_de_una_lengua": 0.02732694771271088,
+ "informativa": {
+  "bloque": true,
+  "página": true,
+  "posición": true,
+  "dos letras": false
+ },
+ "lo_ya_visto": "La ventana 1 del Voynich B (0,078 con el barajado de bloque, prueba 95). La prueba 17 ya dio, con otro barajado que respeta página y posición pero no las letras de contacto, 0,10-0,14 bits. La 97 se sella a la vez que esta y tampoco se ha comprobado.",
+ "regla": "Voynich B: media de cuatro ventanas (dos de estrellas, balneológica, resto). El orden se da por propio de la secuencia si pasa el techo sin mensaje (percentil 95) con los barajados de página y de posición; si pasa con el de bloque y no con el de página, es vocabulario de página; si pasa con página y no con posición, es de sitio en la línea. Cada barajado solo cuenta si lo pasan al menos 6 de 8 lenguas; el de dos letras no lo cumple (0 de 8) y solo se describe. Secciones: una se separa si su valor difiere de la media de las otras en más de 2,4 errores (con la desviación entre ventanas de una misma lengua; tres comparaciones).",
+ "prediccion": [
+  "Con el barajado de bloque, el Voynich B pasa el techo.",
+  "Con el de página baja más que las lenguas: queda una parte menor que en cualquiera de las ocho.",
+  "Ninguna sección se separa de las otras."
+ ],
+ "segundos": 31
+}
