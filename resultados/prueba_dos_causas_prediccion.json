@@ -1,0 +1,79 @@
+{
+ "prueba": 104,
+ "fecha": "2026-12-22T21:05:47+01:00",
+ "script_sha256": "d5db1f5c2306b83a65ff559953bc400913489c5379651ef9fb2b0163d0e691d0",
+ "motor_sha256": "07714fed5948691a80fdd4eaea0d26b955642f28c99d988c462a864b365998c2",
+ "objetivo": {
+  "long_media": 5.065861244377811,
+  "contacto_bits": 0.2635855174596968
+ },
+ "voynich_b_ya_visto_prueba_103": {
+  "largas_pagina": 0.150809938078921,
+  "largas_linea": 0.11046512426006314
+ },
+ "sistemas": {
+  "sin causas": {},
+  "solo contacto": {
+   "contacto": 1.0
+  },
+  "solo espacios": {
+   "espacios": 0.03
+  },
+  "las dos": {
+   "contacto": 1.0,
+   "espacios": 0.03
+  },
+  "tope de la rejilla": {
+   "contacto": 2.0,
+   "espacios": 0.12
+  },
+  "control: inercia": {
+   "inercia": 0.25
+  }
+ },
+ "calibracion": {
+  "las dos": {
+   "long_media": 5.021357532259791,
+   "contacto_bits": 0.27744444441033944,
+   "largas_pagina": 0.038430408286065566,
+   "largas_linea": 0.025931073721817195
+  },
+  "tope": {
+   "long_media": 4.51706109705271,
+   "contacto_bits": 0.542203759373518,
+   "largas_pagina": 0.06079657725864303,
+   "largas_linea": 0.047403145724028393
+  },
+  "inercia": {
+   "0.15": {
+    "largas_pagina": 0.10940095016488556,
+    "largas_linea": 0.07631211516420842
+   },
+   "0.2": {
+    "largas_pagina": 0.12910103060978342,
+    "largas_linea": 0.08917494761533265
+   },
+   "0.25": {
+    "largas_pagina": 0.15973710894268162,
+    "largas_linea": 0.10961061319130988
+   },
+   "0.3": {
+    "largas_pagina": 0.19049878391012107,
+    "largas_linea": 0.128262029012549
+   }
+  }
+ },
+ "control_se_reconoce": {
+  "las dos": 0.94,
+  "tope": 0.97,
+  "inercia": 0.885
+ },
+ "lo_ya_visto": "Los valores del Voynich B (prueba 103). En un piloto con estos cuatro textos, la rejilla daba como mucho +0,07 en el nivel de página y +0,05 en el de línea.",
+ "regla": "Un sistema explica el rasgo si el Voynich B (media de dos ventanas) cae en su intervalo de predicción del 95 % en los dos niveles y pierde como mucho uno de los 19 rasgos. El control de inercia tiene que caer dentro en los dos niveles; si no, la prueba no vale.",
+ "prediccion": [
+  "Las dos causas juntas dan más relación que cada una por separado, en el nivel de línea.",
+  "Las dos juntas no explican el rasgo: dan menos de la mitad del Voynich B en el nivel de línea.",
+  "Tampoco lo explica el punto de la rejilla que más relación da."
+ ],
+ "segundos": 20
+}

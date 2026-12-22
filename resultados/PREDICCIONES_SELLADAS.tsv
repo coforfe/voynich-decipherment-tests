@@ -58,3 +58,5 @@ prueba	archivo	sha256	fecha	sellado
 103	resultados/prueba_longitudes_vecinas_al_registrar.py.txt	50ce6a6c5b0249b4d36504eb3c2f02a01643e7f58a0ae1ba266efb35aa6bfd88	2026-12-22T20:04:10+01:00	commit local propio, antes de comprobar
 108	resultados/prueba_cierre_estrellas_prediccion.json	eff48e6a29a7ee94108d18045ff6696673317daf990eda700d00ce7de86c572c	2026-12-22T20:54:57+01:00	commit local propio, antes de comprobar
 108	resultados/prueba_cierre_estrellas_al_registrar.py.txt	3a91171a2d9df5209268e45cc772129b3da741136a4c6c26356056f20e4fbc8a	2026-12-22T20:54:57+01:00	commit local propio, antes de comprobar
+104	resultados/prueba_dos_causas_prediccion.json	5920f9ecaaa0e9388586e97e462f141286d587b8d320ddbaf44081a85a2cc9c8	2026-12-22T21:05:47+01:00	commit local propio, antes de comprobar
+104	resultados/prueba_dos_causas_al_registrar.py.txt	d5db1f5c2306b83a65ff559953bc400913489c5379651ef9fb2b0163d0e691d0	2026-12-22T21:05:47+01:00	commit local propio, antes de comprobar
