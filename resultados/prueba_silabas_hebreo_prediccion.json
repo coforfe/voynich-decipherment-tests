@@ -1,0 +1,55 @@
+{
+ "prueba": 128,
+ "fecha": "2026-12-23T15:55:15+01:00",
+ "script_sha256": "46a1b5d5a420d8449f005246e7449c4634658b7261df71cb7555193c46ae47a0",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "reglas": {
+  "hebreo, letras · B": {
+   "control": 0.5484597712031953,
+   "acierto_control": 0.9567826086956521,
+   "mayor_negativo": 0.027841208538282647,
+   "umbral": 0.27422988560159767,
+   "cuenta": true
+  },
+  "italiano, sílabas · B": {
+   "control": 0.5653653725310015,
+   "acierto_control": 0.7431304347826087,
+   "mayor_negativo": 0.011352359818227242,
+   "umbral": 0.28268268626550075,
+   "cuenta": true
+  },
+  "latín, sílabas · B": {
+   "control": 0.18527166483332191,
+   "acierto_control": 0.20317391304347826,
+   "cuenta": false
+  },
+  "hebreo, letras · A": {
+   "control": 0.5365729573480587,
+   "acierto_control": 0.9539090909090909,
+   "mayor_negativo": 0.04232374995443999,
+   "umbral": 0.2682864786740293,
+   "cuenta": true
+  },
+  "italiano, sílabas · A": {
+   "control": 0.3018467016435009,
+   "acierto_control": 0.5199090909090909,
+   "mayor_negativo": 0.03531607146828719,
+   "umbral": 0.15092335082175046,
+   "cuenta": true
+  },
+  "latín, sílabas · A": {
+   "control": 0.11984829838854338,
+   "acierto_control": 0.13345454545454546,
+   "cuenta": false
+  }
+ },
+ "script_99_sha256": "637be17deea9f243c9b4294700997831ec954ccef4749f8595a4771b69c8225a",
+ "lo_ya_visto": "Prueba 99, con la búsqueda anterior y 10.000 palabras: en el Voynich B, 0,030 bits en hebreo, 0,051 en italiano por sílabas y 0,096 en latín por sílabas; en el A, 0,003, 0,032 y 0,008. Aquí la búsqueda se ha elegido solo con textos cifrados por nosotros.",
+ "regla": " si su control se lee (la mitad de las palabras o más bien leídas) y su diferencia pasa en 0,1 bits a la del mayor negativo. Los que no leen su control no se aplican al Voynich.\nRegla: un texto ENCAJA si su diferencia llega a la mitad de la del control y pasa en 0,05 bits a la del mayor negativo.\n\n",
+ "prediccion": [
+  "El Voynich B no encaja con ningún modelo que cuente.",
+  "El Voynich A, tampoco.",
+  "En todos los modelos que cuenten, el Voynich B se queda por debajo de la tercera parte de la diferencia del control."
+ ]
+}
