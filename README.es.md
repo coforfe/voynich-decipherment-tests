@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 113 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 123 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -9,7 +9,7 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 22 de diciembre de 2026, tras la prueba 113. Este resumen se revisa a medida que avanza el análisis; lo más
+*Última actualización: 23 de diciembre de 2026, tras la prueba 123. Este resumen se revisa a medida que avanza el análisis; lo más
 nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
@@ -20,7 +20,9 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   - El orden de las palabras es débil.
   - Cada línea funciona como una unidad.
   - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
-  - Los párrafos, en cambio, acaban como en una lengua: en palabras más largas y más raras (prueba 109).
+  - Los párrafos, en cambio, acaban como en una lengua: en palabras más largas y más raras (prueba 109). Un cifrado lo conserva solo si respeta las palabras (prueba 115), y un texto sin mensaje puede
+    imitarlo con un gesto (prueba 114).
+  - Una palabra larga atrae a otra larga a su lado. Ningún texto con sentido de los medidos llega a tanto; unas voces mágicas sin sentido, las del *Ars notoria*, sí (prueba 117).
 - **Las iniciales de línea se enlazan.** Lo describió antes tavie, en 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); aquí se
   confirma por separado. La primera letra de cada línea depende de la de la línea
   anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
@@ -45,13 +47,42 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. Y la tinta cambia a lo largo del orden que sale de las palabras. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 113 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 123 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+---
+
+### Pruebas 114 a 123 · 23 de diciembre de 2026
+
+![Folio 22r con las palabras de las primeras líneas de párrafo que llevan «p» o «f» marcadas](docs/img/pruebas/114_123_pyf_f22r.jpg)
+
+*Folio 22r, dos párrafos. En azul, las palabras con «p» o «f», dos signos altos con lazo que aparecen sobre todo en la primera línea: en las demás líneas de estos dos párrafos no hay ninguna (prueba 119). Beinecke MS 408, Yale University Library.*
+
+**En una frase:** el Voynich sigue sin leerse; dos indicios a favor de un mensaje pierden fuerza, un cifrado como el Naibbe encaja peor, y aparece el primer texto real que junta palabras largas con largas como él: unas voces
+mágicas sin sentido.
+
+- **Unas palabras mágicas hacen lo que ninguna lengua medida.** Las del *Ars notoria*, inventadas para recitar, juntan palabras largas con largas como el Voynich. Los nombres de plantas de una lista real no. Son solo 392 palabras: hay
+  que repetirlo con otras (prueba 117).
+- **Dos indicios de mensaje ya no lo son por sí solos.** Un escriba sin mensaje puede acabar los párrafos en palabras raras y largas con un solo gesto (prueba 114) y tener «palabras de tema» si copia de lo que tiene a la vista (prueba 120).
+- **Si hay un cifrado, respeta las palabras.** Los que lo hacen conservan los finales de párrafo de nueve textos reales; el Naibbe, que las parte, pierde la rareza en todos y el largo en ocho (prueba 115).
+- **La línea se comporta como un verso, no como prosa cortada al margen.** Unas letras tiran a la izquierda y otras a la derecha, en todas las secciones. Ni la prosa ni los escribas sin mensaje lo hacen (prueba 121).
+- **La «p» no es una letra disfrazada en el Voynich B.** En el A ocupa en la primera línea el sitio de la «k», aunque en otras palabras (prueba 119).
+- **Tres cosas eran, sobre todo, azar o reglas ya conocidas:** que tantas palabras se partan en dos (prueba 122), los trozos de las palabras dobles (prueba 116) y la mayor parte de las «claves de Neal», que quedan en 1,19 veces lo
+  esperado y solo en las estrellas (prueba 123).
+- **El trazo no confirma el orden de los pliegos** que sí acompaña a la tinta (prueba 118).
+
+**Predicciones que fallaron.** Siete de 28, en cinco pruebas: una en la 115, dos en la 116, una en la 117, una en la 119 y dos en la 122.
+
+**Lo que no se puede afirmar.** Que el Voynich sea un texto mágico o inventado: una sola lista corta no basta. Tampoco que no haya mensaje: ningún escriba sin mensaje da a la vez los finales, las palabras de tema y el orden dentro de la línea.
+
+**De dónde salen.** Las pruebas 119 a 123 comprueban ideas de otros autores: Stafford, Feaster y Zattera (2022), Montemurro y Zanette (2013), Rozanova y Temerev (2026), y Philip Neal y Nick Pelling.
+
+**Lo siguiente.** Medir otras palabras inventadas para recitar, y buscar un cifrado que respete las palabras y dé a la vez las demás rarezas del texto.
 
 ---
 
@@ -365,6 +396,25 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
 | 112 | ¿Junta el verso palabras de largo parecido más que la prosa? (predicción sellada) | No: ni el verso ni los manuscritos con sus líneas se acercan al Voynich |
 | 113 | ¿Va con la tinta el orden de los pliegos recuperado en la 107? (predicción sellada) | Sí: la tinta cambia a lo largo de ese orden (falla la predicción); no demuestra que sea el de escritura |
 
+---
+
+### 114 a 123 · Ideas de otros autores, finales, listas y trazo
+
+Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco ideas publicadas por otros autores. [Imagen y conclusiones](#pruebas-114-a-123--23-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 114 | ¿Basta un gesto al cerrar el párrafo para que un texto sin mensaje acabe como el Voynich? (predicción sellada) | En lo principal, sí: juntar dos palabras en uno de cada cinco cierres; pero acierta 4 de 6 rasgos reservados |
+| 115 | ¿Conserva un texto real cifrado esos finales de párrafo? (predicción sellada) | Sí, si el cifrado respeta las palabras; el Naibbe pierde la rareza en los nueve textos y el largo en ocho (falla una predicción) |
+| 116 | ¿Qué trozos se juntan en las palabras «pegadas», y dónde? (predicción sellada) | No hay regla: son los trozos que daría el azar (fallan dos predicciones) |
+| 117 | ¿Juntan las listas palabras de largo parecido, como el Voynich? (predicción sellada) | Las listas de nombres medidas, no; las voces mágicas del Ars notoria, sí: primer texto real que lo hace (falla una predicción) |
+| 118 | ¿Va también el grosor del trazo con el orden de los pliegos? (predicción sellada) | No: el trazo no confirma lo que decía la tinta |
+| 119 | ¿Son «p» y «f» otras letras disfrazadas en la primera línea? (predicción sellada) | En el B, no; en el A, la «p» ocupa el sitio de la «k», pero en otras palabras (falla una predicción) |
+| 120 | ¿Puede un texto sin mensaje tener «palabras de tema»? (predicción sellada) | Sí: basta con copiar de lo que se tiene a la vista |
+| 121 | ¿Cambian las letras a lo largo de la línea, y solo en el Voynich? (predicción sellada) | Sí, en todas las secciones; también en el verso, pero no en la prosa ni en los escribas sin mensaje |
+| 122 | ¿Qué son los espacios dudosos, y es raro que tantas palabras se partan en dos? (predicción sellada) | Son intermedios de verdad; que se partan es, sobre todo, cosa del azar (fallan dos predicciones) |
+| 123 | ¿Hay «claves de Neal» en las primeras líneas? (predicción sellada) | Solo en las estrellas, y mucho más débiles de lo publicado: 1,19 veces lo esperado |
+
 ![Lo que queda](docs/img/es/remains.jpg)
 
 *Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (el vídeo se actualiza cada 20 pruebas).*
@@ -407,7 +457,9 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
    - Una palabra larga atrae a otra larga justo al lado, y una corta a otra corta, en A, en B y en todas las secciones de B. El signo ya lo
      publicaron Gaskell y Bowern (2022); lo nuevo es que no viene de la página ni de la línea, y que su tamaño es más del triple que en
      26 textos reales. La mitad va con las letras que se tocan (prueba 103). Un texto sin mensaje puede alcanzarlo, pero solo con un gesto puesto a
-     propósito: preferir palabras de largo parecido a la anterior (prueba 104). El verso y los manuscritos con sus líneas tampoco se acercan (prueba 112).
+     propósito: preferir palabras de largo parecido a la anterior (prueba 104). El verso y los manuscritos con sus líneas tampoco se acercan (prueba 112). Las voces mágicas del
+     *Ars notoria* sí: es el único texto escrito por personas, de los medidos, que lo alcanza (prueba 117).
+   - Unas letras tiran al principio de la línea y otras al final, en todas las secciones; pasa también en el verso, pero no en la prosa (prueba 121).
    - Afinar el generador sin mensaje con 24 rasgos a la vista no lo acerca al Voynich en otros ocho que no se le enseñaron: acierta 3,8, casi como antes.
      Sobre todo, repite demasiado las palabras raras (prueba 105). Otro escriba sin mensaje sí da tantas palabras de un solo uso, pero sigue
      fallando en la mitad de los rasgos que no se le enseñaron (prueba 110).
@@ -417,7 +469,7 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
    - En Currier B la línea que cierra párrafo acaba más en «y» y menos en «m», sobre todo en las estrellas del escriba 3
      (pruebas 73 y 81). La última palabra de cada párrafo es más rara que las de en medio de línea y empieza y acaba de otra manera, pero en todo el
      libro: no indica que las estrellas sean una lista de entradas (prueba 108). En textos reales pasa algo parecido, y en los generadores sin mensaje
-     probados no (prueba 109).
+     probados no (prueba 109), salvo que se les dé un gesto para ello (prueba 114). El cifrado de Naibbe lo pierde (prueba 115).
 4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
    - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
@@ -482,7 +534,7 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
 |:--|:--|
 | [`docs/intro.es.md`](docs/intro.es.md) | Introducción: el manuscrito, su historia, las hipótesis y todas las pruebas, para empezar por aquí |
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 113 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 123 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |

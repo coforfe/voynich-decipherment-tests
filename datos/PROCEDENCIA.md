@@ -423,5 +423,15 @@ La 109 usa ZL3b y catorce textos que conservan sus párrafos: César, Descartes,
 Curial, Albo, Nissim de Gerona e Ibn al-Baytar. La 110 y la 111 usan ZL3b, los escribas de las pruebas 78 y 105 con sus textos, y los 26 textos reales de la prueba 3 y siguientes. La 112 usa los siete textos en
 verso y los manuscritos de CREMMA de las pruebas 62 y 63, y doce textos en prosa. La 113 usa el orden de los pliegos de la 107 y la tinta medida en la 91 sobre fotos ya guardadas. No descargan nada.
 
-Las imágenes de `docs/img/pruebas/` (README e informe) son recortes de fotos ya guardadas de Beinecke MS 408: f75r, f71r, f88r y f103r (`raw/beinecke/secciones_2000/`) y f23r, f33r, f40v, f44v y f57r
+## Usados el 2026-12-23 sin descargas de datos (pruebas 114 a 123)
+
+La 114 y la 120 usan ZL3b y los escribas de las pruebas 78, 105 y 110 con sus textos; la 120, además, los 26 textos reales. La 115 usa nueve de los catorce textos con párrafos de la 109 (César, Descartes, Plinio, Quijote,
+Manzoni, Fontane, Austen, Boccaccio y Muntaner) y las tablas de Naibbe. La 116, la 119, la 122 y la 123 usan ZL3b; la 122 lee en ella los espacios dudosos (coma) y, para comparar, los 26 textos reales. La 117 usa las voces del
+*Ars notoria* y la *Lingua ignota* (derivados de las pruebas 44 y 45), Ibn al-Baytar, Plinio y los manuscritos médicos de CREMMA (Egerton 821, H318, CLM 13027, Latin 16195 y Philadelphia 10a 135). La 118 usa los rasgos de
+las fotos medidos en la 91 y el orden de la 107. La 121 usa ZL3b, siete textos en verso, CREMMA, doce textos en prosa y los tres escribas.
+
+Se leyeron, sin guardarlos en el proyecto ni usar sus datos: Stafford, Feaster y Zattera (2022, CEUR Vol-3313, artículos 13, 12 y 10), Montemurro y Zanette (2013, PLOS ONE), Rozanova y Temerev (2026, arXiv 2608.17096) y las
+entradas de Cipher Mysteries sobre las claves de Neal (2020 y 2026).
+
+Las imágenes de `docs/img/pruebas/` (README e informe) son recortes de fotos ya guardadas de Beinecke MS 408: f75r, f71r, f88r y f103r (`raw/beinecke/secciones_2000/`) y f22r, f23r, f33r, f40v, f44v y f57r
 (`raw/beinecke/herbario_2000/`), con marcas añadidas a mano por `analisis/imagenes_readme.py`. La portada de la introducción (`docs/img/intro_secciones.jpg`) usa además f2r (`herbario_2000/`) y f78r (`secciones_2000/`), sin marcas. Rige la misma advertencia de derechos de Yale. No descargan nada.

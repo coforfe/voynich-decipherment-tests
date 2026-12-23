@@ -10,7 +10,7 @@ The Voynich Manuscript is a 15th-century codex written in an alphabet found nowh
 
 *Left to right: herbal (folio 2r), zodiac (71r), balneological section (78r), pharmaceutical (88r) and recipes (103r). Beinecke MS 408, Yale University Library.*
 
-**Jump to:** [Its history](#six-centuries-of-owners-letters-and-conjectures) · [What the text has](#it-looks-like-a-language-but-behaves-like-none) · [Three hypotheses](#three-explanations-compete-and-none-has-won) · [Our tests](#what-we-have-tested-here-113-tests) · [Failed solutions](#the-deciphered-headlines-have-not-survived-review) · [The latest](#where-research-stands-today) · [Artificial intelligence](#artificial-intelligence-has-not-read-it-either) · [Sources](#sources)
+**Jump to:** [Its history](#six-centuries-of-owners-letters-and-conjectures) · [What the text has](#it-looks-like-a-language-but-behaves-like-none) · [Three hypotheses](#three-explanations-compete-and-none-has-won) · [Our tests](#what-we-have-tested-here-123-tests) · [Failed solutions](#the-deciphered-headlines-have-not-survived-review) · [The latest](#where-research-stands-today) · [Artificial intelligence](#artificial-intelligence-has-not-read-it-either) · [Sources](#sources)
 
 ---
 
@@ -92,7 +92,7 @@ The text encodes a real language, perhaps poorly documented in writing, with an 
 - **For.** Zipf’s law, the distribution of words by topic and the differences between the “dialects” A and B, reminiscent of two scribes with different habits.
 - **Against.** No known language has such low entropy or such repetitive words, and no one has convincingly linked it to a language family.
 - **Key names.** William Friedman thought of an artificial language. There are proposals based on Romance, Germanic or Asian languages, none confirmed.
-- **What our tests add.** 25 texts in languages of the period give no signal, nor does a strict dictionary (tests 1 to 22 and 77). One hint remains in favour: paragraphs end as they do in a language (test 109).
+- **What our tests add.** 25 texts in languages of the period give no signal, nor does a strict dictionary (tests 1 to 22 and 77). One hint remains in favour: paragraphs end as they do in a language (test 109), although a text without a message can imitate it with one gesture (test 114).
 
 ### Hypothesis 2. A 15th-century cipher or code
 
@@ -101,7 +101,7 @@ A text in Latin, Italian or another language was transformed with a system that 
 - **For.** Physicians of the time recommended enciphering recipes on women’s health. A “verbose” cipher, in which each letter becomes a syllable, would explain the low entropy and the words with a fixed template.
 - **Against.** The known ciphers of the time are much simpler. After decades of cryptanalysis, no one has recovered a readable text.
 - **Key names.** John Tiltman (1950), Michael Greshko and the Naibbe cipher (2025).
-- **What our tests add.** Neither simple substitution nor almost any of the period ciphers tried fits (tests 1, 2 and 7). The Naibbe gives the shape of the words, but not their sequence (test 28), and attacking the text as if it were one yields nothing readable (test 96).
+- **What our tests add.** Neither simple substitution nor almost any of the period ciphers tried fits (tests 1, 2 and 7). The Naibbe gives the shape of the words, but not their sequence (test 28), attacking the text as if it were one yields nothing readable (test 96) and, by splitting the words, it loses the paragraph endings, which a cipher that respects them does keep (test 115).
 
 ### Hypothesis 3. A meaningless text, generated with a method
 
@@ -110,15 +110,15 @@ Someone produced pages that look like text, with a mechanical or mental techniqu
 - **For.** A Cardan grille (Rugg, 2003) or “self-citation”, copying and modifying words already written (Timm and Schinner, 2019–2020), reproduce many of its statistics.
 - **Against.** It is hard to explain why the vocabulary changes from section to section and why there are five coordinated scribes. A 2026 preprint cannot reproduce all its constraints with these generators either.
 - **Key names.** Gordon Rugg, Torsten Timm, Andreas Schinner and Christophe Parisel (2026).
-- **What our tests add.** A scribe without a message imitates more and more features, but none gives them all: the best gets 4.2 of 8 it was not shown, and the Voynich itself, 7.8 (test 110).
+- **What our tests add.** A scribe without a message imitates more and more features, but none gives them all: the best gets 4.2 of 8 it was not shown, and the Voynich itself, 7.8 (test 110). Copying from what is in sight already gives “topic words” (test 120), and some meaningless magic words put long words with long words as the Voynich does (test 117).
 
 ---
 
-## What we have tested here: 113 tests
+## What we have tested here: 123 tests
 
 This repository tests those hypotheses one by one. Each test has controls that show what the method can detect and, in the most recent ones, a prediction sealed before looking.
 
-**Where we stand.** The Voynich remains unread; a text without a message can imitate more and more of its features, but not yet all at once, and two new hints appear: paragraphs end as they do in a language, and the ink goes with the order of the bifolia obtained from the words. The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).
+**Where we stand.** The Voynich remains unread; two hints in favour of a message lose strength, a cipher like the Naibbe fits less well, and the first real text appears that puts long words with long words as it does: magic words without meaning. The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).
 
 ### Tests 1 to 22 · Is there a language underneath?
 
@@ -331,6 +331,32 @@ A scribe without a message was tested, feature by feature, and we looked for hin
 | 111 | Where are the words used only once, and which words do they resemble? (sealed prediction) | Nearly half are variants of common words, far more than in any real text measured |
 | 112 | Does verse put words of similar length together more than prose? (sealed prediction) | No: neither verse nor manuscripts with their own lines come close to the Voynich |
 | 113 | Does the order of the bifolia recovered in test 107 go with the ink? (sealed prediction) | Yes: the ink changes along that order (the prediction fails); it does not show that this is the order of writing |
+
+</details>
+
+### Tests 114 to 123 · Other authors' ideas, endings, lists and stroke
+
+The questions left by the previous batch were finished, and five ideas published by other authors were checked.
+
+![Folio 22r with the words of the first lines of paragraphs that carry “p” or “f” marked](img/pruebas/114_123_pyf_f22r.jpg)
+
+*Folio 22r, two paragraphs. In blue, the words with “p” or “f”, two tall looped glyphs that appear mostly in the first line: there are none in the other lines of these two paragraphs (test 119). Beinecke MS 408, Yale University Library.*
+
+<details>
+<summary>See the 10 tests</summary>
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 114 | Is one gesture when closing a paragraph enough for a text without a message to end like the Voynich? (sealed prediction) | In the main, yes: joining two words in one of every five closings; but it gets 4 of 6 held-back features |
+| 115 | Does a real text keep those paragraph endings once enciphered? (sealed prediction) | Yes, if the cipher respects the words; the Naibbe loses the rarity in all nine texts and the length in eight (one prediction fails) |
+| 116 | Which pieces are joined in “joined” words, and where? (sealed prediction) | There is no rule: they are the pieces chance would give (two predictions fail) |
+| 117 | Do lists put words of similar length together, as the Voynich does? (sealed prediction) | The lists of names measured do not; the magic words of the Ars notoria do: the first real text to do so (one prediction fails) |
+| 118 | Does stroke thickness also go with the order of the bifolia? (sealed prediction) | No: the stroke does not confirm what the ink said |
+| 119 | Are “p” and “f” other letters in disguise in the first line? (sealed prediction) | In B, no; in A, “p” takes the place of “k”, but in different words (one prediction fails) |
+| 120 | Can a text without a message have “topic words”? (sealed prediction) | Yes: copying from what is in sight is enough |
+| 121 | Do letters change along the line, and only in the Voynich? (sealed prediction) | Yes, in every section; also in verse, but not in prose or in the scribes without a message |
+| 122 | What are the uncertain spaces, and is it odd that so many words split in two? (sealed prediction) | They are truly in between; that words split is mostly chance (two predictions fail) |
+| 123 | Are there “Neal keys” in the first lines? (sealed prediction) | Only in the stars, and much weaker than published: 1.19 times what is expected |
 
 </details>
 

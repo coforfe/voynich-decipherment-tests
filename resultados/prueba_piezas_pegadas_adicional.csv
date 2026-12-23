@@ -1,0 +1,21 @@
+texto,cuenta,comparadas_con,pegadas,valor,otras,p
+Voynich B,principio de línea,mismo largo,424,0.125,0.207036320754717,0.0007998400319936012
+Voynich B,final de línea,mismo largo,424,0.23113207547169812,0.17419292452830187,0.0011997600479904018
+Voynich B,primera línea del párrafo,mismo largo,424,0.25471698113207547,0.3816655660377359,0.0003999200159968006
+Voynich B,línea que cierra el párrafo,mismo largo,424,0.18396226415094338,0.1430962264150943,0.01199760047990402
+Voynich B,última palabra del párrafo,mismo largo,424,0.0660377358490566,0.037077358490566044,0.003199360127974405
+Voynich B,principio de línea,"mismo largo y primera letra, sin p ni f",414,0.10386473429951691,0.15128743961352656,0.0003999200159968006
+Voynich B,final de línea,"mismo largo y primera letra, sin p ni f",414,0.23671497584541062,0.20469178743961353,0.0683863227354529
+Voynich B,primera línea del párrafo,"mismo largo y primera letra, sin p ni f",414,0.2391304347826087,0.25623719806763284,0.3815236952609478
+Voynich B,línea que cierra el párrafo,"mismo largo y primera letra, sin p ni f",414,0.1859903381642512,0.17783381642512078,0.6386722655468906
+Voynich B,última palabra del párrafo,"mismo largo y primera letra, sin p ni f",414,0.06763285024154589,0.05187439613526569,0.11437712457508498
+Voynich A,principio de línea,mismo largo,240,0.14583333333333334,0.21186416666666663,0.006798640271945611
+Voynich A,final de línea,mismo largo,240,0.24166666666666667,0.1983325,0.08678264347130574
+Voynich A,primera línea del párrafo,mismo largo,240,0.2,0.267395,0.011197760447910418
+Voynich A,línea que cierra el párrafo,mismo largo,240,0.1,0.112455,0.5770845830833833
+Voynich A,última palabra del párrafo,mismo largo,240,0.041666666666666664,0.04007833333333333,1
+Voynich A,principio de línea,"mismo largo y primera letra, sin p ni f",240,0.14583333333333334,0.2010175,0.011197760447910418
+Voynich A,final de línea,"mismo largo y primera letra, sin p ni f",240,0.24166666666666667,0.22526833333333335,0.551489702059588
+Voynich A,primera línea del párrafo,"mismo largo y primera letra, sin p ni f",240,0.2,0.17041750000000003,0.20435912817436513
+Voynich A,línea que cierra el párrafo,"mismo largo y primera letra, sin p ni f",240,0.1,0.13583499999999998,0.07318536292741452
+Voynich A,última palabra del párrafo,"mismo largo y primera letra, sin p ni f",240,0.041666666666666664,0.050660833333333335,0.595880823835233

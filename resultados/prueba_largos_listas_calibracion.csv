@@ -1,0 +1,11 @@
+texto,plantado,palabras_medidas,detecta,linea
+Ars notoria (voces mágicas),False,307,0,-0.008821002160393223
+Ars notoria (voces mágicas),True,307,0.43333333333333335,0.11526816688436485
+Lingua ignota (nombres inventados),False,636,0.03333333333333333,-4.715819506891951e-05
+Lingua ignota (nombres inventados),True,636,0.6166666666666667,0.10461570763835742
+Ibn al-Baytar (nombres de plantas y remedios),False,1707,0,0.001855200376905618
+Ibn al-Baytar (nombres de plantas y remedios),True,1707,0.95,0.10064902397150007
+Latín médico en manuscrito,False,14067,0,-0.000284669506342064
+Latín médico en manuscrito,True,14067,1,0.10428582803886585
+"Latín (Plinio, árboles)",False,6830,0.05,-0.0007443806686533037
+"Latín (Plinio, árboles)",True,6830,1,0.10449824741107946

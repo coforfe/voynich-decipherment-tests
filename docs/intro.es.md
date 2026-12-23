@@ -10,7 +10,7 @@ El Manuscrito Voynich es un códice del siglo XV escrito en un alfabeto que no s
 
 *De izquierda a derecha: herbario (folio 2r), zodíaco (71r), sección balneológica (78r), farmacéutica (88r) y recetas (103r). Beinecke MS 408, Yale University Library.*
 
-**Ir a:** [Su historia](#seis-siglos-de-dueños-cartas-y-conjeturas) · [Qué tiene el texto](#parece-un-idioma-pero-no-se-comporta-como-ninguno) · [Tres hipótesis](#tres-explicaciones-compiten-y-ninguna-ha-ganado) · [Nuestras pruebas](#lo-que-hemos-probado-aquí-113-pruebas) · [Soluciones fallidas](#los-titulares-de-descifrado-no-han-resistido-la-revisión) · [Lo último](#dónde-está-hoy-la-investigación) · [Inteligencia artificial](#la-inteligencia-artificial-tampoco-lo-ha-leído) · [Fuentes](#fuentes)
+**Ir a:** [Su historia](#seis-siglos-de-dueños-cartas-y-conjeturas) · [Qué tiene el texto](#parece-un-idioma-pero-no-se-comporta-como-ninguno) · [Tres hipótesis](#tres-explicaciones-compiten-y-ninguna-ha-ganado) · [Nuestras pruebas](#lo-que-hemos-probado-aquí-123-pruebas) · [Soluciones fallidas](#los-titulares-de-descifrado-no-han-resistido-la-revisión) · [Lo último](#dónde-está-hoy-la-investigación) · [Inteligencia artificial](#la-inteligencia-artificial-tampoco-lo-ha-leído) · [Fuentes](#fuentes)
 
 ---
 
@@ -92,7 +92,7 @@ El texto codifica un idioma real, quizá poco documentado por escrito, con una o
 - **A favor.** La ley de Zipf, la distribución de palabras por temas y las diferencias entre los “dialectos” A y B, que recuerdan a dos escribas con hábitos distintos.
 - **En contra.** Ningún idioma conocido tiene una entropía tan baja ni palabras tan repetitivas, y nadie lo ha relacionado de forma convincente con una familia lingüística.
 - **Nombres clave.** William Friedman pensó en una lengua artificial. Hay propuestas basadas en lenguas romances, germánicas o asiáticas, ninguna confirmada.
-- **Lo que añaden nuestras pruebas.** 25 textos en lenguas de la época no dan ninguna señal, y un diccionario estricto tampoco (pruebas 1 a 22 y 77). A favor queda un indicio: los párrafos acaban como en una lengua (prueba 109).
+- **Lo que añaden nuestras pruebas.** 25 textos en lenguas de la época no dan ninguna señal, y un diccionario estricto tampoco (pruebas 1 a 22 y 77). A favor queda un indicio: los párrafos acaban como en una lengua (prueba 109), aunque un texto sin mensaje puede imitarlo con un gesto (prueba 114).
 
 ### Hipótesis 2. Un cifrado o código del siglo XV
 
@@ -101,7 +101,7 @@ Un texto en latín, italiano u otra lengua se transformó con un sistema que se 
 - **A favor.** Los médicos de la época recomendaban cifrar recetas sobre salud femenina. Un cifrado “verboso”, en el que cada letra se convierte en una sílaba, explicaría la baja entropía y las palabras con molde fijo.
 - **En contra.** Los cifrados conocidos de la época son mucho más sencillos. Tras décadas de criptoanálisis, nadie ha recuperado un texto legible.
 - **Nombres clave.** John Tiltman (1950), Michael Greshko y el cifrado Naibbe (2025).
-- **Lo que añaden nuestras pruebas.** No encajan ni la sustitución simple ni casi ninguno de los cifrados de la época que se han probado (pruebas 1, 2 y 7). El Naibbe da la forma de las palabras, pero no su secuencia (prueba 28), y atacar el texto como si lo fuera no da nada legible (prueba 96).
+- **Lo que añaden nuestras pruebas.** No encajan ni la sustitución simple ni casi ninguno de los cifrados de la época que se han probado (pruebas 1, 2 y 7). El Naibbe da la forma de las palabras, pero no su secuencia (prueba 28), atacar el texto como si lo fuera no da nada legible (prueba 96) y, al partir las palabras, pierde los finales de párrafo, que un cifrado que las respete sí conserva (prueba 115).
 
 ### Hipótesis 3. Un texto sin significado, generado con método
 
@@ -110,15 +110,15 @@ Alguien produjo páginas que parecen texto, con una técnica mecánica o mental 
 - **A favor.** Una rejilla de Cardano (Rugg, 2003) o la “autocopia”, que consiste en copiar y modificar palabras ya escritas (Timm y Schinner, 2019–2020), reproducen muchas de sus estadísticas.
 - **En contra.** Cuesta explicar por qué el vocabulario cambia de sección a sección y por qué hay cinco escribas coordinados. Un preprint de 2026 tampoco logra reproducir todas sus restricciones con estos generadores.
 - **Nombres clave.** Gordon Rugg, Torsten Timm, Andreas Schinner y Christophe Parisel (2026).
-- **Lo que añaden nuestras pruebas.** Un escriba sin mensaje imita cada vez más rasgos, pero ninguno los da todos: el mejor acierta 4,2 de 8 que no se le enseñaron, y el propio Voynich, 7,8 (prueba 110).
+- **Lo que añaden nuestras pruebas.** Un escriba sin mensaje imita cada vez más rasgos, pero ninguno los da todos: el mejor acierta 4,2 de 8 que no se le enseñaron, y el propio Voynich, 7,8 (prueba 110). Copiar de lo que se tiene a la vista ya da «palabras de tema» (prueba 120), y unas voces mágicas sin sentido juntan palabras largas con largas como el Voynich (prueba 117).
 
 ---
 
-## Lo que hemos probado aquí: 113 pruebas
+## Lo que hemos probado aquí: 123 pruebas
 
 Este repositorio pone a prueba esas hipótesis una a una. Cada prueba lleva controles que muestran qué puede detectar el método y, en las más recientes, una predicción sellada antes de mirar.
 
-**Dónde estamos.** El Voynich sigue sin leerse; un texto sin mensaje puede imitar cada vez más rasgos suyos, pero todavía no todos a la vez, y aparecen dos indicios nuevos: los párrafos acaban como en una lengua y la tinta acompaña al orden de los pliegos que sale de las palabras. Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).
+**Dónde estamos.** El Voynich sigue sin leerse; dos indicios a favor de un mensaje pierden fuerza, un cifrado como el Naibbe encaja peor, y aparece el primer texto real que junta palabras largas con largas como él: unas voces mágicas sin sentido. Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).
 
 ### Pruebas 1 a 22 · ¿Hay una lengua debajo?
 
@@ -338,6 +338,32 @@ Se puso a prueba un escriba sin mensaje, rasgo por rasgo, y se buscaron indicios
 | 111 | ¿Dónde están las palabras de un solo uso y a cuáles se parecen? (predicción sellada) | Casi la mitad son variantes de palabras comunes, mucho más que en cualquier texto real medido |
 | 112 | ¿Junta el verso palabras de largo parecido más que la prosa? (predicción sellada) | No: ni el verso ni los manuscritos con sus líneas se acercan al Voynich |
 | 113 | ¿Va con la tinta el orden de los pliegos recuperado en la 107? (predicción sellada) | Sí: la tinta cambia a lo largo de ese orden (falla la predicción); no demuestra que sea el de escritura |
+
+</details>
+
+### Pruebas 114 a 123 · Ideas de otros autores, finales, listas y trazo
+
+Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco ideas publicadas por otros autores.
+
+![Folio 22r con las palabras de las primeras líneas de párrafo que llevan «p» o «f» marcadas](img/pruebas/114_123_pyf_f22r.jpg)
+
+*Folio 22r, dos párrafos. En azul, las palabras con «p» o «f», dos signos altos con lazo que aparecen sobre todo en la primera línea: en las demás líneas de estos dos párrafos no hay ninguna (prueba 119). Beinecke MS 408, Yale University Library.*
+
+<details>
+<summary>Ver las 10 pruebas</summary>
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 114 | ¿Basta un gesto al cerrar el párrafo para que un texto sin mensaje acabe como el Voynich? (predicción sellada) | En lo principal, sí: juntar dos palabras en uno de cada cinco cierres; pero acierta 4 de 6 rasgos reservados |
+| 115 | ¿Conserva un texto real cifrado esos finales de párrafo? (predicción sellada) | Sí, si el cifrado respeta las palabras; el Naibbe pierde la rareza en los nueve textos y el largo en ocho (falla una predicción) |
+| 116 | ¿Qué trozos se juntan en las palabras «pegadas», y dónde? (predicción sellada) | No hay regla: son los trozos que daría el azar (fallan dos predicciones) |
+| 117 | ¿Juntan las listas palabras de largo parecido, como el Voynich? (predicción sellada) | Las listas de nombres medidas, no; las voces mágicas del Ars notoria, sí: primer texto real que lo hace (falla una predicción) |
+| 118 | ¿Va también el grosor del trazo con el orden de los pliegos? (predicción sellada) | No: el trazo no confirma lo que decía la tinta |
+| 119 | ¿Son «p» y «f» otras letras disfrazadas en la primera línea? (predicción sellada) | En el B, no; en el A, la «p» ocupa el sitio de la «k», pero en otras palabras (falla una predicción) |
+| 120 | ¿Puede un texto sin mensaje tener «palabras de tema»? (predicción sellada) | Sí: basta con copiar de lo que se tiene a la vista |
+| 121 | ¿Cambian las letras a lo largo de la línea, y solo en el Voynich? (predicción sellada) | Sí, en todas las secciones; también en el verso, pero no en la prosa ni en los escribas sin mensaje |
+| 122 | ¿Qué son los espacios dudosos, y es raro que tantas palabras se partan en dos? (predicción sellada) | Son intermedios de verdad; que se partan es, sobre todo, cosa del azar (fallan dos predicciones) |
+| 123 | ¿Hay «claves de Neal» en las primeras líneas? (predicción sellada) | Solo en las estrellas, y mucho más débiles de lo publicado: 1,19 veces lo esperado |
 
 </details>
 

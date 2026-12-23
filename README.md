@@ -1,4 +1,4 @@
-# Voynich Manuscript: 113 reproducible decipherment tests
+# Voynich Manuscript: 123 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-*Last updated: 22 December 2026, after test 113. This summary is revised as the analysis progresses; the latest
+*Last updated: 23 December 2026, after test 123. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
@@ -20,7 +20,9 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   - Word order is weak.
   - Each line works as a unit.
   - Near-identical words repeat far more often than in any language.
-  - Paragraphs, however, end as they do in a language: in longer and rarer words (test 109).
+  - Paragraphs, however, end as they do in a language: in longer and rarer words (test 109). A cipher keeps this only if it respects the words (test 115), and a text without a message can imitate it with
+    one gesture (test 114).
+  - A long word attracts another long one beside it. No meaningful text measured reaches that strength; some meaningless magic words, those of the *Ars notoria*, do (test 117).
 - **Line initials are linked.** tavie described this earlier, in 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); it is
   confirmed here independently. The first glyph of each line depends on that of the line before: repeats
   are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
@@ -45,13 +47,42 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. And the ink changes along the order obtained from the words. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 113 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 123 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+---
+
+### Tests 114 to 123 · 23 December 2026
+
+![Folio 22r with the words of the first lines of paragraphs that carry “p” or “f” marked](docs/img/pruebas/114_123_pyf_f22r.jpg)
+
+*Folio 22r, two paragraphs. In blue, the words with “p” or “f”, two tall looped glyphs that appear mostly in the first line: there are none in the other lines of these two paragraphs (test 119). Beinecke MS 408, Yale University Library.*
+
+**In one sentence:** the Voynich remains unread; two hints in favour of a message lose strength, a cipher like the Naibbe fits less well, and the first real text appears that puts long words with long words as it does: magic
+words without meaning.
+
+- **Some magic words do what no measured language does.** Those of the *Ars notoria*, invented for reciting, put long words with long words as the Voynich does. The plant names of a real list do not. There are only 392 words: it needs
+  repeating with others (test 117).
+- **Two hints of a message no longer count on their own.** A scribe without a message can end paragraphs in rare, long words with a single gesture (test 114) and have “topic words” if it copies from what is in sight (test 120).
+- **If there is a cipher, it respects the words.** Those that do keep the paragraph endings of nine real texts; the Naibbe, which splits them, loses the rarity in all and the length in eight (test 115).
+- **The line behaves like a line of verse, not like prose cut at the margin.** Some letters pull to the left and others to the right, in every section. Neither prose nor the scribes without a message do this (test 121).
+- **“p” is not a letter in disguise in Voynich B.** In A it takes the place of “k” in the first line, though in different words (test 119).
+- **Three things were mostly chance or rules already known:** that so many words split in two (test 122), the pieces of double words (test 116) and most of the “Neal keys”, which stand at 1.19 times what is expected and only in the
+  stars (test 123).
+- **The stroke does not confirm the order of the bifolia** that does go with the ink (test 118).
+
+**Predictions that failed.** Seven of 28, in five tests: one in 115, two in 116, one in 117, one in 119 and two in 122.
+
+**What cannot be claimed.** That the Voynich is a magical or invented text: a single short list is not enough. Nor that there is no message: no scribe without a message gives the endings, the topic words and the order within the line all at once.
+
+**Where they come from.** Tests 119 to 123 check ideas of other authors: Stafford, Feaster and Zattera (2022), Montemurro and Zanette (2013), Rozanova and Temerev (2026), and Philip Neal and Nick Pelling.
+
+**Next.** Measure other words invented for reciting, and look for a cipher that respects the words and also gives the other oddities of the text.
 
 ---
 
@@ -357,6 +388,25 @@ A scribe without a message was tested, feature by feature, and we looked for hin
 | 112 | Does verse put words of similar length together more than prose? (sealed prediction) | No: neither verse nor manuscripts with their own lines come close to the Voynich |
 | 113 | Does the order of the bifolia recovered in test 107 go with the ink? (sealed prediction) | Yes: the ink changes along that order (the prediction fails); it does not show that this is the order of writing |
 
+---
+
+### 114 to 123 · Other authors' ideas, endings, lists and stroke
+
+The questions left by the previous batch were finished, and five ideas published by other authors were checked. [Image and conclusions](#tests-114-to-123--23-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 114 | Is one gesture when closing a paragraph enough for a text without a message to end like the Voynich? (sealed prediction) | In the main, yes: joining two words in one of every five closings; but it gets 4 of 6 held-back features |
+| 115 | Does a real text keep those paragraph endings once enciphered? (sealed prediction) | Yes, if the cipher respects the words; the Naibbe loses the rarity in all nine texts and the length in eight (one prediction fails) |
+| 116 | Which pieces are joined in “joined” words, and where? (sealed prediction) | There is no rule: they are the pieces chance would give (two predictions fail) |
+| 117 | Do lists put words of similar length together, as the Voynich does? (sealed prediction) | The lists of names measured do not; the magic words of the Ars notoria do: the first real text to do so (one prediction fails) |
+| 118 | Does stroke thickness also go with the order of the bifolia? (sealed prediction) | No: the stroke does not confirm what the ink said |
+| 119 | Are “p” and “f” other letters in disguise in the first line? (sealed prediction) | In B, no; in A, “p” takes the place of “k”, but in different words (one prediction fails) |
+| 120 | Can a text without a message have “topic words”? (sealed prediction) | Yes: copying from what is in sight is enough |
+| 121 | Do letters change along the line, and only in the Voynich? (sealed prediction) | Yes, in every section; also in verse, but not in prose or in the scribes without a message |
+| 122 | What are the uncertain spaces, and is it odd that so many words split in two? (sealed prediction) | They are truly in between; that words split is mostly chance (two predictions fail) |
+| 123 | Are there “Neal keys” in the first lines? (sealed prediction) | Only in the stars, and much weaker than published: 1.19 times what is expected |
+
 ![What remains](docs/img/remains.jpg)
 
 *The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*
@@ -398,7 +448,9 @@ A scribe without a message was tested, feature by feature, and we looked for hin
    - A long word attracts another long one right next to it, and a short one another short one, in A, in B and in every section of B. The sign
      was already published by Gaskell and Bowern (2022); what is new is that it comes neither from the page nor from the line, and that it is
      more than three times the size found in 26 real texts. Half of it goes with the letters that touch (test 103). A text without a message can reach it, but only
-     with a gesture added on purpose: preferring words about as long as the previous one (test 104). Verse and manuscripts with their own lines do not come close either (test 112).
+     with a gesture added on purpose: preferring words about as long as the previous one (test 104). Verse and manuscripts with their own lines do not come close either (test 112). The
+     magic words of the *Ars notoria* do: of the texts written by people that were measured, the only one to reach it (test 117).
+   - Some letters pull to the beginning of the line and others to the end, in every section; it also happens in verse, but not in prose (test 121).
    - Tuning the generator without a message on 24 visible features does not bring it closer to the Voynich in eight others it was not shown: it gets
      3.8 right, about the same as before. Above all, it repeats rare words too often (test 105). Another scribe without a message does give as many
      words used once, but it still fails half of the features it was not shown (test 110).
@@ -408,7 +460,7 @@ A scribe without a message was tested, feature by feature, and we looked for hin
    - In Currier B the line that closes a paragraph ends more often in «y» and less in «m», mostly in scribe 3's stars
      (tests 73 and 81). The last word of each paragraph is rarer than mid-line words and begins and ends differently, but throughout the book:
      it does not indicate that the stars are a list of entries (test 108). Something similar happens in real texts, and not in the generators
-     without a message tested (test 109).
+     without a message tested (test 109), unless they are given a gesture for it (test 114). The Naibbe cipher loses it (test 115).
 4. **Line initials are linked** (tests 39 and 47–76). tavie described the effect earlier, in August 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); until 21 December 2026 this README wrongly called it «new».
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
@@ -473,7 +525,7 @@ A scribe without a message was tested, feature by feature, and we looked for hin
 | [`docs/intro.md`](docs/intro.md) | Introduction: the manuscript, its history, the hypotheses and all the tests; a good place to start |
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 113 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 123 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
