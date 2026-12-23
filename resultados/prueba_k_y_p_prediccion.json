@@ -1,0 +1,629 @@
+{
+ "prueba": 126,
+ "fecha": "2026-12-23T15:35:33+01:00",
+ "script_sha256": "479e51ec5cdfb963df24ed9eac7bfecace4f1fed7bf5ed480fecb0833c92309f",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "umbrales": {
+  "A": {
+   "corte": -1.5681845875774492,
+   "cuenta_minima": 0.7033876921515381,
+   "cuenta_maxima": 1.5300407670672445
+  },
+  "B": {
+   "corte": -1.6087571954747264,
+   "cuenta_minima": 0.7219618180598989,
+   "cuenta_maxima": 1.4462188941889078
+  }
+ },
+ "motor_119_sha256": "fb8015aed629fc49feed88712c06fc1d5fb73dc11f61da56746b2761061ced09",
+ "controles": [
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "ke",
+   "n": 12,
+   "casos": 87.66666666666667,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.13662517484461079,
+   "cuenta": 1.012046021284958,
+   "gana": {
+    "ke": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "kee",
+   "n": 12,
+   "casos": 37.75,
+   "acierta": 1,
+   "pasa": 0.8333333333333334,
+   "pasa_y_acierta": 0.8333333333333334,
+   "encaje": -0.3580179445610572,
+   "cuenta": 1.0029561049274633,
+   "gana": {
+    "kee": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "kC",
+   "n": 12,
+   "casos": 55.083333333333336,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": -0.11408641873014853,
+   "cuenta": 1.0229701349213256,
+   "gana": {
+    "kC": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "tC",
+   "n": 12,
+   "casos": 41.833333333333336,
+   "acierta": 1,
+   "pasa": 0.6666666666666666,
+   "pasa_y_acierta": 0.6666666666666666,
+   "encaje": 0.045987165608416834,
+   "cuenta": 1.4090946686606496,
+   "gana": {
+    "tC": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "T",
+   "n": 12,
+   "casos": 72.25,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.0478392353934618,
+   "cuenta": 0.8895702403210991,
+   "gana": {
+    "T": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "K",
+   "n": 12,
+   "casos": 40.083333333333336,
+   "acierta": 1,
+   "pasa": 0.8333333333333334,
+   "pasa_y_acierta": 0.8333333333333334,
+   "encaje": -0.16808754332512876,
+   "cuenta": 0.9703738867823783,
+   "gana": {
+    "K": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "ko",
+   "n": 12,
+   "casos": 42.583333333333336,
+   "acierta": 1,
+   "pasa": 0.9166666666666666,
+   "pasa_y_acierta": 0.9166666666666666,
+   "encaje": -0.18781429364700117,
+   "cuenta": 1.1195001636184256,
+   "gana": {
+    "ko": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "ka",
+   "n": 12,
+   "casos": 55.25,
+   "acierta": 1,
+   "pasa": 0.6666666666666666,
+   "pasa_y_acierta": 0.6666666666666666,
+   "encaje": 0.05993450248321682,
+   "cuenta": 0.947408360122712,
+   "gana": {
+    "ka": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "plantado",
+   "verdad": "Ce",
+   "n": 12,
+   "casos": 107.66666666666667,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.28121559730254314,
+   "cuenta": 0.9995757561707369,
+   "gana": {
+    "Ce": 12
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "tC",
+   "n": 1,
+   "casos": 65,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 1.4633746546838786,
+   "cuenta": NaN,
+   "gana": {
+    "kC": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "kC",
+   "n": 1,
+   "casos": 35,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 1.5840646063530937,
+   "cuenta": NaN,
+   "gana": {
+    "ke": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "ke",
+   "n": 1,
+   "casos": 51,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -3.555789357229717,
+   "cuenta": NaN,
+   "gana": {
+    "kC": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "to",
+   "n": 1,
+   "casos": 49,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -3.360340362857798,
+   "cuenta": NaN,
+   "gana": {
+    "keo": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "ko",
+   "n": 1,
+   "casos": 46,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -4.070603561638919,
+   "cuenta": NaN,
+   "gana": {
+    "keo": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "da",
+   "n": 1,
+   "casos": 205,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 0.9434628129287752,
+   "cuenta": NaN,
+   "gana": {
+    "a": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "Co",
+   "n": 1,
+   "casos": 212,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -1.8547041831013686,
+   "cuenta": NaN,
+   "gana": {
+    "o": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "So",
+   "n": 1,
+   "casos": 153,
+   "acierta": 0,
+   "pasa": 1,
+   "pasa_y_acierta": 0,
+   "encaje": 0.9067860896897812,
+   "cuenta": 0.7087004210451826,
+   "gana": {
+    "Co": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "ol",
+   "n": 1,
+   "casos": 322,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -4.950945152864431,
+   "cuenta": 0.18466505752170834,
+   "gana": {
+    "or": 1
+   }
+  },
+  {
+   "texto": "A",
+   "tipo": "corriente",
+   "verdad": "Se",
+   "n": 1,
+   "casos": 115,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 1.8994315208603965,
+   "cuenta": 0.43565326222996065,
+   "gana": {
+    "C": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "ke",
+   "n": 12,
+   "casos": 456.3333333333333,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": -0.14289678229268313,
+   "cuenta": 1.0211350952469511,
+   "gana": {
+    "ke": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "kee",
+   "n": 12,
+   "casos": 266.6666666666667,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.26836430309003223,
+   "cuenta": 1.0440885665243804,
+   "gana": {
+    "kee": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "kC",
+   "n": 12,
+   "casos": 66.16666666666667,
+   "acierta": 1,
+   "pasa": 0.9166666666666666,
+   "pasa_y_acierta": 0.9166666666666666,
+   "encaje": -0.05590772037722935,
+   "cuenta": 1.0527666191158493,
+   "gana": {
+    "kC": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "tC",
+   "n": 12,
+   "casos": 42.416666666666664,
+   "acierta": 1,
+   "pasa": 0.75,
+   "pasa_y_acierta": 0.75,
+   "encaje": -0.5813931567142254,
+   "cuenta": 1.2811157896617642,
+   "gana": {
+    "tC": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "T",
+   "n": 12,
+   "casos": 61.25,
+   "acierta": 1,
+   "pasa": 0.6666666666666666,
+   "pasa_y_acierta": 0.6666666666666666,
+   "encaje": -0.7554780343780244,
+   "cuenta": 0.8922814104126553,
+   "gana": {
+    "T": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "K",
+   "n": 12,
+   "casos": 102.83333333333333,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": -0.12859285237811782,
+   "cuenta": 0.9141694579441382,
+   "gana": {
+    "K": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "ko",
+   "n": 12,
+   "casos": 33.416666666666664,
+   "acierta": 1,
+   "pasa": 0.6666666666666666,
+   "pasa_y_acierta": 0.6666666666666666,
+   "encaje": -0.38717234714511833,
+   "cuenta": 1.01697469763871,
+   "gana": {
+    "ko": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "ka",
+   "n": 12,
+   "casos": 425.5,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.08370082607996639,
+   "cuenta": 0.9527543581500365,
+   "gana": {
+    "ka": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "te",
+   "n": 12,
+   "casos": 182.5,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.1149256050057037,
+   "cuenta": 0.9836195801145509,
+   "gana": {
+    "te": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "plantado",
+   "verdad": "Ce",
+   "n": 12,
+   "casos": 541.5,
+   "acierta": 1,
+   "pasa": 1,
+   "pasa_y_acierta": 1,
+   "encaje": 0.10624251886322196,
+   "cuenta": 1.0409682919219652,
+   "gana": {
+    "Ce": 12
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "tC",
+   "n": 1,
+   "casos": 108,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 0.4639284523061189,
+   "cuenta": 1.9827797928485311,
+   "gana": {
+    "ke": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "kC",
+   "n": 1,
+   "casos": 135,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 0.24673533665075986,
+   "cuenta": 1.7015966433495677,
+   "gana": {
+    "ke": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "ke",
+   "n": 1,
+   "casos": 471,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -0.9756426124478921,
+   "cuenta": NaN,
+   "gana": {
+    "te": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "to",
+   "n": 1,
+   "casos": 63,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -0.4634030035577279,
+   "cuenta": -0.23569864963024115,
+   "gana": {
+    "keo": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "ko",
+   "n": 1,
+   "casos": 55,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -5.470897141398321,
+   "cuenta": 9.825268040424664,
+   "gana": {
+    "ka": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "ka",
+   "n": 1,
+   "casos": 354,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -1.1734517433900766,
+   "cuenta": NaN,
+   "gana": {
+    "ta": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "da",
+   "n": 1,
+   "casos": 447,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -3.4058358709376666,
+   "cuenta": 1.0545812684156548,
+   "gana": {
+    "a": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "Co",
+   "n": 1,
+   "casos": 115,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -5.670561855390753,
+   "cuenta": NaN,
+   "gana": {
+    "Ceo": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "So",
+   "n": 1,
+   "casos": 83,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -1.6955865114103386,
+   "cuenta": -0.16367384103488936,
+   "gana": {
+    "Co": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "ol",
+   "n": 1,
+   "casos": 475,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": -3.953784498524916,
+   "cuenta": NaN,
+   "gana": {
+    "y": 1
+   }
+  },
+  {
+   "texto": "B",
+   "tipo": "corriente",
+   "verdad": "Se",
+   "n": 1,
+   "casos": 415,
+   "acierta": 0,
+   "pasa": 0,
+   "pasa_y_acierta": 0,
+   "encaje": 1.1931236395873572,
+   "cuenta": -0.2915059758449817,
+   "gana": {
+    "Ce": 1
+   }
+  }
+ ],
+ "lo_ya_visto": "Prueba 119: en las primeras líneas del A hay la mitad de las k esperadas y las t normales; en el B no faltan k ni t. Las k que faltan iban sobre todo ante e y a; las p que sobran van ante ch. Cambiar solo la letra no da un disfraz en el B; en el A pasa «k o t» por poco. No se ha probado ningún cambio del grupo entero, ni se ha mirado la segunda línea.",
+ "regla": "con la cadena de más puntos: el grupo tiene EQUIVALENTE si\n  1. el encaje llega al 5 % más bajo de los cambios plantados y la cuenta cae en su 95 % central;\n  2. y al repetirlo en dos mitades de las páginas (una sí y otra no), esa cadena queda entre las tres primeras en las dos.\n",
+ "prediccion": [
+  "En el Voynich A, «pch» no tiene un equivalente que pase la regla.",
+  "En el Voynich B, tampoco.",
+  "En el Voynich A, la «k» que falta en la primera línea no se recupera en la segunda: su razón no pasa de 1 con claridad (el intervalo no queda entero por encima de 1)."
+ ]
+}

@@ -100,3 +100,5 @@ prueba	archivo	sha256	fecha	sellado
 116	resultados/prueba_piezas_pegadas_v2_al_registrar.py.txt	0ab151b81a18b7c4ee428ccb3c9c2ea868e453cd614d8d8d224c6dfc8350a30e	2026-12-23T12:23:53+01:00	commit local propio, antes de comprobar
 124	resultados/prueba_escriba_linea_prediccion.json	46dc00506ee1ee4dbc3efd3ea1c47908a027b324e67d5495077f7dc511ea2b8f	2026-12-23T15:39:01+01:00	commit local propio, antes de comprobar
 124	resultados/prueba_escriba_linea_al_registrar.py.txt	9554c6ce969dc7bb1daaba469fd1f70edaac54d75461263049e79c09da375beb	2026-12-23T15:39:01+01:00	commit local propio, antes de comprobar
+126	resultados/prueba_k_y_p_prediccion.json	d5a53b375730785aa8f5eb758a2b38e2861f695efac8904a25335d6fa27da642	2026-12-23T15:39:01+01:00	commit local propio, antes de comprobar
+126	resultados/prueba_k_y_p_al_registrar.py.txt	479e51ec5cdfb963df24ed9eac7bfecace4f1fed7bf5ed480fecb0833c92309f	2026-12-23T15:39:01+01:00	commit local propio, antes de comprobar
