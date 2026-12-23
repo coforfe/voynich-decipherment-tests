@@ -1,0 +1,15 @@
+{
+ "prueba": 116,
+ "fecha": "2026-12-23T12:18:37+01:00",
+ "script_sha256": "119d43007c6ffbfc21956b728980cc3aea3252bf7c52fd7be692dd4f3199118d",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "motor_122_sha256": "c0005fc1601a3f176aa7d60c2586e81de66c387617f42a979ac2e89c1755cc57",
+ "lo_ya_visto": "Prueba 111: las pegadas son el 14 % de las únicas del B y el 12 % del A; las únicas en general abundan en los dos extremos de la línea. Prueba 122: la costura de las pegadas es como la de las falsas. No se ha mirado qué piezas son ni dónde están.",
+ "regla": "Hay regla de piezas en un texto si «diez primeras» o «diez segundas» da p < 0,005 (dos cuentas) y el acuerdo entre folios pares e impares da p < 0,01. Hay sitio propio si alguno de los cinco da p < 0,002.",
+ "prediccion": [
+  "En el Voynich B hay regla de piezas: las primeras se concentran más que en las falsas, y pares e impares están de acuerdo.",
+  "Las pegadas no tienen sitio propio frente a las demás palabras únicas, ni en el B ni en el A.",
+  "Las líneas con pegadas no están más cargadas que las de otras únicas (p >= 0,01)."
+ ]
+}

@@ -90,3 +90,5 @@ prueba	archivo	sha256	fecha	sellado
 114	resultados/prueba_gesto_cierre_al_registrar.py.txt	15c0e4df97d8374946da47a8c19b6c976554d7f6213ed238ae54377ab22cf8dc	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
 115	resultados/prueba_cierre_cifrado_prediccion.json	c861739154c71568b9ad0ace7331abec2711e246fa7be694778436533776af47	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
 115	resultados/prueba_cierre_cifrado_al_registrar.py.txt	c2679a732193241c740e9f173141a5d4f5fd911e548cf1e8f3cbfa6403037578	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
+116	resultados/prueba_piezas_pegadas_prediccion.json	99341d963f8d6e4272004a4734a85977a59343d871dda332abe2cf210408df1f	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
+116	resultados/prueba_piezas_pegadas_al_registrar.py.txt	119d43007c6ffbfc21956b728980cc3aea3252bf7c52fd7be692dd4f3199118d	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
