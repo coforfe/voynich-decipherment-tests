@@ -1,0 +1,88 @@
+{
+ "prueba": 123,
+ "fecha": "2026-12-23T11:54:32+01:00",
+ "script_sha256": "f40956520937d3df5d06930d619d66cdab1af4ff292eef52dd775bf063a3bc94",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "potencia": [
+  {
+   "grupo": "estrellas",
+   "plantado": 1,
+   "detecta": 0.05,
+   "veces": 1.0257165773942738,
+   "esperadas": 95.9403125,
+   "lineas": 285
+  },
+  {
+   "grupo": "estrellas",
+   "plantado": 1.25,
+   "detecta": 1.0,
+   "veces": 1.2501887774605196,
+   "esperadas": 95.678,
+   "lineas": 285
+  },
+  {
+   "grupo": "estrellas",
+   "plantado": 1.5,
+   "detecta": 1.0,
+   "veces": 1.4777771515528937,
+   "esperadas": 97.379875,
+   "lineas": 285
+  },
+  {
+   "grupo": "resto del B",
+   "plantado": 1,
+   "detecta": 0.0,
+   "veces": 1.009106400857594,
+   "esperadas": 90.511625,
+   "lineas": 190
+  },
+  {
+   "grupo": "resto del B",
+   "plantado": 1.25,
+   "detecta": 1.0,
+   "veces": 1.2444427044031348,
+   "esperadas": 91.1736875,
+   "lineas": 190
+  },
+  {
+   "grupo": "resto del B",
+   "plantado": 1.5,
+   "detecta": 1.0,
+   "veces": 1.4731179604044449,
+   "esperadas": 92.83743750000001,
+   "lineas": 190
+  },
+  {
+   "grupo": "Voynich A",
+   "plantado": 1,
+   "detecta": 0.0,
+   "veces": 1.0075802425553009,
+   "esperadas": 73.118375,
+   "lineas": 216
+  },
+  {
+   "grupo": "Voynich A",
+   "plantado": 1.25,
+   "detecta": 1.0,
+   "veces": 1.2419907387335507,
+   "esperadas": 74.129125,
+   "lineas": 216
+  },
+  {
+   "grupo": "Voynich A",
+   "plantado": 1.5,
+   "detecta": 1.0,
+   "veces": 1.4693256505263752,
+   "esperadas": 75.38175,
+   "lineas": 216
+  }
+ ],
+ "lo_ya_visto": "Publicado (Pelling, 2020 y 2026), en las estrellas: 5,4 % de parejas frente a 2,7 %; a la izquierda, -dy en el 41 % frente al 32 % de las palabras con p o f; a la derecha, o- o qo- en el 61 % frente al 52 %. Al calibrar se ha usado cuántas palabras con p o f hay en cada línea y en qué parte suelen estar, no si van seguidas. Las parejas esperadas en las estrellas con el nulo de línea y sitio son unas 96; como Pelling contó 126, la relación rondará 1,3.",
+ "regla": "Hay clave de Neal en un grupo si p < 0,01 con el nulo de línea y sitio.",
+ "prediccion": [
+  "En las estrellas hay clave (p < 0,01), pero queda por debajo de 1,5 veces lo esperado: parte del doble publicado viene de la línea y del sitio.",
+  "No la hay en los tres grupos: falla al menos uno de los otros dos.",
+  "En las primeras líneas de las estrellas, las palabras con k o t no van más seguidas de lo esperado (p >= 0,01)."
+ ]
+}
