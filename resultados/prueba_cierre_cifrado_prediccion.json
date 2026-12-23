@@ -1,0 +1,15 @@
+{
+ "prueba": 115,
+ "fecha": "2026-12-23T12:17:24+01:00",
+ "script_sha256": "c2679a732193241c740e9f173141a5d4f5fd911e548cf1e8f3cbfa6403037578",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "motor_109_sha256": "9bc59f02bf8d96038c8f8654ce8f78af599af7b8998e5ecaae241d8036f16eac",
+ "lo_ya_visto": "Prueba 109: los mismos textos, sin cifrar. Al calibrar solo se han medido los textos cifrados con los finales de párrafo cambiados por palabras de en medio.",
+ "regla": "Un sistema conserva los finales en un texto si, teniéndolos el texto sin cifrar (p < 0,01), los tiene el cifrado (mediana de cinco claves).",
+ "prediccion": [
+  "Con una pieza por letra se conservan los dos rasgos en todos los textos que tienen los dos sin cifrar, menos uno como mucho.",
+  "Con tres piezas por letra se conserva el largo, pero la rareza se pierde en la mayoría: casi todas las palabras pasan a ser únicas.",
+  "Con el Naibbe se pierden los dos rasgos a la vez en la mayoría de los textos."
+ ]
+}
