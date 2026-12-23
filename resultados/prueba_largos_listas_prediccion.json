@@ -1,0 +1,85 @@
+{
+ "prueba": 117,
+ "fecha": "2026-12-23T12:19:07+01:00",
+ "script_sha256": "03ca752976ef1669e865e11759b52f6f5472f8ad02170f5f32ea318da05214ba",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "potencia": [
+  {
+   "texto": "Ars notoria (voces mágicas)",
+   "plantado": false,
+   "palabras_medidas": 307,
+   "detecta": 0,
+   "linea": -0.008821002160393223
+  },
+  {
+   "texto": "Ars notoria (voces mágicas)",
+   "plantado": true,
+   "palabras_medidas": 307,
+   "detecta": 0.43333333333333335,
+   "linea": 0.11526816688436485
+  },
+  {
+   "texto": "Lingua ignota (nombres inventados)",
+   "plantado": false,
+   "palabras_medidas": 636,
+   "detecta": 0.03333333333333333,
+   "linea": -4.715819506891951e-05
+  },
+  {
+   "texto": "Lingua ignota (nombres inventados)",
+   "plantado": true,
+   "palabras_medidas": 636,
+   "detecta": 0.6166666666666667,
+   "linea": 0.10461570763835742
+  },
+  {
+   "texto": "Ibn al-Baytar (nombres de plantas y remedios)",
+   "plantado": false,
+   "palabras_medidas": 1707,
+   "detecta": 0,
+   "linea": 0.001855200376905618
+  },
+  {
+   "texto": "Ibn al-Baytar (nombres de plantas y remedios)",
+   "plantado": true,
+   "palabras_medidas": 1707,
+   "detecta": 0.95,
+   "linea": 0.10064902397150007
+  },
+  {
+   "texto": "Latín médico en manuscrito",
+   "plantado": false,
+   "palabras_medidas": 14067,
+   "detecta": 0,
+   "linea": -0.000284669506342064
+  },
+  {
+   "texto": "Latín médico en manuscrito",
+   "plantado": true,
+   "palabras_medidas": 14067,
+   "detecta": 1,
+   "linea": 0.10428582803886585
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "plantado": false,
+   "palabras_medidas": 6830,
+   "detecta": 0.05,
+   "linea": -0.0007443806686533037
+  },
+  {
+   "texto": "Latín (Plinio, árboles)",
+   "plantado": true,
+   "palabras_medidas": 6830,
+   "detecta": 1,
+   "linea": 0.10449824741107946
+  }
+ ],
+ "lo_ya_visto": "Pruebas 103 y 112: Voynich B +0,11 en el nivel de línea; prosa y verso, nada. Plinio y los manuscritos médicos forman parte de textos ya medidos juntos; las tres listas no se han medido.",
+ "regla": "Alcanza al Voynich si p < 0,01 en el nivel de línea y el valor llega a 0,055. Por debajo, si no llega al 2,5 % más bajo de 200 trozos del Voynich B del mismo tamaño. Si no, no se puede decir.",
+ "prediccion": [
+  "Ninguna de las tres listas alcanza al Voynich B.",
+  "Los dos textos técnicos tampoco, y quedan por debajo de sus trozos."
+ ]
+}
