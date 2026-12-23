@@ -1,0 +1,88 @@
+{
+ "prueba": 118,
+ "fecha": "2026-12-23T12:20:13+01:00",
+ "script_sha256": "5306d3f0ffb7f9bf84e2065e677f3c4aec09087f50c54006f88fb556d0597011",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "pliegos": 21,
+ "potencia": [
+  {
+   "cambio_en": "los tres rasgos",
+   "parte": 0.0,
+   "tres": 0.015,
+   "grosor": 0.025,
+   "alguna": 0.035
+  },
+  {
+   "cambio_en": "los tres rasgos",
+   "parte": 0.2,
+   "tres": 0.64,
+   "grosor": 0.3325,
+   "alguna": 0.69
+  },
+  {
+   "cambio_en": "los tres rasgos",
+   "parte": 0.35,
+   "tres": 0.9475,
+   "grosor": 0.6675,
+   "alguna": 0.965
+  },
+  {
+   "cambio_en": "los tres rasgos",
+   "parte": 0.5,
+   "tres": 0.9975,
+   "grosor": 0.9375,
+   "alguna": 0.9975
+  },
+  {
+   "cambio_en": "los tres rasgos",
+   "parte": 0.7,
+   "tres": 1.0,
+   "grosor": 1.0,
+   "alguna": 1.0
+  },
+  {
+   "cambio_en": "solo el grosor",
+   "parte": 0.0,
+   "tres": 0.0225,
+   "grosor": 0.0125,
+   "alguna": 0.0275
+  },
+  {
+   "cambio_en": "solo el grosor",
+   "parte": 0.2,
+   "tres": 0.1925,
+   "grosor": 0.2825,
+   "alguna": 0.33
+  },
+  {
+   "cambio_en": "solo el grosor",
+   "parte": 0.35,
+   "tres": 0.5725,
+   "grosor": 0.6825,
+   "alguna": 0.75
+  },
+  {
+   "cambio_en": "solo el grosor",
+   "parte": 0.5,
+   "tres": 0.8975,
+   "grosor": 0.93,
+   "alguna": 0.9575
+  },
+  {
+   "cambio_en": "solo el grosor",
+   "parte": 0.7,
+   "tres": 1.0,
+   "grosor": 1.0,
+   "alguna": 1.0
+  }
+ ],
+ "motor_113_sha256": "dd7357a88645daa4f1161324f6e79887f6975fb2d72d9ae60cfd481c6900f6db",
+ "seriacion_sha256": "34ab15dc752b4217c5cd9ba8a09fc293c9c44e9096715a80891f0b828538f50c",
+ "rasgos_sha256": "074f73da6fc9105539d1349cfbf72c9c75a76ab9312022c8bd0115f0173ba7d8",
+ "lo_ya_visto": "Prueba 91: la claridad de la tinta (z 3,5) y el grosor del trazo (z 3,1) van por pliegos. Prueba 113: el matiz de la tinta va con el orden (p 0,0015), y con el sitio de hoy descontado baja a p 0,053. El grosor, el alto y el renglón no se han cruzado con el orden.",
+ "regla": "Sí si alguna de las dos cuentas da p < 0,025 al azar y p <= 0,10 dentro de los cuadernillos.",
+ "prediccion": [
+  "El orden recuperado no va con la escritura (ninguna de las dos cuentas pasa la regla)."
+ ]
+}
