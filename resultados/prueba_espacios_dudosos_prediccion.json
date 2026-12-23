@@ -1,0 +1,21 @@
+{
+ "prueba": 122,
+ "fecha": "2026-12-23T11:55:04+01:00",
+ "script_sha256": "c0005fc1601a3f176aa7d60c2586e81de66c387617f42a979ac2e89c1755cc57",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "textos_reales": {
+  "veces": [
+   0.6753812636165577,
+   4.451129211403184
+  ]
+ },
+ "lo_ya_visto": "Publicado: los espacios dudosos quedan a mitad de camino (0,49) entre dentro de palabra (1) y pareja al azar (0) (Rozanova y Temerev, 2026); el 37 % de las palabras distintas es partible (Zattera, 2022). Prueba 111: 14 % de las únicas del B y 12 % del A son pegadas, y sus dos trozos casi nunca salen seguidos en otro sitio. Los controles usan el Voynich sin los espacios dudosos, así que se han visto los valores de sus espacios seguros; los dudosos y las costuras, no.",
+ "regla": "Las palabras partibles son cosa del azar si las verdaderas no llegan a 1,5 veces las falsas. Los dudosos esconden palabras enteras si «B» sale con p < 0,01 y dos veces o más lo de los seguros.",
+ "prediccion": [
+  "En el Voynich B las palabras partibles verdaderas no llegan a 1,5 veces las falsas: que tantas se partan es cosa de sus pocas letras y su regularidad.",
+  "Al unir un espacio dudoso sale una palabra existente dos veces o más lo que en los espacios seguros iguales (p < 0,01), en el B.",
+  "En el B, la costura de las palabras pegadas se parece más a un espacio dudoso que al interior de una palabra.",
+  "Los espacios dudosos del B no se amontonan en la segunda mitad de la línea (z < 3)."
+ ]
+}
