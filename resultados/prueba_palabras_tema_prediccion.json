@@ -1,0 +1,56 @@
+{
+ "prueba": 120,
+ "fecha": "2026-12-23T11:55:16+01:00",
+ "script_sha256": "6b033e3196dc76ca925240bd5b986a74ef4ffdd82c27ce1b857e11f4b530bb30",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "medias": {
+  "texto real · todos": {
+   "altura": 0.21097274258280935,
+   "escala_mediana": 550.0
+  },
+  "seguido · escriba de la 78": {
+   "altura": 0.38516398439322314,
+   "escala_mediana": 150.0
+  },
+  "seguido · escriba de la 105": {
+   "altura": 0.5065390270974708,
+   "escala_mediana": 1000.0
+  },
+  "seguido · escriba de la 110": {
+   "altura": 0.13765666134812488,
+   "escala_mediana": 100.0
+  },
+  "por tandas · escriba de la 78": {
+   "altura": 0.4733041219272358,
+   "escala_mediana": 350.0
+  },
+  "por tandas · escriba de la 105": {
+   "altura": 0.6622712931410595,
+   "escala_mediana": 1200.0
+  },
+  "por tandas · escriba de la 110": {
+   "altura": 0.28489670748039037,
+   "escala_mediana": 5700.0
+  },
+  "memoria larga · escriba de la 78": {
+   "altura": 0.025566769052424828,
+   "escala_mediana": 5700
+  },
+  "memoria larga · escriba de la 105": {
+   "altura": 0.039183824343075165,
+   "escala_mediana": 2800
+  },
+  "memoria larga · escriba de la 110": {
+   "altura": 0.01990059482733129,
+   "escala_mediana": 5700
+  }
+ },
+ "lo_ya_visto": "Publicado (Montemurro y Zanette, 2013): el máximo del Voynich entero está en 807 palabras, con una altura algo mayor que la del inglés y menor que la del chino. Los textos reales y los escribas se han medido al calibrar; el Voynich, con esta muestra y estos trozos, no.",
+ "regla": "Da palabras de tema como el Voynich si la media de sus alturas llega a la del Voynich B y la mediana de su escala está entre la mitad y el doble.",
+ "prediccion": [
+  "Al menos uno de los tres escribas sin mensaje, seguido o por tandas, da palabras de tema como el Voynich B (altura y escala).",
+  "La altura del Voynich B cae entre la menor y la mayor de los 26 textos reales.",
+  "Con memoria larga ningún escriba llega a la altura del Voynich B."
+ ]
+}
