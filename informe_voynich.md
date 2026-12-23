@@ -277,6 +277,14 @@ Lo que sí está hecho y comprobado:
 101. **Las letras cambian a lo largo de la línea en todas las secciones, como en el verso y no como en la prosa** (prueba 121, predicción registrada).
 102. **Que casi la mitad de las palabras repetidas se partan en dos es, sobre todo, cosa del azar** (prueba 122; fallan dos predicciones de cuatro), y los espacios dudosos son de verdad intermedios.
 103. **Las «claves de Neal» existen solo en las estrellas, y son mucho más débiles de lo publicado** (prueba 123, predicción registrada): 1,19 veces lo esperado, no el doble.
+104. **Dos rasgos de la línea dejan de señalar una lengua** (prueba 124, predicción registrada): un escriba sin mensaje consigue las palabras de un solo uso en los extremos y las letras que cambian a lo largo de ella. Sigue sin imitar al
+    Voynich.
+105. **Cambiar letras por piezas, palabra por palabra, no da el Voynich** (prueba 125, predicción registrada): el mejor de más de mil cifrados acierta 11,8 de 32 rasgos; un escriba sin mensaje, 25,1. Falta lo que depende de las palabras de
+    alrededor.
+106. **La «p» de las primeras líneas no sustituye a la «k» ni letra a letra ni por grupos** (prueba 126, predicción registrada): ningún cambio fijo lo explica, y en la segunda línea la «k» ya es normal. Lo que mejor encaja es un vocabulario propio, sin demostrar.
+107. **No se ve que la pluma se recargara al empezar la línea, tampoco a resolución completa** (prueba 127; se cumplen dos predicciones de tres): una bajada de dos niveles se habría visto casi siempre.
+108. **El Voynich no se comporta como hebreo cifrado por piezas ni como italiano antiguo por sílabas** (prueba 128, predicción registrada): el método lee el 96 % y el 74 % de sus controles, y aquí se queda muy lejos de su señal. El latín por sílabas
+    sigue pendiente.
 
 ## Qué es lo que se ha guardado
 
@@ -4828,6 +4836,177 @@ Script: [analisis/prueba_claves_neal.py](analisis/prueba_claves_neal.py). Semill
 
 **Límite.** El recuento propio da 113 parejas y el de Pelling, 126: la transliteración o el corte de los párrafos no son los mismos. No prueba ni descarta que sean una clave.
 
+## Pruebas 124 a 128: el escriba y la línea, cifrados que respetan las palabras, «k» y «p», tinta y sílabas (2026-12-23)
+
+Son las cinco preguntas que dejó abiertas la tanda anterior; ninguna necesitó descargas. Módulos comunes: [analisis/tanda_diez.py](analisis/tanda_diez.py) y, para la 124 y la 125, [analisis/examen_rasgos.py](analisis/examen_rasgos.py).
+Cuentas añadidas tras ver los datos de la 124 y la 126: [analisis/prueba_tanda_124_adicional.py](analisis/prueba_tanda_124_adicional.py) (semilla 20261334).
+
+### Centésima vigesimocuarta prueba: ¿puede el escriba sin mensaje hacer también lo que pasa en la línea? (predicción registrada)
+
+Script: [analisis/prueba_escriba_linea.py](analisis/prueba_escriba_linea.py). Semilla 20261324. Datos: `resultados/prueba_escriba_linea_prediccion.json`, `prueba_escriba_linea_calibracion.csv`, `prueba_escriba_linea.csv`,
+`prueba_escriba_linea_resumen.csv`, `prueba_escriba_linea_rasgos.csv` y `prueba_escriba_linea_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: al escriba de la 110 le faltan dos cosas del Voynich: palabras de un solo uso en los dos extremos de la línea (111) y letras que cambian a lo largo de ella (121). ¿Se le pueden dar sin estropear el resto?
+- *Medida*: dos gestos. Al copiar, prefiere las palabras cuya primera letra va bien con ese sitio de la línea (tabla sacada del Voynich B); y al empezar y acabar la línea retoca o junta palabras a veces. Cuánto, se elige con unos
+  textos y se comprueba con otros, 24 ejecuciones.
+- *Regla*: consigue los dos rasgos si las medias caen dentro de los límites del Voynich. Lo imita si llega al corte (el 5 % más bajo de 40 muestras del Voynich) en los 32 rasgos ajustados, en los ocho de la 110 y en ocho
+  nuevos de la línea.
+- *Lo ya visto*: los ocho nuevos se midieron en el Voynich para fijar sus límites, y en ningún escriba.
+- *Predicción*: consigue los dos rasgos; no llega al corte en los 32 ni pierde más de dos; tampoco llega en los ocho nuevos.
+- *Sello*: commit local `78d6ba1`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Escriba sin mensaje | Los dos rasgos que faltaban | De 32 ajustados | De 8 de la 110 | De 8 nuevos de la línea |
+|:--|:--:|:--:|:--:|:--:|
+| De la 110, sin gestos | no | 25,0 | 4,0 | 4,7 |
+| Solo letras según el sitio | uno de los dos | 25,2 | 4,2 | 6,2 |
+| Solo retocar los extremos | uno de los dos | 24,1 | 5,6 | 3,6 |
+| **Con los dos gestos** | **sí** | **23,5** | **5,9** | **4,8** |
+| *Corte (Voynich B)* | – | *30* | *7* | *8* |
+
+**Ninguno de los dos rasgos señala ya, por sí solo, una lengua**: un escriba que retoca los extremos de la línea y elige las palabras por su primera letra los consigue. Pero sigue sin parecerse al Voynich: la primera y la última
+palabra le salen demasiado largas, la «k» no se aparta de la «t» como en el Voynich, y le sobran palabras distintas.
+
+*Añadido tras ver los datos*: parte de la mejora en los ocho de la 110 es casi el mismo rasgo que se ajustó (las únicas en los bordes). Sin contarlo, acierta 4,9 de 7, frente a 4,0 del escriba de la 110: mejora, pero menos.
+
+**Límite.** La tabla de letras sale del propio Voynich y los gestos los hemos puesto nosotros. Demuestra que se puede, no que se hiciera así.
+
+### Centésima vigesimoquinta prueba: ¿hay un cifrado que respete las palabras y dé las demás rarezas del Voynich? (predicción registrada)
+
+Script: [analisis/prueba_cifrado_palabras.py](analisis/prueba_cifrado_palabras.py). Semilla 20261325. Datos: `resultados/prueba_cifrado_palabras_prediccion.json`, `prueba_cifrado_palabras_calibracion.csv`, `prueba_cifrado_palabras.csv`,
+`prueba_cifrado_palabras_resumen.csv`, `prueba_cifrado_palabras_rasgos.csv` y `prueba_cifrado_palabras_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si el Voynich está cifrado, sus palabras parecen las del original (115). ¿Hay algún cifrado así que dé también lo demás: pocas letras, repeticiones, orden dentro de la línea?
+- *Medida*: cada letra se escribe con una pieza de uno a tres signos. Se buscan los mejores entre 900 cifrados al azar y sus variantes: tablas distintas para principio, medio y final de palabra, varias piezas por letra, quitar vocales, abreviar,
+  signos sin valor, piezas elegidas según la palabra anterior o el sitio en la línea. Se ajusta con cuatro textos y se comprueba con cinco nuevos, cuatro claves cada uno.
+- *Comparación*: el mismo cifrado con las palabras del texto barajadas, el texto sin cifrar y el escriba sin mensaje de la 110.
+- *Predicción*: el mejor no llega al corte en los 32 rasgos; se queda por debajo del escriba de la 110; y barajando las palabras pierde menos de dos rasgos.
+- *Sello*: commit local `eea1196`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Texto | De 32 ajustados | De 8 de la 110 | De 8 de la línea |
+|:--|:--:|:--:|:--:|
+| Sin cifrar | 8,3 | 2,6 | 2,6 |
+| **El mejor cifrado que respeta las palabras** | **11,8** | **2,8** | **2,5** |
+| El mismo, con las palabras barajadas | 10,9 | 3,0 | 2,1 |
+| Escriba sin mensaje de la 110 | 25,1 | 4,1 | 4,7 |
+| *Corte (Voynich B)* | *30* | *7* | *8* |
+
+**Cifrar palabra por palabra no basta.** El mejor cifrado se acerca mucho en la predecibilidad de las letras (2,22 bits; el Voynich, hasta 2,17), pero no lo que en el Voynich depende de las palabras de alrededor: casi nunca repite una palabra seguida (0,6 por mil; el Voynich, de 6,5 a 11,4), las vecinas no
+se parecen, las iniciales de línea no se enlazan y las largas no van con largas. Un texto real no hace nada de eso, y un cifrado que solo cambia letras por piezas no lo añade. Barajar el texto apenas cambia la cuenta: esos aciertos
+no dependen de que haya un mensaje.
+
+Además, el mejor cifrado corta cada palabra a tres letras y le quita las vocales de dentro: casi no se podría descifrar. Usa una sola pieza por letra, así que en él no actúan los mandos que eligen la pieza según la palabra anterior o el
+sitio en la línea; por eso la comparación con «una sola pieza por letra» sale igual y no se cuenta.
+
+*Añadido tras ver los datos: la repetición no sale idéntica.* Tres medidas que se calculan barajando (parecido entre vecinas, orden de las palabras y letras que se tocan) usan en los textos cifrados un azar que depende de qué proceso
+mide cada texto. Al repetir cambian esas cifras, pero no las cuentas de la tabla. Con el azar fijado ([analisis/prueba_cifrado_palabras_adicional.py](analisis/prueba_cifrado_palabras_adicional.py)), las cuentas son las mismas: 11,8, 10,9 y 8,3 de 32. La
+búsqueda también lo arrastra: en el ensayo previo acabó en un cifrado casi igual, con 11,9 de 32.
+
+**Límite.** Solo vale para esta familia de cifrados y esta búsqueda. Un cifrado con relleno copiado, como el de la prueba 36, puede dar repeticiones y parecidos, y no se ha medido aquí. El escriba de la 110 se construyó para dar varios de estos rasgos, así que
+parte con ventaja.
+
+### Centésima vigesimosexta prueba: ¿qué cambia entre la «k» y la «p» en las primeras líneas? (predicción registrada)
+
+Script: [analisis/prueba_k_y_p.py](analisis/prueba_k_y_p.py). Semilla 20261326. Datos: `resultados/prueba_k_y_p_prediccion.json`, `prueba_k_y_p_calibracion.csv`, `prueba_k_y_p.csv`, `prueba_k_y_p_por_linea.csv`, `prueba_k_y_p_resumen.csv`,
+`prueba_k_y_p_adicional.csv`, `prueba_k_y_p_adicional_reparto.csv` y `prueba_k_y_p_adicional_palabras.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: en la primera línea de cada párrafo del Voynich A sobran «p» y faltan «k», pero no en las mismas palabras (119). ¿Será que lo que cambia es el grupo entero, por ejemplo «pch» por «ke»?
+- *Medida*: se cambia «pch» (y «fch», «pa», «po») por cada grupo posible y se mira si salen palabras conocidas y si las que salen son las que faltan. Además, cuántas «k» hay en la primera, la segunda y la tercera línea.
+- *Control*: con cambios puestos por nosotros se acierta siempre cuál es, y pasan la regla entre el 67 y el 100 % de las veces. De 21 grupos corrientes sin cambiar, pasa uno.
+- *Predicción*: «pch» no tiene equivalente en el A ni en el B, y la «k» que falta en la primera línea no se recupera en la segunda.
+- *Sello*: commit local `246e324`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Grupo | Mejor cambio | Casos | Lo que falta entre lo que sobra (ideal: 1) | ¿Pasa la regla? |
+|:--|:--:|:--:|:--:|:--:|
+| Voynich A, «pch» | «k» | 103 | 1,85 | no |
+| Voynich A, «fch» | «ke» | 28 | 2,23 | no |
+| Voynich B, «pch» | «ke» | 340 | 0,28 | no |
+| Voynich B, «fch» | «ke» | 95 | 1,00 | **sí, por poco** |
+| Voynich B, «pa» | «ka» | 82 | 1,97 | no |
+| Voynich B, «po» | «to» | 41 | −0,63 | no |
+
+| Frente a las líneas cuarta y siguientes | 1.ª línea | 2.ª línea | 3.ª línea |
+|:--|:--:|:--:|:--:|
+| «k» en el Voynich A | **0,51** (0,44 a 0,59) | 1,08 (0,95 a 1,23) | 1,11 (0,99 a 1,25) |
+| «k» en el Voynich B | **0,85** (0,75 a 0,94) | 1,01 (0,93 a 1,09) | 1,01 (0,94 a 1,10) |
+| «t» en el Voynich A | 1,13 (0,97 a 1,33) | 1,12 (0,94 a 1,34) | 1,05 (0,89 a 1,23) |
+| «t» en el Voynich B | **1,29** (1,08 a 1,52) | 1,17 (1,00 a 1,37) | 1,10 (0,94 a 1,29) |
+
+**La «p» no es un cambio de letra ni de grupo**: ningún cambio de «pch», el grupo más usado, explica a la vez las palabras que salen y las que faltan. «fch» por «ke» pasa por muy poco en el B; es uno de seis grupos, uno de cada 21 pasa sin motivo, y
+«pch» no lo acompaña, así que no se puede tomar por un hallazgo. En la segunda línea la «k» ya es normal.
+
+*Añadido tras ver los datos*: en la primera línea faltan también «cth» y «ckh» (0,64 veces las normales en el A y 0,43 en el B). Las palabras con «p» o «f» ocupan 18 de cada cien más en el A y 17 en el B. En el A ese sitio se lo quitan sobre todo a las
+palabras con «k» o «t» (−13) y a las que empiezan por «ch» (−7), mientras aumentan las que empiezan por «sh» (+7); en el B, a todas un poco: las que empiezan por «ch» (−6), las que llevan «k» o «t» (−5) y las demás (−7). Al quitar lo
+que va hasta la «p» suele quedar una palabra corriente («opchedy», «chedy»), pero pasa igual con la «k» y la «t» del resto del texto: no prueba que sea algo pegado delante.
+
+**Límite.** Se prueban cambios fijos. Un cambio que dependiera de la palabra, o un vocabulario propio de los encabezamientos, no se vería así; lo segundo es lo que mejor encaja, pero no se ha demostrado.
+
+### Centésima vigesimoséptima prueba: la tinta a resolución completa, ¿se recargaba la pluma al empezar la línea? (predicción registrada)
+
+Script: [analisis/prueba_tinta_completa.py](analisis/prueba_tinta_completa.py). Semilla 20261327. Datos: `resultados/prueba_tinta_completa_prediccion.json`, `prueba_tinta_completa_detalle.csv`, `prueba_tinta_completa_calibracion.csv`
+y `prueba_tinta_completa.csv`. Fotos ya guardadas de la prueba 80.
+
+**Antes de mirar.**
+- *Pregunta*: la prueba 49 no pudo demostrar que la pluma se recargara al empezar cada línea. ¿Se ve con las fotos a resolución completa y descontando la forma de cada palabra, que cambia lo oscura que parece?
+- *Medida*: lo oscura que es la tinta de 4.303 palabras de 827 líneas del herbario (118 páginas), comparadas solo con las de su línea y sin lo que explican la forma y la sombra del lomo.
+- *Control*: poniendo una recarga de 2 niveles sobre 255, la bajada a lo largo de la línea se ve el 92 % de las veces; de 1 nivel, el 48 %. Sin recarga, salta entre el 1 y el 6 %.
+- *Predicción*: no se demuestra recarga al empezar; la última palabra se ve más clara; descontar la forma cambia menos de un nivel.
+- *Sello*: commit local `42d08f5`, antes de comprobar.
+
+**Resultado. Se cumplen dos predicciones de tres.**
+
+| Diferencia de oscuridad (niveles, de 255) | Con la forma descontada | Sin descontarla |
+|:--|:--:|:--:|
+| Primera palabra frente a las de en medio | 2,0 (−0,9 a 4,8) | 1,3 (−1,7 a 4,3) |
+| Última palabra frente a las de en medio | −0,3 (−1,7 a 1,2) | −0,3 (−1,7 a 1,2) |
+| Bajada de principio a fin de línea | 0,3 (−1,3 a 2,1) | 1,0 (−0,6 a 2,8) |
+
+**No hay señal de que la pluma se recargara al empezar la línea.** Si la tinta se gastara dos niveles o más a lo largo del renglón se habría visto casi siempre. La forma explica solo el 12 % de las diferencias dentro de la línea.
+
+La que falla: la última palabra no se ve más clara. Lo que parecía verse en la prueba 49 no se repite.
+
+Por separado, las líneas de seis palabras o más se ven algo más oscuras al final (bajada de −2,0; de −3,7 a −0,1), al revés de lo que haría una pluma que se gasta; las de tres a cinco, no (1,7; de −0,3 a 3,5). Son dos cortes sin
+predicción, y el primero roza el cero.
+
+**Límite.** Un gasto de un nivel pasaría sin verse la mitad de las veces. En la primera palabra sola hay menos precisión: una recarga de 2 niveles solo se vería el 47 % de las veces. Solo es el herbario.
+
+### Centésima vigesimoctava prueba: ¿encaja el Voynich con el hebreo o con un cifrado por sílabas, con un método que sí los lee? (predicción registrada)
+
+Script: [analisis/prueba_silabas_hebreo.py](analisis/prueba_silabas_hebreo.py) (usa numba). Semilla 20261328. Datos: `resultados/prueba_silabas_hebreo_prediccion.json`, `prueba_silabas_hebreo_calibracion.csv`,
+`prueba_silabas_hebreo_calibracion_resumen.csv`, `prueba_silabas_hebreo.csv` y `prueba_silabas_hebreo_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la 99 dejó el hebreo y las sílabas sin comprobar, porque no leía ni sus propios controles. ¿Y con un método que sí los lea?
+- *Qué cambia*: en cada paso se comparan a la vez todas las letras o sílabas posibles para una pieza, en vez de probar una al azar; y se usa el Voynich B entero (23.000 palabras) en vez de 10.000.
+- *Medida*: la de la 99: lo bien que encaja la mejor clave con el orden real de las palabras menos lo bien que encaja con las palabras barajadas.
+- *Control*: textos cifrados por nosotros que el modelo no ha visto. Un modelo solo se aplica al Voynich si lee al menos la mitad de las palabras del suyo. *Negativos*: los escribas sin mensaje de la 78 y la 110.
+- *Regla*: encaja si llega a la mitad de la diferencia del control.
+- *Predicción*: no encajan ni el Voynich B ni el A con ningún modelo; y el B se queda por debajo de la tercera parte del control.
+- *Sello*: commit local `fb34cc6`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones.**
+
+| Modelo | Palabras del control bien leídas (en la 99) | Diferencia del control (bits) | Hace falta | Mayor sin mensaje | Voynich |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Hebreo, letras; Voynich B | 96 % (4 %) | 0,548 | 0,274 | 0,028 | **0,019** |
+| Hebreo, letras; Voynich A | 95 % | 0,537 | 0,268 | 0,042 | **0,006** |
+| Italiano, sílabas; Voynich B | 74 % (38 %) | 0,565 | 0,283 | 0,011 | **0,045** |
+| Italiano, sílabas; Voynich A | 52 % | 0,302 | 0,151 | 0,035 | **0,040** |
+| Latín, sílabas | 20 % (11 %) | – | – | – | no se aplica |
+
+**El método lee ya el hebreo casi entero, y el Voynich no se comporta como hebreo cifrado así**: da lo mismo que un texto sin mensaje. Tampoco como italiano antiguo por sílabas: el B da algo más que los textos sin mensaje, pero queda a la sexta parte de lo que hace falta, y el A, a la cuarta.
+
+**Límite.** El latín por sílabas sigue sin poder comprobarse. El control del italiano en el tamaño del A se lee por los pelos (52 %). Solo vale para una pieza fija por cada letra o sílaba, con los cortes de palabra de la 96 y hebreo de un solo autor como
+modelo; quedan fuera otras formas de escribirlo, las abreviaturas y las palabras de relleno.
+
 ## Lo único que sí se puede leer
 
 Según las notas de la propia transliteración, hay añadidos posteriores escritos en alfabeto latino. Ninguno descifra
@@ -4852,9 +5031,7 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
 
 - Otras lenguas (ladino, friulano o franco-provenzal medievales): no se han encontrado textos libres y extensos ya
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
-- Repetir la prueba 49 con las imágenes a resolución completa, ya descargadas para la prueba 80, separando las palabras
-  por su forma, siempre con las mismas líneas y con recto y verso por separado.
-- Dar al escriba de la prueba 110 lo que le falta: palabras raras en los dos extremos de la línea (111) y letras que cambien a lo largo de ella (121). El gesto de cierre ya está probado (114).
+- Arreglar lo que aún le falla al escriba sin mensaje de la prueba 124: las primeras y últimas palabras de la línea demasiado largas y el exceso de palabras distintas.
 - Repetir la relación entre el orden de los pliegos y la tinta (prueba 113) en otra sección, con permiso de descarga para las fotos. En el herbario el trazo no la confirma (118); quedan los dibujos.
 - Repetir la tinta y el texto por pliegos (prueba 91) en otras secciones, con permiso de descarga: con más pliegos se podría ver si la
   forma de las palabras cambia con la sesión (p 0,0535 con 21 pliegos).
@@ -4862,13 +5039,13 @@ Lo que sigue es conocimiento general, no comprobado aquí con las fuentes:
   páginas hoy separadas señalarían un orden anterior. En el herbario no aparecen dentro del cuadernillo.
 - Medir otras palabras inventadas para recitar o hablar: ensalmos, más voces mágicas o glosolalia transcrita, con permiso de descarga. Las del *Ars notoria* juntan palabras largas con largas como el Voynich (117),
   y son solo 392. Faltan también recetas y tablas.
-- Buscar un cifrado que respete las palabras y dé a la vez las demás rarezas del Voynich (115): las pocas letras, las repeticiones y el orden dentro de la línea.
-- Buscar un método que recupere textos cifrados por sílabas y en hebreo (prueba 99): con el actual no se pueden comprobar.
+- Añadir relleno copiado a un cifrado que respete las palabras (125) y medir cuánto relleno hace falta, y si con él el texto se podría seguir descifrando.
+- Buscar un método que lea el latín cifrado por sílabas: con el de la prueba 128 solo se recupera el 20 % de su control.
 - Medir la tinta signo a signo, comparando el mismo signo en hojas distintas, para saber si la costumbre de la hoja va con la tinta
   (prueba 100).
 - El orden de dibujo, escritura y pintura (propuesta 2 de Astra_6.3) queda cerrado con estas fotos (prueba 93). Solo se retomaría con
   microscopio, luz rasante o imágenes multiespectrales; las páginas por las que empezar son 4r, 24r, 49r y 87v.
-- Averiguar qué cambia entre la «k» y la «p» en las primeras líneas del Voynich A (119): qué palabras dejan de usarse y cuáles aparecen.
+- Comprobar si las primeras líneas de párrafo tienen un vocabulario propio, y si es el mismo en todas las secciones: es lo que mejor encaja con las pruebas 119 y 126, y no se ha probado con una predicción.
 - Relacionar las etiquetas del zodíaco con nombres de estrellas. Con las plantas identificadas no hay señal (prueba 101).
 - Repetir el color por pliegos (prueba 87) en páginas no usadas, como la farmacia o las estrellas, con permiso de descarga, y hacer
   la versión de la prueba 82 con observadores humanos que proponía Astra_6.3.
@@ -5116,6 +5293,13 @@ python3 -I analisis/prueba_sitio_en_linea.py . comprobar        # prueba 121, 7 
 python3 -I analisis/prueba_espacios_dudosos.py . comprobar      # prueba 122, 14 segundos; predicción ya sellada (commit ec7a4b2; calibrar, 1 minuto con 9 procesos)
 python3 -I analisis/prueba_claves_neal.py . comprobar           # prueba 123, 5 segundos; predicción ya sellada (commit 98f2d1c; calibrar, 35 segundos con 9 procesos)
 python3 -I analisis/prueba_tanda_119_adicional.py .             # pruebas 119 y 121 a 123, cuentas añadidas, 2 minutos
+python3 -I analisis/prueba_escriba_linea.py . comprobar         # prueba 124, 2 minutos con 10 procesos; predicción ya sellada (commit 78d6ba1; calibrar, 36 segundos)
+python3 -I analisis/prueba_cifrado_palabras.py . comprobar      # prueba 125, 1 minuto con 10 procesos; predicción ya sellada (commit eea1196; calibrar, 6,5 minutos)
+python3 -I analisis/prueba_cifrado_palabras_adicional.py .      # prueba 125, repetición con todo el azar fijado, 35 segundos con 10 procesos
+python3 -I analisis/prueba_k_y_p.py . comprobar                 # prueba 126, 80 segundos; predicción ya sellada (commit 246e324; calibrar, 77 segundos)
+python3 -I analisis/prueba_tinta_completa.py . comprobar        # prueba 127, 15 segundos; predicción ya sellada (commit 42d08f5; calibrar, 7 segundos)
+python3 -I analisis/prueba_silabas_hebreo.py . comprobar        # prueba 128, 2 minutos con 10 procesos; predicción ya sellada (commit fb34cc6; calibrar, 4,5 minutos)
+python3 -I analisis/prueba_tanda_124_adicional.py .             # pruebas 124 y 126, cuentas añadidas, 2 segundos
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 123 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 128 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -9,7 +9,7 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 23 de diciembre de 2026, tras la prueba 123. Este resumen se revisa a medida que avanza el análisis; lo más
+*Última actualización: 23 de diciembre de 2026, tras la prueba 128. Este resumen se revisa a medida que avanza el análisis; lo más
 nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
@@ -38,7 +38,9 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   rellena copiando palabras reproduce 9 de 12 rasgos en textos nuevos. Si además elige la inicial de cada línea con la
   tabla común, cumple en textos nuevos cuatro de las cinco predicciones registradas de antemano; la quinta falla solo
   por falta de muestra. Un generador sin mensaje más completo deja 25,2 de 32 rasgos dentro de lo que da el
-  Voynich, pero solo 4,2 de otros ocho que no se le enseñaron (prueba 110).
+  Voynich, pero solo 4,2 de otros ocho que no se le enseñaron (prueba 110). Con dos gestos más imita también los extremos de la línea,
+  sin llegar a parecerse del todo (prueba 124). El mejor cifrado
+  que solo cambia letras por piezas, palabra por palabra, se queda en 11,8 de 32 (prueba 125).
 - **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
   del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
   predicción sellada de antemano.
@@ -47,13 +49,39 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. Y la tinta cambia a lo largo del orden que sale de las palabras. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 123 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 128 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+---
+
+### Pruebas 124 a 128 · 23 de diciembre de 2026
+
+![Folio 10r con la primera y la última palabra de cinco líneas marcadas](docs/img/pruebas/124_128_bordes_f10r.jpg)
+
+*Folio 10r. En azul, la primera y la última palabra de cada línea. Ahí se juntan las palabras de un solo uso, que un escriba sin mensaje ya sabe imitar (prueba 124), y ahí se buscó, sin encontrarla, la señal de una pluma recién cargada (prueba 127). Beinecke MS 408, Yale University Library.*
+
+**En una frase:** el Voynich sigue sin leerse; cambiar letras por signos palabra por palabra no lo explica, tampoco el hebreo ni el italiano por sílabas, y dos rasgos más dejan de ser un indicio de lengua.
+
+- **Dos rasgos más dejan de señalar una lengua.** Un escriba sin mensaje consigue también las palabras de un solo uso en los extremos de la línea y las letras que cambian a lo largo de ella. Aun así, no imita al Voynich: acierta 23,5 de los
+  32 rasgos con que se ajustó y 4,8 de ocho nuevos (prueba 124).
+- **Cifrar palabra por palabra no basta.** El mejor de más de mil cifrados probados acierta 11,8 de 32 rasgos; un escriba sin mensaje, 25,1. Falta lo que depende de las palabras de alrededor: repeticiones, vecinas parecidas e iniciales
+  enlazadas. Si hay un mensaje, haría falta algo más, como relleno, u otra clase de cifrado (prueba 125).
+- **La «p» de las primeras líneas no es una «k» cambiada, ni letra a letra ni por grupos.** Ningún cambio fijo de «pch» explica las «k» que faltan, y en la segunda línea la «k» ya es normal. Lo que mejor encaja es un vocabulario
+  propio, sin demostrar (prueba 126).
+- **No se ve que la pluma se recargara al empezar la línea**, tampoco a resolución completa y descontando la forma de las palabras. Una bajada de dos niveles sobre 255 se habría visto casi siempre (prueba 127).
+- **No se comporta como hebreo ni como italiano antiguo escrito por sílabas.** El método ya lee el 96 % de un texto hebreo cifrado por nosotros (antes, el 4 %), y el Voynich se queda por debajo de la séptima parte de la señal que darían esos textos. El latín por
+  sílabas sigue sin poder comprobarse (prueba 128).
+
+**Predicciones que fallaron.** Una de 15, en la prueba 127: se esperaba que la última palabra de la línea se viera más clara, y no se ve.
+
+**Lo que no se puede afirmar.** Que no haya un mensaje: solo se descartan estas formas de cifrar. Tampoco que el Voynich se fabricara como el escriba de la prueba 124: sus gestos los hemos puesto nosotros.
+
+**Lo siguiente.** Comprobar si las primeras líneas de párrafo tienen un vocabulario propio, y si es el mismo en todas las secciones; y medir otras palabras inventadas para recitar.
 
 ---
 
@@ -415,6 +443,20 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
 | 122 | ¿Qué son los espacios dudosos, y es raro que tantas palabras se partan en dos? (predicción sellada) | Son intermedios de verdad; que se partan es, sobre todo, cosa del azar (fallan dos predicciones) |
 | 123 | ¿Hay «claves de Neal» en las primeras líneas? (predicción sellada) | Solo en las estrellas, y mucho más débiles de lo publicado: 1,19 veces lo esperado |
 
+---
+
+### 124 a 128 · El escriba y la línea, cifrados que respetan las palabras, tinta y sílabas
+
+Las cinco preguntas que quedaron abiertas en la tanda anterior. [Imagen y conclusiones](#pruebas-124-a-128--23-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 124 | ¿Puede el escriba sin mensaje hacer también lo que pasa en la línea? (predicción sellada) | Consigue los dos rasgos que le faltaban, pero sigue sin imitar al Voynich: 23,5 de 32 rasgos y 4,8 de ocho nuevos |
+| 125 | ¿Hay un cifrado que respete las palabras y dé las demás rarezas del Voynich? (predicción sellada) | Ninguno de los probados: el mejor acierta 11,8 de 32 rasgos, y un escriba sin mensaje, 25,1 |
+| 126 | ¿Qué cambia entre la «k» y la «p» en las primeras líneas? (predicción sellada) | No es un cambio fijo de letra ni de grupo; en la segunda línea la «k» ya es normal |
+| 127 | ¿Se recargaba la pluma al empezar la línea? A resolución completa (predicción sellada) | No se ve ninguna recarga; una bajada de dos niveles se habría visto casi siempre (falla una predicción) |
+| 128 | ¿Encaja el Voynich con el hebreo o con un cifrado por sílabas, con un método que sí los lee? (predicción sellada) | No: el método lee el 96 % del control hebreo y el 74 % del italiano por sílabas, y el Voynich se queda muy lejos de su señal. El latín por sílabas sigue sin poder comprobarse |
+
 ![Lo que queda](docs/img/es/remains.jpg)
 
 *Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (el vídeo se actualiza cada 20 pruebas).*
@@ -441,7 +483,8 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
    - Atacado como un cifrado Naibbe en latín o italiano antiguo, no se rompe, aunque el mismo ataque rompe textos cifrados así
      (prueba 96). Quitar las palabras que parecen relleno copiado tampoco deja ver una lengua (prueba 95).
    - El mismo modelo tampoco encaja con occitano, catalán ni alemán medio. Con hebreo y con piezas de una sílaba no se pudo comprobar
-     (prueba 99).
+     (prueba 99). Con un método mejor, que sí
+     lee sus controles, tampoco encajan el hebreo ni el italiano por sílabas; el latín por sílabas sigue pendiente (prueba 128).
    - Las etiquetas de la farmacia no coinciden con las palabras que abren las páginas del herbario, como harían si las dos fueran
      nombres de plantas (prueba 101).
 2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
@@ -459,7 +502,7 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
      26 textos reales. La mitad va con las letras que se tocan (prueba 103). Un texto sin mensaje puede alcanzarlo, pero solo con un gesto puesto a
      propósito: preferir palabras de largo parecido a la anterior (prueba 104). El verso y los manuscritos con sus líneas tampoco se acercan (prueba 112). Las voces mágicas del
      *Ars notoria* sí: es el único texto escrito por personas, de los medidos, que lo alcanza (prueba 117).
-   - Unas letras tiran al principio de la línea y otras al final, en todas las secciones; pasa también en el verso, pero no en la prosa (prueba 121).
+   - Unas letras tiran al principio de la línea y otras al final, en todas las secciones; pasa también en el verso, pero no en la prosa (prueba 121). Un escriba sin mensaje puede imitarlo si elige las palabras por su primera letra (prueba 124).
    - Afinar el generador sin mensaje con 24 rasgos a la vista no lo acerca al Voynich en otros ocho que no se le enseñaron: acierta 3,8, casi como antes.
      Sobre todo, repite demasiado las palabras raras (prueba 105). Otro escriba sin mensaje sí da tantas palabras de un solo uso, pero sigue
      fallando en la mitad de los rasgos que no se le enseñaron (prueba 110).
@@ -470,6 +513,8 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
      (pruebas 73 y 81). La última palabra de cada párrafo es más rara que las de en medio de línea y empieza y acaba de otra manera, pero en todo el
      libro: no indica que las estrellas sean una lista de entradas (prueba 108). En textos reales pasa algo parecido, y en los generadores sin mensaje
      probados no (prueba 109), salvo que se les dé un gesto para ello (prueba 114). El cifrado de Naibbe lo pierde (prueba 115).
+   - Un cifrado que solo cambia letras por piezas, palabra por palabra, no da las repeticiones, ni las vecinas parecidas, ni el enlace de las iniciales (prueba 125).
+   - En la primera línea de cada párrafo del Voynich A faltan la mitad de las «k» y sobran «p», pero ningún cambio fijo de letra o de grupo lo explica (pruebas 119 y 126).
 4. **Las iniciales de línea se enlazan** (pruebas 39 y 47-76). El efecto lo describió antes tavie, en agosto de 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); hasta el 21-12-2026 este README lo llamaba «nuevo» por error.
    - La primera letra de una línea depende de la de la línea anterior, con 0,09-0,18 bits.
@@ -504,7 +549,7 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
    - Un generador sin significado completo, con esa regla, deja 14,5 de 19 rasgos dentro de las bandas del Voynich
      (sin la regla, 11,7); sigue sin reproducir el efecto de principio de línea (prueba 78).
 6. **La tinta.**
-   - A 500 px no hay señal al empezar la línea.
+   - A 500 px no hay señal al empezar la línea. A resolución completa y descontando la forma de las palabras, tampoco: una bajada de dos niveles se habría visto casi siempre (prueba 127).
    - A 2000 px no se demuestra que la pluma se recargara al empezar línea: comparadas en las mismas líneas, la primera
      palabra se ve más oscura que la última en los rectos, pero no en los versos (corregido el 21-12-2026).
    - La tinta va por pliegos: las dos hojas de un pliego se parecen tanto como las dos caras de una hoja (prueba 91, predicción
@@ -534,7 +579,7 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
 |:--|:--|
 | [`docs/intro.es.md`](docs/intro.es.md) | Introducción: el manuscrito, su historia, las hipótesis y todas las pruebas, para empezar por aquí |
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 123 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 128 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -560,7 +605,7 @@ video/         Infografía de contexto (original en español y traducción al in
 ## Cómo reproducirlo
 
 **Requisitos:**
-- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1; la prueba 99 necesita además numba 0.65.
+- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1; las pruebas 99 y 128 necesitan además numba 0.65.
 - La prueba 46 necesita además pypinyin 0.56.
 - Los vídeos necesitan ffmpeg y la orden `say` de macOS.
 

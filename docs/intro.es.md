@@ -10,7 +10,7 @@ El Manuscrito Voynich es un códice del siglo XV escrito en un alfabeto que no s
 
 *De izquierda a derecha: herbario (folio 2r), zodíaco (71r), sección balneológica (78r), farmacéutica (88r) y recetas (103r). Beinecke MS 408, Yale University Library.*
 
-**Ir a:** [Su historia](#seis-siglos-de-dueños-cartas-y-conjeturas) · [Qué tiene el texto](#parece-un-idioma-pero-no-se-comporta-como-ninguno) · [Tres hipótesis](#tres-explicaciones-compiten-y-ninguna-ha-ganado) · [Nuestras pruebas](#lo-que-hemos-probado-aquí-123-pruebas) · [Soluciones fallidas](#los-titulares-de-descifrado-no-han-resistido-la-revisión) · [Lo último](#dónde-está-hoy-la-investigación) · [Inteligencia artificial](#la-inteligencia-artificial-tampoco-lo-ha-leído) · [Fuentes](#fuentes)
+**Ir a:** [Su historia](#seis-siglos-de-dueños-cartas-y-conjeturas) · [Qué tiene el texto](#parece-un-idioma-pero-no-se-comporta-como-ninguno) · [Tres hipótesis](#tres-explicaciones-compiten-y-ninguna-ha-ganado) · [Nuestras pruebas](#lo-que-hemos-probado-aquí-128-pruebas) · [Soluciones fallidas](#los-titulares-de-descifrado-no-han-resistido-la-revisión) · [Lo último](#dónde-está-hoy-la-investigación) · [Inteligencia artificial](#la-inteligencia-artificial-tampoco-lo-ha-leído) · [Fuentes](#fuentes)
 
 ---
 
@@ -92,7 +92,7 @@ El texto codifica un idioma real, quizá poco documentado por escrito, con una o
 - **A favor.** La ley de Zipf, la distribución de palabras por temas y las diferencias entre los “dialectos” A y B, que recuerdan a dos escribas con hábitos distintos.
 - **En contra.** Ningún idioma conocido tiene una entropía tan baja ni palabras tan repetitivas, y nadie lo ha relacionado de forma convincente con una familia lingüística.
 - **Nombres clave.** William Friedman pensó en una lengua artificial. Hay propuestas basadas en lenguas romances, germánicas o asiáticas, ninguna confirmada.
-- **Lo que añaden nuestras pruebas.** 25 textos en lenguas de la época no dan ninguna señal, y un diccionario estricto tampoco (pruebas 1 a 22 y 77). A favor queda un indicio: los párrafos acaban como en una lengua (prueba 109), aunque un texto sin mensaje puede imitarlo con un gesto (prueba 114).
+- **Lo que añaden nuestras pruebas.** 25 textos en lenguas de la época no dan ninguna señal, y un diccionario estricto tampoco (pruebas 1 a 22 y 77). Con un método que sí lee sus controles, tampoco encajan el hebreo ni el italiano por sílabas (prueba 128). A favor queda un indicio: los párrafos acaban como en una lengua (prueba 109), aunque un texto sin mensaje puede imitarlo con un gesto (prueba 114).
 
 ### Hipótesis 2. Un cifrado o código del siglo XV
 
@@ -101,7 +101,7 @@ Un texto en latín, italiano u otra lengua se transformó con un sistema que se 
 - **A favor.** Los médicos de la época recomendaban cifrar recetas sobre salud femenina. Un cifrado “verboso”, en el que cada letra se convierte en una sílaba, explicaría la baja entropía y las palabras con molde fijo.
 - **En contra.** Los cifrados conocidos de la época son mucho más sencillos. Tras décadas de criptoanálisis, nadie ha recuperado un texto legible.
 - **Nombres clave.** John Tiltman (1950), Michael Greshko y el cifrado Naibbe (2025).
-- **Lo que añaden nuestras pruebas.** No encajan ni la sustitución simple ni casi ninguno de los cifrados de la época que se han probado (pruebas 1, 2 y 7). El Naibbe da la forma de las palabras, pero no su secuencia (prueba 28), atacar el texto como si lo fuera no da nada legible (prueba 96) y, al partir las palabras, pierde los finales de párrafo, que un cifrado que las respete sí conserva (prueba 115).
+- **Lo que añaden nuestras pruebas.** No encajan ni la sustitución simple ni casi ninguno de los cifrados de la época que se han probado (pruebas 1, 2 y 7). El Naibbe da la forma de las palabras, pero no su secuencia (prueba 28), atacar el texto como si lo fuera no da nada legible (prueba 96) y, al partir las palabras, pierde los finales de párrafo, que un cifrado que las respete sí conserva (prueba 115). Pero cambiar letras por piezas, palabra por palabra, tampoco basta: el mejor cifrado acierta 11,8 de 32 rasgos, y un escriba sin mensaje, 25,1 (prueba 125).
 
 ### Hipótesis 3. Un texto sin significado, generado con método
 
@@ -110,15 +110,15 @@ Alguien produjo páginas que parecen texto, con una técnica mecánica o mental 
 - **A favor.** Una rejilla de Cardano (Rugg, 2003) o la “autocopia”, que consiste en copiar y modificar palabras ya escritas (Timm y Schinner, 2019–2020), reproducen muchas de sus estadísticas.
 - **En contra.** Cuesta explicar por qué el vocabulario cambia de sección a sección y por qué hay cinco escribas coordinados. Un preprint de 2026 tampoco logra reproducir todas sus restricciones con estos generadores.
 - **Nombres clave.** Gordon Rugg, Torsten Timm, Andreas Schinner y Christophe Parisel (2026).
-- **Lo que añaden nuestras pruebas.** Un escriba sin mensaje imita cada vez más rasgos, pero ninguno los da todos: el mejor acierta 4,2 de 8 que no se le enseñaron, y el propio Voynich, 7,8 (prueba 110). Copiar de lo que se tiene a la vista ya da «palabras de tema» (prueba 120), y unas voces mágicas sin sentido juntan palabras largas con largas como el Voynich (prueba 117).
+- **Lo que añaden nuestras pruebas.** Un escriba sin mensaje imita cada vez más rasgos, pero ninguno los da todos: el mejor acierta 4,2 de 8 que no se le enseñaron, y el propio Voynich, 7,8 (prueba 110). Copiar de lo que se tiene a la vista ya da «palabras de tema» (prueba 120), y unas voces mágicas sin sentido juntan palabras largas con largas como el Voynich (prueba 117). Dos gestos más le dan también lo que pasa en los extremos de la línea (prueba 124).
 
 ---
 
-## Lo que hemos probado aquí: 123 pruebas
+## Lo que hemos probado aquí: 128 pruebas
 
 Este repositorio pone a prueba esas hipótesis una a una. Cada prueba lleva controles que muestran qué puede detectar el método y, en las más recientes, una predicción sellada antes de mirar.
 
-**Dónde estamos.** El Voynich sigue sin leerse; dos indicios a favor de un mensaje pierden fuerza, un cifrado como el Naibbe encaja peor, y aparece el primer texto real que junta palabras largas con largas como él: unas voces mágicas sin sentido. Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).
+**Dónde estamos.** El Voynich sigue sin leerse; cambiar letras por signos palabra por palabra no lo explica, tampoco el hebreo ni el italiano por sílabas, y dos rasgos más dejan de ser un indicio de lengua. Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).
 
 ### Pruebas 1 a 22 · ¿Hay una lengua debajo?
 
@@ -364,6 +364,27 @@ Se terminaron las preguntas que dejó la tanda anterior y se comprobaron cinco i
 | 121 | ¿Cambian las letras a lo largo de la línea, y solo en el Voynich? (predicción sellada) | Sí, en todas las secciones; también en el verso, pero no en la prosa ni en los escribas sin mensaje |
 | 122 | ¿Qué son los espacios dudosos, y es raro que tantas palabras se partan en dos? (predicción sellada) | Son intermedios de verdad; que se partan es, sobre todo, cosa del azar (fallan dos predicciones) |
 | 123 | ¿Hay «claves de Neal» en las primeras líneas? (predicción sellada) | Solo en las estrellas, y mucho más débiles de lo publicado: 1,19 veces lo esperado |
+
+</details>
+
+### Pruebas 124 a 128 · El escriba y la línea, cifrados que respetan las palabras, tinta y sílabas
+
+Las cinco preguntas que quedaron abiertas en la tanda anterior.
+
+![Folio 10r con la primera y la última palabra de cinco líneas marcadas](img/pruebas/124_128_bordes_f10r.jpg)
+
+*Folio 10r. En azul, la primera y la última palabra de cada línea. Ahí se juntan las palabras de un solo uso, que un escriba sin mensaje ya sabe imitar (prueba 124), y ahí se buscó, sin encontrarla, la señal de una pluma recién cargada (prueba 127). Beinecke MS 408, Yale University Library.*
+
+<details>
+<summary>Ver las 5 pruebas</summary>
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 124 | ¿Puede el escriba sin mensaje hacer también lo que pasa en la línea? (predicción sellada) | Consigue los dos rasgos que le faltaban, pero sigue sin imitar al Voynich: 23,5 de 32 rasgos y 4,8 de ocho nuevos |
+| 125 | ¿Hay un cifrado que respete las palabras y dé las demás rarezas del Voynich? (predicción sellada) | Ninguno de los probados: el mejor acierta 11,8 de 32 rasgos, y un escriba sin mensaje, 25,1 |
+| 126 | ¿Qué cambia entre la «k» y la «p» en las primeras líneas? (predicción sellada) | No es un cambio fijo de letra ni de grupo; en la segunda línea la «k» ya es normal |
+| 127 | ¿Se recargaba la pluma al empezar la línea? A resolución completa (predicción sellada) | No se ve ninguna recarga; una bajada de dos niveles se habría visto casi siempre (falla una predicción) |
+| 128 | ¿Encaja el Voynich con el hebreo o con un cifrado por sílabas, con un método que sí los lee? (predicción sellada) | No: el método lee el 96 % del control hebreo y el 74 % del italiano por sílabas, y el Voynich se queda muy lejos de su señal. El latín por sílabas sigue sin poder comprobarse |
 
 </details>
 

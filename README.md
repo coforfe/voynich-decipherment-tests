@@ -1,4 +1,4 @@
-# Voynich Manuscript: 123 reproducible decipherment tests
+# Voynich Manuscript: 128 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-*Last updated: 23 December 2026, after test 123. This summary is revised as the analysis progresses; the latest
+*Last updated: 23 December 2026, after test 128. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
@@ -38,7 +38,9 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   words reproduces 9 of 12 features on new texts. If, at the start of each line, it also picks the initial with the
   common table, it meets four of the five predictions registered in advance on new texts; the fifth fails only for
   lack of sample. A fuller generator without a message keeps 25.2 of 32 features within the Voynich's range,
-  but only 4.2 of eight others it was not shown (test 110).
+  but only 4.2 of eight others it was not shown (test 110). With two more gestures it also imitates the edges of the line, without
+  fully resembling it (test 124). The best cipher that
+  only replaces letters with pieces, word by word, stays at 11.8 of 32 (test 125).
 - **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
   the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
   sealed in advance.
@@ -47,13 +49,39 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. And the ink changes along the order obtained from the words. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 123 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 128 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+---
+
+### Tests 124 to 128 · 23 December 2026
+
+![Folio 10r with the first and last word of five lines marked](docs/img/pruebas/124_128_bordes_f10r.jpg)
+
+*Folio 10r. In blue, the first and last word of each line. That is where words used once gather, which a scribe without a message can now imitate (test 124), and where the sign of a freshly loaded pen was looked for and not found (test 127). Beinecke MS 408, Yale University Library.*
+
+**In one sentence:** the Voynich remains unread; replacing letters with signs word by word does not explain it, nor does Hebrew or Italian by syllables, and two more features stop being a hint of a language.
+
+- **Two more features no longer point to a language.** A scribe without a message also obtains the words used once at the edges of the line and the letters that change along it. Even so, it does not imitate the Voynich: it gets 23.5 of the 32
+  features it was tuned on and 4.8 of eight new ones (test 124).
+- **Enciphering word by word is not enough.** The best of more than a thousand ciphers tried gets 11.8 of 32 features; a scribe without a message, 25.1. What depends on the surrounding words is missing: repetitions, similar neighbours and
+  linked initials. If there is a message, something else would be needed, such as filler, or another kind of cipher (test 125).
+- **The “p” of the first lines is not a changed “k”, neither letter by letter nor by groups.** No fixed change of “pch” explains the missing “k”, and in the second line “k” is already normal. What fits best is a vocabulary of its own,
+  not yet shown (test 126).
+- **There is no sign that the pen was refilled at the beginning of the line**, not even at full resolution and discounting the shape of the words. A fall of two levels out of 255 would almost always have been seen (test 127).
+- **It does not behave like Hebrew or like Old Italian written by syllables.** The method now reads 96% of a Hebrew text enciphered by us (4% before), and the Voynich stays below a seventh of the signal those texts would give. Latin by syllables
+  still cannot be tested (test 128).
+
+**Predictions that failed.** One of 15, in test 127: the last word of the line was expected to look lighter, and it does not.
+
+**What cannot be claimed.** That there is no message: only these ways of enciphering are ruled out. Nor that the Voynich was made as the scribe of test 124 does it: its gestures were added by us.
+
+**Next.** Check whether the first lines of paragraphs have a vocabulary of their own, and whether it is the same in every section; and measure other words invented for reciting.
 
 ---
 
@@ -407,6 +435,20 @@ The questions left by the previous batch were finished, and five ideas published
 | 122 | What are the uncertain spaces, and is it odd that so many words split in two? (sealed prediction) | They are truly in between; that words split is mostly chance (two predictions fail) |
 | 123 | Are there “Neal keys” in the first lines? (sealed prediction) | Only in the stars, and much weaker than published: 1.19 times what is expected |
 
+---
+
+### 124 to 128 · The scribe and the line, ciphers that respect the words, ink and syllables
+
+The five questions left open by the previous batch. [Image and conclusions](#tests-124-to-128--23-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 124 | Can the scribe without a message also do what happens in the line? (sealed prediction) | It obtains the two features it lacked, but still does not imitate the Voynich: 23.5 of 32 features and 4.8 of eight new ones |
+| 125 | Is there a cipher that respects the words and gives the other oddities of the Voynich? (sealed prediction) | None of those tried: the best gets 11.8 of 32 features, and a scribe without a message, 25.1 |
+| 126 | What changes between “k” and “p” in the first lines? (sealed prediction) | It is not a fixed change of letter or of group; in the second line “k” is already normal |
+| 127 | Was the pen refilled at the beginning of the line? At full resolution (sealed prediction) | No refill is seen; a fall of two levels would almost always have been seen (one prediction fails) |
+| 128 | Does the Voynich fit Hebrew or a syllable cipher, with a method that does read them? (sealed prediction) | No: the method reads 96% of the Hebrew control and 74% of the Italian one by syllables, and the Voynich stays far from their signal. Latin by syllables still cannot be tested |
+
 ![What remains](docs/img/remains.jpg)
 
 *The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*
@@ -433,7 +475,8 @@ The questions left by the previous batch were finished, and five ideas published
    - Attacked as a Naibbe cipher in Latin or Old Italian, it does not break, although the same attack breaks texts enciphered that way
      (test 96). Removing the words that look like copied filler does not reveal a language either (test 95).
    - The same model does not fit Occitan, Catalan or Middle High German either. Hebrew and pieces worth a syllable could not be tested
-     (test 99).
+     (test 99). With a better method, which does read
+     its controls, neither Hebrew nor Italian by syllables fits; Latin by syllables is still pending (test 128).
    - The pharmacy labels do not match the words that open the herbal pages, as they would if both were plant names (test 101).
 2. **It looks like a language, almost.** Word frequencies follow Zipf's law, but:
    - letters are far too predictable (2.11 bits against 3.04–3.32 in real languages);
@@ -450,7 +493,7 @@ The questions left by the previous batch were finished, and five ideas published
      more than three times the size found in 26 real texts. Half of it goes with the letters that touch (test 103). A text without a message can reach it, but only
      with a gesture added on purpose: preferring words about as long as the previous one (test 104). Verse and manuscripts with their own lines do not come close either (test 112). The
      magic words of the *Ars notoria* do: of the texts written by people that were measured, the only one to reach it (test 117).
-   - Some letters pull to the beginning of the line and others to the end, in every section; it also happens in verse, but not in prose (test 121).
+   - Some letters pull to the beginning of the line and others to the end, in every section; it also happens in verse, but not in prose (test 121). A scribe without a message can imitate it if it chooses words by their first letter (test 124).
    - Tuning the generator without a message on 24 visible features does not bring it closer to the Voynich in eight others it was not shown: it gets
      3.8 right, about the same as before. Above all, it repeats rare words too often (test 105). Another scribe without a message does give as many
      words used once, but it still fails half of the features it was not shown (test 110).
@@ -461,6 +504,8 @@ The questions left by the previous batch were finished, and five ideas published
      (tests 73 and 81). The last word of each paragraph is rarer than mid-line words and begins and ends differently, but throughout the book:
      it does not indicate that the stars are a list of entries (test 108). Something similar happens in real texts, and not in the generators
      without a message tested (test 109), unless they are given a gesture for it (test 114). The Naibbe cipher loses it (test 115).
+   - A cipher that only replaces letters with pieces, word by word, gives neither the repetitions, nor the similar neighbours, nor the link between initials (test 125).
+   - The first line of each paragraph of Voynich A lacks half of its “k” and has too much “p”, but no fixed change of letter or group explains it (tests 119 and 126).
 4. **Line initials are linked** (tests 39 and 47–76). tavie described the effect earlier, in August 2024
    ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); until 21 December 2026 this README wrongly called it «new».
    - The first glyph of a line depends on that of the previous line, at 0.09–0.18 bits.
@@ -493,7 +538,7 @@ The questions left by the previous batch were finished, and five ideas published
    - A full meaningless generator with that rule keeps 14.5 of 19 features within the Voynich's bands (11.7 without
      the rule); it still does not reproduce the line-start effect (test 78).
 6. **Ink.**
-   - At 500 px there is no signal at line starts.
+   - At 500 px there is no signal at line starts. Nor at full resolution and discounting the shape of the words: a fall of two levels would almost always have been seen (test 127).
    - At 2000 px a pen refill at line starts is not shown: compared within the same lines, the first word looks darker than
      the last on rectos but not on versos (corrected 21 December 2026).
    - The ink goes by bifolium: the two leaves of a bifolium are as alike as the two sides of one leaf (test 91, sealed prediction,
@@ -525,7 +570,7 @@ The questions left by the previous batch were finished, and five ideas published
 | [`docs/intro.md`](docs/intro.md) | Introduction: the manuscript, its history, the hypotheses and all the tests; a good place to start |
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 123 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 128 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -552,7 +597,7 @@ Script names, comments and the working log are in Spanish. The English report ex
 ## Reproduce
 
 **Requirements:**
-- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1; test 99 also needs numba 0.65.
+- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1; tests 99 and 128 also need numba 0.65.
 - Test 46 also needs pypinyin 0.56.
 - The videos need ffmpeg and the macOS `say` command.
 

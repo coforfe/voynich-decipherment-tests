@@ -1,0 +1,369 @@
+caso,modelo,tamano,orden,arranque,palabras,piezas,nota,acierto,nota_verdadera
+control,"italiano, sílabas",B,real,0,23000,1347,0.6216630659981037,0.5868695652173913,1.2210156376790247
+control,"italiano, sílabas",B,real,1,23000,1347,0.7940053406347474,0.7431304347826087,1.2210156376790247
+control,"italiano, sílabas",B,real,2,23000,1347,0.7705354571011398,0.7472608695652174,1.2210156376790247
+control,"italiano, sílabas",B,real,3,23000,1347,0.5570165684446984,0.4811304347826087,1.2210156376790247
+control,"italiano, sílabas",B,real,4,23000,1347,0.7765730649980114,0.7218260869565217,1.2210156376790247
+control,"italiano, sílabas",B,real,5,23000,1347,0.5973511465905874,0.475695652173913,1.2210156376790247
+control,"italiano, sílabas",B,real,6,23000,1347,0.7752828627124808,0.7397391304347826,1.2210156376790247
+control,"italiano, sílabas",B,real,7,23000,1347,0.7597053101619995,0.7199130434782609,1.2210156376790247
+control,"italiano, sílabas",B,real,8,23000,1347,0.5454320023780657,0.4447391304347826,1.2210156376790247
+control,"italiano, sílabas",B,real,9,23000,1347,0.4749857848111194,0.26704347826086955,1.2210156376790247
+control,"italiano, sílabas",B,barajado,0,23000,1347,0.18009320903559534,,
+control,"italiano, sílabas",B,barajado,1,23000,1347,0.14019471200656053,,
+control,"italiano, sílabas",B,barajado,2,23000,1347,0.15523547604521237,,
+control,"italiano, sílabas",B,barajado,3,23000,1347,0.18229790831621173,,
+control,"italiano, sílabas",B,barajado,4,23000,1347,0.18419774444042414,,
+control,"italiano, sílabas",B,barajado,5,23000,1347,0.22863996810374587,,
+control,"italiano, sílabas",B,barajado,6,23000,1347,0.13224563755383834,,
+control,"italiano, sílabas",B,barajado,7,23000,1347,0.15712886840616846,,
+control,"italiano, sílabas",B,barajado,8,23000,1347,0.21520701945318343,,
+control,"italiano, sílabas",B,barajado,9,23000,1347,0.1793542508462398,,
+control,"latín, sílabas",B,real,0,23000,1352,0.47416754252140336,0.10643478260869565,0.647214517844585
+control,"latín, sílabas",B,real,1,23000,1352,0.47277460021330686,0.10347826086956521,0.647214517844585
+control,"latín, sílabas",B,real,2,23000,1352,0.4571724602998133,0.11517391304347827,0.647214517844585
+control,"latín, sílabas",B,real,3,23000,1352,0.4696624921929269,0.15034782608695652,0.647214517844585
+control,"latín, sílabas",B,real,4,23000,1352,0.473384570232243,0.0768695652173913,0.647214517844585
+control,"latín, sílabas",B,real,5,23000,1352,0.4994560615560433,0.14821739130434783,0.647214517844585
+control,"latín, sílabas",B,real,6,23000,1352,0.4935283482728403,0.19947826086956522,0.647214517844585
+control,"latín, sílabas",B,real,7,23000,1352,0.4906085048894777,0.11808695652173913,0.647214517844585
+control,"latín, sílabas",B,real,8,23000,1352,0.4630423729511932,0.112,0.647214517844585
+control,"latín, sílabas",B,real,9,23000,1352,0.4914763761993468,0.11082608695652174,0.647214517844585
+control,"latín, sílabas",B,real,10,23000,1352,0.5043703236075849,0.14343478260869566,0.647214517844585
+control,"latín, sílabas",B,real,11,23000,1352,0.4906433774102421,0.15869565217391304,0.647214517844585
+control,"latín, sílabas",B,real,12,23000,1352,0.5178970641923977,0.20317391304347826,0.647214517844585
+control,"latín, sílabas",B,real,13,23000,1352,0.4965722026600803,0.2158695652173913,0.647214517844585
+control,"latín, sílabas",B,barajado,0,23000,1352,0.33262539935907576,,
+control,"latín, sílabas",B,barajado,1,23000,1352,0.3111246219073056,,
+control,"latín, sílabas",B,barajado,2,23000,1352,0.3161229329081676,,
+control,"latín, sílabas",B,barajado,3,23000,1352,0.289381108715415,,
+control,"latín, sílabas",B,barajado,4,23000,1352,0.3004913786671892,,
+control,"latín, sílabas",B,barajado,5,23000,1352,0.311278036654274,,
+control,"latín, sílabas",B,barajado,6,23000,1352,0.3075567491013711,,
+control,"latín, sílabas",B,barajado,7,23000,1352,0.31132685238837254,,
+control,"latín, sílabas",B,barajado,8,23000,1352,0.3320613146562481,,
+control,"latín, sílabas",B,barajado,9,23000,1352,0.30487809210214234,,
+control,"latín, sílabas",B,barajado,10,23000,1352,0.3246222500288667,,
+control,"latín, sílabas",B,barajado,11,23000,1352,0.30775304069830245,,
+control,"latín, sílabas",B,barajado,12,23000,1352,0.32163112148541906,,
+control,"latín, sílabas",B,barajado,13,23000,1352,0.3099232947474597,,
+control,"italiano, sílabas",A,real,0,11000,1410,0.5288067794769509,0.2989090909090909,1.180293857435161
+control,"italiano, sílabas",A,real,1,11000,1410,0.5069939495902647,0.28045454545454546,1.180293857435161
+control,"italiano, sílabas",A,real,2,11000,1410,0.4687152182361025,0.22345454545454546,1.180293857435161
+control,"italiano, sílabas",A,real,3,11000,1410,0.40851813595020126,0.13418181818181818,1.180293857435161
+control,"italiano, sílabas",A,real,4,11000,1410,0.4646017825679136,0.18245454545454545,1.180293857435161
+control,"italiano, sílabas",A,real,5,11000,1410,0.4932230149874117,0.29763636363636364,1.180293857435161
+control,"italiano, sílabas",A,real,6,11000,1410,0.5509117736651046,0.4667272727272727,1.180293857435161
+control,"italiano, sílabas",A,real,7,11000,1410,0.5581737767257842,0.39954545454545454,1.180293857435161
+control,"italiano, sílabas",A,real,8,11000,1410,0.6084013062996201,0.5199090909090909,1.180293857435161
+control,"italiano, sílabas",A,real,9,11000,1410,0.49276021143532756,0.21127272727272728,1.180293857435161
+control,"italiano, sílabas",A,barajado,0,11000,1410,0.24063200356095127,,
+control,"italiano, sílabas",A,barajado,1,11000,1410,0.23230990530263185,,
+control,"italiano, sílabas",A,barajado,2,11000,1410,0.24292477515318467,,
+control,"italiano, sílabas",A,barajado,3,11000,1410,0.22310691032802765,,
+control,"italiano, sílabas",A,barajado,4,11000,1410,0.24308965614930678,,
+control,"italiano, sílabas",A,barajado,5,11000,1410,0.232649676906302,,
+control,"italiano, sílabas",A,barajado,6,11000,1410,0.24043358529466907,,
+control,"italiano, sílabas",A,barajado,7,11000,1410,0.2340899583273961,,
+control,"italiano, sílabas",A,barajado,8,11000,1410,0.30655460465611917,,
+control,"italiano, sílabas",A,barajado,9,11000,1410,0.24788931153390603,,
+control,"latín, sílabas",A,real,0,11000,1422,0.48988796442797966,0.11281818181818182,0.6271758443276028
+control,"latín, sílabas",A,real,1,11000,1422,0.47068208998010075,0.08263636363636363,0.6271758443276028
+control,"latín, sílabas",A,real,2,11000,1422,0.47491833251651805,0.08663636363636364,0.6271758443276028
+control,"latín, sílabas",A,real,3,11000,1422,0.4997614977276914,0.10954545454545454,0.6271758443276028
+control,"latín, sílabas",A,real,4,11000,1422,0.5078219165775977,0.1300909090909091,0.6271758443276028
+control,"latín, sílabas",A,real,5,11000,1422,0.4899101849972505,0.08590909090909091,0.6271758443276028
+control,"latín, sílabas",A,real,6,11000,1422,0.5094811311546028,0.13345454545454546,0.6271758443276028
+control,"latín, sílabas",A,real,7,11000,1422,0.4969903368448616,0.1580909090909091,0.6271758443276028
+control,"latín, sílabas",A,real,8,11000,1422,0.4977100099502181,0.09345454545454546,0.6271758443276028
+control,"latín, sílabas",A,real,9,11000,1422,0.4791523376305111,0.12345454545454546,0.6271758443276028
+control,"latín, sílabas",A,real,10,11000,1422,0.48312786806988495,0.10081818181818182,0.6271758443276028
+control,"latín, sílabas",A,real,11,11000,1422,0.4745798666331851,0.08372727272727273,0.6271758443276028
+control,"latín, sílabas",A,real,12,11000,1422,0.507051930550559,0.12872727272727272,0.6271758443276028
+control,"latín, sílabas",A,real,13,11000,1422,0.476642566030284,0.07745454545454546,0.6271758443276028
+control,"latín, sílabas",A,barajado,0,11000,1422,0.34318993746879567,,
+control,"latín, sílabas",A,barajado,1,11000,1422,0.37593330955142523,,
+control,"latín, sílabas",A,barajado,2,11000,1422,0.37574024940427453,,
+control,"latín, sílabas",A,barajado,3,11000,1422,0.38026094145545386,,
+control,"latín, sílabas",A,barajado,4,11000,1422,0.3846930335396719,,
+control,"latín, sílabas",A,barajado,5,11000,1422,0.37475469859129085,,
+control,"latín, sílabas",A,barajado,6,11000,1422,0.3723925933417318,,
+control,"latín, sílabas",A,barajado,7,11000,1422,0.372151069875688,,
+control,"latín, sílabas",A,barajado,8,11000,1422,0.35565576976186897,,
+control,"latín, sílabas",A,barajado,9,11000,1422,0.36030949807620605,,
+control,"latín, sílabas",A,barajado,10,11000,1422,0.3896328327660594,,
+control,"latín, sílabas",A,barajado,11,11000,1422,0.3516051771196764,,
+control,"latín, sílabas",A,barajado,12,11000,1422,0.3501786498782966,,
+control,"latín, sílabas",A,barajado,13,11000,1422,0.3605851149640076,,
+control,"hebreo, letras",B,real,0,23000,363,-4.111113328140331,0.0751304347826087,-3.4187462078200825
+control,"hebreo, letras",B,real,1,23000,363,-3.572181630812754,0.956391304347826,-3.4187462078200825
+control,"hebreo, letras",B,real,2,23000,363,-4.108937304111777,0.008695652173913044,-3.4187462078200825
+control,"hebreo, letras",B,real,3,23000,363,-4.113795475750267,0.05626086956521739,-3.4187462078200825
+control,"hebreo, letras",B,real,4,23000,363,-4.11209101677526,0.05734782608695652,-3.4187462078200825
+control,"hebreo, letras",B,real,5,23000,363,-3.572042276364495,0.9567826086956521,-3.4187462078200825
+control,"hebreo, letras",B,real,6,23000,363,-4.107509438523699,0.14017391304347826,-3.4187462078200825
+control,"hebreo, letras",B,real,7,23000,363,-4.112054992537551,0.09069565217391304,-3.4187462078200825
+control,"hebreo, letras",B,real,8,23000,363,-4.146943911681245,0.28756521739130436,-3.4187462078200825
+control,"hebreo, letras",B,real,9,23000,363,-4.147224278943895,0.2781304347826087,-3.4187462078200825
+control,"hebreo, letras",B,real,10,23000,363,-4.147016978292081,0.26230434782608697,-3.4187462078200825
+control,"hebreo, letras",B,real,11,23000,363,-4.109848595704062,0.04078260869565217,-3.4187462078200825
+control,"hebreo, letras",B,real,12,23000,363,-4.107038256903122,0.12508695652173912,-3.4187462078200825
+control,"hebreo, letras",B,real,13,23000,363,-4.198055710555356,0.06026086956521739,-3.4187462078200825
+control,"hebreo, letras",B,real,14,23000,363,-4.112114508366999,0.14004347826086957,-3.4187462078200825
+control,"hebreo, letras",B,real,15,23000,363,-3.572042276364495,0.9567826086956521,-3.4187462078200825
+control,"hebreo, letras",B,barajado,0,23000,363,-4.207245135439533,,
+control,"hebreo, letras",B,barajado,1,23000,363,-4.202759802737582,,
+control,"hebreo, letras",B,barajado,2,23000,363,-4.20492715424567,,
+control,"hebreo, letras",B,barajado,3,23000,363,-4.122105392881926,,
+control,"hebreo, letras",B,barajado,4,23000,363,-4.205051434947778,,
+control,"hebreo, letras",B,barajado,5,23000,363,-4.129245779968772,,
+control,"hebreo, letras",B,barajado,6,23000,363,-4.12050204756769,,
+control,"hebreo, letras",B,barajado,7,23000,363,-4.129955370101501,,
+control,"hebreo, letras",B,barajado,8,23000,363,-4.123680215770942,,
+control,"hebreo, letras",B,barajado,9,23000,363,-4.211267306762374,,
+control,"hebreo, letras",B,barajado,10,23000,363,-4.122367856523283,,
+control,"hebreo, letras",B,barajado,11,23000,363,-4.1274743754002445,,
+control,"hebreo, letras",B,barajado,12,23000,363,-4.124347040516223,,
+control,"hebreo, letras",B,barajado,13,23000,363,-4.205279693615623,,
+control,"hebreo, letras",B,barajado,14,23000,363,-4.1245509776658205,,
+control,"hebreo, letras",B,barajado,15,23000,363,-4.128867491691058,,
+control,"hebreo, letras",A,real,0,11000,403,-4.078274857934974,0.22263636363636363,-3.3643133635971125
+control,"hebreo, letras",A,real,1,11000,403,-4.0742420159605075,0.23318181818181818,-3.3643133635971125
+control,"hebreo, letras",A,real,2,11000,403,-4.025883504707048,0.11636363636363636,-3.3643133635971125
+control,"hebreo, letras",A,real,3,11000,403,-4.074561737633742,0.16390909090909092,-3.3643133635971125
+control,"hebreo, letras",A,real,4,11000,403,-4.030002180919591,0.08663636363636364,-3.3643133635971125
+control,"hebreo, letras",A,real,5,11000,403,-4.025345194229347,0.01509090909090909,-3.3643133635971125
+control,"hebreo, letras",A,real,6,11000,403,-4.059526511405186,0.272,-3.3643133635971125
+control,"hebreo, letras",A,real,7,11000,403,-4.029090635509993,0.06227272727272727,-3.3643133635971125
+control,"hebreo, letras",A,real,8,11000,403,-3.4910861204114014,0.9539090909090909,-3.3643133635971125
+control,"hebreo, letras",A,real,9,11000,403,-4.073010145992407,0.2200909090909091,-3.3643133635971125
+control,"hebreo, letras",A,real,10,11000,403,-4.080153360693021,0.11709090909090909,-3.3643133635971125
+control,"hebreo, letras",A,real,11,11000,403,-4.0787652789901605,0.25127272727272726,-3.3643133635971125
+control,"hebreo, letras",A,real,12,11000,403,-3.4914911339038484,0.9545454545454546,-3.3643133635971125
+control,"hebreo, letras",A,real,13,11000,403,-4.02642318657632,0.07336363636363637,-3.3643133635971125
+control,"hebreo, letras",A,real,14,11000,403,-4.066331249006671,0.3317272727272727,-3.3643133635971125
+control,"hebreo, letras",A,real,15,11000,403,-4.017086936818738,0.028545454545454544,-3.3643133635971125
+control,"hebreo, letras",A,barajado,0,11000,403,-4.0997561612889895,,
+control,"hebreo, letras",A,barajado,1,11000,403,-4.089969248126185,,
+control,"hebreo, letras",A,barajado,2,11000,403,-4.02765907775946,,
+control,"hebreo, letras",A,barajado,3,11000,403,-4.102513198570894,,
+control,"hebreo, letras",A,barajado,4,11000,403,-4.032477665182021,,
+control,"hebreo, letras",A,barajado,5,11000,403,-4.036685898835322,,
+control,"hebreo, letras",A,barajado,6,11000,403,-4.107721584437667,,
+control,"hebreo, letras",A,barajado,7,11000,403,-4.104586645594367,,
+control,"hebreo, letras",A,barajado,8,11000,403,-4.0952227747820364,,
+control,"hebreo, letras",A,barajado,9,11000,403,-4.093764324050755,,
+control,"hebreo, letras",A,barajado,10,11000,403,-4.096841978115317,,
+control,"hebreo, letras",A,barajado,11,11000,403,-4.103699376542319,,
+control,"hebreo, letras",A,barajado,12,11000,403,-4.105135471987024,,
+control,"hebreo, letras",A,barajado,13,11000,403,-4.032755291675995,,
+control,"hebreo, letras",A,barajado,14,11000,403,-4.095737416559646,,
+control,"hebreo, letras",A,barajado,15,11000,403,-4.101577877693291,,
+escriba de la 78,"italiano, sílabas",B,real,0,23000,1144,0.13586765285515856,,
+escriba de la 78,"italiano, sílabas",B,real,1,23000,1144,0.13066311809128006,,
+escriba de la 78,"italiano, sílabas",B,real,2,23000,1144,0.030393605910996158,,
+escriba de la 78,"italiano, sílabas",B,real,3,23000,1144,0.12949548625361906,,
+escriba de la 78,"italiano, sílabas",B,real,4,23000,1144,0.12038574019862303,,
+escriba de la 78,"italiano, sílabas",B,real,5,23000,1144,0.041921342690041996,,
+escriba de la 78,"italiano, sílabas",B,real,6,23000,1144,0.05494273250986215,,
+escriba de la 78,"italiano, sílabas",B,real,7,23000,1144,0.03596132776999994,,
+escriba de la 78,"italiano, sílabas",B,real,8,23000,1144,0.13370080610890422,,
+escriba de la 78,"italiano, sílabas",B,real,9,23000,1144,0.03408617750583076,,
+escriba de la 78,"italiano, sílabas",B,barajado,0,23000,1144,0.11310840042953174,,
+escriba de la 78,"italiano, sílabas",B,barajado,1,23000,1144,-0.11060112985804782,,
+escriba de la 78,"italiano, sílabas",B,barajado,2,23000,1144,0.10594836834503685,,
+escriba de la 78,"italiano, sílabas",B,barajado,3,23000,1144,-0.09206784525992617,,
+escriba de la 78,"italiano, sílabas",B,barajado,4,23000,1144,0.10996107115622511,,
+escriba de la 78,"italiano, sílabas",B,barajado,5,23000,1144,0.09691814883569183,,
+escriba de la 78,"italiano, sílabas",B,barajado,6,23000,1144,0.12451529303693132,,
+escriba de la 78,"italiano, sílabas",B,barajado,7,23000,1144,0.10341228447854967,,
+escriba de la 78,"italiano, sílabas",B,barajado,8,23000,1144,0.09919704361307424,,
+escriba de la 78,"italiano, sílabas",B,barajado,9,23000,1144,-0.0757354629821716,,
+escriba de la 110,"italiano, sílabas",B,real,0,23000,1995,0.17429196583201012,,
+escriba de la 110,"italiano, sílabas",B,real,1,23000,1995,0.15360022759599268,,
+escriba de la 110,"italiano, sílabas",B,real,2,23000,1995,0.1644792596369733,,
+escriba de la 110,"italiano, sílabas",B,real,3,23000,1995,0.17972186371029242,,
+escriba de la 110,"italiano, sílabas",B,real,4,23000,1995,0.1800781442982773,,
+escriba de la 110,"italiano, sílabas",B,real,5,23000,1995,0.1384699790683337,,
+escriba de la 110,"italiano, sílabas",B,real,6,23000,1995,0.14940141899948234,,
+escriba de la 110,"italiano, sílabas",B,real,7,23000,1995,0.1754284993487456,,
+escriba de la 110,"italiano, sílabas",B,real,8,23000,1995,0.1668585860619194,,
+escriba de la 110,"italiano, sílabas",B,real,9,23000,1995,0.15852299458563035,,
+escriba de la 110,"italiano, sílabas",B,barajado,0,23000,1995,0.0017814343976327862,,
+escriba de la 110,"italiano, sílabas",B,barajado,1,23000,1995,0.15180494232291863,,
+escriba de la 110,"italiano, sílabas",B,barajado,2,23000,1995,0.017462719164966778,,
+escriba de la 110,"italiano, sílabas",B,barajado,3,23000,1995,-0.014151475265805402,,
+escriba de la 110,"italiano, sílabas",B,barajado,4,23000,1995,0.022703618539656745,,
+escriba de la 110,"italiano, sílabas",B,barajado,5,23000,1995,0.1734914939877239,,
+escriba de la 110,"italiano, sílabas",B,barajado,6,23000,1995,0.025868296833606585,,
+escriba de la 110,"italiano, sílabas",B,barajado,7,23000,1995,0.020942144101200988,,
+escriba de la 110,"italiano, sílabas",B,barajado,8,23000,1995,-0.002263082811913897,,
+escriba de la 110,"italiano, sílabas",B,barajado,9,23000,1995,-0.008033723131150694,,
+escriba de la 78,"italiano, sílabas",A,real,0,11000,930,0.2623965657866538,,
+escriba de la 78,"italiano, sílabas",A,real,1,11000,930,0.23212739267945537,,
+escriba de la 78,"italiano, sílabas",A,real,2,11000,930,0.17703662338981907,,
+escriba de la 78,"italiano, sílabas",A,real,3,11000,930,0.15336295397575483,,
+escriba de la 78,"italiano, sílabas",A,real,4,11000,930,0.14588644788649674,,
+escriba de la 78,"italiano, sílabas",A,real,5,11000,930,0.16200474724458758,,
+escriba de la 78,"italiano, sílabas",A,real,6,11000,930,0.16920512209592964,,
+escriba de la 78,"italiano, sílabas",A,real,7,11000,930,0.2661853139545993,,
+escriba de la 78,"italiano, sílabas",A,real,8,11000,930,0.27754027079174204,,
+escriba de la 78,"italiano, sílabas",A,real,9,11000,930,0.13131243786439484,,
+escriba de la 78,"italiano, sílabas",A,barajado,0,11000,930,0.03808252749848062,,
+escriba de la 78,"italiano, sílabas",A,barajado,1,11000,930,0.22670003818753948,,
+escriba de la 78,"italiano, sílabas",A,barajado,2,11000,930,0.2523676550600431,,
+escriba de la 78,"italiano, sílabas",A,barajado,3,11000,930,0.07467133535292714,,
+escriba de la 78,"italiano, sílabas",A,barajado,4,11000,930,0.2458967686217779,,
+escriba de la 78,"italiano, sílabas",A,barajado,5,11000,930,0.2571401453550157,,
+escriba de la 78,"italiano, sílabas",A,barajado,6,11000,930,0.23305657050942052,,
+escriba de la 78,"italiano, sílabas",A,barajado,7,11000,930,0.07181487544689347,,
+escriba de la 78,"italiano, sílabas",A,barajado,8,11000,930,0.2599200581401746,,
+escriba de la 78,"italiano, sílabas",A,barajado,9,11000,930,0.24016954260796997,,
+escriba de la 110,"italiano, sílabas",A,real,0,11000,1397,0.3025796135659711,,
+escriba de la 110,"italiano, sílabas",A,real,1,11000,1397,0.30101696480541484,,
+escriba de la 110,"italiano, sílabas",A,real,2,11000,1397,0.2643706300889477,,
+escriba de la 110,"italiano, sílabas",A,real,3,11000,1397,0.25208631569911955,,
+escriba de la 110,"italiano, sílabas",A,real,4,11000,1397,0.27679375856370303,,
+escriba de la 110,"italiano, sílabas",A,real,5,11000,1397,0.2661385182750857,,
+escriba de la 110,"italiano, sílabas",A,real,6,11000,1397,0.28123501770211146,,
+escriba de la 110,"italiano, sílabas",A,real,7,11000,1397,0.2865959947860146,,
+escriba de la 110,"italiano, sílabas",A,real,8,11000,1397,0.26866903307131107,,
+escriba de la 110,"italiano, sílabas",A,real,9,11000,1397,0.30460386026097375,,
+escriba de la 110,"italiano, sílabas",A,barajado,0,11000,1397,0.24246179757334652,,
+escriba de la 110,"italiano, sílabas",A,barajado,1,11000,1397,0.16879440735458928,,
+escriba de la 110,"italiano, sílabas",A,barajado,2,11000,1397,0.09476356803275454,,
+escriba de la 110,"italiano, sílabas",A,barajado,3,11000,1397,0.1701847789225246,,
+escriba de la 110,"italiano, sílabas",A,barajado,4,11000,1397,0.16602994180892416,,
+escriba de la 110,"italiano, sílabas",A,barajado,5,11000,1397,0.1627767838318528,,
+escriba de la 110,"italiano, sílabas",A,barajado,6,11000,1397,0.24204660306536763,,
+escriba de la 110,"italiano, sílabas",A,barajado,7,11000,1397,0.12105615740446662,,
+escriba de la 110,"italiano, sílabas",A,barajado,8,11000,1397,0.26928778879268656,,
+escriba de la 110,"italiano, sílabas",A,barajado,9,11000,1397,0.09198687865121968,,
+escriba de la 78,"hebreo, letras",B,real,0,23000,1144,-4.008986655969833,,
+escriba de la 78,"hebreo, letras",B,real,1,23000,1144,-4.0130252294730955,,
+escriba de la 78,"hebreo, letras",B,real,2,23000,1144,-4.017426810568742,,
+escriba de la 78,"hebreo, letras",B,real,3,23000,1144,-4.020895489847747,,
+escriba de la 78,"hebreo, letras",B,real,4,23000,1144,-4.020283532791408,,
+escriba de la 78,"hebreo, letras",B,real,5,23000,1144,-4.023465142022323,,
+escriba de la 78,"hebreo, letras",B,real,6,23000,1144,-4.011488876457545,,
+escriba de la 78,"hebreo, letras",B,real,7,23000,1144,-4.008994840079643,,
+escriba de la 78,"hebreo, letras",B,real,8,23000,1144,-4.0218387154828426,,
+escriba de la 78,"hebreo, letras",B,real,9,23000,1144,-4.00325326620689,,
+escriba de la 78,"hebreo, letras",B,real,10,23000,1144,-4.001561368868275,,
+escriba de la 78,"hebreo, letras",B,real,11,23000,1144,-4.027462477527609,,
+escriba de la 78,"hebreo, letras",B,real,12,23000,1144,-4.022679815049918,,
+escriba de la 78,"hebreo, letras",B,real,13,23000,1144,-4.014416752126972,,
+escriba de la 78,"hebreo, letras",B,real,14,23000,1144,-4.021079122552818,,
+escriba de la 78,"hebreo, letras",B,real,15,23000,1144,-4.016742164696453,,
+escriba de la 78,"hebreo, letras",B,barajado,0,23000,1144,-4.076920708622941,,
+escriba de la 78,"hebreo, letras",B,barajado,1,23000,1144,-4.076601212581401,,
+escriba de la 78,"hebreo, letras",B,barajado,2,23000,1144,-4.0738076529387754,,
+escriba de la 78,"hebreo, letras",B,barajado,3,23000,1144,-4.078118351186778,,
+escriba de la 78,"hebreo, letras",B,barajado,4,23000,1144,-4.02885289058366,,
+escriba de la 78,"hebreo, letras",B,barajado,5,23000,1144,-4.0831412193098435,,
+escriba de la 78,"hebreo, letras",B,barajado,6,23000,1144,-4.07521049673751,,
+escriba de la 78,"hebreo, letras",B,barajado,7,23000,1144,-4.035934091390229,,
+escriba de la 78,"hebreo, letras",B,barajado,8,23000,1144,-4.02986729557467,,
+escriba de la 78,"hebreo, letras",B,barajado,9,23000,1144,-4.033666519930675,,
+escriba de la 78,"hebreo, letras",B,barajado,10,23000,1144,-4.03971442497775,,
+escriba de la 78,"hebreo, letras",B,barajado,11,23000,1144,-4.075247303709027,,
+escriba de la 78,"hebreo, letras",B,barajado,12,23000,1144,-4.0784619545610505,,
+escriba de la 78,"hebreo, letras",B,barajado,13,23000,1144,-4.0785748696073245,,
+escriba de la 78,"hebreo, letras",B,barajado,14,23000,1144,-4.07698645983851,,
+escriba de la 78,"hebreo, letras",B,barajado,15,23000,1144,-4.078983278757036,,
+escriba de la 110,"hebreo, letras",B,real,0,23000,1995,-3.9211327435657086,,
+escriba de la 110,"hebreo, letras",B,real,1,23000,1995,-3.998242046261349,,
+escriba de la 110,"hebreo, letras",B,real,2,23000,1995,-3.956271365169009,,
+escriba de la 110,"hebreo, letras",B,real,3,23000,1995,-3.9236756274691724,,
+escriba de la 110,"hebreo, letras",B,real,4,23000,1995,-3.9220253756145644,,
+escriba de la 110,"hebreo, letras",B,real,5,23000,1995,-3.918570827551378,,
+escriba de la 110,"hebreo, letras",B,real,6,23000,1995,-3.9207968480931252,,
+escriba de la 110,"hebreo, letras",B,real,7,23000,1995,-3.9588720342284662,,
+escriba de la 110,"hebreo, letras",B,real,8,23000,1995,-3.9543161624967906,,
+escriba de la 110,"hebreo, letras",B,real,9,23000,1995,-3.9618404127988147,,
+escriba de la 110,"hebreo, letras",B,real,10,23000,1995,-3.9574944724441625,,
+escriba de la 110,"hebreo, letras",B,real,11,23000,1995,-3.9623363497864688,,
+escriba de la 110,"hebreo, letras",B,real,12,23000,1995,-3.918280090556496,,
+escriba de la 110,"hebreo, letras",B,real,13,23000,1995,-3.997365217655923,,
+escriba de la 110,"hebreo, letras",B,real,14,23000,1995,-3.965552228508293,,
+escriba de la 110,"hebreo, letras",B,real,15,23000,1995,-3.9562276647118058,,
+escriba de la 110,"hebreo, letras",B,barajado,0,23000,1995,-4.037774959365678,,
+escriba de la 110,"hebreo, letras",B,barajado,1,23000,1995,-4.0318184984505745,,
+escriba de la 110,"hebreo, letras",B,barajado,2,23000,1995,-4.030996572534903,,
+escriba de la 110,"hebreo, letras",B,barajado,3,23000,1995,-4.044430117878434,,
+escriba de la 110,"hebreo, letras",B,barajado,4,23000,1995,-4.033586604599362,,
+escriba de la 110,"hebreo, letras",B,barajado,5,23000,1995,-4.036132476840672,,
+escriba de la 110,"hebreo, letras",B,barajado,6,23000,1995,-3.9531479160588137,,
+escriba de la 110,"hebreo, letras",B,barajado,7,23000,1995,-4.038841976529959,,
+escriba de la 110,"hebreo, letras",B,barajado,8,23000,1995,-4.038898043115079,,
+escriba de la 110,"hebreo, letras",B,barajado,9,23000,1995,-4.034193352896389,,
+escriba de la 110,"hebreo, letras",B,barajado,10,23000,1995,-3.9461212990947785,,
+escriba de la 110,"hebreo, letras",B,barajado,11,23000,1995,-3.954712642352432,,
+escriba de la 110,"hebreo, letras",B,barajado,12,23000,1995,-3.9582272452478504,,
+escriba de la 110,"hebreo, letras",B,barajado,13,23000,1995,-4.035284816161504,,
+escriba de la 110,"hebreo, letras",B,barajado,14,23000,1995,-4.0424170025314305,,
+escriba de la 110,"hebreo, letras",B,barajado,15,23000,1995,-4.031999694236923,,
+escriba de la 78,"hebreo, letras",A,real,0,11000,930,-3.926157043815497,,
+escriba de la 78,"hebreo, letras",A,real,1,11000,930,-3.9240397659919446,,
+escriba de la 78,"hebreo, letras",A,real,2,11000,930,-3.90887862573032,,
+escriba de la 78,"hebreo, letras",A,real,3,11000,930,-3.9354357038678276,,
+escriba de la 78,"hebreo, letras",A,real,4,11000,930,-3.9038508025987926,,
+escriba de la 78,"hebreo, letras",A,real,5,11000,930,-3.9281527596332295,,
+escriba de la 78,"hebreo, letras",A,real,6,11000,930,-3.9210029369973842,,
+escriba de la 78,"hebreo, letras",A,real,7,11000,930,-3.9074667878762437,,
+escriba de la 78,"hebreo, letras",A,real,8,11000,930,-3.9199262819583054,,
+escriba de la 78,"hebreo, letras",A,real,9,11000,930,-3.9334530819016633,,
+escriba de la 78,"hebreo, letras",A,real,10,11000,930,-3.9185974175529585,,
+escriba de la 78,"hebreo, letras",A,real,11,11000,930,-3.9172591496642957,,
+escriba de la 78,"hebreo, letras",A,real,12,11000,930,-3.9317189906100194,,
+escriba de la 78,"hebreo, letras",A,real,13,11000,930,-3.929820012037402,,
+escriba de la 78,"hebreo, letras",A,real,14,11000,930,-3.908791620169001,,
+escriba de la 78,"hebreo, letras",A,real,15,11000,930,-3.9077529707936285,,
+escriba de la 78,"hebreo, letras",A,barajado,0,11000,930,-3.91286775178326,,
+escriba de la 78,"hebreo, letras",A,barajado,1,11000,930,-3.969687638008226,,
+escriba de la 78,"hebreo, letras",A,barajado,2,11000,930,-3.9098169185701552,,
+escriba de la 78,"hebreo, letras",A,barajado,3,11000,930,-3.923158393597127,,
+escriba de la 78,"hebreo, letras",A,barajado,4,11000,930,-3.9713203252078957,,
+escriba de la 78,"hebreo, letras",A,barajado,5,11000,930,-3.920504048722746,,
+escriba de la 78,"hebreo, letras",A,barajado,6,11000,930,-3.9099000337987535,,
+escriba de la 78,"hebreo, letras",A,barajado,7,11000,930,-3.9093475560990107,,
+escriba de la 78,"hebreo, letras",A,barajado,8,11000,930,-3.921842625846074,,
+escriba de la 78,"hebreo, letras",A,barajado,9,11000,930,-3.925217325056523,,
+escriba de la 78,"hebreo, letras",A,barajado,10,11000,930,-3.9183362064472718,,
+escriba de la 78,"hebreo, letras",A,barajado,11,11000,930,-3.9227068097770577,,
+escriba de la 78,"hebreo, letras",A,barajado,12,11000,930,-3.9100459703927086,,
+escriba de la 78,"hebreo, letras",A,barajado,13,11000,930,-3.9105600287274918,,
+escriba de la 78,"hebreo, letras",A,barajado,14,11000,930,-3.9229540741110056,,
+escriba de la 78,"hebreo, letras",A,barajado,15,11000,930,-3.969121405730278,,
+escriba de la 110,"hebreo, letras",A,real,0,11000,1397,-3.868634054353018,,
+escriba de la 110,"hebreo, letras",A,real,1,11000,1397,-3.845198627032793,,
+escriba de la 110,"hebreo, letras",A,real,2,11000,1397,-3.84637805589656,,
+escriba de la 110,"hebreo, letras",A,real,3,11000,1397,-3.869185900113096,,
+escriba de la 110,"hebreo, letras",A,real,4,11000,1397,-3.8681693764755316,,
+escriba de la 110,"hebreo, letras",A,real,5,11000,1397,-3.846695560875191,,
+escriba de la 110,"hebreo, letras",A,real,6,11000,1397,-3.8617671644099216,,
+escriba de la 110,"hebreo, letras",A,real,7,11000,1397,-3.864148097285208,,
+escriba de la 110,"hebreo, letras",A,real,8,11000,1397,-3.8602153396671555,,
+escriba de la 110,"hebreo, letras",A,real,9,11000,1397,-3.843028427203491,,
+escriba de la 110,"hebreo, letras",A,real,10,11000,1397,-3.848182417760356,,
+escriba de la 110,"hebreo, letras",A,real,11,11000,1397,-3.8635994450867184,,
+escriba de la 110,"hebreo, letras",A,real,12,11000,1397,-3.853883320483278,,
+escriba de la 110,"hebreo, letras",A,real,13,11000,1397,-3.8499128187383493,,
+escriba de la 110,"hebreo, letras",A,real,14,11000,1397,-3.859925386729585,,
+escriba de la 110,"hebreo, letras",A,real,15,11000,1397,-3.8531054023894042,,
+escriba de la 110,"hebreo, letras",A,barajado,0,11000,1397,-3.9048533928283917,,
+escriba de la 110,"hebreo, letras",A,barajado,1,11000,1397,-3.904701300163235,,
+escriba de la 110,"hebreo, letras",A,barajado,2,11000,1397,-3.885352177157931,,
+escriba de la 110,"hebreo, letras",A,barajado,3,11000,1397,-3.905296366511499,,
+escriba de la 110,"hebreo, letras",A,barajado,4,11000,1397,-3.9134902430390834,,
+escriba de la 110,"hebreo, letras",A,barajado,5,11000,1397,-3.903514740243105,,
+escriba de la 110,"hebreo, letras",A,barajado,6,11000,1397,-3.9044616757187978,,
+escriba de la 110,"hebreo, letras",A,barajado,7,11000,1397,-3.8943669757658648,,
+escriba de la 110,"hebreo, letras",A,barajado,8,11000,1397,-3.900927479729221,,
+escriba de la 110,"hebreo, letras",A,barajado,9,11000,1397,-3.9038324318145468,,
+escriba de la 110,"hebreo, letras",A,barajado,10,11000,1397,-3.9028954563133604,,
+escriba de la 110,"hebreo, letras",A,barajado,11,11000,1397,-3.913688483502347,,
+escriba de la 110,"hebreo, letras",A,barajado,12,11000,1397,-3.909243298348248,,
+escriba de la 110,"hebreo, letras",A,barajado,13,11000,1397,-3.9050844422157818,,
+escriba de la 110,"hebreo, letras",A,barajado,14,11000,1397,-3.9078508355622206,,
+escriba de la 110,"hebreo, letras",A,barajado,15,11000,1397,-3.903671338363278,,
