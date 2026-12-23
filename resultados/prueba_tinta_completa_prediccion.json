@@ -1,0 +1,53 @@
+{
+ "prueba": 127,
+ "fecha": "2026-12-23T15:35:40+01:00",
+ "script_sha256": "74fe19ff68f967744041720bae96e65a569832acc6f3f5ad31b66d43780de73a",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "control": [
+  {
+   "recarga": 0,
+   "veces": 100,
+   "PRIMERA media": 0.01239280758195373,
+   "la detecta": 0.01,
+   "BAJADA media": -0.00954772718306397,
+   "bajada detectada": 0.05,
+   "salta la última": 0.06
+  },
+  {
+   "recarga": 1,
+   "veces": 100,
+   "PRIMERA media": 1.0247839916083097,
+   "la detecta": 0.16,
+   "BAJADA media": 0.992859672415493,
+   "bajada detectada": 0.48,
+   "salta la última": 0.06
+  },
+  {
+   "recarga": 2,
+   "veces": 100,
+   "PRIMERA media": 2.037998361312728,
+   "la detecta": 0.47,
+   "BAJADA media": 2.010283315177035,
+   "bajada detectada": 0.92,
+   "salta la última": 0.08
+  },
+  {
+   "recarga": 3,
+   "veces": 100,
+   "PRIMERA media": 2.9575417821432857,
+   "la detecta": 0.78,
+   "BAJADA media": 2.9619931484551794,
+   "bajada detectada": 1,
+   "salta la última": 0.05
+  }
+ ],
+ "detalle_sha256": "d8d2a7e7f2e64425d19712d262bfe43ee11f8a539d1371815b240f6474b30c65",
+ "lo_ya_visto": "Prueba 49, a 2000 px y sin descontar la forma: primera palabra frente a la media de su línea, -0,4 niveles [-1,2; 0,3]; última, -1,7 [-2,7; -0,7]; principio menos final, 1,3 [-0,3; 2,8] quitando el lomo. Aquí se han medido las palabras a resolución completa, pero no se ha mirado ninguna media por sitio en la línea.",
+ "regla": "Hay recarga al empezar línea si el intervalo del 95 % de PRIMERA queda entero por encima de cero. La tinta se gasta a lo largo de la línea si queda por encima de cero el de BAJADA.",
+ "prediccion": [
+  "PRIMERA no queda entera por encima de cero: no se demuestra recarga al empezar línea.",
+  "ÚLTIMA queda entera por debajo de cero: la última palabra se ve más clara de lo que toca.",
+  "Sin descontar la forma, BAJADA cambia en menos de un nivel."
+ ]
+}
