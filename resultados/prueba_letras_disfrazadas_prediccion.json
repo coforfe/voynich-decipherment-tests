@@ -1,0 +1,28 @@
+{
+ "prueba": 119,
+ "fecha": "2026-12-23T11:54:46+01:00",
+ "script_sha256": "fb8015aed629fc49feed88712c06fc1d5fb73dc11f61da56746b2761061ced09",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "umbrales": {
+  "B": {
+   "corte": -0.4218021621828016,
+   "aciertos": 1.0,
+   "cuenta_minima": 0.8843743731015836,
+   "cuenta_maxima": 1.1398561999706849
+  },
+  "A": {
+   "corte": -1.4702377043601267,
+   "aciertos": 0.9916666666666667,
+   "cuenta_minima": 0.7360995674408893,
+   "cuenta_maxima": 1.462172907037309
+  }
+ },
+ "lo_ya_visto": "Publicado: del 46 al 63 % de las p y del 63 al 75 % de las f están en la primera línea (Stafford, 2022); se sabe que tras p casi nunca va e. Aquí no se han mirado las palabras con p o f de la primera línea.",
+ "regla": "Con la X de más puntos y en la misma lengua de Currier: descartado si el encaje no llega al 5 % más bajo de los disfraces plantados; disfraz si llega y la cuenta cae en el 95 % central de los plantados; gemela en otro caso.",
+ "prediccion": [
+  "En el Voynich B, la p no sale como disfraz simple.",
+  "En el Voynich A, tampoco.",
+  "La X con más puntos para la p del B lleva k o t."
+ ]
+}
