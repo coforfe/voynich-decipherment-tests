@@ -1,0 +1,56 @@
+{
+ "prueba": 114,
+ "fecha": "2026-12-23T12:19:06+01:00",
+ "script_sha256": "15c0e4df97d8374946da47a8c19b6c976554d7f6213ed238ae54377ab22cf8dc",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "bandas": {
+  "rareza": [
+   0.1145501554425808,
+   0.1964586632448633
+  ],
+  "largo": [
+   0.1613532058123949,
+   0.3516045365725539
+  ],
+  "bits primera": [
+   0.09285168330644174,
+   0.20356252892477503
+  ],
+  "bits última": [
+   0.12772027275606024,
+   0.339102185225591
+  ],
+  "rareza penúltima": [
+   -0.001038829292396456,
+   0.06657619345386262
+  ],
+  "largo penúltima": [
+   -0.14821386043769724,
+   0.05693825746158735
+  ],
+  "cerca de común": [
+   -0.18633791122377633,
+   -0.10528581205673708
+  ],
+  "parecida en la página": [
+   -0.20274764188337632,
+   -0.11501266907677006
+  ]
+ },
+ "elegido": {
+  "larga": 0.3,
+  "rara": 0.6,
+  "nueva": 0.8,
+  "junta": 0.2,
+  "cola": 0.2
+ },
+ "motor_109_sha256": "9bc59f02bf8d96038c8f8654ce8f78af599af7b8998e5ecaae241d8036f16eac",
+ "lo_ya_visto": "Prueba 109: en el Voynich B, 25 % de palabras de un solo uso en el cierre y 10 % en medio, y 0,26 desviaciones más de largo. Los seis reservados se han medido en el Voynich para hacer las bandas y en ningún escriba.",
+ "regla": "Imita el cierre si la media de doce textos cae en las bandas de rareza y de largo; lo explica bien si además caen cinco de los seis reservados.",
+ "prediccion": [
+  "Al menos un gesto imita el cierre (rareza y largo a la vez).",
+  "Ningún gesto lo explica bien.",
+  "Sin gesto, el escriba no llega a ninguna de las dos bandas."
+ ]
+}

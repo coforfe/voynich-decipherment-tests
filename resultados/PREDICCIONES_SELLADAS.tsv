@@ -86,3 +86,5 @@ prueba	archivo	sha256	fecha	sellado
 122	resultados/prueba_espacios_dudosos_al_registrar.py.txt	c0005fc1601a3f176aa7d60c2586e81de66c387617f42a979ac2e89c1755cc57	2026-12-23T11:55:17+01:00	commit local propio, antes de comprobar
 123	resultados/prueba_claves_neal_prediccion.json	4805fa01600db7e2959a8f71cc01d8c4ade74075aa3adf5dd606cd4c597de0e9	2026-12-23T11:55:17+01:00	commit local propio, antes de comprobar
 123	resultados/prueba_claves_neal_al_registrar.py.txt	f40956520937d3df5d06930d619d66cdab1af4ff292eef52dd775bf063a3bc94	2026-12-23T11:55:17+01:00	commit local propio, antes de comprobar
+114	resultados/prueba_gesto_cierre_prediccion.json	940a048fbc4ad5104415ce57df1731b62616d90499fe2189e9fd6603a1abc1d3	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
+114	resultados/prueba_gesto_cierre_al_registrar.py.txt	15c0e4df97d8374946da47a8c19b6c976554d7f6213ed238ae54377ab22cf8dc	2026-12-23T12:20:19+01:00	commit local propio, antes de comprobar
