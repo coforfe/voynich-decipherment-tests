@@ -1,0 +1,28 @@
+{
+ "prueba": 121,
+ "fecha": "2026-12-23T11:55:12+01:00",
+ "script_sha256": "0665073220bd42e50eb940e4f7520888fdc022ee18e7aa824d2fdff61864ed10",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "maximos": {
+  "verso": {
+   "primera letra": 0.022557492735243892,
+   "última letra": 0.04561099060253226
+  },
+  "manuscritos": {
+   "primera letra": 0.0027863027578925934,
+   "última letra": 0.0022201221492190726
+  },
+  "escriba sin mensaje": {
+   "primera letra": 0.00045605945700842544,
+   "última letra": 0.0006168137500949123
+  }
+ },
+ "lo_ya_visto": "Publicado (Feaster, 2022), con todo el Voynich: diferencias de sitio medio de unas 0,07, 0,03 y 0,05 en las tres parejas, sin las palabras de los bordes. Aquí se han medido los textos de comparación; el Voynich, por secciones y por largo de línea, no.",
+ "regla": "Una pareja se repite en una sección si la diferencia tiene el signo de Feaster y p < 0,01. La deriva del Voynich B es mayor que la de otro texto si pasa la suya con un trozo del B del mismo tamaño.",
+ "prediccion": [
+  "En al menos doce de las quince combinaciones de pareja y sección la diferencia tiene el signo de Feaster.",
+  "Las tres parejas tienen ese signo en las líneas cortas, medias y largas del B.",
+  "La deriva de la primera letra del Voynich B pasa la del latín de manuscritos y la de los tres escribas, pero no la de todos los versos."
+ ]
+}
