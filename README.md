@@ -449,6 +449,20 @@ The five questions left open by the previous batch. [Image and conclusions](#tes
 | 127 | Was the pen refilled at the beginning of the line? At full resolution (sealed prediction) | No refill is seen; a fall of two levels would almost always have been seen (one prediction fails) |
 | 128 | Does the Voynich fit Hebrew or a syllable cipher, with a method that does read them? (sealed prediction) | No: the method reads 96% of the Hebrew control and 74% of the Italian one by syllables, and the Voynich stays far from their signal. Latin by syllables still cannot be tested |
 
+---
+
+### 129 to 138 · First lines, filler, Latin by syllables and drawings
+
+Batch in progress: it is published in full on reaching test 138.
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 129 | Do the first lines of a paragraph have a vocabulary of their own, and is it the same in every section? (sealed prediction) | Recognisable throughout the book, but mostly by a few glyphs: more “p”, “f” and “sh” |
+| 130 | How much copied filler does a cipher need to resemble the Voynich, and could it still be read? (sealed prediction) | It gets closer (from 8.4 to 16.9 features out of 32) without reaching it, and the message could still be read with the key |
+| 131 | Can what still fails in the scribe without a message be corrected? (sealed prediction) | The five failures are corrected, but it is no closer to the Voynich in the features nobody tuned |
+| 132 | Does the Voynich fit Latin enciphered by syllables, with a method that does read it? (sealed prediction) | No: the method reads half of its control and Voynich B gives less signal than two texts without a message. A could not be examined |
+| 133 | Do the herbal drawings change along the order of the bifolia? (sealed prediction) | No: neither the shape of the plants nor the paint |
+
 ![What remains](docs/img/remains.jpg)
 
 *The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*

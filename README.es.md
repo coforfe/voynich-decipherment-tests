@@ -457,6 +457,20 @@ Las cinco preguntas que quedaron abiertas en la tanda anterior. [Imagen y conclu
 | 127 | ¿Se recargaba la pluma al empezar la línea? A resolución completa (predicción sellada) | No se ve ninguna recarga; una bajada de dos niveles se habría visto casi siempre (falla una predicción) |
 | 128 | ¿Encaja el Voynich con el hebreo o con un cifrado por sílabas, con un método que sí los lee? (predicción sellada) | No: el método lee el 96 % del control hebreo y el 74 % del italiano por sílabas, y el Voynich se queda muy lejos de su señal. El latín por sílabas sigue sin poder comprobarse |
 
+---
+
+### 129 a 138 · Primeras líneas, relleno, latín por sílabas y dibujos
+
+Tanda en curso: se publica completa al llegar a la 138.
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 129 | ¿Tienen las primeras líneas del párrafo un vocabulario propio, y es el mismo en todas las secciones? (predicción sellada) | Se reconocen en todo el libro, pero sobre todo por unos pocos signos: más «p», «f» y «sh» |
+| 130 | ¿Cuánto relleno copiado necesita un cifrado para parecerse al Voynich, y se podría leer aún? (predicción sellada) | Lo acerca (de 8,4 a 16,9 rasgos de 32) sin alcanzarlo, y el mensaje aún se podría leer con la clave |
+| 131 | ¿Se puede corregir lo que aún le falla al escriba sin mensaje? (predicción sellada) | Se corrigen los cinco fallos, pero no se parece más al Voynich en los rasgos que nadie ajustó |
+| 132 | ¿Encaja el Voynich con un latín cifrado por sílabas, con un método que sí lo lee? (predicción sellada) | No: el método lee la mitad de su control y el Voynich B da menos señal que dos textos sin mensaje. El A no se pudo examinar |
+| 133 | ¿Cambian los dibujos del herbario siguiendo el orden de los pliegos? (predicción sellada) | No: ni la forma de las plantas ni la pintura |
+
 ![Lo que queda](docs/img/es/remains.jpg)
 
 *Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (el vídeo se actualiza cada 20 pruebas).*

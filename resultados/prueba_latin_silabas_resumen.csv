@@ -1,0 +1,2 @@
+tamano,caso,palabras,piezas,nota_real,nota_barajada,diferencia,acierto,nota_verdadera,control,acierto_control,mayor_negativo,umbral,encaja,prediccion_1_se_cumple,prediccion_2_se_cumple
+B,Voynich B,23000,2251,0.1849729045782036,0.13685543375387432,0.04811747082432927,,,0.3222396428193326,0.5144347826086957,0.09464640545076541,0.1611198214096663,False,True,True

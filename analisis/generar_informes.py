@@ -2821,6 +2821,11 @@ P125, P125R = _csv("prueba_cifrado_palabras_resumen.csv"), _csv("prueba_cifrado_
 P126, P126L, P126A, P126Q = (_csv(f"prueba_k_y_p{x}.csv") for x in ("", "_por_linea", "_adicional", "_adicional_reparto"))
 P127, P127C = _csv("prueba_tinta_completa.csv"), _csv("prueba_tinta_completa_calibracion.csv")
 P128 = _csv("prueba_silabas_hebreo_resumen.csv")
+P129, P129A, P129S, P129C = (_csv(f"prueba_primeras_lineas{x}.csv") for x in ("_resumen", "_adicional", "_adicional_sh", "_comparacion"))
+P130 = _csv("prueba_cifrado_relleno_resumen.csv")
+P131, P131R = _csv("prueba_escriba_corregido_resumen.csv"), _csv("prueba_escriba_corregido_rasgos.csv")
+P132, P132C = _csv("prueba_latin_silabas_resumen.csv"), _csv("prueba_latin_silabas_calibracion_resumen.csv")
+P133, P133C = _csv("prueba_orden_dibujos.csv"), _csv("prueba_orden_dibujos_calibracion.csv")
 HILO_TAVIE = "https://www.voynich.ninja/thread-4343.html"
 
 
@@ -4294,6 +4299,111 @@ def secciones_124_128(L, t, n):
     return h if L == "es" else [x.replace(" %", "%") for x in h]
 
 
+def secciones_129_133(L, t, n):
+    """Las cinco pruebas de la tanda 129 a 133. Tablas leídas de los CSV."""
+    N = lambda x, d=2: num(x, L, d)     # noqa: E731
+    pc = lambda x, d=0: f"{N(100 * float(x), d)} %"     # noqa: E731
+    ran = lambda a, b, d=2: t(f"{N(a, d)} a {N(b, d)}", f"{N(a, d)} to {N(b, d)}")     # noqa: E731
+    fu = lambda x: f"<strong>{x}</strong>"     # noqa: E731
+    anad = fu(t("Añadido tras ver los datos.", "Added after seeing the data."))
+    h = []
+
+    # 129
+    ac = lambda x: N(100 * float(x), 1)     # noqa: E731
+    cab = lambda x, y: [_ancho(t(x, y)), _ancho(t("Secciones con diferencia propia", "Sections with a difference of their own")), _ancho(t("Acierto dentro de la sección", "Success within the section")), _ancho(t("Acierto de una sección a otra", "Success from one section to another"))]     # noqa: E731
+    fila = lambda x, nom: [_ancho(nom), t(f"{x['secciones_con_vocabulario']} de 5", f"{x['secciones_con_vocabulario']} of 5"), ac(x["acierto_dentro"]), ac(x["acierto_cruzado"])]     # noqa: E731
+    r = {x["forma"]: x for x in P129}
+    t1 = tabla(cab("Palabras que se leen", "Words read"), [fila(r[k], t(a, b)) for k, a, b in (("todas", "Todas", "All"), ("unidas", "Con k, t, p y f como un solo signo", "With k, t, p and f as a single glyph"), ("sin horcas", "Solo palabras sin esos signos", "Only words without those glyphs"))])
+    a = {x["lectura"]: x for x in P129A}
+    t2 = tabla(cab("Palabras sin k, t, p ni f", "Words without k, t, p or f"), [fila(a[k], t(x, y)) for k, x, y in (("sin horcas (la de la prueba)", "Tal cual", "As they are"), ("sin horcas, sh = ch", "«sh» y «ch» leídas como iguales", "“sh” and “ch” read as the same"), ("sin horcas, sin sh ni ch", "Sin las palabras que llevan «sh» o «ch»", "Without the words with “sh” or “ch”"))])
+    s = next(x for x in P129S if x["seccion"] == "todo el manuscrito")
+    c = [x for x in P129C if x["tipo"] == "real"]
+    e = [ac(x["acierto"]) for x in P129C if x["tipo"] == "escriba"]
+    lo, hi = min(float(x["acierto"]) for x in c), max(float(x["acierto"]) for x in c)
+    h += _seccion(t, 129, ("¿tienen las primeras líneas del párrafo un vocabulario propio, y es el mismo en todas las secciones?", "do the first lines of a paragraph have a vocabulary of their own, and is it the same in every section?"),
+                  "parcial", ("Se reconocen en todo el libro, pero sobre todo por unos pocos signos", "Recognisable throughout the book, but mostly by a few glyphs"),
+                  ("La primera línea de cada párrafo se reconoce por sus palabras, y lo aprendido en una sección sirve en las demás, incluso del Voynich A al B. Pero casi todo se debe a unos pocos signos: más «p» y «f», y más «sh» donde otras líneas llevan «ch». Parece una costumbre de escritura más que un vocabulario.",
+                   "The first line of each paragraph can be recognised by its words, and what is learnt in one section works in the others, even from Voynich A to B. But almost all of it comes from a few glyphs: more “p” and “f”, and more “sh” where other lines have “ch”. It looks like a writing habit rather than a vocabulary."),
+                  ("Con unas páginas se aprende cuánto más sale cada palabra en la primera línea que en las de en medio; en otras se puntúa cada línea. El acierto es en cuántas de cada cien parejas de líneas del mismo párrafo puntúa más la primera: 50 es azar. Se quitan la primera palabra de cada línea y la última línea. Control: con una lista común puesta en el 20 % de las palabras, la regla la reconoce el 85 % de las veces, y nunca si cada sección tiene la suya. Predicción: existe en al menos tres secciones, también sin «p», «f», «k» ni «t», y es el mismo en todas.",
+                   "With some pages we learn how much more often each word appears in the first line than in the middle ones; in others each line is scored. Success is in how many of every hundred pairs of lines from the same paragraph the first scores higher: 50 is chance. The first word of each line and the last line are left out. Control: with a common list planted in 20 % of the words, the rule recognises it 85 % of the time, and never if each section has its own. Prediction: it exists in at least three sections, also without “p”, “f”, “k” or “t”, and it is the same in all."),
+                  f"""{t1}
+<p>{t(f"Se cumplen las tres predicciones. No es raro en una lengua: en nueve textos reales el acierto va de {ac(lo)} a {ac(hi)}. Los dos escribas sin mensaje no lo tienen ({e[0]} y {e[1]}), porque nadie les ha puesto ese gesto.", f"The three predictions hold. This is not unusual in a language: in nine real texts success runs from {ac(lo)} to {ac(hi)}. The two scribes without a message lack it ({e[0]} and {e[1]}), because nobody gave them that gesture.")}</p>
+<p>{anad} {t("Entre las palabras que más suben en la primera línea están <em>shor</em> y <em>shol</em>, y entre las que bajan, <em>chol</em> y <em>chedy</em>. Al leer «sh» y «ch» como iguales, la diferencia casi desaparece:", "Among the words that rise most in the first line are <em>shor</em> and <em>shol</em>, and among those that fall, <em>chol</em> and <em>chedy</em>. Reading “sh” and “ch” as the same, the difference almost disappears:")}</p>
+{t2}
+<p>{t(f"De cada cien «ch» o «sh», son «sh» {N(s['sh_pct_primera'], 0)} en la primera línea y {N(s['sh_pct_en_medio'], 0)} en las de en medio (diferencia, {N(s['diferencia'], 1)}; 95 %, {ran(s['ic95_inferior'], s['ic95_superior'], 1)}). En las estrellas no se distingue de cero. Y termina en seco: la segunda línea ya es como las demás.", f"Out of every hundred “ch” or “sh”, {N(s['sh_pct_primera'], 0)} are “sh” in the first line and {N(s['sh_pct_en_medio'], 0)} in the middle ones (difference, {N(s['diferencia'], 1)}; 95 %, {ran(s['ic95_inferior'], s['ic95_superior'], 1)}). In the stars section it cannot be told from zero. And it stops abruptly: the second line is already like the rest.")}</p>""",
+                  ("No distingue entre un adorno del copista y unas palabras de apertura que lleven esos signos por otra razón. No se ha buscado si alguien describió antes lo de «sh».", "It does not tell a scribe's flourish from opening words that carry those glyphs for another reason. We have not searched whether the “sh” effect was described before."))
+
+    # 130
+    r = {(x["cifrado"], x["relleno"]): x for x in P130}
+    nom = {"abreviado": ("Abreviado", "Abbreviated"), "completo": ("Completo", "Full")}
+    f = lambda c, k: (lambda x, z: [z(t(*nom[c])), z(pc(k)), z(N(x["dentro, 32"], 1)), N(x["dentro, 8"], 1), N(x["dentro, línea"], 1)] + (["–", "–"] if k == "1.0" else [pc(x["recupera"]), pc(x["acierta"])]))(r[c, k], fu if k == "0.8" else str)     # noqa: E731
+    t1 = tabla([t("Cifrado", "Cipher"), t("Relleno", "Filler"), _ancho(t("De 32 ajustados", "Of 32 tuned")), _ancho(t("De 8 de la 110", "Of 8 from test 110")), _ancho(t("De 8 de la línea", "Of 8 of the line")), _ancho(t("Mensaje que se recupera", "Message recovered")), _ancho(t("De lo leído, es mensaje", "Of what is read, is message"))],
+               [f(c, k) for c in nom for k in ("0.0", "0.5", "0.8", "1.0")] + [[_ancho(t("Corte del Voynich", "Voynich cut")), "", "30", "7", "8", "", ""]])
+    x = r["completo", "0.8"]
+    h += _seccion(t, 130, ("¿cuánto relleno copiado necesita un cifrado para parecerse al Voynich, y se podría leer aún?", "how much copied filler does a cipher need to resemble the Voynich, and could it still be read?"),
+                  "parcial", ("Lo acerca sin alcanzarlo, y aún se podría leer con la clave", "It gets closer without reaching it, and could still be read with the key"),
+                  ("Intercalar palabras copiadas entre las cifradas acerca el texto al Voynich: con cuatro turnos de copia por cada palabra del mensaje, un cifrado completo pasa de 8,4 a 16,9 rasgos de 32. No basta. Pero quien tuviera la clave podría seguir leyendo el mensaje escondido.",
+                   "Inserting copied words among the enciphered ones brings the text closer to the Voynich: with four turns of copying for each word of the message, a full cipher goes from 8.4 to 16.9 features out of 32. It is not enough. But whoever had the key could still read the hidden message."),
+                  ("El mejor cifrado de la prueba 125 daba 11,8 de 32 rasgos, y un escriba sin mensaje, 25,1. Aquí se escriben en su orden las palabras cifradas de un texto real y, entre ellas, palabras copiadas y retocadas como hace ese escriba. Dos cifrados: el abreviado de la 125 y el mismo con todas las letras. Un lector con la clave y un diccionario intenta leer sin saber qué es relleno. La cantidad se elige con cuatro textos y se comprueba con otros cinco. Predicción: no llegan al corte, ganan al menos cinco rasgos, el completo se puede leer y el abreviado no, y los dos se quedan por debajo del escriba sin mensaje.",
+                   "The best cipher of test 125 gave 11.8 of 32 features, and a scribe without a message, 25.1. Here the enciphered words of a real text are written in order and, among them, words copied and altered as that scribe does. Two ciphers: the abbreviated one of test 125 and the same with every letter. A reader with the key and a dictionary tries to read without knowing what is filler. The amount is chosen with four texts and checked with five others. Prediction: they do not reach the cut, they gain at least five features, the full one can be read and the abbreviated one cannot, and both stay below the scribe without a message."),
+                  f"""{t1}
+<p>{t(f"Se cumplen las cuatro predicciones. Con el relleno aparecen el enlace de las iniciales, las palabras largas juntas y el efecto de línea. Siguen fuera el número de palabras distintas, demasiado alto, y la variedad de letras. En los rasgos que nadie ajustó no mejora nada claro. En el cifrado completo con un 80 % de relleno, solo el {pc(x['parte_con_mensaje'])} de las palabras escritas llevaría mensaje.", f"The four predictions hold. With the filler appear the link between initials, long words together and the line effect. The number of different words, too high, and the variety of letters stay out. In the features nobody tuned there is no clear gain. In the full cipher with 80 % filler, only {pc(x['parte_con_mensaje'])} of the written words would carry message.")}</p>""",
+                  ("El lector lo tiene todo a favor: la clave exacta y todas las palabras del texto. Los mandos del relleno son los del escriba de la 110, sin volver a ajustar: otra mezcla podría acercarse más. No se ha probado a descifrarlo sin la clave.", "The reader has everything in their favour: the exact key and every word of the text. The filler settings are those of the scribe of test 110, not tuned again: another mixture could get closer. Deciphering it without the key was not tried."))
+    # 131
+    r = {x["sistema"]: x for x in P131}
+    rg = {(x["sistema"], x["rasgo"]): x for x in P131R}
+    f = lambda k, nom, z=str: [_ancho(z(nom)), z(t(f"{r[k]['corregidos']} de 5", f"{r[k]['corregidos']} of 5"))] + [z(N(r[k][c], 1)) if c == "dentro, 32" else N(r[k][c], 1) for c in ("dentro, 32", "dentro, 8", "dentro, 6")]     # noqa: E731
+    t1 = tabla([_ancho(t("Escriba sin mensaje", "Scribe without a message")), _ancho(t("Fallos corregidos", "Failures corrected")), _ancho(t("De 32 ajustados", "Of 32 tuned")), _ancho(t("De 8 reservados de la 110", "Of 8 held back from test 110")), _ancho(t("De 6 reservados de la línea", "Of 6 held back, of the line"))],
+               [f("escriba de la 124", t("De la prueba 124", "From test 124")), f("sin oído", t("Sin oído", "Without the ear")), f("sin medida en los bordes", t("Sin medida en los bordes", "Without measure at the edges")), f("corregido", t("Corregido", "Corrected"), fu),
+                [_ancho(t("Corte del Voynich", "Voynich cut")), "", "30", "7", "6"]])
+    G = (("vocab", 0, "Palabras distintas, en 10.000", "Different words, in 10,000"), ("h2", 2, "Variedad de letras, sabiendo la anterior (bits)", "Variety of letters, knowing the previous one (bits)"), ("h3", 2, "Variedad de letras, sabiendo las dos anteriores (bits)", "Variety of letters, knowing the previous two (bits)"),
+         ("largo_primera", 2, "Largo de la primera palabra (desviaciones)", "Length of the first word (deviations)"), ("largo_ultima", 2, "Largo de la última palabra (desviaciones)", "Length of the last word (deviations)"))
+    t2 = tabla([_ancho(t("Rasgo", "Feature")), _ancho(t("Voynich (banda)", "Voynich (band)")), _ancho(t("Escriba de la 124", "Scribe of test 124")), _ancho(t("Corregido", "Corrected"))],
+               [[_ancho(t(a, b)), ran(rg["corregido", k]["banda_inferior"], rg["corregido", k]["banda_superior"], d), N(rg["escriba de la 124", k]["media"], d), N(rg["corregido", k]["media"], d)] for k, d, a, b in G])
+    suma = lambda k: N(float(r[k]["dentro, 8"]) + float(r[k]["dentro, 6"]), 1)     # noqa: E731
+    h += _seccion(t, 131, ("¿se puede corregir lo que aún le falla al escriba sin mensaje?", "can what still fails in the scribe without a message be corrected?"),
+                  "parcial", ("Se corrige, pero no se parece más en lo demás", "Corrected, but no closer in everything else"),
+                  ("Los cinco fallos que quedaban del escriba de la prueba 124 se corrigen con dos gestos sencillos. Pero en los rasgos que nadie ajustó no se parece más al Voynich: un poco menos incluso.",
+                   "The five failures left in the scribe of test 124 are corrected with two simple gestures. But in the features nobody tuned it is no closer to the Voynich: even slightly less so."),
+                  ("El escriba de la 124 usaba demasiadas palabras distintas, con letras demasiado sueltas, y alargaba la primera y la última palabra de la línea. Se le dan dos gestos: el oído, preferir las palabras que suenan a lo ya escrito, y la medida, elegir para los bordes una palabra rara de largo corriente. Se ajusta con cuatro textos sobre 37 rasgos y se comprueba con otros seis, 24 ejecuciones. Quedan 14 rasgos reservados. Predicción: los cinco fallos se corrigen; acierta más de los 32 que antes, sin llegar a 30; no llega al corte en los reservados.",
+                   "The scribe of test 124 used too many different words, with letters too loosely combined, and lengthened the first and last words of the line. It is given two gestures: the ear, preferring words that sound like what is already written, and measure, choosing for the edges a rare word of ordinary length. It is tuned with four texts on 37 features and checked with six others, 24 runs. Fourteen features are held back. Prediction: the five failures are corrected; it gets more of the 32 than before, without reaching 30; it does not reach the cut in the held-back ones."),
+                  f"""{t1}
+{t2}
+<p>{t(f"Se cumplen las tres predicciones. En los 14 rasgos reservados saca {suma('corregido')}, y el de la 124 sacaba {suma('escriba de la 124')}. A cambio aparecen fallos nuevos: la variedad de letras sueltas queda corta, las palabras de un solo uso son poco más largas que las comunes y el enlace entre las iniciales se debilita.", f"The three predictions hold. In the 14 held-back features it gets {suma('corregido')}, and the scribe of test 124 got {suma('escriba de la 124')}. In exchange new failures appear: the variety of single letters falls short, words used once are barely longer than common ones, and the link between initials weakens.")}</p>""",
+                  ("Los gestos los hemos puesto nosotros mirando lo que fallaba. Que cada arreglo abra otro fallo sugiere que a este tipo de escriba le falta algo, pero no demuestra que sea un mensaje.", "We added the gestures by looking at what failed. That each repair opens another failure suggests that this kind of scribe lacks something, but it does not show that it is a message."))
+
+    # 132
+    c, v = {x["caso"]: x for x in P132C if x["tamano"] == "B"}, P132[0]
+    t1 = tabla([_ancho(t("Texto (23.000 palabras)", "Text (23,000 words)")), _ancho(t("Ventaja del orden real (bits por sílaba)", "Advantage of the real order (bits per syllable)"))],
+               [[_ancho(t("Descartes cifrado (control)", "Descartes enciphered (control)")), N(v["control"], 3)], [_ancho(t("Hace falta para encajar", "Needed to fit")), N(v["umbral"], 3)],
+                [_ancho(t("Escriba sin mensaje de la prueba 78", "Scribe without a message from test 78")), N(c["escriba de la 78"]["diferencia"], 3)], [_ancho(t("Escriba sin mensaje de la prueba 110", "Scribe without a message from test 110")), N(c["escriba de la 110"]["diferencia"], 3)], [fu("Voynich B"), fu(N(v["diferencia"], 3))]])
+    h += _seccion(t, 132, ("¿encaja el Voynich con un latín cifrado por sílabas, con un método que sí lo lee?", "does the Voynich fit Latin enciphered by syllables, with a method that does read it?"),
+                  "no", ("No encaja", "It does not fit"),
+                  ("La prueba 128 no pudo decir nada del latín por sílabas, porque solo leía el 20 % de su control. El método nuevo lee la mitad, y el Voynich B da menos señal que dos textos sin mensaje.",
+                   "Test 128 could say nothing about Latin by syllables, because it read only 20 % of its control. The new method reads half of it, and Voynich B gives less signal than two texts without a message."),
+                  (f"Fallaban el modelo de latín, aprendido con manuscritos llenos de abreviaturas, y la búsqueda, que se paraba lejos de la clave verdadera. Se quitan las palabras abreviadas y se dan 24.000 vueltas en vez de 600. Control: Descartes, cifrado por nosotros. Con el tamaño del Voynich B se lee el {pc(v['acierto_control'])} de sus palabras; con el del A, menos de la mitad, así que el A no se examina. Predicción: el B no encaja y se queda por debajo de la tercera parte de la señal del control.",
+                   f"What failed was the Latin model, learnt from manuscripts full of abbreviations, and the search, which stopped far from the true key. Abbreviated words are removed and 24,000 rounds are run instead of 600. Control: Descartes, enciphered by us. At the size of Voynich B, {pc(v['acierto_control'])} of its words are read; at the size of A, less than half, so A is not examined. Prediction: B does not fit and stays below a third of the control's signal."),
+                  f"""{t1}
+<p>{t("Se cumplen las dos predicciones. Con esto quedan examinados los tres modelos que la prueba 99 dejó pendientes: hebreo, italiano por sílabas y latín por sílabas.", "Both predictions hold. With this, the three models that test 99 left pending have been examined: Hebrew, Italian by syllables and Latin by syllables.")}</p>""",
+                  ("El control se lee por poco y el Voynich A sigue sin examinar. Solo vale para una pieza de palabra por sílaba, siempre la misma, y para un latín sin abreviar. No descarta un latín muy abreviado.", "The control is read only just, and Voynich A remains unexamined. It only holds for one piece of a word per syllable, always the same, and for unabbreviated Latin. It does not rule out heavily abbreviated Latin."))
+
+    # 133
+    r = {(x["comparacion"], x["juego"]): x for x in P133}
+    c = {(x["juego"], x["parte"]): x["detecta"] for x in P133C}
+    t1 = tabla([_ancho(t("Dibujos y orden recuperado", "Drawings and recovered order")), _ancho(t("Parte del puesto que explican", "Share of the position explained")), _ancho(t("Lo que da el azar", "What chance gives")), "p", _ancho(t("p dentro del cuadernillo", "p within the quire"))],
+               [[_ancho(t(a, b)), pc(r["orden recuperado", k]["valor"]), pc(r["orden recuperado", k]["azar"]), N(r["orden recuperado", k]["p"]), N(r["orden recuperado", k]["p_dentro_del_cuadernillo"])] for k, a, b in (("forma", "Forma de las plantas", "Shape of the plants"), ("pintura", "Pintura", "Paint"))])
+    h += _seccion(t, 133, ("¿cambian los dibujos del herbario siguiendo el orden de los pliegos?", "do the herbal drawings change along the order of the bifolia?"),
+                  "no", ("Ni la forma ni la pintura", "Neither shape nor paint"),
+                  ("La prueba 107 sacó del texto un orden posible de los pliegos del herbario. La tinta va con él; los dibujos, no: ni la forma de las plantas ni la pintura cambian a lo largo de ese orden.",
+                   "Test 107 drew from the text a possible order of the herbal bifolia. The ink goes with it; the drawings do not: neither the shape of the plants nor the paint changes along that order."),
+                  (f"Se usan 19 rasgos de la forma (raíz, hojas, flores, borde, nervios, detalle) y nueve de la pintura (tono del verde, colores, parte pintada), ya medidos en las fotos, de 21 pliegos. Control: un cambio puesto que explique el 20 % de la mitad de los rasgos se ve el {pc(c['forma', '0.2'])} de las veces en la forma y el {pc(c['pintura', '0.2'])} en la pintura; uno del 35 %, el {pc(c['forma', '0.35'])} y el {pc(c['pintura', '0.35'])}. Predicción: ninguno de los dos va con el orden.",
+                   f"We use 19 features of shape (root, leaves, flowers, outline, veins, detail) and nine of paint (tone of the green, colours, painted share), already measured in the photographs, from 21 bifolia. Control: a planted change explaining 20 % of half of the features is seen {pc(c['forma', '0.2'])} of the time in shape and {pc(c['pintura', '0.2'])} in paint; one of 35 %, {pc(c['forma', '0.35'])} and {pc(c['pintura', '0.35'])}. Prediction: neither goes with the order."),
+                  f"""{t1}
+<p>{t("Se cumplen las dos predicciones. Con el orden que tiene hoy el libro tampoco se ve nada. De las cuatro cosas ajenas al texto cruzadas con ese orden, solo la tinta va con él (prueba 113); el trazo (118), la forma de los dibujos y la pintura, no.", "Both predictions hold. With today's order of the book nothing is seen either. Of the four things outside the text compared with that order, only the ink goes with it (test 113); the stroke (118), the shape of the drawings and the paint do not.")}</p>""",
+                  ("Un cambio pequeño de la pintura pasaría sin verse más de la mitad de las veces. Los dibujos pudieron hacerse en otro momento que el texto: esto deja de apoyar el orden, no lo desmiente.", "A small change in the paint would go unseen more than half the time. The drawings may have been made at a different time from the text: this fails to support the order, it does not refute it."))
+    return h if L == "es" else [x.replace(" %", "%") for x in h]
+
+
 def _md(x):
     """Un trozo de Markdown del README (párrafos, listas de dos niveles, negrita, cursiva y enlaces) en HTML; los números de prueba enlazan con su apartado."""
     def linea(s):
@@ -4645,6 +4755,11 @@ def informe(L):
 <li><a href="#p126">{t("Prueba 126: «k» y «p»", "Test 126: “k” and “p”")}</a></li>
 <li><a href="#p127">{t("Prueba 127: tinta completa", "Test 127: ink at full resolution")}</a></li>
 <li><a href="#p128">{t("Prueba 128: hebreo y sílabas", "Test 128: Hebrew and syllables")}</a></li>
+<li><a href="#p129">{t("Prueba 129: primeras líneas", "Test 129: first lines")}</a></li>
+<li><a href="#p130">{t("Prueba 130: cifrar con relleno", "Test 130: enciphering with filler")}</a></li>
+<li><a href="#p131">{t("Prueba 131: escriba corregido", "Test 131: corrected scribe")}</a></li>
+<li><a href="#p132">{t("Prueba 132: latín por sílabas", "Test 132: Latin by syllables")}</a></li>
+<li><a href="#p133">{t("Prueba 133: orden y dibujos", "Test 133: order and drawings")}</a></li>
 <li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
 <li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
 </ol></nav>""")
@@ -5720,7 +5835,7 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
     h.extend(secciones_97_101(L, t, n))
     h.extend(secciones_102(L, t, n))
     h.extend(secciones_103(L, t, n))
-    for f in (secciones_104, secciones_105, secciones_106, secciones_107, secciones_108, secciones_109, secciones_110, secciones_111, secciones_112, secciones_113, secciones_114_123, secciones_124_128):
+    for f in (secciones_104, secciones_105, secciones_106, secciones_107, secciones_108, secciones_109, secciones_110, secciones_111, secciones_112, secciones_113, secciones_114_123, secciones_124_128, secciones_129_133):
         h.extend(f(L, t, n))
 
     # ------------------------------------------------------------- legible
