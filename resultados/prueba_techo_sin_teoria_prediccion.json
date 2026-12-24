@@ -1,0 +1,187 @@
+{
+ "prueba": 143,
+ "fecha": "2026-12-24T11:36:50+01:00",
+ "script_sha256": "a6f3c7edf71e07d593bc129b55e5512dad4a97ce1d83479a9c56ae0d932c3958",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "capas_sha256": "af97b4905da346b32f13bf7b303524e43688670ea4ba1381f083e7a7eb817fb6",
+ "controles_sha256": "5b0b9b62d50b7f506483d75bd0d3b791038735bb519c96a4b1eab686fd31e219",
+ "script_139_sha256": "5107f1cd25220c3d2042bc7f791643fa96fd3c4eefbc30aa4d2c0c5b93c8efcf",
+ "controles_139_sha256": "b71e61ae73390b259662a8ff7dd6d2bc71a0fe3240fa829cfe5949d70ff29702",
+ "mayor_hueco": {
+  "estrellas (mano 3)": 1.1738656310108766,
+  "herbario A (mano 1)": 0.7905252855473393,
+  "balneológica (mano 2)": 1.6404349713832183
+ },
+ "hueco_por_familia": {
+  "estrellas (mano 3)": {
+   "mezcla": [
+    -0.9122130946142928,
+    0.0972002486290986
+   ],
+   "relleno solo": [
+    -2.087837542669427,
+    -0.43029723946663534
+   ],
+   "escriba": [
+    -0.9116803855421143,
+    -0.36237703480499484
+   ],
+   "llano": [
+    -0.43310384817266545,
+    0.7834232964754904
+   ],
+   "galimatías": [
+    1.1738656310108766,
+    1.1738656310108766
+   ],
+   "manuscritos": [
+    0.7640598614325107,
+    0.7640598614325107
+   ]
+  },
+  "herbario A (mano 1)": {
+   "mezcla": [
+    -0.6197093882188653,
+    0.7462378883617902
+   ],
+   "relleno solo": [
+    -1.9945157097487876,
+    -0.3093142358217076
+   ],
+   "escriba": [
+    -0.891384551754026,
+    -0.31731276739378345
+   ],
+   "llano": [
+    -0.49578300675534415,
+    0.7905252855473393
+   ],
+   "galimatías": [
+    0.741026462519546,
+    0.741026462519546
+   ],
+   "manuscritos": [
+    0.5956072131760664,
+    0.5956072131760664
+   ]
+  },
+  "balneológica (mano 2)": {
+   "mezcla": [
+    -0.6133122152574,
+    0.8064614926084914
+   ],
+   "relleno solo": [
+    -1.6796889967007527,
+    -0.29331945831743145
+   ],
+   "escriba": [
+    -0.963254075061478,
+    -0.3104362110456176
+   ],
+   "llano": [
+    -0.5487116528254017,
+    0.7822688267612605
+   ],
+   "galimatías": [
+    1.6404349713832183,
+    1.6404349713832183
+   ],
+   "manuscritos": [
+    0.9082060785791377,
+    0.9082060785791377
+   ]
+  }
+ },
+ "cruce_por_familia": {
+  "estrellas (mano 3)": {
+   "mezcla": [
+    -0.03643143015356998,
+    0.13635036844291903
+   ],
+   "relleno solo": [
+    -0.05507399381129474,
+    0.0897666309382128
+   ],
+   "escriba": [
+    -0.08958662775436821,
+    0.1709847074137727
+   ],
+   "llano": [
+    0.005567481780985872,
+    0.8732968939068417
+   ],
+   "galimatías": [
+    -0.03794443406212622,
+    -0.03794443406212622
+   ],
+   "manuscritos": [
+    0.07636094087075307,
+    0.07636094087075307
+   ]
+  },
+  "herbario A (mano 1)": {
+   "mezcla": [
+    -0.12688886857154102,
+    0.07886978767920638
+   ],
+   "relleno solo": [
+    -0.06885615551487412,
+    0.16596354650116307
+   ],
+   "escriba": [
+    -0.11769062692227727,
+    0.14702736025419227
+   ],
+   "llano": [
+    -0.002184440542635002,
+    0.8125953666665264
+   ],
+   "galimatías": [
+    0.017334567064168027,
+    0.017334567064168027
+   ],
+   "manuscritos": [
+    0.11108362436758412,
+    0.11108362436758412
+   ]
+  },
+  "balneológica (mano 2)": {
+   "mezcla": [
+    -0.13463063242845408,
+    0.022122916703821716
+   ],
+   "relleno solo": [
+    -0.12998566846252047,
+    0.04345328849806229
+   ],
+   "escriba": [
+    -0.12200646738454246,
+    0.09248604502178814
+   ],
+   "llano": [
+    -0.03182265402818274,
+    0.7106228281451461
+   ],
+   "galimatías": [
+    -0.0590632166357814,
+    -0.0590632166357814
+   ],
+   "manuscritos": [
+    0.10048985066748983,
+    0.10048985066748983
+   ]
+  }
+ },
+ "menor_cruce_con_mensaje": {
+  "estrellas (mano 3)": -0.03643143015356998,
+  "herbario A (mano 1)": -0.12688886857154102,
+  "balneológica (mano 2)": -0.13463063242845408
+ },
+ "lo_ya_visto": "Los controles con el predictor sin teoría (en la calibración se corrigió un fallo que le dejaba ver la respuesta al principio de cada página y se le dejó pesar aparte los contextos que se salen de la palabra) y, del Voynich, lo que da el modelo de capas (pruebas 140 a 142). El predictor sin teoría no se ha pasado nunca por el Voynich.",
+ "regla": "al Voynich SE LE ESCAPA ALGO si su hueco es mayor que el mayor hueco de los textos de control de su formato.",
+ "prediccion": [
+  "Al Voynich no se le escapa nada: en ninguno de los tres bloques el hueco supera al mayor hueco de los textos de control de su formato.",
+  "En los tres bloques el hueco del Voynich es mayor que el de todos los escribas sin mensaje de su formato: sus palabras tienen más regla por dentro de la que recoge nuestro modelo."
+ ]
+}

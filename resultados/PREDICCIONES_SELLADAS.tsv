@@ -138,3 +138,5 @@ prueba	archivo	sha256	fecha	sellado
 141	resultados/prueba_cota_mensaje_al_registrar.py.txt	2659f15d64849a56552cee8a51780919d9f968a15a1afd36aad6ee713b8d5d4e	2026-12-24T11:01:16+01:00	commit local propio, antes de comprobar
 142	resultados/prueba_variantes_unidas_prediccion.json	92c05f5e8b39ccce807b2c2e3ff18b66c6bc799aeb20edffd30bf4954127f78a	2026-12-24T11:05:42+01:00	commit local propio, antes de comprobar
 142	resultados/prueba_variantes_unidas_al_registrar.py.txt	bf7186eb1b6bf8496ad1d35cb2fb2de4e46d39ba6ac9fa7f6b9f4cc14f2556d4	2026-12-24T11:05:42+01:00	commit local propio, antes de comprobar
+143	resultados/prueba_techo_sin_teoria_prediccion.json	a3c357819d7336bb533651108e4903461f9c6d3fb6cdc872b739d74bfd487fdc	2026-12-24T11:36:50+01:00	commit local propio, antes de comprobar
+143	resultados/prueba_techo_sin_teoria_al_registrar.py.txt	a6f3c7edf71e07d593bc129b55e5512dad4a97ce1d83479a9c56ae0d932c3958	2026-12-24T11:36:50+01:00	commit local propio, antes de comprobar
