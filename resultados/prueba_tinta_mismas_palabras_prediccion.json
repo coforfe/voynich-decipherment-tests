@@ -1,0 +1,146 @@
+{
+ "prueba": 138,
+ "fecha": "2026-12-24T09:17:00+01:00",
+ "script_sha256": "bb6f5525aa3d5f90dd0198551b40d7addfc4862a85cb6947f3ff0dd316a0c1e6",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "controles": [
+  {
+   "control": "solo los signos",
+   "forma": "tal cual",
+   "p<0,05": 0.02,
+   "cruzadas p<0,05": 0.02,
+   "las dos": 0
+  },
+  {
+   "control": "solo los signos",
+   "forma": "mismos signos",
+   "p<0,05": 0.05,
+   "cruzadas p<0,05": 0.02,
+   "las dos": 0
+  },
+  {
+   "control": "solo los signos",
+   "forma": "mismas palabras",
+   "p<0,05": 0.06,
+   "cruzadas p<0,05": 0.06,
+   "las dos": 0
+  },
+  {
+   "control": "sigue la costumbre, 0.0",
+   "forma": "tal cual",
+   "p<0,05": 0.06,
+   "cruzadas p<0,05": 0.05,
+   "las dos": 0
+  },
+  {
+   "control": "sigue la costumbre, 0.0",
+   "forma": "mismos signos",
+   "p<0,05": 0.06,
+   "cruzadas p<0,05": 0.05,
+   "las dos": 0
+  },
+  {
+   "control": "sigue la costumbre, 0.0",
+   "forma": "mismas palabras",
+   "p<0,05": 0.05,
+   "cruzadas p<0,05": 0.08,
+   "las dos": 0.03
+  },
+  {
+   "control": "sigue la costumbre, 0.5",
+   "forma": "tal cual",
+   "p<0,05": 0.37,
+   "cruzadas p<0,05": 0.22,
+   "las dos": 0.17
+  },
+  {
+   "control": "sigue la costumbre, 0.5",
+   "forma": "mismos signos",
+   "p<0,05": 0.4,
+   "cruzadas p<0,05": 0.21,
+   "las dos": 0.17
+  },
+  {
+   "control": "sigue la costumbre, 0.5",
+   "forma": "mismas palabras",
+   "p<0,05": 0.33,
+   "cruzadas p<0,05": 0.1,
+   "las dos": 0.05
+  },
+  {
+   "control": "sigue la costumbre, 0.7",
+   "forma": "tal cual",
+   "p<0,05": 0.89,
+   "cruzadas p<0,05": 0.52,
+   "las dos": 0.5
+  },
+  {
+   "control": "sigue la costumbre, 0.7",
+   "forma": "mismos signos",
+   "p<0,05": 0.89,
+   "cruzadas p<0,05": 0.56,
+   "las dos": 0.54
+  },
+  {
+   "control": "sigue la costumbre, 0.7",
+   "forma": "mismas palabras",
+   "p<0,05": 0.79,
+   "cruzadas p<0,05": 0.23,
+   "las dos": 0.19
+  },
+  {
+   "control": "sigue la costumbre, 0.9",
+   "forma": "tal cual",
+   "p<0,05": 1,
+   "cruzadas p<0,05": 0.8,
+   "las dos": 0.8
+  },
+  {
+   "control": "sigue la costumbre, 0.9",
+   "forma": "mismos signos",
+   "p<0,05": 1,
+   "cruzadas p<0,05": 0.8,
+   "las dos": 0.8
+  },
+  {
+   "control": "sigue la costumbre, 0.9",
+   "forma": "mismas palabras",
+   "p<0,05": 0.98,
+   "cruzadas p<0,05": 0.53,
+   "las dos": 0.53
+  }
+ ],
+ "fiabilidad": [
+  {
+   "forma": "tal cual",
+   "hojas": 52,
+   "palabras_por_hoja": 12.288461538461538,
+   "desviacion_entre_hojas": 8.515516163710327,
+   "recto_con_verso": 0.494531903139752
+  },
+  {
+   "forma": "mismos signos",
+   "hojas": 52,
+   "palabras_por_hoja": 12.288461538461538,
+   "desviacion_entre_hojas": 8.547179195865032,
+   "recto_con_verso": 0.5060244048839777
+  },
+  {
+   "forma": "mismas palabras",
+   "hojas": 48,
+   "palabras_por_hoja": 13.0625,
+   "desviacion_entre_hojas": 9.552934452096403,
+   "recto_con_verso": 0.6360467220574607
+  }
+ ],
+ "emparejar_sha256": "129dd7c2b639b179d4eb2f4cc68cc1e8088b5f52a30ce72ce1f26aa68b8099a1",
+ "script_100_sha256": "06435162d63e783554912171dc958096fcec573a9eca99d4b9608ed77d152cb2",
+ "parejas_sha256": "547ce77368797c551ffd003970090f2748e3bed1478fe0a01d045efedf3440ea",
+ "lo_ya_visto": "Prueba 100: con el tono de la página tal cual, p 0,0045; sin los signos de la página, p 0,30. Prueba 91: la tinta va por pliegos. Aquí se ha visto cuánto cambia la tinta de una hoja a otra y si coinciden sus dos caras, pero no su relación con ninguna costumbre.",
+ "regla": "La tinta va con la costumbre si p < 0,05 con los mismos signos, en las dos caras juntas. Las cruzadas son orientativas.",
+ "prediccion": [
+  "Con los mismos signos no hay relación entre la tinta y las costumbres (p de 0,05 o más).",
+  "Tampoco comparando las mismas palabras (las dos caras juntas, p de 0,05 o más)."
+ ]
+}
