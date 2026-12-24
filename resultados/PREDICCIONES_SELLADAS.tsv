@@ -128,3 +128,5 @@ prueba	archivo	sha256	fecha	sellado
 135	resultados/prueba_relleno_sin_clave_al_registrar.py.txt	14e4fbf048805daab3fdbbcfc690b4645aedb4284f21c018bf9e15018fe6b0cc	2026-12-24T09:35:44+01:00	commit local propio, antes de comprobar
 137	resultados/prueba_escriba_a_prediccion.json	1e57fb279ca68aeebf6d04bcd7846c6b1d4aa4df0caef23e3d5ae470702f6541	2026-12-24T09:48:48+01:00	commit local propio, antes de comprobar
 137	resultados/prueba_escriba_a_al_registrar.py.txt	f2c8e273255e3e4cece49e27b7a48d44ae0a51adb0eeb5deaa38dcf183b1823d	2026-12-24T09:48:48+01:00	commit local propio, antes de comprobar
+139	resultados/prueba_vara_controles_prediccion.json	65d2511263443af3b3857cea341ef34a19a30c19719ea602264b7eb5d121a086	2026-12-24T10:49:19+01:00	commit local propio, antes de comprobar
+139	resultados/prueba_vara_controles_al_registrar.py.txt	3c0dd8b2809e9d7a3eeb5c40ce8c37e097c3ac60ff4ccedfe657cd87ef9a55d8	2026-12-24T10:49:19+01:00	commit local propio, antes de comprobar
