@@ -1,0 +1,232 @@
+{
+ "prueba": 130,
+ "fecha": "2026-12-24T07:58:47+01:00",
+ "script_sha256": "331caae06c1e9c3691691996c093b940b4ab688d5c90af5455708312bdba7e31",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "elegido": {
+  "abreviado": 0.8,
+  "completo": 0.8
+ },
+ "bandas": {
+  "vocab": [
+   2163.28897406824,
+   3109.71102593176
+  ],
+  "long_media": [
+   4.696010290143969,
+   5.257689709856032
+  ],
+  "h2": [
+   1.9100669994249782,
+   2.165836611480624
+  ],
+  "repes_por_mil": [
+   6.523656630864709,
+   11.376343369135292
+  ],
+  "vecinos_razon": [
+   1.267459151974129,
+   1.4493060878153632
+  ],
+  "efecto_linea": [
+   0.2467986918930405,
+   0.581128558564044
+  ],
+  "efecto_final": [
+   0.10436611766293082,
+   0.2847802392510781
+  ],
+  "orden_controlado_bits": [
+   0.04020303345420735,
+   0.1579825812394269
+  ],
+  "contacto_bits": [
+   0.09790716414528786,
+   0.2674453243257954
+  ],
+  "pares_repetidos_pagina_pct": [
+   0.17987314540057325,
+   2.769689659761854
+  ],
+  "cruce_letras_bits": [
+   -0.032306148675644075,
+   0.019488319920809297
+  ],
+  "cruce_palabras_bits": [
+   -0.015174347415723426,
+   0.018925517502346716
+  ],
+  "iniciales_bits": [
+   0.06423500517893597,
+   0.19983963125044993
+  ],
+  "misma_inicial_dif": [
+   -10.106421503616414,
+   -1.359456326348364
+  ],
+  "sin_iguales_bits": [
+   0.06264596745039026,
+   0.14482865973109793
+  ],
+  "iniciales_a2_bits": [
+   -0.015590195285617704,
+   0.06112831444010466
+  ],
+  "final_arriba_bits": [
+   -0.07664913560519024,
+   0.026051787731065673
+  ],
+  "cierre_ultimo_bits": [
+   -0.0104507655161692,
+   0.0349045026236313
+  ],
+  "inicial_primera_bits": [
+   0.05704677169525384,
+   0.1257901037128622
+  ],
+  "orden_bits": [
+   -0.014534893286169664,
+   0.11034592555857162
+  ],
+  "cerca": [
+   0.9783817780815351,
+   1.9424960316869448
+  ],
+  "lejos": [
+   1.0107633735011405,
+   1.9388945285351216
+  ],
+  "largas_pagina": [
+   0.0593787493369862,
+   0.16952431589272096
+  ],
+  "largas_linea": [
+   0.03947759038813364,
+   0.13588842355900077
+  ],
+  "h1": [
+   3.825883743651322,
+   3.889543214082212
+  ],
+  "h3": [
+   1.3001498122103239,
+   1.4469947913391625
+  ],
+  "hapax_pct": [
+   66.40675117364667,
+   70.61022770361818
+  ],
+  "top10_pct": [
+   12.737048003979844,
+   19.80365164619507
+  ],
+  "sd_long": [
+   1.705849482076409,
+   1.8089498531127557
+  ],
+  "largas_letras": [
+   0.006578036179101361,
+   0.04651571690903198
+  ],
+  "largas_a2": [
+   -0.027025895282288895,
+   0.042891564913780524
+  ],
+  "penultima_segunda": [
+   0.026803314590109272,
+   0.06885740438194131
+  ],
+  "dos_veces": [
+   9.140276425376781,
+   13.767826464167701
+  ],
+  "crecimiento": [
+   1.3551616678742278,
+   1.8894002638248497
+  ],
+  "unicas_cerca": [
+   35.891132072602254,
+   48.3229684539554
+  ],
+  "unicas_borde": [
+   1.5152360560394889,
+   2.1433471762705585
+  ],
+  "concentracion": [
+   0.8820356627122268,
+   0.9449367818781533
+  ],
+  "compresion": [
+   2.243160551853214,
+   2.593369378603298
+  ],
+  "largo_unicas": [
+   1.4274213800142541,
+   1.7915760559523197
+  ],
+  "repite_a_dos": [
+   7.6490280086372096,
+   18.072024171579475
+  ],
+  "unicas_inicio": [
+   1.5866216454577715,
+   2.427488533887495
+  ],
+  "unicas_final": [
+   1.4842591363776008,
+   2.1731114026622125
+  ],
+  "deriva_primera": [
+   0.0023260272965060255,
+   0.02064650410219773
+  ],
+  "largo_primera": [
+   0.17458533362272766,
+   0.39953919386792824
+  ],
+  "largo_ultima": [
+   -0.315248182373366,
+   0.03503718260307093
+  ],
+  "largo_pendiente": [
+   -0.1768727322141252,
+   0.0072104754495338624
+  ],
+  "deriva_ultima": [
+   9.524383445589117e-05,
+   0.009904621335018427
+  ],
+  "deriva_segunda": [
+   0.0026686449524338128,
+   0.019909048531731997
+  ],
+  "k_antes_que_t": [
+   0.031187187414444473,
+   0.11321865506806329
+  ],
+  "unicas_segunda": [
+   0.8119223904885833,
+   1.2096866805732065
+  ],
+  "variantes_borde": [
+   -0.137663048968581,
+   0.0018329220387462847
+  ]
+ },
+ "corte": {
+  "32": 30,
+  "8": 7,
+  "línea": 8
+ },
+ "examen_sha256": "86ee11e5bb70471146648383c04f7b874ca1bd8596a0691a9eca50d6f5bb7e8b",
+ "script_125_sha256": "ea02aa6d8bc97b067cbb3572fc4b5996311a5fc678dd4d89d4a6f232cf78bb58",
+ "lo_ya_visto": "Prueba 125: sin relleno, 11,8 de 32 con el cifrado abreviado; escriba sin mensaje de la 110, 25,1. En la calibración, con otros cuatro textos, se han visto los 32 rasgos y la lectura con cada relleno; los ocho de la 110 y los ocho de la línea, no.",
+ "regla": "Imita al Voynich si la media de rasgos dentro llega al corte (30 de 32, 7 de 8 y 8 de 8). Se puede leer si recupera y acierta llegan a 0,5.",
+ "prediccion": [
+  "Con el relleno elegido, ninguno de los dos cifrados llega al corte en los 32 rasgos.",
+  "Con ese relleno, los dos aciertan al menos cinco rasgos más que sin relleno.",
+  "Con ese relleno, el cifrado completo se puede leer con la clave y el abreviado no.",
+  "Con ese relleno, los dos se quedan por debajo de los 25,1 rasgos del escriba sin mensaje de la 110 (prueba 125)."
+ ]
+}
