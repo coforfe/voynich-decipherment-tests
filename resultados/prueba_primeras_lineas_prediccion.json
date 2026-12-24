@@ -1,0 +1,137 @@
+{
+ "prueba": 129,
+ "fecha": "2026-12-24T07:48:24+01:00",
+ "script_sha256": "5259ab6670777fde531e16e044c291efd8e2f07d5fd1349fc5edb4900761922a",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "potencia": [
+  {
+   "control": "misma lista",
+   "parte_cambiada": 0.0,
+   "acierto_dentro": 0.502304001621561,
+   "acierto_cruzado": 0.49997776778196773,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0.025,
+   "B, balneológica": 0.05,
+   "B, herbario": 0.025,
+   "A, herbario": 0.05,
+   "A, farmacia": 0.025
+  },
+  {
+   "control": "misma lista",
+   "parte_cambiada": 0.05,
+   "acierto_dentro": 0.4964815877234455,
+   "acierto_cruzado": 0.5037095976637641,
+   "dice_el_mismo": 0.05,
+   "B, estrellas": 0.05,
+   "B, balneológica": 0.025,
+   "B, herbario": 0.025,
+   "A, herbario": 0,
+   "A, farmacia": 0
+  },
+  {
+   "control": "misma lista",
+   "parte_cambiada": 0.1,
+   "acierto_dentro": 0.5167619085092958,
+   "acierto_cruzado": 0.5130317144546394,
+   "dice_el_mismo": 0.1,
+   "B, estrellas": 0.05,
+   "B, balneológica": 0,
+   "B, herbario": 0.025,
+   "A, herbario": 0.125,
+   "A, farmacia": 0
+  },
+  {
+   "control": "misma lista",
+   "parte_cambiada": 0.2,
+   "acierto_dentro": 0.5599720852566581,
+   "acierto_cruzado": 0.5564183615320166,
+   "dice_el_mismo": 0.85,
+   "B, estrellas": 0.125,
+   "B, balneológica": 0.2,
+   "B, herbario": 0.15,
+   "A, herbario": 0.425,
+   "A, farmacia": 0.075
+  },
+  {
+   "control": "misma lista",
+   "parte_cambiada": 0.4,
+   "acierto_dentro": 0.680980603926548,
+   "acierto_cruzado": 0.659179279394951,
+   "dice_el_mismo": 1,
+   "B, estrellas": 0.85,
+   "B, balneológica": 0.875,
+   "B, herbario": 0.7,
+   "A, herbario": 1,
+   "A, farmacia": 0.65
+  },
+  {
+   "control": "lista de cada sección",
+   "parte_cambiada": 0.0,
+   "acierto_dentro": 0.5022397404653365,
+   "acierto_cruzado": 0.5017278017851939,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0.025,
+   "B, balneológica": 0.075,
+   "B, herbario": 0.075,
+   "A, herbario": 0,
+   "A, farmacia": 0
+  },
+  {
+   "control": "lista de cada sección",
+   "parte_cambiada": 0.05,
+   "acierto_dentro": 0.5096971062029142,
+   "acierto_cruzado": 0.49759652815538274,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0.05,
+   "B, balneológica": 0.075,
+   "B, herbario": 0,
+   "A, herbario": 0.025,
+   "A, farmacia": 0.05
+  },
+  {
+   "control": "lista de cada sección",
+   "parte_cambiada": 0.1,
+   "acierto_dentro": 0.5172257860583737,
+   "acierto_cruzado": 0.49918148958982655,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0,
+   "B, balneológica": 0.05,
+   "B, herbario": 0.1,
+   "A, herbario": 0.025,
+   "A, farmacia": 0.025
+  },
+  {
+   "control": "lista de cada sección",
+   "parte_cambiada": 0.2,
+   "acierto_dentro": 0.5612734955888858,
+   "acierto_cruzado": 0.49331337134057573,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0.225,
+   "B, balneológica": 0.175,
+   "B, herbario": 0.075,
+   "A, herbario": 0.3,
+   "A, farmacia": 0.175
+  },
+  {
+   "control": "lista de cada sección",
+   "parte_cambiada": 0.4,
+   "acierto_dentro": 0.6782186742136593,
+   "acierto_cruzado": 0.4987387544024137,
+   "dice_el_mismo": 0,
+   "B, estrellas": 0.925,
+   "B, balneológica": 0.875,
+   "B, herbario": 0.675,
+   "A, herbario": 0.975,
+   "A, farmacia": 0.575
+  }
+ ],
+ "script_115_sha256": "c2679a732193241c740e9f173141a5d4f5fd911e548cf1e8f3cbfa6403037578",
+ "lo_ya_visto": "Pruebas 119, 123 y 126: en las primeras líneas sobran «p» y «f», en el A faltan «k», y ningún cambio fijo lo explica. No se ha medido ninguna puntuación de líneas enteras, ni qué pasa con las palabras sin horcas, ni ningún cruce entre secciones. La calibración solo usa líneas de en medio.",
+ "regla": "(forma «sin horcas»): una sección tiene VOCABULARIO PROPIO si p < 0,01 dentro. Es EL MISMO si la media de los veinte cruces pasa de 50 con p < 0,01 y su exceso llega a la mitad del exceso medio de dentro.\n",
+ "prediccion": [
+  "Al menos tres de las cinco secciones tienen vocabulario propio en las primeras líneas, también sin las palabras con horcas.",
+  "Es el mismo en todas las secciones, según la regla.",
+  "Con las horcas unidas, el acierto medio de dentro baja respecto a leerlas todas, pero sigue por encima de 55 de cada 100."
+ ]
+}
