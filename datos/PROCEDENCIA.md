@@ -423,6 +423,12 @@ La 109 usa ZL3b y catorce textos que conservan sus párrafos: César, Descartes,
 Curial, Albo, Nissim de Gerona e Ibn al-Baytar. La 110 y la 111 usan ZL3b, los escribas de las pruebas 78 y 105 con sus textos, y los 26 textos reales de la prueba 3 y siguientes. La 112 usa los siete textos en
 verso y los manuscritos de CREMMA de las pruebas 62 y 63, y doce textos en prosa. La 113 usa el orden de los pliegos de la 107 y la tinta medida en la 91 sobre fotos ya guardadas. No descargan nada.
 
+## Usados el 2026-12-24 sin descargas de datos (pruebas 134 a 138)
+
+La 134 usa solo ZL3b. La 135 usa César, Plinio y Dante para los modelos de lengua, Descartes y Boccaccio como controles, los escribas de las pruebas 110 y 131, y ZL3b. La 136 usa César, el Quijote, Manzoni y Muntaner para ajustar, y
+Descartes, Plinio, Fontane, Austen y Boccaccio para comprobar. La 137 usa ZL3b y los textos del escriba de la 131. La 138 usa ZL3b y las palabras medidas en la prueba 127 sobre las fotos del herbario a resolución completa
+(`raw/beinecke/herbario_full/`). La imagen de la tanda (`docs/img/pruebas/129_138_sh_f39r.jpg`) es un recorte de f39r (`herbario_2000/`) con marcas puestas a mano.
+
 ## Usados el 2026-12-24 sin descargas de datos (pruebas 129 a 133)
 
 La 129 usa ZL3b y, para comparar, nueve textos con párrafos de la 109 y los escribas de las pruebas 78 y 110. La 130 usa César, el Quijote, Manzoni y Muntaner para ajustar, y Descartes, Plinio, Fontane, Austen y Boccaccio para comprobar.

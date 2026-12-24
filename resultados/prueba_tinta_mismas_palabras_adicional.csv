@@ -1,0 +1,9 @@
+pliegos_de,tinta,pliegos,suma_r2,p
+los pliegos de la 100,"tono de la página: claridad, a y b",23,1.1843464785577738,0.0037996200379962005
+los pliegos de la 100,tono de la página: solo claridad,23,0.4387117818007473,0.030996900309969003
+los de la 138,"tono de la página: claridad, a y b",15,1.514611050267607,0.052594740525947405
+los de la 138,tono de la página: solo claridad,15,0.4901234959315741,0.1735826417358264
+los de la 138,mismos signos,15,0.33616128207091667,0.25237476252374763
+los de la 138,correlación entre la claridad de la página y la oscuridad con los mismos signos,15,-0.8409494180981236,
+todos los que tienen foto a resolución completa,"todas las manchas, tal cual",23,0.3679230565359602,0.06329367063293671
+todos los que tienen foto a resolución completa,"todas las manchas, descontando la forma",23,0.33574704332889854,0.0765923407659234

@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 128 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 138 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -9,12 +9,12 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 23 de diciembre de 2026, tras la prueba 128. Este resumen se revisa a medida que avanza el análisis; lo más
+*Última actualización: 24 de diciembre de 2026, tras la prueba 138. Este resumen se revisa a medida que avanza el análisis; lo más
 nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
-  dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. No descarta otras lenguas ni otras
-  formas de cifrar.
+  dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. Un latín o un italiano cifrado letra a letra se habría
+  leído aunque cuatro de cada cinco palabras fueran relleno copiado (prueba 135). No descarta otras lenguas ni otras formas de cifrar.
 - **Tiene estructura, pero no como una lengua.**
   - Las palabras se construyen con piezas en posiciones fijas.
   - El orden de las palabras es débil.
@@ -40,7 +40,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   por falta de muestra. Un generador sin mensaje más completo deja 25,2 de 32 rasgos dentro de lo que da el
   Voynich, pero solo 4,2 de otros ocho que no se le enseñaron (prueba 110). Con dos gestos más imita también los extremos de la línea,
   sin llegar a parecerse del todo (prueba 124). El mejor cifrado
-  que solo cambia letras por piezas, palabra por palabra, se queda en 11,8 de 32 (prueba 125).
+  que solo cambia letras por piezas, palabra por palabra, se queda en 11,8 de 32 (prueba 125); con relleno copiado llega a 20,4 (prueba 136).
 - **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
   del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
   predicción sellada de antemano.
@@ -49,13 +49,43 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. Y la tinta cambia a lo largo del orden que sale de las palabras. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 128 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 138 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+---
+
+### Pruebas 129 a 138 · 24 de diciembre de 2026
+
+![Folio 39r con las palabras con «sh» de la primera línea de tres párrafos marcadas](docs/img/pruebas/129_138_sh_f39r.jpg)
+
+*Folio 39r, tres párrafos; un caso claro, elegido como ejemplo. En azul, palabras con «sh», el signo «ch» con un trazo encima, en la primera línea de cada párrafo. Sin contar la primera palabra ni las que llevan signos altos, hay siete con «sh» y una con «ch» en esas tres líneas; en las demás, cinco y diecinueve (prueba 134). Beinecke MS 408, Yale University Library.*
+
+**En una frase:** el Voynich sigue sin leerse; un mensaje en latín o italiano cifrado letra a letra se habría leído aunque cuatro de cada cinco palabras fueran relleno, y parte de lo que distingue a las primeras líneas parece letra de adorno.
+
+- **Un mensaje sencillo escondido entre relleno se habría visto.** Un método nuevo lee sin la clave textos cifrados por nosotros con un 80 % de palabras copiadas. Con el Voynich da lo mismo que con un texto sin mensaje (prueba 135).
+- **Cifrar y rellenar tampoco basta para imitar al Voynich.** La mejor mezcla, con todo ajustado a la vez, acierta 20,4 de 32 rasgos; un escriba que solo copia y retoca, 25,8 (pruebas 130 y 136).
+- **Las primeras líneas se reconocen en todo el libro, pero no por un vocabulario.** Se reconocen por unos pocos signos: más «p», «f» y «sh» (prueba 129). El «sh» de más parece un adorno de «ch»: es más frecuente al empezar el párrafo, se apaga
+  a lo largo de la línea y en la segunda ya no está. Si es así, *chol* y *shol* serían a veces la misma palabra. Las palabras con «p» sí son distintas (prueba 134).
+- **El escriba sin mensaje se parece tanto al Voynich A como al B, y no imita a ninguno.** Acierta 24,8 y 24,0 de 32 rasgos, y ajustarlo al A solo le da medio más (prueba 137). Corregirle los cinco fallos que le quedaban
+  tampoco lo acercó en lo que nadie había ajustado (prueba 131).
+- **Tampoco encaja con un latín cifrado por sílabas**, con un método que lee la mitad de su control. Solo se pudo examinar el Voynich B (prueba 132).
+- **Los dibujos del herbario no siguen el orden de los pliegos que sale del texto.** De lo ajeno al texto, solo la tinta va con él (prueba 133).
+- **La relación entre la tinta de una hoja y sus signos preferidos no se confirma**, pero tampoco se explica porque unos signos dejen más tinta que otros (prueba 138).
+
+**Predicciones que fallaron.** Tres de 27: dos en la prueba 134, donde se esperaba que el adorno se viera también con todas las palabras, y una en la 137, donde se esperaba que el escriba se pareciera más al B que al A.
+
+**Correcciones.** La prueba 129 decía que en las estrellas no se veía el «sh» de más: sí está, y quedaba tapado por las palabras con «p» y por el peso de los párrafos largos (prueba 134). Y el resultado negativo de la prueba 95 no decía nada
+de un cifrado letra a letra con relleno: aquel método no lo habría visto (prueba 135).
+
+**Lo que no se puede afirmar.** Que no haya un mensaje: con un 90 % de relleno, con varias piezas por letra o con abreviaturas, el método nuevo no se ha visto leer nada, y en el Voynich se ha supuesto que las piezas del cifrado son sus grupos de signos más usados. Tampoco que «sh» y «ch» sean la misma letra: unas palabras de apertura
+emparejadas una a una con las de siempre darían lo mismo.
+
+**Lo siguiente.** Leer sin la clave cifrados menos sencillos, y ver qué cambia en otras pruebas si «sh» y «ch» se leen como la misma letra en las primeras líneas.
 
 ---
 
@@ -459,9 +489,9 @@ Las cinco preguntas que quedaron abiertas en la tanda anterior. [Imagen y conclu
 
 ---
 
-### 129 a 138 · Primeras líneas, relleno, latín por sílabas y dibujos
+### 129 a 138 · Primeras líneas, relleno, escribas, latín por sílabas, dibujos y tinta
 
-Tanda en curso: se publica completa al llegar a la 138.
+Las preguntas que quedaron abiertas en la tanda anterior y las que salieron de sus respuestas. [Imagen y conclusiones](#pruebas-129-a-138--24-de-diciembre-de-2026).
 
 | Prueba | Pregunta | Veredicto |
 |:--:|:--|:--|
@@ -470,10 +500,15 @@ Tanda en curso: se publica completa al llegar a la 138.
 | 131 | ¿Se puede corregir lo que aún le falla al escriba sin mensaje? (predicción sellada) | Se corrigen los cinco fallos, pero no se parece más al Voynich en los rasgos que nadie ajustó |
 | 132 | ¿Encaja el Voynich con un latín cifrado por sílabas, con un método que sí lo lee? (predicción sellada) | No: el método lee la mitad de su control y el Voynich B da menos señal que dos textos sin mensaje. El A no se pudo examinar |
 | 133 | ¿Cambian los dibujos del herbario siguiendo el orden de los pliegos? (predicción sellada) | No: ni la forma de las plantas ni la pintura |
+| 134 | El «sh» de más en las primeras líneas, ¿es un adorno de «ch» o son otras palabras? (predicción sellada) | Parece un adorno que se apaga a lo largo de la línea, salvo en las palabras con «p» (fallan dos predicciones) |
+| 135 | ¿Habríamos leído, sin la clave, un mensaje cifrado y escondido entre relleno copiado? (predicción sellada) | Sí, hasta con un 80 % de relleno; el Voynich da lo mismo que un texto sin mensaje |
+| 136 | ¿Hasta dónde llega la mejor mezcla de cifrado y relleno copiado? (predicción sellada) | Hasta 20,4 de 32 rasgos; un escriba sin mensaje llega a 25,8 |
+| 137 | ¿Imita el escriba sin mensaje también el Voynich A, o solo el B? (predicción sellada) | A ninguno: acierta 24,8 y 24,0 de 32 rasgos, y ajustarlo al A apenas lo mejora (falla una predicción) |
+| 138 | La tinta de las mismas palabras en hojas distintas, ¿va con la costumbre de cada hoja? (predicción sellada) | No se confirma, y tampoco la explican los signos: quedan 15 pliegos y solo se verían relaciones fuertes |
 
 ![Lo que queda](docs/img/es/remains.jpg)
 
-*Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (el vídeo se actualiza cada 20 pruebas).*
+*Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (pendiente de actualizar).*
 
 ## Hallazgos principales
 
@@ -498,7 +533,8 @@ Tanda en curso: se publica completa al llegar a la 138.
      (prueba 96). Quitar las palabras que parecen relleno copiado tampoco deja ver una lengua (prueba 95).
    - El mismo modelo tampoco encaja con occitano, catalán ni alemán medio. Con hebreo y con piezas de una sílaba no se pudo comprobar
      (prueba 99). Con un método mejor, que sí
-     lee sus controles, tampoco encajan el hebreo ni el italiano por sílabas; el latín por sílabas sigue pendiente (prueba 128).
+     lee sus controles, tampoco encajan el hebreo ni el italiano por sílabas; tampoco el latín por sílabas en el Voynich B (prueba 132); el A no se ha podido examinar.
+   - Un mensaje en latín o italiano cifrado letra a letra se lee sin la clave aunque cuatro de cada cinco palabras sean relleno copiado; en el Voynich no sale nada (prueba 135).
    - Las etiquetas de la farmacia no coinciden con las palabras que abren las páginas del herbario, como harían si las dos fueran
      nombres de plantas (prueba 101).
 2. **Parece una lengua, casi.** La frecuencia de las palabras sigue la ley de Zipf, pero:
@@ -593,7 +629,7 @@ Tanda en curso: se publica completa al llegar a la 138.
 |:--|:--|
 | [`docs/intro.es.md`](docs/intro.es.md) | Introducción: el manuscrito, su historia, las hipótesis y todas las pruebas, para empezar por aquí |
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 128 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 138 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
@@ -619,7 +655,7 @@ video/         Infografía de contexto (original en español y traducción al in
 ## Cómo reproducirlo
 
 **Requisitos:**
-- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1; las pruebas 99 y 128 necesitan además numba 0.65.
+- Python 3.11 con numpy 2.4, scipy 1.17, matplotlib 3.10 y Pillow 12.1; las pruebas 99, 128, 132 y 135 necesitan además numba 0.65.
 - La prueba 46 necesita además pypinyin 0.56.
 - Los vídeos necesitan ffmpeg y la orden `say` de macOS.
 

@@ -1,4 +1,4 @@
-# Voynich Manuscript: 128 reproducible decipherment tests
+# Voynich Manuscript: 138 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -9,12 +9,12 @@
 
 ## Executive summary
 
-*Last updated: 23 December 2026, after test 128. This summary is revised as the analysis progresses; the latest
+*Last updated: 24 December 2026, after test 138. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
-  of a match. Simple substitution and verbose ciphers fail as well. This does not rule out other languages or other ways
-  of enciphering.
+  of a match. Simple substitution and verbose ciphers fail as well. Latin or Italian enciphered letter by letter would have been read even if
+  four words out of five were copied filler (test 135). This does not rule out other languages or other ways of enciphering.
 - **Structured, but not like a language.**
   - Words are built from parts in fixed positions.
   - Word order is weak.
@@ -40,7 +40,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   lack of sample. A fuller generator without a message keeps 25.2 of 32 features within the Voynich's range,
   but only 4.2 of eight others it was not shown (test 110). With two more gestures it also imitates the edges of the line, without
   fully resembling it (test 124). The best cipher that
-  only replaces letters with pieces, word by word, stays at 11.8 of 32 (test 125).
+  only replaces letters with pieces, word by word, stays at 11.8 of 32 (test 125); with copied filler it reaches 20.4 (test 136).
 - **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
   the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
   sealed in advance.
@@ -49,13 +49,43 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. And the ink changes along the order obtained from the words. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 128 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 138 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+---
+
+### Tests 129 to 138 · 24 December 2026
+
+![Folio 39r with the words with “sh” in the first line of three paragraphs marked](docs/img/pruebas/129_138_sh_f39r.jpg)
+
+*Folio 39r, three paragraphs; a clear case, chosen as an example. In blue, words with “sh”, the glyph “ch” with a stroke above it, in the first line of each paragraph. Leaving out the first word and the words with tall glyphs, those three lines have seven with “sh” and one with “ch”; the others, five and nineteen (test 134). Beinecke MS 408, Yale University Library.*
+
+**In one sentence:** the Voynich remains unread; a message in Latin or Italian enciphered letter by letter would have been read even if four words out of five were filler, and part of what sets the first lines apart looks like fancy lettering.
+
+- **A simple message hidden among filler would have been seen.** A new method reads, without the key, texts enciphered by us with 80% of copied words. With the Voynich it gives the same as with a text without a message (test 135).
+- **Enciphering and padding is not enough to imitate the Voynich either.** The best mixture, with everything tuned at once, gets 20.4 of 32 features; a scribe who only copies and alters, 25.8 (tests 130 and 136).
+- **The first lines are recognisable throughout the book, but not by a vocabulary.** They are recognised by a few glyphs: more “p”, “f” and “sh” (test 129). The extra “sh” looks like a flourish on “ch”: it is most frequent as the paragraph
+  begins, fades along the line and is gone in the second. If so, *chol* and *shol* would sometimes be the same word. The words with “p” really are different ones (test 134).
+- **The scribe without a message resembles Voynich A as much as B, and imitates neither.** It gets 24.8 and 24.0 of 32 features, and tuning it to A gives it only half a feature more (test 137). Correcting its five remaining
+  failures did not bring it closer either in what nobody had tuned (test 131).
+- **Nor does it fit Latin enciphered by syllables**, with a method that reads half of its control. Only Voynich B could be examined (test 132).
+- **The herbal drawings do not follow the order of the bifolia obtained from the text.** Of the things outside the text, only the ink goes with it (test 133).
+- **The relation between the ink of a leaf and its favourite glyphs is not confirmed**, but nor is it explained by some glyphs leaving more ink than others (test 138).
+
+**Predictions that failed.** Three of 27: two in test 134, where the flourish was expected to show with every word too, and one in test 137, where the scribe was expected to resemble B more than A.
+
+**Corrections.** Test 129 said the extra “sh” could not be seen in the stars section: it is there, hidden by the words with “p” and by the weight of long paragraphs (test 134). And the negative result of test 95 said nothing about a
+letter-by-letter cipher with filler: that method would not have seen it (test 135).
+
+**What cannot be claimed.** That there is no message: with 90% filler, several pieces per letter or abbreviations, the new method has not been shown to read anything, and in the Voynich the pieces of the cipher are assumed to be its most used groups of glyphs. Nor that “sh” and “ch” are the same letter: opening words paired one by one
+with the usual ones would give the same result.
+
+**Next.** Read less simple ciphers without the key, and see what changes in other tests if “sh” and “ch” are read as the same letter in the first lines.
 
 ---
 
@@ -451,9 +481,9 @@ The five questions left open by the previous batch. [Image and conclusions](#tes
 
 ---
 
-### 129 to 138 · First lines, filler, Latin by syllables and drawings
+### 129 to 138 · First lines, filler, scribes, Latin by syllables, drawings and ink
 
-Batch in progress: it is published in full on reaching test 138.
+The questions left open by the previous batch and those raised by their answers. [Image and conclusions](#tests-129-to-138--24-december-2026).
 
 | Test | Question | Verdict |
 |:--:|:--|:--|
@@ -462,10 +492,15 @@ Batch in progress: it is published in full on reaching test 138.
 | 131 | Can what still fails in the scribe without a message be corrected? (sealed prediction) | The five failures are corrected, but it is no closer to the Voynich in the features nobody tuned |
 | 132 | Does the Voynich fit Latin enciphered by syllables, with a method that does read it? (sealed prediction) | No: the method reads half of its control and Voynich B gives less signal than two texts without a message. A could not be examined |
 | 133 | Do the herbal drawings change along the order of the bifolia? (sealed prediction) | No: neither the shape of the plants nor the paint |
+| 134 | The extra “sh” of the first lines: a flourish on “ch”, or other words? (sealed prediction) | It looks like a flourish that fades along the line, except in the words with “p” (two predictions fail) |
+| 135 | Would we have read, without the key, a message enciphered and hidden among copied filler? (sealed prediction) | Yes, even with 80% filler; the Voynich gives the same as a text without a message |
+| 136 | How far does the best mixture of cipher and copied filler go? (sealed prediction) | To 20.4 of 32 features; a scribe without a message reaches 25.8 |
+| 137 | Does the scribe without a message imitate Voynich A too, or only B? (sealed prediction) | Neither: it gets 24.8 and 24.0 of 32 features, and tuning it to A hardly improves it (one prediction fails) |
+| 138 | Does the ink of the same words on different leaves go with the habit of each leaf? (sealed prediction) | Not confirmed, nor explained by the glyphs: 15 bifolia remain and only strong relations would be seen |
 
 ![What remains](docs/img/remains.jpg)
 
-*The slides come from the narrated summary video of the first 71 tests (the video is updated every 20 tests).*
+*The slides come from the narrated summary video of the first 71 tests (due for an update).*
 
 ## Key findings
 
@@ -490,7 +525,8 @@ Batch in progress: it is published in full on reaching test 138.
      (test 96). Removing the words that look like copied filler does not reveal a language either (test 95).
    - The same model does not fit Occitan, Catalan or Middle High German either. Hebrew and pieces worth a syllable could not be tested
      (test 99). With a better method, which does read
-     its controls, neither Hebrew nor Italian by syllables fits; Latin by syllables is still pending (test 128).
+     its controls, neither Hebrew nor Italian by syllables fits; nor does Latin by syllables in Voynich B (test 132); A could not be examined.
+   - A message in Latin or Italian enciphered letter by letter can be read without the key even if four words out of five are copied filler; nothing comes out of the Voynich (test 135).
    - The pharmacy labels do not match the words that open the herbal pages, as they would if both were plant names (test 101).
 2. **It looks like a language, almost.** Word frequencies follow Zipf's law, but:
    - letters are far too predictable (2.11 bits against 3.04–3.32 in real languages);
@@ -584,7 +620,7 @@ Batch in progress: it is published in full on reaching test 138.
 | [`docs/intro.md`](docs/intro.md) | Introduction: the manuscript, its history, the hypotheses and all the tests; a good place to start |
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 128 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 138 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |
@@ -611,7 +647,7 @@ Script names, comments and the working log are in Spanish. The English report ex
 ## Reproduce
 
 **Requirements:**
-- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1; tests 99 and 128 also need numba 0.65.
+- Python 3.11 with numpy 2.4, scipy 1.17, matplotlib 3.10 and Pillow 12.1; tests 99, 128, 132 and 135 also need numba 0.65.
 - Test 46 also needs pypinyin 0.56.
 - The videos need ffmpeg and the macOS `say` command.
 

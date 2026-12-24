@@ -10,7 +10,7 @@ The Voynich Manuscript is a 15th-century codex written in an alphabet found nowh
 
 *Left to right: herbal (folio 2r), zodiac (71r), balneological section (78r), pharmaceutical (88r) and recipes (103r). Beinecke MS 408, Yale University Library.*
 
-**Jump to:** [Its history](#six-centuries-of-owners-letters-and-conjectures) · [What the text has](#it-looks-like-a-language-but-behaves-like-none) · [Three hypotheses](#three-explanations-compete-and-none-has-won) · [Our tests](#what-we-have-tested-here-128-tests) · [Failed solutions](#the-deciphered-headlines-have-not-survived-review) · [The latest](#where-research-stands-today) · [Artificial intelligence](#artificial-intelligence-has-not-read-it-either) · [Sources](#sources)
+**Jump to:** [Its history](#six-centuries-of-owners-letters-and-conjectures) · [What the text has](#it-looks-like-a-language-but-behaves-like-none) · [Three hypotheses](#three-explanations-compete-and-none-has-won) · [Our tests](#what-we-have-tested-here-138-tests) · [Failed solutions](#the-deciphered-headlines-have-not-survived-review) · [The latest](#where-research-stands-today) · [Artificial intelligence](#artificial-intelligence-has-not-read-it-either) · [Sources](#sources)
 
 ---
 
@@ -92,7 +92,7 @@ The text encodes a real language, perhaps poorly documented in writing, with an 
 - **For.** Zipf’s law, the distribution of words by topic and the differences between the “dialects” A and B, reminiscent of two scribes with different habits.
 - **Against.** No known language has such low entropy or such repetitive words, and no one has convincingly linked it to a language family.
 - **Key names.** William Friedman thought of an artificial language. There are proposals based on Romance, Germanic or Asian languages, none confirmed.
-- **What our tests add.** 25 texts in languages of the period give no signal, nor does a strict dictionary (tests 1 to 22 and 77). With a method that does read its controls, neither Hebrew nor Italian by syllables fits (test 128). One hint remains in favour: paragraphs end as they do in a language (test 109), although a text without a message can imitate it with one gesture (test 114).
+- **What our tests add.** 25 texts in languages of the period give no signal, nor does a strict dictionary (tests 1 to 22 and 77). With a method that does read its controls, neither Hebrew nor Italian by syllables fits (test 128), nor does Latin by syllables in Voynich B (test 132). One hint remains in favour: paragraphs end as they do in a language (test 109), although a text without a message can imitate it with one gesture (test 114).
 
 ### Hypothesis 2. A 15th-century cipher or code
 
@@ -101,7 +101,7 @@ A text in Latin, Italian or another language was transformed with a system that 
 - **For.** Physicians of the time recommended enciphering recipes on women’s health. A “verbose” cipher, in which each letter becomes a syllable, would explain the low entropy and the words with a fixed template.
 - **Against.** The known ciphers of the time are much simpler. After decades of cryptanalysis, no one has recovered a readable text.
 - **Key names.** John Tiltman (1950), Michael Greshko and the Naibbe cipher (2025).
-- **What our tests add.** Neither simple substitution nor almost any of the period ciphers tried fits (tests 1, 2 and 7). The Naibbe gives the shape of the words, but not their sequence (test 28), attacking the text as if it were one yields nothing readable (test 96) and, by splitting the words, it loses the paragraph endings, which a cipher that respects them does keep (test 115). But replacing letters with pieces, word by word, is not enough either: the best cipher gets 11.8 of 32 features, and a scribe without a message, 25.1 (test 125).
+- **What our tests add.** Neither simple substitution nor almost any of the period ciphers tried fits (tests 1, 2 and 7). The Naibbe gives the shape of the words, but not their sequence (test 28), attacking the text as if it were one yields nothing readable (test 96) and, by splitting the words, it loses the paragraph endings, which a cipher that respects them does keep (test 115). But replacing letters with pieces, word by word, is not enough either: the best cipher gets 11.8 of 32 features, and a scribe without a message, 25.1 (test 125). With copied filler it reaches 20.4 (test 136). And Latin or Italian enciphered letter by letter would have been read without the key even with 80% filler (test 135).
 
 ### Hypothesis 3. A meaningless text, generated with a method
 
@@ -110,15 +110,15 @@ Someone produced pages that look like text, with a mechanical or mental techniqu
 - **For.** A Cardan grille (Rugg, 2003) or “self-citation”, copying and modifying words already written (Timm and Schinner, 2019–2020), reproduce many of its statistics.
 - **Against.** It is hard to explain why the vocabulary changes from section to section and why there are five coordinated scribes. A 2026 preprint cannot reproduce all its constraints with these generators either.
 - **Key names.** Gordon Rugg, Torsten Timm, Andreas Schinner and Christophe Parisel (2026).
-- **What our tests add.** A scribe without a message imitates more and more features, but none gives them all: the best gets 4.2 of 8 it was not shown, and the Voynich itself, 7.8 (test 110). Copying from what is in sight already gives “topic words” (test 120), and some meaningless magic words put long words with long words as the Voynich does (test 117). Two more gestures also give it what happens at the edges of the line (test 124).
+- **What our tests add.** A scribe without a message imitates more and more features, but none gives them all: the best gets 4.2 of 8 it was not shown, and the Voynich itself, 7.8 (test 110). Copying from what is in sight already gives “topic words” (test 120), and some meaningless magic words put long words with long words as the Voynich does (test 117). Two more gestures also give it what happens at the edges of the line (test 124). And it resembles Voynich A as much as B, without imitating either (test 137).
 
 ---
 
-## What we have tested here: 128 tests
+## What we have tested here: 138 tests
 
 This repository tests those hypotheses one by one. Each test has controls that show what the method can detect and, in the most recent ones, a prediction sealed before looking.
 
-**Where we stand.** The Voynich remains unread; replacing letters with signs word by word does not explain it, nor does Hebrew or Italian by syllables, and two more features stop being a hint of a language. The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).
+**Where we stand.** The Voynich remains unread; a message in Latin or Italian enciphered letter by letter would have been read even if four words out of five were filler, and part of what sets the first lines apart looks like fancy lettering. The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).
 
 ### Tests 1 to 22 · Is there a language underneath?
 
@@ -378,6 +378,32 @@ The five questions left open by the previous batch.
 | 126 | What changes between “k” and “p” in the first lines? (sealed prediction) | It is not a fixed change of letter or of group; in the second line “k” is already normal |
 | 127 | Was the pen refilled at the beginning of the line? At full resolution (sealed prediction) | No refill is seen; a fall of two levels would almost always have been seen (one prediction fails) |
 | 128 | Does the Voynich fit Hebrew or a syllable cipher, with a method that does read them? (sealed prediction) | No: the method reads 96% of the Hebrew control and 74% of the Italian one by syllables, and the Voynich stays far from their signal. Latin by syllables still cannot be tested |
+
+</details>
+
+### Tests 129 to 138 · First lines, filler, scribes, Latin by syllables, drawings and ink
+
+The questions left open by the previous batch and those raised by their answers.
+
+![Folio 39r with the words with “sh” in the first line of three paragraphs marked](img/pruebas/129_138_sh_f39r.jpg)
+
+*Folio 39r, three paragraphs; a clear case, chosen as an example. In blue, words with “sh”, the glyph “ch” with a stroke above it, in the first line of each paragraph. Leaving out the first word and the words with tall glyphs, those three lines have seven with “sh” and one with “ch”; the others, five and nineteen (test 134). Beinecke MS 408, Yale University Library.*
+
+<details>
+<summary>See the 10 tests</summary>
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 129 | Do the first lines of a paragraph have a vocabulary of their own, and is it the same in every section? (sealed prediction) | Recognisable throughout the book, but mostly by a few glyphs: more “p”, “f” and “sh” |
+| 130 | How much copied filler does a cipher need to resemble the Voynich, and could it still be read? (sealed prediction) | It gets closer (from 8.4 to 16.9 features out of 32) without reaching it, and the message could still be read with the key |
+| 131 | Can what still fails in the scribe without a message be corrected? (sealed prediction) | The five failures are corrected, but it is no closer to the Voynich in the features nobody tuned |
+| 132 | Does the Voynich fit Latin enciphered by syllables, with a method that does read it? (sealed prediction) | No: the method reads half of its control and Voynich B gives less signal than two texts without a message. A could not be examined |
+| 133 | Do the herbal drawings change along the order of the bifolia? (sealed prediction) | No: neither the shape of the plants nor the paint |
+| 134 | The extra “sh” of the first lines: a flourish on “ch”, or other words? (sealed prediction) | It looks like a flourish that fades along the line, except in the words with “p” (two predictions fail) |
+| 135 | Would we have read, without the key, a message enciphered and hidden among copied filler? (sealed prediction) | Yes, even with 80% filler; the Voynich gives the same as a text without a message |
+| 136 | How far does the best mixture of cipher and copied filler go? (sealed prediction) | To 20.4 of 32 features; a scribe without a message reaches 25.8 |
+| 137 | Does the scribe without a message imitate Voynich A too, or only B? (sealed prediction) | Neither: it gets 24.8 and 24.0 of 32 features, and tuning it to A hardly improves it (one prediction fails) |
+| 138 | Does the ink of the same words on different leaves go with the habit of each leaf? (sealed prediction) | Not confirmed, nor explained by the glyphs: 15 bifolia remain and only strong relations would be seen |
 
 </details>
 
