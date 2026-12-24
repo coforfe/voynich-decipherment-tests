@@ -1,0 +1,83 @@
+{
+ "prueba": 133,
+ "fecha": "2026-12-24T07:50:45+01:00",
+ "script_sha256": "9586163ce8185b039ca89a75f6d778c3beabdafc0adfeadc295f3844384c88df",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "pliegos": 21,
+ "potencia": [
+  {
+   "juego": "forma",
+   "rasgos": 19,
+   "parte": 0.0,
+   "detecta": 0.015
+  },
+  {
+   "juego": "forma",
+   "rasgos": 19,
+   "parte": 0.2,
+   "detecta": 0.8325
+  },
+  {
+   "juego": "forma",
+   "rasgos": 19,
+   "parte": 0.35,
+   "detecta": 0.9975
+  },
+  {
+   "juego": "forma",
+   "rasgos": 19,
+   "parte": 0.5,
+   "detecta": 1.0
+  },
+  {
+   "juego": "forma",
+   "rasgos": 19,
+   "parte": 0.7,
+   "detecta": 1.0
+  },
+  {
+   "juego": "pintura",
+   "rasgos": 9,
+   "parte": 0.0,
+   "detecta": 0.015
+  },
+  {
+   "juego": "pintura",
+   "rasgos": 9,
+   "parte": 0.2,
+   "detecta": 0.4125
+  },
+  {
+   "juego": "pintura",
+   "rasgos": 9,
+   "parte": 0.35,
+   "detecta": 0.8525
+  },
+  {
+   "juego": "pintura",
+   "rasgos": 9,
+   "parte": 0.5,
+   "detecta": 0.9975
+  },
+  {
+   "juego": "pintura",
+   "rasgos": 9,
+   "parte": 0.7,
+   "detecta": 1.0
+  }
+ ],
+ "motor_113_sha256": "dd7357a88645daa4f1161324f6e79887f6975fb2d72d9ae60cfd481c6900f6db",
+ "datos_sha256": {
+  "prueba_orden_pliegos_seriacion.csv": "34ab15dc752b4217c5cd9ba8a09fc293c9c44e9096715a80891f0b828538f50c",
+  "prueba_plantas_finas_rasgos.csv": "636280b5c3e44a07e0b9abd2f6058a9bc390f073023b27356c74544dbfec1564",
+  "prueba_plantas_detalle_rasgos.csv": "953daef50d3397b133a121d0fccba98e78b4839fbc793d5fa771368d37ff056a",
+  "prueba_color_pliegos_rasgos.csv": "e1a9550ac0e43cb4345f77f260f0a72c5db947833fbf8958c204765a288b0fee"
+ },
+ "lo_ya_visto": "Pruebas 82 y 87: el tono del verde se parece más dentro del pliego, y el contorno quizá. Prueba 113: el matiz de la tinta va con el orden (p 0,0015); prueba 118: el trazo no. Ningún rasgo de los dibujos se ha cruzado con el orden.",
+ "regla": "Sí si algún juego da p < 0,025 al azar y p <= 0,10 dentro de los cuadernillos. Un no solo descarta cambios de la fuerza que la calibración detecta.",
+ "prediccion": [
+  "La forma de los dibujos no va con el orden recuperado.",
+  "La pintura tampoco."
+ ]
+}
