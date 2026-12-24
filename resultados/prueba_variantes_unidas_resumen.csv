@@ -1,0 +1,4 @@
+prediccion,texto,se_cumple
+1,"Con los textos nuevos, el control positivo funciona: la tabla de retoques pone los dos pares plantados los primeros en todos los textos y, al unirlos, se recupera al menos la mitad del orden perdido.",True
+2,"Unir los pares no descubre orden en ningún bloque del Voynich, ni por separado ni los cuatro juntos.",True
+3,"La lectura sin clave del Voynich A y del B con los cuatro pares unidos no parece un mensaje, ni en latín ni en italiano.",True

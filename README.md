@@ -1,4 +1,4 @@
-# Voynich Manuscript: 138 reproducible decipherment tests
+# Voynich Manuscript: 143 reproducible decipherment tests
 
 **English** · [Español](README.es.md)
 
@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-*Last updated: 24 December 2026, after test 138. This summary is revised as the analysis progresses; the latest
+*Last updated: 24 December 2026, after test 143. This summary is revised as the analysis progresses; the latest
 is in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
@@ -17,12 +17,15 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   four words out of five were copied filler (test 135). This does not rule out other languages or other ways of enciphering.
 - **Structured, but not like a language.**
   - Words are built from parts in fixed positions.
-  - Word order is weak.
+  - Word order is weak: knowing which words come before does not help to guess the next one (test 141).
   - Each line works as a unit.
   - Near-identical words repeat far more often than in any language.
   - Paragraphs, however, end as they do in a language: in longer and rarer words (test 109). A cipher keeps this only if it respects the words (test 115), and a text without a message can imitate it with
     one gesture (test 114).
   - A long word attracts another long one beside it. No meaningful text measured reaches that strength; some meaningless magic words, those of the *Ars notoria*, do (test 117).
+- **Almost all the information is in which word is chosen, and that choice does not look back.** Guessing a word on a bifolium not seen before costs some 10 or 11 bits.
+  Its place in the line saves 0.3; copying or altering what is written nearby, less than 0.1; knowing which words come before, nothing. A theory-free predictor, reading glyph by glyph, reaches the same
+  figure (tests 139 to 143). That rules out a message filling every word with a cipher that respects words. It does not rule out one filling half the words or fewer.
 - **Line initials are linked.** tavie described this earlier, in 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); it is
   confirmed here independently. The first glyph of each line depends on that of the line before: repeats
   are avoided, and certain pairs (o-q, d-q, q-c) are preferred. No measured language does this. The link holds in three
@@ -49,13 +52,74 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   rather than a vocabulary of their own. And the ink changes along the order obtained from the words. This does not tell whether there is meaning.
 
 This repository holds a series of statistical tests on the Voynich Manuscript (Beinecke MS 408, Yale University
-Library). It covers 138 tests, each run on the full transliteration and checked against real texts of the period and
+Library). It covers 143 tests, each run on the full transliteration and checked against real texts of the period and
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
 ## Recent changes and conclusions
 
 *Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+---
+
+### Tests 139 to 143 · 24 December 2026
+
+![Folio 103r with the words of one line boxed one by one](docs/img/pruebas/139_143_orden_f103r.jpg)
+
+*Folio 103r, stars section. In blue, the words of one line. This batch measures how much what is already written helps to guess each word: its place in the line helps; knowing which words come before does not (test 141). Beinecke MS 408, Yale University Library.*
+
+**Stopping point.** The latest batches were refining smaller and smaller details. We stopped to go back to a simple principle: **to explain a text is to be able to predict it**. A single model tries to guess each word of the Voynich on bifolia it has not seen, and what each thing we know saves is counted in bits. Everything before then fits into one account, and what remains unexplained becomes visible. These five tests are that account. With it in hand we stop again, to decide where to go next.
+
+**In one sentence:** almost all the information in the Voynich is in which word is written at each place, and that choice does not depend on the words before; the rest of what we know explains little, and a theory-free predictor finds nothing that we are missing.
+
+**The account, in bits per word.** Each row adds something that is known and shows how much it saves. The last two columns are control texts laid out in the format of the stars section.
+
+| What is known when guessing each word | Stars | Herbal A | Balneological | Plain Latin | Scribe without a message |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Only the rules of glyphs inside the word | 11.64 | 11.40 | 10.14 | 17.57 | 12.02 |
+| + the vocabulary of the other bifolia | −0.24 | −0.21 | −0.34 | −4.00 | −0.29 |
+| + copying or altering what is written on the page | −0.10 | −0.05 | −0.09 | −0.33 | −0.43 |
+| + the place in the line | −0.31 | −0.26 | −0.23 | 0.00 | −0.18 |
+| + the neighbouring pages | 0.00 | 0.00 | 0.00 | −0.02 | 0.00 |
+| + the shape of the previous word | −0.05 | −0.01 | −0.06 | −0.16 | −0.10 |
+| + which words come before | **0.000** | **−0.002** | **0.000** | −0.152 | 0.000 |
+| + what the page is about | 0.000 | −0.001 | 0.000 | −0.007 | 0.000 |
+| **Left unexplained** | **10.95** | **10.86** | **9.42** | 12.90 | 11.02 |
+| Theory-free predictor | 10.87 | 10.91 | 9.51 | 12.59 | 11.43 |
+
+*The rows on writing follow the order of a count added after seeing the data of test 140. In the sealed order, the place in the line saves 0.34, 0.28 and 0.26 bits, and copying plus altering, 0.07, 0.03 and 0.06.*
+
+- **The measure has a limit, and it was known before using it.** A gate had been announced: if it could not tell a text with 20% of its words carrying a message from one with none, it would be no use for setting bounds. It does not pass. It only tells apart a message that fills every
+  word, in plain language or with a letter-by-letter cipher that does not abbreviate. With half the words it no longer sees it, and with an abbreviating cipher, only sometimes. The work went on knowing that this is all it can rule out (test 139).
+- **Knowing which words come before does not help to guess the next one.** In all three blocks the gain is 0.000 bits per word, and 0.004 at most. In twelve plain-language texts, laid out in the same format, it runs from 0.02 to 0.68. With a message enciphered in
+  every word, from 0.02 to 1.1. The Voynich has less word order than almost all our copied filler, and as little as our scribes without a message (test 141).
+- **What explains most is the place in the line, not copying.** The place saves 0.26 to 0.34 bits per word, more than in any control text. Copying or altering words of the same page saves less than in any language, and 4 to 24 times less than
+  in our scribes without a message, which copy too much (test 140).
+- **The vocabulary counts for very little.** Knowing the words of the other bifolia saves 0.2 to 0.3 bits. In a language, 2.8 to 4.5. Almost everything that tells one Voynich word from another fits into rules of glyphs (test 140, count added after seeing the data).
+- **Merging the glyphs that swap most often reveals nothing.** They are “a” and “o”, “ch” and “sh”, “l” and “r”, “k” and “t”. Reading them as the same glyph, one pair at a time or all four at once, brings out no word order, and the keyless reading of test 135 still gives
+  no message. In texts with variants planted by us, the same method finds them and recovers all the order (test 142).
+- **A theory-free predictor sees nothing more.** It reads glyph by glyph, knowing nothing of words or copies. On the Voynich it does as well as our model, within 0.1 bits. On the control texts that difference runs from −2.1 to +1.6.
+  Nor does it gain anything by looking at the glyphs of the words before (test 143).
+
+**Predictions that failed.** Three of 16, and all three expected more structure than there is: that the measure would also tell apart an abbreviating cipher (test 139), that altering would save more than in a language (test 140) and that the Voynich would keep some word order that our
+scribes lack (test 141).
+
+**Corrections.** Word order, “small but not zero” in tests 95 to 98, comes out as zero once the place in the line and the shape of the previous word are discounted; only Herbal A stays slightly above its own shuffled lines. The scribes without a
+message of tests 78 to 131 resemble the Voynich in many features, but they are made of copying and altering and the Voynich is not: our model explains them much better than it explains the manuscript (test 143). And test 139 carries two seals: the first was never checked because the program
+stopped while reading two texts, before writing any result; the same prediction was sealed again under another name.
+
+**What cannot be claimed.** That there is no message. Beyond what the measure can see are one filling half the words or fewer, one with a cipher that abbreviates or writes the same word in many ways, a list of unconnected items or a code of numbers.
+Nor that the text was made without copying: the claim is only that copying explains little beyond what the rules of glyphs already explain. Three blocks were measured, each by a single hand: some 24,500 of the 34,800 words written in paragraphs.
+
+**Reconsidering everything.** With the account in hand, the 143 tests say three things:
+
+- **What the text says about itself is almost all measured.** Of the 10 or 11 bits of each word, everything we know apart from the rules of glyphs saves between 5 and 7%; in the control Latin, 27%. Two models built on different ideas stop at the same point.
+- **The statistics of the text alone cannot decide whether there is a message.** Choosing words at random within the rules and enciphering a message well give the same numbers. The tests have ruled out particular kinds of message (a plain language, substitution, verbose and
+  syllable ciphers, letter by letter with filler, a message in every word) and particular kinds of text without a message (copying and altering, as our scribes do).
+- **Going on with small tests pays little.** The latest ones moved decimals of single features. What is left to explain is not in the order of the words nor in the page: it is inside the word and in the line.
+
+**Next.** Nothing has been started; these are paths to choose from. One, look for the shortest procedure that makes words with those rules and that variety without copying: a table, a grille or a count. If it exists and is simple, it is the best explanation of a text without a message; if not,
+it is the best hint of the opposite. Two, study the line as the unit of work, which is what explains most. Three, go back to what lies outside the text: labels, drawings, ink and bifolia. Four, stop here and leave the repository as a record of what has been ruled out.
 
 ---
 
@@ -498,6 +562,20 @@ The questions left open by the previous batch and those raised by their answers.
 | 137 | Does the scribe without a message imitate Voynich A too, or only B? (sealed prediction) | Neither: it gets 24.8 and 24.0 of 32 features, and tuning it to A hardly improves it (one prediction fails) |
 | 138 | Does the ink of the same words on different leaves go with the habit of each leaf? (sealed prediction) | Not confirmed, nor explained by the glyphs: 15 bifolia remain and only strong relations would be seen |
 
+---
+
+### 139 to 143 · To explain is to predict: the whole account in bits
+
+A single model tries to guess each word on bifolia it has not seen, and what each thing we know saves is measured. [Image and conclusions](#tests-139-to-143--24-december-2026).
+
+| Test | Question | Verdict |
+|:--:|:--|:--|
+| 139 | Does the new measure tell a text with a message from one without? Controls only (sealed prediction) | Only if the message fills every word; with half or with 20% it does not see it, and the announced gate is not passed (one prediction fails) |
+| 140 | What explains the writing of the Voynich: the place in the line, copying or altering? (sealed prediction) | The place in the line, more than in any control; copying and altering, very little (one prediction fails) |
+| 141 | Does knowing which words come before help to guess the next one? (sealed prediction) | No: 0.000 bits per word in all three blocks, less than any language and than a message in every word (one prediction fails) |
+| 142 | If “a” and “o”, “ch” and “sh”, “l” and “r”, “k” and “t” were the same glyph, would word order or a message appear? (sealed prediction) | No, neither one pair at a time nor together; the method does recover variants planted by us |
+| 143 | Does a theory-free predictor see anything our model does not capture? (sealed prediction) | No: they do equally well, within 0.1 bits |
+
 ![What remains](docs/img/remains.jpg)
 
 *The slides come from the narrated summary video of the first 71 tests (due for an update).*
@@ -620,7 +698,7 @@ The questions left open by the previous batch and those raised by their answers.
 | [`docs/intro.md`](docs/intro.md) | Introduction: the manuscript, its history, the hypotheses and all the tests; a good place to start |
 | [`video/intro_en.html`](video/intro_en.html) | Background infographic: the manuscript's history, the main hypotheses and the failed decipherment attempts (English translation) |
 | [`video/index.html`](video/index.html) | The same infographic in Spanish (original) |
-| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 138 tests, method, tables and figures (self-contained HTML) |
+| [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | Full report in English: all 143 tests, method, tables and figures (self-contained HTML) |
 | [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | The same report in Spanish |
 | [`informe_voynich.md`](informe_voynich.md) | Working log in Spanish, test by test, with every command and seed |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Provenance of every external file: URL, date, licence or rights, SHA-256 |

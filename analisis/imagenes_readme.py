@@ -85,3 +85,8 @@ guardar("124_128_bordes_f10r", foto("herbario_full", "f10r", (340, 365, 2060, 88
 # 129 a 138: el «sh» de más en la primera línea de cada párrafo (pruebas 129 y 134). f39r, líneas 1, 6 y 10; solo palabras sin k, t, p ni f, desde la segunda
 guardar("129_138_sh_f39r", foto("herbario_2000", "f39r", (170, 215, 1620, 1050),
         [(712, 164, 796, 222), (1304, 160, 1396, 222), (346, 424, 496, 484), (678, 422, 784, 482), (1396, 402, 1512, 460), (308, 620, 434, 676), (894, 614, 1004, 670)], (0, 100)))
+
+# 139 a 143: las palabras de una línea, una tras otra: lo que se mide es si las de antes ayudan a acertar la siguiente (pruebas 139 a 143). f103r, línea 14 (sección de las estrellas)
+guardar("139_143_orden_f103r", foto("secciones_2000", "f103r", (200, 80, 1790, 960),
+        [(244, 606, 340, 668), (362, 606, 476, 668), (504, 606, 600, 668), (614, 606, 750, 672), (778, 600, 856, 668), (868, 604, 950, 666), (980, 604, 1060, 662), (1070, 600, 1176, 660),
+         (1198, 598, 1282, 660), (1304, 596, 1420, 656), (1434, 594, 1554, 656), (1560, 590, 1646, 656)], (60, 60)))

@@ -1,0 +1,4 @@
+prediccion,texto,se_cumple
+1,"En los tres bloques, el retoque ahorra más bits por palabra que en cualquier texto de lengua llana del mismo formato.",False
+2,"En los tres bloques, el sitio en la línea ahorra más que en los manuscritos latinos con sus líneas reales.",True
+3,"En los tres bloques, cambiar ch por sh (o al revés) y cambiar k por t (o al revés) están entre los cinco cambios de signo más frecuentes.",True

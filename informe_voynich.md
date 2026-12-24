@@ -5400,8 +5400,306 @@ cuentas de la prueba solo una baja de 0,05 (las costumbres de una cara con la ti
 
 **Límite.** Quince pliegos solo dejan ver relaciones fuertes. Para resolverlo harían falta más pliegos: las fotos a resolución completa de otras secciones, que hay que descargar.
 
+## Pruebas 139 a 143: explicar es predecir. La cuenta entera en bits y un punto de parada (2026-12-24)
+
+Hechas el 2026-12-24, tras parar las tandas de cinco. No descargan nada.
+
+**Por qué se cambia de enfoque.** Las últimas tandas afinaban rasgos cada vez más pequeños, y cada prueba medía una cosa con su propia vara. Aquí se vuelve a un principio: explicar un texto es poder predecirlo. Un solo modelo intenta acertar
+cada palabra y se cuenta en bits lo que cuesta. Cada cosa que sabemos del Voynich entra como un componente del modelo, y lo que ahorra dice cuánto explica. Lo que no ahorra nada, no explica nada.
+
+**El modelo** ([analisis/capas.py](analisis/capas.py)). Cada palabra se predice con una mezcla de componentes. Los pesos de la mezcla dependen del sitio de la palabra (primera, segunda, del medio o última de la línea; primera línea del
+párrafo o no) y se ajustan en unos pliegos para puntuar en otros: lo que se da es siempre **bits por palabra en pliegos que el modelo no ha visto**. Todo lo que mira atrás se queda dentro de la página.
+
+| Capa | Escalón | Qué sabe |
+|:--|:--|:--|
+| Escritura | Palabras sueltas | Deletrea la palabra signo a signo con lo visto en otros pliegos, y conoce sus palabras y cuánto se usan |
+| Escritura | + sitio en la línea | Lo mismo, según el sitio de la palabra en la línea |
+| Escritura | + páginas vecinas | Las palabras de las páginas más cercanas |
+| Escritura | + copia | Repetir la palabra anterior, una de las cuatro anteriores, la de encima, una de la página o dos seguidas de la página |
+| Escritura | + retoque | Lo mismo cambiando, quitando o poniendo un signo, con una tabla de cambios que se aprende |
+| Escritura | + forma de la anterior | El último signo y el largo de la palabra anterior |
+| Identidad | + orden | Qué palabras son las tres anteriores |
+| Identidad | + asunto | Qué palabras hay hasta 50 puestos atrás en la página |
+
+La capa de escritura no necesita saber qué palabra es cada una, solo su forma. La de identidad sí. Un mensaje, si lo hay, tendría que dejar rastro en la segunda.
+
+**Los tres bloques.** Para no mezclar manos ni secciones se miden tres bloques de una sola mano: las estrellas (mano 3; 10.361 palabras, 22 páginas, 6 pliegos), el herbario A (mano 1; 7.938 palabras, 95 páginas, 24 pliegos) y la sección
+balneológica (mano 2; 6.226 palabras, 19 páginas, 5 pliegos). Son 24.525 de las 34.774 palabras que van en párrafos.
+
+**Los controles** ([analisis/capas_controles.py](analisis/capas_controles.py)). Cada texto de control se coloca en el formato de cada bloque: las mismas páginas, con las mismas palabras por página, en los mismos pliegos. Son textos con mensaje
+cifrado y relleno copiado (el generador de la prueba 130, con un cifrado completo y otro que abrevia, y con el 10, 20, 50 o 100 % de palabras con mensaje), relleno solo, los cuatro escribas sin mensaje (pruebas 78, 105, 110 y 131), el
+galimatías de 38 voluntarios (Gaskell y Bowern), lengua sin cifrar y manuscritos latinos con sus líneas.
+
+**La puerta anunciada, y que no se pasa.** Antes de empezar se dijo: «si la medida no distingue un 20 % de mensaje de ninguno, se abandona sin haber mirado el Voynich». La prueba 139 da que no lo distingue, y tampoco el 50 %. Se siguió
+adelante porque el encargo era hacer los cinco pasos, pero con la consecuencia a la vista: esta medida solo puede descartar un mensaje que ocupe todas las palabras. Ninguna cifra de estas pruebas debe leerse como «cabe menos de un tanto
+por ciento de mensaje».
+
+### Centésima trigésima novena prueba: ¿distingue la medida nueva un texto con mensaje de uno sin mensaje? Solo con controles (predicción registrada)
+
+Scripts: [analisis/prueba_vara_controles.py](analisis/prueba_vara_controles.py), [analisis/capas.py](analisis/capas.py) y [analisis/capas_controles.py](analisis/capas_controles.py). Semilla 20261339 (el mismo número que usaron las
+cuentas añadidas de la prueba 134; no comparten nada más). Datos: `resultados/prueba_vara_controles_prediccion.json` (primer sello, que no se comprobó), `prueba_vara_controles_b_prediccion.json`, `prueba_vara_controles_calibracion.csv`,
+`_calibracion_resumen.csv`, `prueba_vara_controles.csv` y `_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: ¿cuánta parte de un texto tiene que llevar mensaje para que el modelo lo note? Se contesta solo con textos hechos por nosotros, sin leer una palabra del Voynich.
+- *Medida*: la **ganancia de orden**, los bits por palabra que se ahorran al añadir, sobre toda la capa de escritura, qué palabras son las tres anteriores. Se da un intervalo del 95 % volviendo a sortear páginas enteras.
+- *Decidido en la calibración*: se pensaba medir orden y asunto juntos. El asunto sube también sin mensaje (0,08 bits en el galimatías de los voluntarios con el formato del herbario), así que la medida es solo el orden, y el asunto se da
+  al lado. Para que el relleno copiado no pareciera orden se añadieron a la escritura la copia de dos palabras seguidas y la forma conjunta de la anterior.
+- *Regla*: la medida distingue una parte de mensaje con un cifrado si, en los tres formatos, todos los textos con esa parte quedan por encima del mayor texto sin mensaje. La puerta anunciada era el 20 %.
+- *Calibración*, con cuatro textos (147 ajustes): distingue el cifrado completo con el 100 y el 50 %, el cifrado que abrevia con el 100 % y la lengua sin cifrar. No distingue el 20 % con ningún cifrado.
+- *Predicción*, para cinco textos nuevos, con semillas nuevas y otras seis lenguas: 1) distingue el cifrado completo con todas las palabras; 2) distingue la lengua sin cifrar; 3) no pasa la puerta del 20 %; 4) distingue el cifrado que abrevia
+  con todas las palabras; 5) los cuatro escribas sin mensaje se quedan por debajo de 0,005 bits.
+- *Sellos*: commits locales `1fb83bc` y `132f479`. El primero no llegó a comprobarse: el programa se paraba al leer como lengua sin cifrar dos de los textos nuevos (Descartes y Plinio), antes de escribir ningún resultado. Se corrigió esa
+  lectura en `capas_controles.py` y la misma predicción se registró otra vez con otro nombre, sin tocar el primer sello. La calibración repetida tras el arreglo da el mismo archivo.
+
+**Resultado. Se cumplen cuatro predicciones de cinco: la medida solo ve un mensaje que ocupe todas las palabras.** Ganancia de orden, en bits por palabra, de la menor a la mayor de cada grupo (213 ajustes).
+
+| Textos | Cuántos | Formato de las estrellas | Formato del herbario A | Formato de la balneológica | Se distingue |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Escribas sin mensaje | 12 | −0,001 a 0,002 | −0,001 a 0,002 | −0,001 a 0,002 | – |
+| Relleno copiado solo | 6 | 0,003 a 0,021 | 0,004 a 0,032 | 0,003 a 0,017 | – |
+| Galimatías de voluntarios | 1 | 0,005 | 0,020 | 0,000 | – |
+| **Mayor texto sin mensaje** | 19 | **0,021** | **0,032** | **0,017** | – |
+| Cifrado completo, 20 % con mensaje | 5 | 0,001 a 0,002 | 0,000 a 0,003 | 0,001 a 0,003 | No |
+| Cifrado completo, 50 % con mensaje | 5 | 0,001 a 0,039 | 0,004 a 0,036 | −0,001 a 0,037 | No (1 de 5) |
+| Cifrado completo, 100 % con mensaje | 5 | 0,185 a 1,116 | 0,042 a 0,277 | 0,024 a 0,208 | **Sí** (5 de 5) |
+| Cifrado que abrevia, 20 % con mensaje | 5 | −0,001 a 0,006 | 0,000 a 0,007 | 0,001 a 0,006 | No |
+| Cifrado que abrevia, 50 % con mensaje | 5 | 0,000 a 0,005 | 0,000 a 0,005 | −0,002 a 0,001 | No |
+| Cifrado que abrevia, 100 % con mensaje | 5 | 0,029 a 0,088 | 0,003 a 0,090 | 0,000 a 0,049 | No (5, 2 y 3 de 5) |
+| Lengua sin cifrar y manuscritos | 12 | 0,028 a 0,527 | 0,033 a 0,684 | 0,019 a 0,509 | **Sí** (12 de 12) |
+
+Falla la cuarta predicción: con el cifrado que abrevia, un mensaje en todas las palabras solo se distingue siempre en el formato de las estrellas. Y con la mitad de palabras con mensaje, que en la calibración se distinguía, con los textos
+nuevos ya no: el relleno copiado da por sí solo hasta 0,03 bits de orden, más que un texto con un 20 % de mensaje. Los escribas sin mensaje no pasan de 0,0024.
+
+**Límite.** Con unas 10.000 palabras un modelo aprende pocas parejas de palabras: incluso una lengua sin cifrar da a veces solo 0,02 bits. La medida es roma por el tamaño del texto, no solo por el método. Se ha probado un tipo de relleno
+(que pone orden por su cuenta) y dos cifrados, con cinco textos por grupo. El galimatías tiene 10.032 palabras y no llena del todo el formato de las estrellas. Las voces del *Ars notoria* (392 palabras) son demasiado pocas para entrar.
+
+### Centésima cuadragésima prueba: ¿qué explica la escritura del Voynich: el sitio en la línea, la copia o el retoque? (predicción registrada)
+
+Scripts: [analisis/prueba_capa_escritura.py](analisis/prueba_capa_escritura.py), [analisis/capas.py](analisis/capas.py) y, añadido después, [analisis/prueba_capa_escritura_adicional.py](analisis/prueba_capa_escritura_adicional.py).
+Semilla 20261340 (el mismo número que usaron las cuentas añadidas de la prueba 138; no comparten nada más). Datos: `resultados/prueba_capa_escritura_prediccion.json`, `prueba_capa_escritura.csv`, `_componentes.csv`, `_retoques.csv`,
+`_resumen.csv` y `_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: de lo que sabemos de cómo se escribió el Voynich, ¿qué ahorra bits al acertar cada palabra, y cuánto? Es la primera vez que el modelo lee el manuscrito, y solo con la capa de escritura.
+- *Referencias*: los mismos escalones en los textos de control de la prueba 139, en el formato de cada bloque.
+- *Regla*: un escalón ahorra más que en un grupo de textos si supera al mayor de ese grupo en el mismo formato.
+- *Predicción*: en los tres bloques, 1) el retoque ahorra más que en cualquier texto de lengua sin cifrar; 2) el sitio en la línea ahorra más que en los manuscritos latinos con sus líneas; 3) cambiar «ch» por «sh» y «k» por «t» están
+  entre los cinco cambios de signo más frecuentes.
+- *Lo ya visto*: los controles con todos sus escalones. Del Voynich, con este modelo, nada. De antes se sabía que «ch» y «sh» se reparten por costumbre de la hoja (prueba 94), que «sh» es en parte un adorno (prueba 134) y que «k» y «t»
+  alternan.
+- *Sello*: commit local `de94a99`, antes de comprobar.
+
+**Resultado. Se cumplen dos predicciones de tres: lo que más explica es el sitio en la línea, y copiar o retocar explica muy poco.** Bits por palabra que ahorra cada escalón, con su intervalo del 95 %.
+
+| Bloque | Palabras sueltas | + sitio en la línea | + páginas vecinas | + copia | + retoque | + forma de la anterior | Queda |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Estrellas | 11,40 | 0,337 (0,296 a 0,374) | −0,002 | 0,042 (0,026 a 0,056) | 0,025 (0,016 a 0,033) | 0,048 (0,042 a 0,054) | 10,95 |
+| Herbario A | 11,19 | 0,284 (0,261 a 0,306) | 0,001 | 0,015 (0,008 a 0,021) | 0,011 (0,002 a 0,022) | 0,014 (0,008 a 0,020) | 10,86 |
+| Balneológica | 9,80 | 0,258 (0,233 a 0,282) | −0,001 | 0,044 (0,028 a 0,060) | 0,019 (0,005 a 0,034) | 0,063 (0,051 a 0,075) | 9,42 |
+
+| Referencia, mismo formato | Estrellas | Herbario A | Balneológica |
+|:--|:--:|:--:|:--:|
+| Sitio en la línea, manuscritos latinos | 0,104 | 0,123 | 0,120 |
+| Sitio en la línea, escribas sin mensaje | 0,08 a 0,23 | 0,07 a 0,21 | 0,07 a 0,23 |
+| Copia, lengua sin cifrar | 0,15 a 1,14 | 0,05 a 0,59 | 0,14 a 1,41 |
+| Copia, escribas sin mensaje | 0,26 a 0,92 | 0,18 a 0,80 | 0,25 a 1,01 |
+| Retoque, lengua sin cifrar | 0,00 a 0,13 | 0,00 a 0,11 | 0,01 a 0,17 |
+| Retoque, escribas sin mensaje | 0,10 a 0,28 | 0,06 a 0,27 | 0,09 a 0,32 |
+
+Falla la primera predicción: el retoque ahorra menos que en el texto de lengua que más ahorra, contando los manuscritos (0,171, 0,108 y 0,191). La copia y el retoque juntos se quedan por debajo de lo que ahorra la copia sola en cualquier texto de lengua y en
+cualquier escriba. El sitio en la línea ahorra más que en los manuscritos y más que en ningún escriba. Los cambios de un signo más frecuentes, sumando los dos sentidos, son en los tres bloques los mismos cuatro pares:
+
+| Bloque | Primero | Segundo | Tercero | Cuarto | Quinto |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Estrellas | a ↔ o (26,9) | ch ↔ sh (26,6) | l ↔ r (24,4) | k ↔ t (14,0) | e ↔ o (13,7) |
+| Herbario A | ch ↔ sh (23,0) | a ↔ o (22,3) | k ↔ t (21,9) | l ↔ r (15,3) | s ↔ y (7,8) |
+| Balneológica | k ↔ t (21,6) | ch ↔ sh (20,2) | l ↔ r (17,8) | a ↔ o (13,1) | e ↔ o (5,1) |
+
+Entre paréntesis, las veces que el modelo atribuye a cada cambio. Son pocas: en las estrellas, unos 430 retoques en 10.361 palabras.
+
+*Añadido tras ver los datos*: dos comprobaciones con otro orden de escalones. Primero, la copia y el retoque se ponen antes que el sitio en la línea, por si el orden les quitaba mérito. Segundo, el primer escalón se parte en dos: deletrear
+la palabra signo a signo, y conocerla de los otros pliegos (el vocabulario).
+
+| Texto, formato de las estrellas | Solo deletrear | + vocabulario | + copia y retoque | + sitio en la línea | + forma de la anterior | Queda |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| **Voynich, estrellas** | 11,64 | 0,24 | 0,10 | 0,31 | 0,05 | 10,95 |
+| **Voynich, herbario A** (su formato) | 11,40 | 0,21 | 0,05 | 0,26 | 0,01 | 10,86 |
+| **Voynich, balneológica** (su formato) | 10,14 | 0,34 | 0,09 | 0,23 | 0,06 | 9,42 |
+| Escribas sin mensaje (4) | 12,0 a 12,6 | 0,25 a 0,50 | 0,43 a 1,23 | 0,08 a 0,18 | 0,10 a 0,33 | 10,3 a 11,0 |
+| Lengua sin cifrar (5) | 15,1 a 20,3 | 3,25 a 4,49 | 0,19 a 0,35 | 0,00 | 0,04 a 0,38 | 10,0 a 16,7 |
+| Manuscritos latinos | 20,4 | 1,03 | 0,93 | 0,06 | 0,03 | 18,4 |
+| Cifrado completo, todo mensaje (2) | 19,5 a 22,1 | 5,80 a 5,84 | 0,44 a 0,46 | 0,00 | 0,10 a 0,22 | 13,1 a 15,6 |
+
+Las páginas vecinas, que ahorran menos de 0,05 bits, no se muestran. Con la copia delante sigue explicando poco: 0,10, 0,05 y 0,09 bits, menos que en cualquier texto de lengua de su formato y entre 4 y 24 veces menos que en los escribas. Y **el vocabulario pesa muy poco**: conocer las palabras de los otros
+pliegos ahorra de 0,2 a 0,3 bits, cuando en una lengua ahorra de 2,8 a 4,5. Casi todo lo que distingue una palabra del Voynich de otra cabe en reglas de signos. En eso se parece a nuestros escribas, que se hicieron para imitarlo.
+
+**Límite.** Que la copia ahorre poco no dice que no se copiara: dice que lo que añade sobre las reglas de signos y el sitio en la línea es poco, porque en el Voynich casi todas las palabras se parecen entre sí. El reparto entre escalones
+depende del orden en que se añaden; por eso se dan dos. La cuenta añadida no estaba sellada. Y el cifrado completo es el único que se ha medido en ella: uno que abrevie daría palabras más regulares.
+
+### Centésima cuadragésima primera prueba: ¿ayuda saber qué palabras van delante a acertar la siguiente? (predicción registrada)
+
+Scripts: [analisis/prueba_cota_mensaje.py](analisis/prueba_cota_mensaje.py), [analisis/capas.py](analisis/capas.py) y, añadido después, [analisis/prueba_cota_mensaje_adicional.py](analisis/prueba_cota_mensaje_adicional.py).
+Semilla 20261341. Datos: `resultados/prueba_cota_mensaje_prediccion.json`, `prueba_cota_mensaje.csv`, `_pares.csv`, `_resumen.csv` y `_adicional.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: la ganancia de orden del Voynich, ¿dónde cae en la escala de la prueba 139?
+- *Regla*: un bloque queda por debajo de un mensaje entero si el extremo superior de su intervalo no llega al menor texto con mensaje en todas las palabras (cifrado completo, lengua sin cifrar o manuscritos). Queda por encima de los
+  escribas si supera al mayor de ellos. No se distingue de un texto sin mensaje si no supera al mayor texto sin mensaje.
+- *Control*: el mismo bloque con las palabras barajadas dentro de cada línea, dejando la primera y la última en su sitio, cinco veces. No debe tener orden.
+- *Predicción*: los tres bloques 1) quedan por debajo de un mensaje entero; 2) quedan por encima de los escribas, porque al Voynich le queda algo de orden que ellos no tienen; 3) no se distinguen de un texto sin mensaje.
+- *Lo ya visto*: los controles de la 139 y la capa de escritura del Voynich (140). La capa de identidad no se había calculado nunca con el Voynich. Las pruebas 95 a 98 habían medido, con barajados, un orden pequeño pero no nulo.
+- *Sello*: commit local `99ae799`, antes de comprobar.
+
+**Resultado. Se cumplen dos predicciones de tres: la ganancia de orden es nula.** Bits por palabra.
+
+| Bloque | Ganancia de orden (95 %) | Asunto (95 %) | Líneas barajadas, media y mayor | Mayor escriba | Mayor texto sin mensaje | Menor mensaje entero |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Estrellas | −0,0004 (−0,0016 a 0,0009) | 0,0000 (−0,0007 a 0,0007) | −0,0005 y 0,0002 | 0,0022 | 0,0208 | 0,0282 |
+| Herbario A | 0,0016 (−0,0009 a 0,0040) | 0,0005 (−0,0003 a 0,0014) | −0,0005 y 0,0004 | 0,0024 | 0,0316 | 0,0327 |
+| Balneológica | −0,0001 (−0,0014 a 0,0010) | −0,0004 (−0,0007 a −0,0001) | −0,0005 y 0,0005 | 0,0019 | 0,0169 | 0,0190 |
+
+Falla la segunda predicción: al Voynich no le queda un orden que los escribas no tengan. Solo el herbario A queda por encima de sus propias líneas barajadas, y por muy poco. Los componentes de orden pesan en la mezcla alrededor del 1 %.
+Para comparar, las medias de los controles en el formato de las estrellas: escribas 0,000; relleno solo 0,009; un 20 % de mensaje 0,002; un 50 %, 0,021; cifrado completo en todas las palabras, 0,316; cifrado que abrevia, 0,055; lengua sin
+cifrar, 0,212.
+
+*Añadido tras ver los datos*: cuántos textos de control de cada grupo tienen tan poco orden como el Voynich (igual o menos que el extremo superior de su intervalo).
+
+| Textos de control | Estrellas | Herbario A | Balneológica |
+|:--|:--:|:--:|:--:|
+| Escribas sin mensaje | 9 de 12 | 12 de 12 | 9 de 12 |
+| Relleno copiado solo | 0 de 6 | 1 de 6 | 0 de 6 |
+| Cifrado completo, 20 % con mensaje | 1 de 5 | 5 de 5 | 1 de 5 |
+| Cifrado completo, 50 % con mensaje | 0 de 5 | 1 de 5 | 1 de 5 |
+| Cifrado completo, 100 % con mensaje | 0 de 5 | 0 de 5 | 0 de 5 |
+| Cifrado que abrevia, 50 % con mensaje | 2 de 5 | 4 de 5 | 4 de 5 |
+| Cifrado que abrevia, 100 % con mensaje | 0 de 5 | 1 de 5 | 1 de 5 |
+| Lengua sin cifrar | 0 de 11 | 0 de 11 | 0 de 11 |
+| Manuscritos latinos | 0 de 1 | 0 de 1 | 0 de 1 |
+
+El Voynich tiene menos orden que casi todo nuestro relleno copiado. No es una cota para las mezclas: su relleno pone orden por su cuenta, y otro relleno daría otras cifras.
+
+**Lo que se puede decir.** En los tres bloques queda descartado un mensaje que ocupe todas las palabras, en lengua sin cifrar o con un cifrado que conserve qué palabra es cada una. Un mensaje en la mitad de las palabras o menos, o con un
+cifrado que abrevie, no se distingue con esta medida.
+
+**Relación con las pruebas 95 a 98.** Aquellas veían algo de orden comparando con barajados. Aquí el orden se mide después de descontar el sitio en la línea, la copia y la forma de la palabra anterior, que no necesitan saber qué palabra es
+cada una. Descontado eso, no queda nada en dos bloques y casi nada en el tercero.
+
+**Límite.** El de la medida (prueba 139): unas 10.000 palabras por bloque y un modelo de parejas de palabras. Un orden que dependa de palabras lejanas, o de clases de palabras que no hemos sabido formar, no se vería. Y son tres bloques, no
+todo el libro.
+
+### Centésima cuadragésima segunda prueba: si «a» y «o», «ch» y «sh», «l» y «r», «k» y «t» fueran el mismo signo, ¿aparecería orden o un mensaje? (predicción registrada)
+
+Scripts: [analisis/prueba_variantes_unidas.py](analisis/prueba_variantes_unidas.py) y [analisis/capas.py](analisis/capas.py); la lectura sin clave reutiliza el lector de la prueba 135. Semilla 20261342.
+Datos: `resultados/prueba_variantes_unidas_prediccion.json`, `prueba_variantes_unidas_calibracion.csv`, `_calibracion_negativos.csv`, `prueba_variantes_unidas.csv`, `_positivo.csv`, `_negativos.csv`, `_lectura.csv` y `_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: si una misma palabra se escribe de varias maneras, el modelo la cuenta como varias y el orden se reparte y se pierde. Los cuatro cambios de signo más frecuentes (prueba 140) son los candidatos. ¿Aparece orden al leerlos
+  como el mismo signo?
+- *Control positivo*: en textos con mensaje se plantan dos pares de variantes al azar. La tabla de retoques tiene que ponerlos los primeros y, al unirlos, tiene que volver el orden perdido.
+- *Control negativo*: los escribas y el relleno, con los cuatro pares unidos, dan el nuevo techo sin mensaje.
+- *Regla*: unir descubre orden si la ganancia supera ese techo. La lectura sin clave de la prueba 135 parece un mensaje si la parte de palabras de diccionario llega al umbral sellado allí (5,2 % en latín y 13,6 % en italiano).
+- *Calibración*: los pares plantados salen los primeros en 12 de 12 textos y se recupera todo el orden.
+- *Predicción*: 1) el control positivo funciona con textos nuevos; 2) unir los pares no descubre orden en ningún bloque, ni por separado ni los cuatro juntos; 3) la lectura sin clave con los cuatro pares unidos no parece un mensaje.
+- *Sello*: commit local `43ca36a`, antes de comprobar.
+
+**Resultado. Se cumplen las tres predicciones: unir los signos que se intercambian no descubre nada.** Ganancia de orden tras unir, en bits por palabra.
+
+| Se lee como el mismo signo | Estrellas | Herbario A | Balneológica |
+|:--|:--:|:--:|:--:|
+| Nada (prueba 141) | −0,0004 | 0,0016 | −0,0001 |
+| «a» y «o» | −0,0004 | 0,0014 | −0,0009 |
+| «ch» y «sh» | −0,0003 | 0,0004 | −0,0007 |
+| «l» y «r» | 0,0008 | 0,0025 | 0,0001 |
+| «k» y «t» | 0,0001 | 0,0019 | 0,0010 |
+| **Los cuatro** (95 %) | **0,0033** (0,0011 a 0,0054) | **0,0027** (0,0004 a 0,0052) | **0,0014** (−0,0021 a 0,0045) |
+| Techo sin mensaje, con los cuatro unidos | 0,0198 | 0,0326 | 0,0157 |
+| Mayor escriba, con los cuatro unidos | 0,0020 | 0,0020 | 0,0027 |
+
+Con los cuatro pares unidos, las estrellas y el herbario A quedan algo por encima de cero, y apenas por encima del mayor escriba, pero seis y doce veces por debajo del techo sin mensaje. Unirlos deja 2.128, 1.745 y 937 palabras distintas en lugar de 2.952,
+2.426 y 1.390. En el control positivo, con 15 textos nuevos, los pares plantados salen los primeros en los 15; plantarlos deja entre el 11 y el 42 % del orden, y al unirlos se recupera todo.
+
+| Lectura sin clave, cuatro pares unidos | Palabras de diccionario, latín | Italiano |
+|:--|:--:|:--:|
+| Hace falta para parecer un mensaje | 5,2 % | 13,6 % |
+| Voynich A | 3,9 % | 8,7 % |
+| Voynich B | 3,9 % | 10,0 % |
+| Escriba sin mensaje de la 110 | 3,4 % | 9,2 % |
+| Escriba sin mensaje de la 131 | 3,4 % | 12,5 % |
+
+**Límite.** Solo se han unido cuatro pares, los que el modelo ve más. Unas variantes repartidas entre muchos signos, o que dependan del sitio de la palabra, no se han probado. El control positivo planta pares de signos al azar y uniformes,
+más fáciles de encontrar que una costumbre de escriba.
+
+### Centésima cuadragésima tercera prueba: ¿ve un predictor sin teoría algo que nuestro modelo no recoge? (predicción registrada)
+
+Scripts: [analisis/prueba_techo_sin_teoria.py](analisis/prueba_techo_sin_teoria.py), [analisis/capas.py](analisis/capas.py) y [analisis/capas_controles.py](analisis/capas_controles.py). Semilla 20261343.
+Datos: `resultados/prueba_techo_sin_teoria_prediccion.json`, `prueba_techo_sin_teoria_calibracion.csv`, `prueba_techo_sin_teoria.csv`, `_donde.csv` y `_resumen.csv`.
+
+**Antes de mirar.**
+- *Pregunta*: nuestro modelo solo ve lo que hemos pensado ponerle. ¿Se nos escapa algo? Se le enfrenta un predictor que no sabe qué es una palabra, una copia ni un retoque.
+- *El predictor sin teoría*: lee el texto signo a signo y apuesta por el siguiente mirando los signos de antes, de ninguno a ocho, cruzando palabras y líneas. Lleva dos cuentas, la de los demás pliegos y la de la página que va leyendo, y
+  pesa cada una por lo que va acertando. Es el esquema de los compresores de texto. Sabe lo mismo que el modelo (el sitio de cada palabra) y se le cobra lo mismo: bits por palabra en pliegos que no ha contado.
+- *Medida*: el **hueco**, los bits por palabra de nuestro modelo menos los del predictor. Si es positivo, el predictor ve algo que el modelo no recoge.
+- *Regla*: al Voynich se le escapa algo si su hueco es mayor que el mayor hueco de los textos de control de su formato.
+- *Calibración*, con los textos de control de la 139 (108 ajustes): el hueco va de −2,1 a +1,6. Nuestro modelo gana por mucho en los escribas (de −1,0 a −0,3) y en el relleno, que están hechos de copia. El predictor gana en el galimatías (de 0,7
+  a 1,6) y en los manuscritos (de 0,6 a 0,9). En la calibración se corrigió un fallo que dejaba al predictor ver la respuesta al empezar cada página, y se le dejó pesar aparte los contextos que se salen de la palabra.
+- *Al lado*, sin regla: lo que gana el predictor por mirar más allá de la palabra que escribe. En la calibración no separa los textos con mensaje de los que no lo tienen, y no decide nada.
+- *Predicción*: 1) al Voynich no se le escapa nada, en ningún bloque; 2) en los tres bloques su hueco es mayor que el de todos los escribas sin mensaje: tiene menos copia de la que nuestro modelo sabe aprovechar.
+- *Sello*: commit local `2bfb23b`, antes de comprobar.
+
+**Resultado. Se cumplen las dos predicciones: los dos modelos aciertan lo mismo.** Bits por palabra.
+
+| Bloque | Nuestro modelo | Predictor sin teoría | Hueco (95 %) | Hueco en los escribas | Mayor hueco de los controles | Gana por mirar fuera de la palabra (95 %) |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Estrellas | 10,948 | 10,865 | 0,083 (0,027 a 0,142) | −0,91 a −0,36 | 1,17 | 0,006 (−0,035 a 0,046) |
+| Herbario A | 10,861 | 10,913 | −0,052 (−0,094 a −0,008) | −0,89 a −0,32 | 0,79 | −0,091 (−0,118 a −0,067) |
+| Balneológica | 9,419 | 9,509 | −0,090 (−0,160 a −0,027) | −0,96 a −0,31 | 1,64 | −0,045 (−0,088 a −0,006) |
+
+Dos modelos hechos con ideas distintas se quedan a menos de 0,1 bits uno de otro, un 1 % del total. En las estrellas el predictor gana 0,08 bits: acierta mejor las palabras del medio de la línea (0,17) y la primera (0,20), y peor la
+última (−0,67). En los tres bloques acierta algo mejor las palabras que están en otros pliegos y peor las que no. Mirar los signos de las palabras de antes no le sirve: no gana nada en las estrellas y pierde en los otros dos bloques.
+
+**Límite.** La regla es holgada: el mayor hueco de los controles sale del galimatías y de la lengua sin cifrar, donde el predictor aprende letras que nuestro modelo no mira. Un predictor con más memoria, o de otro tipo, podría ver algo que
+este no ve. Que los dos empaten no dice que no haya más estructura: dice que ninguno de los dos la encuentra.
+
+### Punto de parada: la cuenta entera y qué reconsiderar
+
+**La cuenta.** Bits por palabra, con el orden de escalones de la cuenta añadida a la prueba 140. Las dos últimas columnas son controles con el formato de las estrellas.
+
+| Lo que se sabe al acertar cada palabra | Estrellas | Herbario A | Balneológica | Latín sin cifrar (Descartes) | Escriba sin mensaje (131) |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Solo las reglas de signos dentro de la palabra | 11,64 | 11,40 | 10,14 | 17,57 | 12,02 |
+| + el vocabulario de los otros pliegos | −0,24 | −0,21 | −0,34 | −4,00 | −0,29 |
+| + copiar o retocar lo escrito en la página | −0,10 | −0,05 | −0,09 | −0,33 | −0,43 |
+| + el sitio en la línea | −0,31 | −0,26 | −0,23 | 0,00 | −0,18 |
+| + las páginas vecinas | 0,00 | 0,00 | 0,00 | −0,02 | 0,00 |
+| + la forma de la palabra anterior | −0,05 | −0,01 | −0,06 | −0,16 | −0,10 |
+| + qué palabras van delante | 0,000 | −0,002 | 0,000 | −0,152 | 0,000 |
+| + de qué trata la página | 0,000 | −0,001 | 0,000 | −0,007 | 0,000 |
+| **Queda sin explicar** | **10,95** | **10,86** | **9,42** | 12,90 | 11,02 |
+| Predictor sin teoría | 10,87 | 10,91 | 9,51 | 12,59 | 11,43 |
+
+Todo lo que sabemos, aparte de las reglas de signos, ahorra el 6, el 5 y el 7 % de los bits. En el latín de control, el 27 %; en el escriba, el 8 %.
+
+**Qué dicen las 143 pruebas, vistas desde aquí.**
+- *Lo que el texto dice de sí mismo ya está casi todo medido.* La información está en qué palabra bien formada se elige en cada sitio. Esa elección depende del sitio en la línea y muy poco de lo demás; de las palabras de antes, nada.
+- *Con las cuentas del texto solas no se puede decidir si hay mensaje.* Elegir palabras al azar dentro de las reglas y cifrar bien un mensaje dan los mismos números. Se han descartado formas concretas de mensaje (una lengua sin cifrar, la
+  sustitución, los cifrados verbosos y por sílabas, letra a letra con relleno, un mensaje en todas las palabras) y formas concretas de texto sin mensaje (copiar y retocar, como nuestros escribas).
+- *Los escribas sin mensaje no son el Voynich.* Imitan muchos rasgos (pruebas 78 a 137), pero están hechos de copia y retoque. Nuestro modelo los explica a ellos entre 0,3 y 1 bit mejor que el predictor sin teoría, y al Voynich no.
+- *Seguir con pruebas pequeñas rinde poco.* Lo que falta por explicar no está en el orden de las palabras ni en la página: está dentro de la palabra y en la línea.
+
+**Caminos para elegir.** No se ha empezado ninguno.
+- Buscar el procedimiento más corto que fabrique palabras con esas reglas y esa variedad sin copiar: una tabla, una rejilla o una cuenta. Si existe y es sencillo, es la mejor explicación de un texto sin mensaje; si no, el mejor indicio de
+  lo contrario. Se puede medir con la misma cuenta: los bits que deja sin explicar.
+- Estudiar la línea como unidad de trabajo: es lo que más explica (el sitio, las iniciales enlazadas, el adorno de la primera línea).
+- Volver a lo que está fuera del texto: etiquetas, dibujos, tinta y pliegos. Hasta ahora solo la tinta y los pliegos van con el texto.
+- Parar aquí y dejar el repositorio como registro de lo descartado.
+
 ## Siguientes pasos posibles
 
+- **Punto de parada tras la prueba 143.** Antes de seguir con la lista de abajo hay que elegir camino: buscar un procedimiento que fabrique las palabras sin copiar, estudiar la línea como unidad de trabajo, volver a lo que está fuera
+  del texto, o parar. Está explicado al final de las pruebas 139 a 143.
+- Si se sigue con el modelo de capas: medir con él el resto del libro (otras manos y secciones), probar un orden entre clases de palabras en vez de entre palabras, y un relleno que no ponga orden por su cuenta para acotar mensajes
+  parciales.
 - Otras lenguas (ladino, friulano o franco-provenzal medievales): no se han encontrado textos libres y extensos ya
   transcritos; quedaría la Biblia de Ferrara (1553, ladino) en escaneo, con permiso de descarga.
 - Buscar qué le falta al escriba sin mensaje: corregir lo que fallaba (131) no mejora los rasgos que no se ajustan. Quedan la variedad de letras, el largo de las palabras de un solo uso y el enlace de las iniciales.
@@ -5686,6 +5984,13 @@ python3 -I analisis/prueba_cifrado_mezcla.py . comprobar       # prueba 136, 1 a
 python3 -I analisis/prueba_escriba_a.py . comprobar            # prueba 137, 1 a 2 minutos con 8 procesos; predicción ya sellada (commit 12f5b5f; calibrar, 13 minutos)
 python3 -I analisis/prueba_tinta_mismas_palabras.py . comprobar   # prueba 138, segundos; predicción ya sellada (commit f401792)
 python3 -I analisis/prueba_tinta_mismas_palabras_adicional.py .   # prueba 138, cuentas añadidas
+python3 -I analisis/prueba_vara_controles.py . comprobar          # prueba 139, 2 min 12 s con 6 procesos; predicción ya sellada (commits 1fb83bc y 132f479; calibrar, 1 min 41 s)
+python3 -I analisis/prueba_capa_escritura.py . comprobar          # prueba 140, 7 segundos; predicción ya sellada (commit de94a99)
+python3 -I analisis/prueba_capa_escritura_adicional.py .          # prueba 140, cuentas añadidas, 1 minuto con 6 procesos
+python3 -I analisis/prueba_cota_mensaje.py . comprobar            # prueba 141, 11 segundos; predicción ya sellada (commit 99ae799)
+python3 -I analisis/prueba_cota_mensaje_adicional.py .            # prueba 141, cuentas añadidas
+python3 -I analisis/prueba_variantes_unidas.py . comprobar        # prueba 142, 2 min 22 s con 6 procesos; predicción ya sellada (commit 43ca36a; calibrar, 1 minuto)
+python3 -I analisis/prueba_techo_sin_teoria.py . comprobar        # prueba 143, 20 segundos; predicción ya sellada (commit 2bfb23b; calibrar, 6 minutos con 6 procesos)
 # (la fase «calibrar» se niega a sobrescribir resultados/prueba_sustitutos_prediccion.json)
 python3 -I analisis/generar_video.py .      # vídeo en inglés (voz Samantha de macOS): video/voynich_71_tests_en.mp4
 python3 -I analisis/generar_video.py . es   # el mismo en español (voz Mónica): video/voynich_71_pruebas_es.mp4

@@ -2831,6 +2831,11 @@ P135, P135C = _csv("prueba_relleno_sin_clave_resumen.csv"), _csv("prueba_relleno
 P136 = _csv("prueba_cifrado_mezcla_resumen.csv")
 P137 = _csv("prueba_escriba_a_resumen.csv")
 P138, P138A = _csv("prueba_tinta_mismas_palabras.csv"), _csv("prueba_tinta_mismas_palabras_adicional.csv")
+P139 = _csv("prueba_vara_controles_resumen.csv")
+P140, P140R, P140A = (_csv(f"prueba_capa_escritura{x}.csv") for x in ("", "_retoques", "_adicional"))
+P141R, P141A = _csv("prueba_cota_mensaje_resumen.csv"), _csv("prueba_cota_mensaje_adicional.csv")
+P142, P142N, P142P, P142L = (_csv(f"prueba_variantes_unidas{x}.csv") for x in ("", "_negativos", "_positivo", "_lectura"))
+P143, P143C, P143D = (_csv(f"prueba_techo_sin_teoria{x}.csv") for x in ("", "_calibracion", "_donde"))
 HILO_TAVIE = "https://www.voynich.ninja/thread-4343.html"
 
 
@@ -4514,8 +4519,198 @@ def secciones_134_138(L, t, n):
     return h if L == "es" else [x.replace(" %", "%") for x in h]
 
 
+def secciones_139_143(L, t, n):
+    """Las cinco pruebas del replanteo «explicar es predecir» (139 a 143). Tablas leídas de los CSV."""
+    N = lambda x, d=2: num(x, L, d)     # noqa: E731
+    pc = lambda x, d=1: f"{N(100 * float(x), d)} %"     # noqa: E731
+    ran = lambda a, b, d=3: N(a, d) if N(a, d) == N(b, d) else t(f"{N(a, d)} a {N(b, d)}", f"{N(a, d)} to {N(b, d)}")     # noqa: E731
+    ic = lambda x, a, b, d=3: f"{N(x, d)} ({ran(a, b, d)})"     # noqa: E731
+    de = lambda a, b: t(f"{a} de {b}", f"{a} of {b}")     # noqa: E731
+    fu = lambda x: f"<strong>{x}</strong>"     # noqa: E731
+    anad = fu(t("Añadido tras ver los datos.", "Added after seeing the data."))
+    B = ["estrellas (mano 3)", "herbario A (mano 1)", "balneológica (mano 2)"]
+    NB = [t("Estrellas", "Stars"), t("Herbario A", "Herbal A"), t("Balneológica", "Balneological")]
+    FB = [_ancho(t(x, y)) for x, y in (("Formato de las estrellas", "Format of the stars"), ("Formato del herbario A", "Format of Herbal A"), ("Formato de la balneológica", "Format of the balneological"))]
+    h = []
+
+    # 139
+    capas = tabla([t("Capa", "Layer"), t("Escalón", "Step"), _ancho(t("Qué sabe", "What it knows"))],
+                  [[t(a, b), t(c, d), _ancho(t(e, f))] for a, b, c, d, e, f in (
+                      ("Escritura", "Writing", "Palabras sueltas", "Single words", "Deletrea la palabra signo a signo con lo visto en otros pliegos, y conoce sus palabras y cuánto se usan", "Spells the word glyph by glyph from what it saw on other bifolia, and knows their words and how often they are used"),
+                      ("Escritura", "Writing", "+ sitio en la línea", "+ place in the line", "Lo mismo, según el sitio de la palabra en la línea", "The same, by the place of the word in the line"),
+                      ("Escritura", "Writing", "+ páginas vecinas", "+ neighbouring pages", "Las palabras de las páginas más cercanas", "The words of the nearest pages"),
+                      ("Escritura", "Writing", "+ copia", "+ copying", "Repetir la palabra anterior, una de las cuatro anteriores, la de encima, una de la página o dos seguidas", "Repeating the previous word, one of the last four, the one above, one from the page, or two in a row"),
+                      ("Escritura", "Writing", "+ retoque", "+ altering", "Lo mismo cambiando, quitando o poniendo un signo, con una tabla de cambios que se aprende", "The same with one glyph changed, removed or added, with a table of changes that is learned"),
+                      ("Escritura", "Writing", "+ forma de la anterior", "+ shape of the previous word", "El último signo y el largo de la palabra anterior", "The last glyph and the length of the previous word"),
+                      ("Identidad", "Identity", "+ orden", "+ order", "Qué palabras son las tres anteriores", "Which words the previous three are"),
+                      ("Identidad", "Identity", "+ asunto", "+ topic", "Qué palabras hay hasta 50 puestos atrás en la página", "Which words lie up to 50 places back on the page"))])
+    r = {(x["formato"], x["grupo"], x["cifrado"], x["mensaje_pedido"]): x for x in P139}
+
+    def fila(a, b, g, c="", m="", z=str, solo_max=False, dist=False):
+        x = [r[f, g, c, m] for f in B]
+        cel = [z(N(y["orden_max"], 3)) if solo_max else ran(y["orden_min"], y["orden_max"]) for y in x]
+        if dist:
+            si = all(y["por_encima"] == y["textos"] for y in x)
+            k = [y["por_encima"] for y in x]
+            d = (fu(t("Sí", "Yes")) if si else "No") + ("" if len(set(k)) == 1 and k[0] in ("0", x[0]["textos"]) else f" ({de(k[0], x[0]['textos'])})" if len(set(k)) == 1 else f" ({k[0]}, {k[1]} {t('y', 'and')} {de(k[2], x[0]['textos'])})")
+        else:
+            d = "–"
+        return [_ancho(z(t(a, b))), x[0]["textos"]] + cel + [_ancho(d)]
+    t1 = tabla([t("Textos", "Texts"), t("Cuántos", "How many")] + FB + [_ancho(t("Se distingue", "Told apart"))],
+               [fila("Escribas sin mensaje", "Scribes without a message", "sin mensaje: escriba"), fila("Relleno copiado solo", "Copied filler alone", "sin mensaje: relleno solo"),
+                fila("Galimatías de voluntarios", "Volunteers' gibberish", "sin mensaje: galimatías"), fila("Mayor texto sin mensaje", "Largest text without a message", "sin mensaje", z=fu, solo_max=True)]
+               + [fila(f"Cifrado {a}, {round(100 * float(m))} % con mensaje", f"{b} cipher, {round(100 * float(m))} % with message", "mensaje cifrado", c, m, dist=True)
+                  for c, a, b in (("completo", "completo", "Full"), ("abreviado", "que abrevia", "Abbreviating")) for m in ("0.2", "0.5", "1.0")]
+               + [fila("Lengua sin cifrar y manuscritos", "Plain language and manuscripts", "lengua llana", dist=True)])
+    esc_max = max(float(x["orden_max"]) for x in P139 if x["grupo"] == "sin mensaje: escriba")
+    h += _seccion(t, 139, ("¿distingue la medida nueva un texto con mensaje de uno sin mensaje? Solo con controles", "does the new measure tell a text with a message from one without? Controls only"),
+                  "parcial", ("Solo ve un mensaje que ocupe todas las palabras", "It only sees a message that fills every word"),
+                  ("Se vuelve a un principio: explicar un texto es poder predecirlo. Un solo modelo intenta acertar cada palabra en pliegos que no ha visto, y se cuenta en bits lo que ahorra cada cosa que sabemos. Antes de leer el Voynich se prueba la medida con textos hechos por nosotros. Distingue un mensaje que ocupe todas las palabras; uno que ocupe la mitad o un 20 %, no. La puerta que se había anunciado no se pasa.",
+                   "We go back to a principle: to explain a text is to be able to predict it. A single model tries to guess each word on bifolia it has not seen, and what each thing we know saves is counted in bits. Before reading the Voynich the measure is tried on texts made by us. It tells apart a message that fills every word; one that fills half the words or 20 %, it does not. The gate that had been announced is not passed."),
+                  ("La medida es la ganancia de orden: los bits por palabra que se ahorran al añadir, sobre toda la capa de escritura, qué palabras son las tres anteriores. Los textos de control se colocan en el formato de tres bloques de una sola mano (estrellas, herbario A y balneológica): las mismas páginas, con las mismas palabras, en los mismos pliegos. Son textos con mensaje cifrado y relleno copiado (prueba 130), relleno solo, los cuatro escribas sin mensaje, el galimatías de 38 voluntarios, lengua sin cifrar y manuscritos latinos. Regla: la medida distingue una parte de mensaje si, en los tres formatos, todos los textos con esa parte quedan por encima del mayor texto sin mensaje. Se había anunciado una puerta: si no distinguía el 20 %, no serviría para acotar. En la calibración, con cuatro textos, distinguía el 100 y el 50 % con el cifrado completo y el 100 % con el que abrevia, y se decidió medir solo el orden: el asunto sube también sin mensaje. Predicción para cinco textos nuevos: distingue el cifrado completo y la lengua sin cifrar con todas las palabras, no pasa la puerta del 20 %, distingue también el cifrado que abrevia, y los escribas se quedan por debajo de 0,005 bits. Lleva dos sellos, commits <code>1fb83bc</code> y <code>132f479</code>: el primero no se comprobó porque el programa se paraba al leer dos textos, antes de escribir ningún resultado, y la misma predicción se registró otra vez.",
+                   "The measure is the order gain: the bits per word saved by adding, on top of the whole writing layer, which words the previous three are. The control texts are laid out in the format of three single-hand blocks (stars, Herbal A and balneological): the same pages, with the same words, on the same bifolia. They are texts with an enciphered message and copied filler (test 130), filler alone, the four scribes without a message, the gibberish of 38 volunteers, plain language and Latin manuscripts. Rule: the measure tells a share of message apart if, in all three formats, every text with that share lies above the largest text without a message. A gate had been announced: if it could not tell 20 % apart, it would be no use for setting bounds. In calibration, with four texts, it told apart 100 and 50 % with the full cipher and 100 % with the abbreviating one, and it was decided to measure order only: topic also rises without a message. Prediction for five new texts: it tells apart the full cipher and plain language with every word, it does not pass the 20 % gate, it also tells apart the abbreviating cipher, and the scribes stay below 0.005 bits. It carries two seals, commits <code>1fb83bc</code> and <code>132f479</code>: the first was never checked because the program stopped while reading two texts, before writing any result, and the same prediction was registered again."),
+                  f"""<p>{t("El modelo, por capas. La de escritura no necesita saber qué palabra es cada una, solo su forma; la de identidad sí. Un mensaje, si lo hay, tendría que dejar rastro en la segunda.", "The model, layer by layer. The writing layer does not need to know which word each one is, only its shape; the identity layer does. A message, if there is one, would have to leave a trace in the second.")}</p>
+{capas}
+<p>{t("Ganancia de orden, en bits por palabra, de la menor a la mayor de cada grupo:", "Order gain, in bits per word, from the smallest to the largest of each group:")}</p>
+{t1}
+<p>{t(f"Se cumplen cuatro predicciones de cinco. Falla la cuarta: con el cifrado que abrevia, un mensaje en todas las palabras solo se distingue siempre en el formato de las estrellas. Y la mitad de palabras con mensaje, que en la calibración se distinguía, con los textos nuevos ya no: el relleno copiado da por sí solo más orden que un texto con un 20 % de mensaje. Los escribas sin mensaje no pasan de {N(esc_max, 4)}. Se siguió adelante sabiendo que esta medida solo puede descartar un mensaje que ocupe todas las palabras: ninguna cifra de estas pruebas debe leerse como «cabe menos de un tanto por ciento de mensaje».",
+     f"Four predictions of five hold. The fourth fails: with the abbreviating cipher, a message in every word is always told apart only in the format of the stars. And half the words with a message, told apart in calibration, no longer is with the new texts: copied filler alone gives more order than a text with 20 % of message. The scribes without a message do not go above {N(esc_max, 4)}. The work went on knowing that this measure can only rule out a message that fills every word: no figure in these tests should be read as “there is room for less than such a percentage of message”.")}</p>""",
+                  ("Con unas 10.000 palabras un modelo aprende pocas parejas de palabras: incluso una lengua sin cifrar da a veces solo 0,02 bits. Se ha probado un tipo de relleno, que pone orden por su cuenta, y dos cifrados, con cinco textos por grupo. El galimatías no llena del todo el formato de las estrellas.",
+                   "With some 10,000 words a model learns few pairs of words: even a plain language sometimes gives only 0.02 bits. One kind of filler was tried, which adds order of its own, and two ciphers, with five texts per group. The gibberish does not quite fill the format of the stars."))
+
+    # 140
+    v = {x["bloque"]: x for x in P140}
+    aho = lambda x, k: ic(x[f"ahorro, {k}"], x[f"ahorro, {k}, inf"], x[f"ahorro, {k}, sup"])     # noqa: E731
+    t1 = tabla([t("Bloque", "Block"), _ancho(t("Palabras sueltas", "Single words")), _ancho(t("+ sitio en la línea", "+ place in the line")), _ancho(t("+ páginas vecinas", "+ neighbouring pages")), _ancho(t("+ copia", "+ copying")), _ancho(t("+ retoque", "+ altering")), _ancho(t("+ forma de la anterior", "+ shape of the previous word")), t("Queda", "Left")],
+               [[nb, N(v[b]["bits, palabras sueltas"]), _ancho(fu(aho(v[b], "sitio en la línea"))), N(v[b]["ahorro, páginas vecinas"], 3), _ancho(aho(v[b], "copia")), _ancho(aho(v[b], "retoque")), _ancho(aho(v[b], "forma de la anterior")), N(v[b]["bits, + forma de la anterior"])] for b, nb in zip(B, NB)])
+    ref = lambda k, d=2: [ran(v[b][f"{k}, min"], v[b][f"{k}, max"], d) for b in B]     # noqa: E731
+    t2 = tabla([_ancho(t("Referencia, mismo formato", "Reference, same format"))] + NB,
+               [[_ancho(t("Sitio en la línea, manuscritos latinos", "Place in the line, Latin manuscripts"))] + [N(v[b]["sitio, manuscritos"], 3) for b in B],
+                [_ancho(t("Sitio en la línea, escribas sin mensaje", "Place in the line, scribes without a message"))] + ref("sitio en la línea, escribas"),
+                [_ancho(t("Copia, lengua sin cifrar", "Copying, plain language"))] + ref("copia, lengua llana"), [_ancho(t("Copia, escribas sin mensaje", "Copying, scribes without a message"))] + ref("copia, escribas"),
+                [_ancho(t("Retoque, lengua sin cifrar", "Altering, plain language"))] + ref("retoque, lengua llana"), [_ancho(t("Retoque, el mayor contando los manuscritos", "Altering, the largest counting the manuscripts"))] + [N(v[b]["retoque, mayor de lengua llana"], 3) for b in B],
+                [_ancho(t("Retoque, escribas sin mensaje", "Altering, scribes without a message"))] + ref("retoque, escribas")])
+    cam = {b: sorted((x for x in P140R if x["bloque"] == b and x["clase"] == "cambia" and x["signos"] != "(todos)"), key=lambda x: -float(x["veces_esperadas"]))[:5] for b in B}
+    t3 = tabla([t("Bloque", "Block")] + [t(a, b) for a, b in (("Primero", "First"), ("Segundo", "Second"), ("Tercero", "Third"), ("Cuarto", "Fourth"), ("Quinto", "Fifth"))],
+               [[nb] + [f"{x['signos']} ({N(x['veces_esperadas'], 1)})" for x in cam[b]] for b, nb in zip(B, NB)])
+    A = lambda f, fam: [x for x in P140A if x["formato"] == f and x["familia"] == fam]     # noqa: E731
+    cols = ("bits, deletreo", "ahorro, léxico", "ahorro, copia y retoque", "ahorro, sitio en la línea", "ahorro, forma de la anterior", "bits, + forma de la anterior")
+    gr = lambda xs, z=str: [z(ran(min(float(x[c]) for x in xs), max(float(x[c]) for x in xs), 2)) for c in cols]     # noqa: E731
+    t4 = tabla([_ancho(t("Texto", "Text")), _ancho(t("Solo deletrear", "Spelling only")), _ancho(t("+ vocabulario", "+ vocabulary")), _ancho(t("+ copia y retoque", "+ copying and altering")), _ancho(t("+ sitio en la línea", "+ place in the line")), _ancho(t("+ forma de la anterior", "+ shape of the previous word")), t("Queda", "Left")],
+               [[_ancho(fu(t(x, y)))] + gr(A(b, "Voynich"), fu) for b, x, y in zip(B, ("Voynich, estrellas", "Voynich, herbario A", "Voynich, balneológica"), ("Voynich, stars", "Voynich, Herbal A", "Voynich, balneological"))]
+               + [[_ancho(t(a, c))] + gr(A(B[0], fam)) for a, c, fam in (("Escribas sin mensaje (4), formato de las estrellas", "Scribes without a message (4), format of the stars", "escriba"), ("Lengua sin cifrar (5), mismo formato", "Plain language (5), same format", "llano"),
+                                                                           ("Manuscritos latinos, mismo formato", "Latin manuscripts, same format", "manuscritos"), ("Cifrado completo, todo mensaje (2), mismo formato", "Full cipher, all message (2), same format", "mezcla"))])
+    lex = [float(x["ahorro, léxico"]) for x in P140A]
+    lv, ll = [float(x["ahorro, léxico"]) for x in P140A if x["familia"] == "Voynich"], [float(x["ahorro, léxico"]) for x in P140A if x["familia"] == "llano"]
+    cr = {b: float(A(b, "Voynich")[0]["ahorro, copia y retoque"]) for b in B}
+    veces = [float(x["ahorro, copia y retoque"]) / cr[b] for b in B for x in A(b, "escriba")]
+    h += _seccion(t, 140, ("¿qué explica la escritura del Voynich: el sitio en la línea, la copia o el retoque?", "what explains the writing of the Voynich: the place in the line, copying or altering?"),
+                  "parcial", ("El sitio en la línea; copiar y retocar, muy poco", "The place in the line; copying and altering, very little"),
+                  ("Es la primera vez que el modelo lee el manuscrito, y solo con la capa de escritura. Lo que más ahorra es saber el sitio de la palabra en la línea, más que en ningún texto de control. Copiar o retocar lo ya escrito en la página ahorra muy poco, mucho menos que en los escribas sin mensaje que hicimos para imitarlo.",
+                   "It is the first time the model reads the manuscript, and only with the writing layer. What saves most is knowing the place of the word in the line, more than in any control text. Copying or altering what is already written on the page saves very little, far less than in the scribes without a message we built to imitate it."),
+                  ("Se comparan los mismos escalones en los textos de control de la prueba 139, en el formato de cada bloque. Un escalón ahorra más que en un grupo de textos si supera al mayor de ese grupo. Predicción, en los tres bloques: el retoque ahorra más que en cualquier texto de lengua sin cifrar; el sitio en la línea ahorra más que en los manuscritos latinos con sus líneas; y cambiar «ch» por «sh» y «k» por «t» están entre los cinco cambios de signo más frecuentes. Del Voynich, con este modelo, no se había visto nada. Sello: commit <code>de94a99</code>.",
+                   "The same steps are compared in the control texts of test 139, in the format of each block. A step saves more than in a group of texts if it exceeds the largest of that group. Prediction, in all three blocks: altering saves more than in any plain-language text; the place in the line saves more than in the Latin manuscripts with their lines; and changing “ch” for “sh” and “k” for “t” are among the five most frequent glyph changes. Nothing of the Voynich had been seen with this model. Seal: commit <code>de94a99</code>."),
+                  f"""<p>{t("Bits por palabra que ahorra cada escalón, con su intervalo del 95 %:", "Bits per word saved by each step, with its 95 % interval:")}</p>
+{t1}
+{t2}
+<p>{t("Se cumplen dos predicciones de tres. Falla la primera: el retoque ahorra menos que en el texto de lengua que más ahorra. La copia y el retoque juntos se quedan por debajo de lo que ahorra la copia sola en cualquier texto de lengua y en cualquier escriba. El sitio en la línea ahorra más que en los manuscritos y que en ningún escriba. Los cambios de un signo más frecuentes son en los tres bloques los mismos cuatro pares (entre paréntesis, las veces que el modelo atribuye a cada uno):",
+     "Two predictions of three hold. The first fails: altering saves less than in the language text that saves most. Copying and altering together stay below what copying alone saves in any language text and in any scribe. The place in the line saves more than in the manuscripts and than in any scribe. The most frequent one-glyph changes are the same four pairs in all three blocks (in brackets, the times the model attributes to each):")}</p>
+{t3}
+<p>{anad} {t("Dos comprobaciones con otro orden de escalones. La copia y el retoque se ponen antes que el sitio en la línea, por si el orden les quitaba mérito. Y el primer escalón se parte en dos: deletrear la palabra signo a signo, y conocerla de los otros pliegos (el vocabulario).",
+             "Two checks with another order of steps. Copying and altering are placed before the place in the line, in case the order was taking credit away from them. And the first step is split in two: spelling the word glyph by glyph, and knowing it from the other bifolia (the vocabulary).")}</p>
+{t4}
+<p>{t(f"Con la copia delante sigue explicando poco: entre {N(min(veces), 0)} y {N(max(veces), 0)} veces menos que en los escribas. Y el vocabulario pesa muy poco: conocer las palabras de los otros pliegos ahorra de {N(min(lv), 1)} a {N(max(lv), 1)} bits, cuando en una lengua ahorra de {N(min(ll), 1)} a {N(max(ll), 1)}. Casi todo lo que distingue una palabra del Voynich de otra cabe en reglas de signos. En eso se parece a nuestros escribas, que se hicieron para imitarlo.",
+     f"With copying first it still explains little: {N(min(veces), 0)} to {N(max(veces), 0)} times less than in the scribes. And the vocabulary counts for very little: knowing the words of the other bifolia saves {N(min(lv), 1)} to {N(max(lv), 1)} bits, where in a language it saves {N(min(ll), 1)} to {N(max(ll), 1)}. Almost everything that tells one Voynich word from another fits into rules of glyphs. In this it resembles our scribes, which were built to imitate it.")}</p>""",
+                  ("Que la copia ahorre poco no dice que no se copiara: dice que añade poco sobre las reglas de signos y el sitio en la línea, porque en el Voynich casi todas las palabras se parecen entre sí. El reparto entre escalones depende del orden en que se añaden; por eso se dan dos. La cuenta añadida no estaba sellada.",
+                   "That copying saves little does not mean there was no copying: it means it adds little beyond the rules of glyphs and the place in the line, because in the Voynich almost all words resemble each other. The split between steps depends on the order in which they are added; that is why two are given. The added count was not sealed."))
+
+    # 141
+    v = {x["bloque"]: x for x in P141R}
+    t1 = tabla([t("Bloque", "Block"), _ancho(t("Ganancia de orden (95 %)", "Order gain (95 %)")), _ancho(t("Asunto (95 %)", "Topic (95 %)")), _ancho(t("Líneas barajadas, media y mayor", "Shuffled lines, mean and largest")), _ancho(t("Mayor escriba", "Largest scribe")), _ancho(t("Mayor texto sin mensaje", "Largest text without a message")), _ancho(t("Menor mensaje entero", "Smallest whole message"))],
+               [[nb, _ancho(fu(ic(v[b]["ganancia_orden"], v[b]["inf"], v[b]["sup"], 4))), _ancho(ic(v[b]["ganancia_asunto"], v[b]["asunto_inf"], v[b]["asunto_sup"], 4)), _ancho(f"{N(v[b]['barajado_media'], 4)} {t('y', 'and')} {N(v[b]['barajado_max'], 4)}"),
+                 N(v[b]["escribas"], 4), N(v[b]["techo_sin_mensaje"], 4), N(v[b]["mensaje_entero"], 4)] for b, nb in zip(B, NB)])
+    a = {(x["bloque"], x["grupo"]): x for x in P141A}
+    G = (("escribas sin mensaje", "Escribas sin mensaje", "Scribes without a message"), ("relleno solo", "Relleno copiado solo", "Copied filler alone"), ("cifrado completo, 20 % de palabras con mensaje", "Cifrado completo, 20 % con mensaje", "Full cipher, 20 % with message"),
+         ("cifrado completo, 50 % de palabras con mensaje", "Cifrado completo, 50 % con mensaje", "Full cipher, 50 % with message"), ("cifrado completo, 100 % de palabras con mensaje", "Cifrado completo, 100 % con mensaje", "Full cipher, 100 % with message"),
+         ("cifrado abreviado, 50 % de palabras con mensaje", "Cifrado que abrevia, 50 % con mensaje", "Abbreviating cipher, 50 % with message"), ("cifrado abreviado, 100 % de palabras con mensaje", "Cifrado que abrevia, 100 % con mensaje", "Abbreviating cipher, 100 % with message"),
+         ("lengua llana", "Lengua sin cifrar", "Plain language"), ("manuscritos latinos", "Manuscritos latinos", "Latin manuscripts"))
+    t2 = tabla([_ancho(t("Textos de control con tan poco orden como el Voynich", "Control texts with as little order as the Voynich"))] + NB, [[_ancho(t(x, y))] + [de(a[b, k]["con_orden_igual_o_menor"], a[b, k]["textos"]) for b in B] for k, x, y in G])
+    m = v[B[0]]
+    h += _seccion(t, 141, ("¿ayuda saber qué palabras van delante a acertar la siguiente?", "does knowing which words come before help to guess the next one?"),
+                  "no", ("No: la ganancia de orden es nula", "No: the order gain is zero"),
+                  ("Sobre todo lo que explica la escritura, saber qué palabras son las tres anteriores no ahorra nada en ninguno de los tres bloques. En una lengua sin cifrar, o con un mensaje cifrado en todas las palabras, sí ahorra. Queda descartado un mensaje así; uno que ocupe la mitad de las palabras o menos, no.",
+                   "On top of everything that writing explains, knowing which words the previous three are saves nothing in any of the three blocks. In a plain language, or with a message enciphered in every word, it does. Such a message is ruled out; one that fills half the words or fewer is not."),
+                  ("Se mide la ganancia de orden del Voynich y se coloca en la escala de la prueba 139. Queda por debajo de un mensaje entero si el extremo superior de su intervalo no llega al menor texto con mensaje en todas las palabras; por encima de los escribas, si supera al mayor de ellos; y no se distingue de un texto sin mensaje si no supera al mayor. Control: el mismo bloque con las palabras barajadas dentro de cada línea, cinco veces. Predicción: los tres bloques quedan por debajo de un mensaje entero, por encima de los escribas (al Voynich le quedaría algo de orden que ellos no tienen) y no se distinguen de un texto sin mensaje. Las pruebas 95 a 98 habían medido, con barajados, un orden pequeño pero no nulo. Sello: commit <code>99ae799</code>.",
+                   "The order gain of the Voynich is measured and placed on the scale of test 139. It lies below a whole message if the upper end of its interval does not reach the smallest text with a message in every word; above the scribes, if it exceeds the largest of them; and it is not told apart from a text without a message if it does not exceed the largest. Control: the same block with the words shuffled within each line, five times. Prediction: all three blocks lie below a whole message, above the scribes (the Voynich would keep some order they lack) and are not told apart from a text without a message. Tests 95 to 98 had measured, with shuffles, a small but non-zero order. Seal: commit <code>99ae799</code>."),
+                  f"""{t1}
+<p>{t(f"Se cumplen dos predicciones de tres. Falla la segunda: al Voynich no le queda un orden que los escribas no tengan. Solo el herbario A queda por encima de sus propias líneas barajadas, y por muy poco. Para comparar, las medias de los controles en el formato de las estrellas: escribas {N(m['media, escribas'], 3)}; relleno solo {N(m['media, relleno solo'], 3)}; un 20 % de mensaje {N(m['media, 20 % completo'], 3)}; un 50 %, {N(m['media, 50 % completo'], 3)}; cifrado completo en todas las palabras, {N(m['media, 100 % completo'], 3)}; cifrado que abrevia, {N(m['media, 100 % abreviado'], 3)}; lengua sin cifrar, {N(m['media, lengua llana'], 3)}.",
+     f"Two predictions of three hold. The second fails: the Voynich keeps no order that the scribes lack. Only Herbal A lies above its own shuffled lines, and by very little. For comparison, the means of the controls in the format of the stars: scribes {N(m['media, escribas'], 3)}; filler alone {N(m['media, relleno solo'], 3)}; 20 % of message {N(m['media, 20 % completo'], 3)}; 50 %, {N(m['media, 50 % completo'], 3)}; full cipher in every word, {N(m['media, 100 % completo'], 3)}; abbreviating cipher, {N(m['media, 100 % abreviado'], 3)}; plain language, {N(m['media, lengua llana'], 3)}.")}</p>
+<p>{anad} {t("Cuántos textos de control de cada grupo tienen una ganancia de orden igual o menor que el extremo superior del intervalo del Voynich:", "How many control texts of each group have an order gain equal to or below the upper end of the Voynich's interval:")}</p>
+{t2}
+<p>{t("El Voynich tiene menos orden que casi todo nuestro relleno copiado. No es una cota para las mezclas: su relleno pone orden por su cuenta, y otro relleno daría otras cifras. El poco orden que veían las pruebas 95 a 98 desaparece al descontar el sitio en la línea, la copia y la forma de la palabra anterior, que no necesitan saber qué palabra es cada una.",
+     "The Voynich has less order than almost all our copied filler. This is not a bound for the mixtures: their filler adds order of its own, and another filler would give other figures. The little order seen by tests 95 to 98 disappears once the place in the line, copying and the shape of the previous word are discounted, none of which needs to know which word each one is.")}</p>""",
+                  ("El de la medida: unas 10.000 palabras por bloque y un modelo de parejas de palabras. Un orden que dependa de palabras lejanas, o de clases de palabras que no hemos sabido formar, no se vería. Un mensaje en la mitad de las palabras o menos, o con un cifrado que abrevie, no se distingue. Y son tres bloques, no todo el libro.",
+                   "That of the measure: some 10,000 words per block and a model of word pairs. An order depending on distant words, or on classes of words we have not managed to form, would not show. A message in half the words or fewer, or with an abbreviating cipher, is not told apart. And these are three blocks, not the whole book."))
+
+    # 142
+    v = {(x["bloque"], x["unido"]): x for x in P142}
+    U = (("sin unir", "Nada (prueba 141)", "Nothing (test 141)"), ("a con o", "«a» y «o»", "“a” and “o”"), ("sh con ch", "«ch» y «sh»", "“ch” and “sh”"), ("r con l", "«l» y «r»", "“l” and “r”"), ("t con k", "«k» y «t»", "“k” and “t”"))
+    em = {b: max(float(x["ganancia_orden"]) for x in P142N if x["formato"] == b and x["familia"] == "escriba") for b in B}
+    t1 = tabla([_ancho(t("Se lee como el mismo signo", "Read as the same glyph"))] + NB,
+               [[_ancho(t(x, y))] + [N(v[b, k]["ganancia_orden"], 4) for b in B] for k, x, y in U]
+               + [[_ancho(fu(t("Los cuatro (95 %)", "All four (95 %)")))] + [_ancho(fu(ic(v[b, "los cuatro"]["ganancia_orden"], v[b, "los cuatro"]["inf"], v[b, "los cuatro"]["sup"], 4))) for b in B],
+                  [_ancho(t("Mayor texto sin mensaje, con los cuatro unidos", "Largest text without a message, all four merged"))] + [N(v[b, "los cuatro"]["techo_sin_mensaje_unido"], 4) for b in B],
+                  [_ancho(t("Mayor escriba, con los cuatro unidos", "Largest scribe, all four merged"))] + [N(em[b], 4) for b in B]])
+    le = {(x["lengua"], x["caso"].split(",")[0]): x for x in P142L}
+    t2 = tabla([_ancho(t("Lectura sin clave, cuatro pares unidos", "Keyless reading, four pairs merged")), _ancho(t("Palabras de diccionario, latín", "Dictionary words, Latin")), _ancho(t("Italiano", "Italian"))],
+               [[_ancho(t("Hace falta para parecer un mensaje", "Needed to look like a message")), pc(le["latín", "Voynich A"]["umbral_135"]), pc(le["italiano", "Voynich A"]["umbral_135"])]]
+               + [[_ancho(z(t(x, y))), z(pc(le["latín", k]["diccionario"])), z(pc(le["italiano", k]["diccionario"]))] for k, x, y, z in (("Voynich A", "Voynich A", "Voynich A", fu), ("Voynich B", "Voynich B", "Voynich B", fu),
+                  ("escriba de la 110", "Escriba sin mensaje de la 110", "Scribe without a message, test 110", str), ("escriba de la 131", "Escriba sin mensaje de la 131", "Scribe without a message, test 131", str))])
+    queda = [float(x["orden_plantado"]) / float(x["orden_sin_plantar"]) for x in P142P]
+    dis = lambda k: t(", ".join(f"{int(v[b, k]['distintas']):,}".replace(",", ".") for b in B[:2]) + f" y {int(v[B[2], k]['distintas']):,}".replace(",", "."), ", ".join(f"{int(v[b, k]['distintas']):,}" for b in B[:2]) + f" and {int(v[B[2], k]['distintas']):,}")     # noqa: E731
+    h += _seccion(t, 142, ("si «a» y «o», «ch» y «sh», «l» y «r», «k» y «t» fueran el mismo signo, ¿aparecería orden o un mensaje?", "if “a” and “o”, “ch” and “sh”, “l” and “r”, “k” and “t” were the same glyph, would word order or a message appear?"),
+                  "no", ("Unirlos no descubre nada", "Merging them reveals nothing"),
+                  ("Si una misma palabra se escribe de varias maneras, el modelo la cuenta como varias y el orden se pierde. Los cuatro cambios de signo más frecuentes son los candidatos. Leerlos como el mismo signo, por separado o juntos, no hace aparecer orden, y la lectura sin clave de la prueba 135 sigue sin dar un mensaje. En textos con variantes puestas por nosotros, el mismo método las encuentra y recupera todo el orden.",
+                   "If the same word is written in several ways, the model counts it as several and the order is lost. The four most frequent glyph changes are the candidates. Reading them as the same glyph, one pair at a time or together, brings out no order, and the keyless reading of test 135 still gives no message. In texts with variants planted by us, the same method finds them and recovers all the order."),
+                  ("Control positivo: en textos con mensaje se plantan dos pares de variantes al azar; la tabla de retoques tiene que ponerlos los primeros y, al unirlos, tiene que volver el orden perdido. Control negativo: los escribas y el relleno, con los cuatro pares unidos, dan el nuevo techo sin mensaje. Unir descubre orden si la ganancia supera ese techo. La lectura sin clave parece un mensaje si las palabras de diccionario llegan al umbral sellado en la prueba 135. En la calibración los pares plantados salían los primeros en 12 de 12 textos. Predicción: el control positivo funciona con textos nuevos; unir los pares no descubre orden en ningún bloque; y la lectura sin clave no parece un mensaje. Sello: commit <code>43ca36a</code>.",
+                   "Positive control: in texts with a message two random pairs of variants are planted; the table of changes must put them first and, once merged, the lost order must come back. Negative control: the scribes and the filler, with the four pairs merged, give the new ceiling without a message. Merging reveals order if the gain exceeds that ceiling. The keyless reading looks like a message if the dictionary words reach the threshold sealed in test 135. In calibration the planted pairs came first in 12 of 12 texts. Prediction: the positive control works with new texts; merging the pairs reveals no order in any block; and the keyless reading does not look like a message. Seal: commit <code>43ca36a</code>."),
+                  f"""<p>{t("Ganancia de orden tras unir, en bits por palabra:", "Order gain after merging, in bits per word:")}</p>
+{t1}
+<p>{t(f"Se cumplen las tres predicciones. Con los cuatro pares unidos, las estrellas y el herbario A quedan algo por encima de cero, y apenas por encima del mayor escriba, pero muy por debajo del mayor texto sin mensaje. Unirlos deja {dis('los cuatro')} palabras distintas en lugar de {dis('sin unir')}. En el control positivo, con {len(P142P)} textos nuevos, los pares plantados salen los primeros en {sum(x['son_los_plantados'] == 'True' for x in P142P)}; plantarlos deja entre el {N(100 * min(queda), 0)} y el {N(100 * max(queda), 0)} % del orden, y al unirlos se recupera todo.",
+     f"All three predictions hold. With the four pairs merged, the stars and Herbal A lie slightly above zero, and barely above the largest scribe, but far below the largest text without a message. Merging leaves {dis('los cuatro')} distinct words instead of {dis('sin unir')}. In the positive control, with {len(P142P)} new texts, the planted pairs come first in {sum(x['son_los_plantados'] == 'True' for x in P142P)}; planting them leaves between {N(100 * min(queda), 0)} and {N(100 * max(queda), 0)} % of the order, and merging recovers all of it.")}</p>
+{t2}""",
+                  ("Solo se han unido cuatro pares, los que el modelo ve más. Unas variantes repartidas entre muchos signos, o que dependan del sitio de la palabra, no se han probado. El control positivo planta pares al azar y uniformes, más fáciles de encontrar que una costumbre de escriba.",
+                   "Only four pairs were merged, the ones the model sees most. Variants spread over many glyphs, or depending on the place of the word, were not tried. The positive control plants random, uniform pairs, easier to find than a scribe's habit."))
+
+    # 143
+    v = {x["bloque"]: x for x in P143}
+    hc = [float(x["hueco"]) for x in P143C]
+    fam = lambda k: [float(x["hueco"]) for x in P143C if x["familia"] == k]     # noqa: E731
+    t1 = tabla([t("Bloque", "Block"), _ancho(t("Nuestro modelo", "Our model")), _ancho(t("Predictor sin teoría", "Theory-free predictor")), _ancho(t("Hueco (95 %)", "Gap (95 %)")), _ancho(t("Hueco en los escribas", "Gap in the scribes")), _ancho(t("Mayor hueco de los controles", "Largest gap of the controls")), _ancho(t("Gana por mirar fuera de la palabra (95 %)", "Gain from looking outside the word (95 %)"))],
+               [[nb, N(v[b]["bits_capas"], 3), N(v[b]["bits_sin_teoria"], 3), _ancho(fu(ic(v[b]["hueco"], v[b]["hueco_inf"], v[b]["hueco_sup"]))), _ancho(ran(v[b]["hueco_escribas_min"], v[b]["hueco_escribas_max"], 2)), N(v[b]["mayor_hueco_controles"]), _ancho(ic(v[b]["cruce"], v[b]["cruce_inf"], v[b]["cruce_sup"]))] for b, nb in zip(B, NB)])
+    d = {(x["bloque"], x["palabras_de"]): x for x in P143D}
+    D = (("primera de la línea", "Primera de la línea", "First of the line"), ("segunda", "Segunda", "Second"), ("del medio", "Del medio", "Middle"), ("última de la línea", "Última de la línea", "Last of the line"),
+         ("palabra que está en otros pliegos", "Está en otros pliegos", "Occurs on other bifolia"), ("palabra que no está en otros pliegos", "No está en otros pliegos", "Does not occur on other bifolia"))
+    t2 = tabla([_ancho(t("Hueco, según la palabra", "Gap, by kind of word"))] + NB, [[_ancho(t(x, y))] + [N(d[b, k]["hueco"]) for b in B] for k, x, y in D])
+    h += _seccion(t, 143, ("¿ve un predictor sin teoría algo que nuestro modelo no recoge?", "does a theory-free predictor see anything our model does not capture?"),
+                  "no", ("No: los dos aciertan lo mismo", "No: both do equally well"),
+                  ("Nuestro modelo solo ve lo que hemos pensado ponerle. Se le enfrenta un predictor que lee signo a signo, sin saber qué es una palabra, una copia ni un retoque. En el Voynich los dos se quedan a menos de 0,1 bits por palabra uno de otro. Tampoco gana nada mirando los signos de las palabras de antes.",
+                   "Our model only sees what we thought of putting into it. It is set against a predictor that reads glyph by glyph, knowing nothing of words, copies or alterations. On the Voynich the two stay within 0.1 bits per word of each other. Nor does it gain anything by looking at the glyphs of the words before."),
+                  ("El predictor sin teoría apuesta por el signo siguiente mirando los de antes, de ninguno a ocho, cruzando palabras y líneas. Lleva dos cuentas, la de los demás pliegos y la de la página que va leyendo, y pesa cada una por lo que acierta: es el esquema de los compresores de texto. Sabe lo mismo que el modelo (el sitio de cada palabra) y se le cobra lo mismo. El hueco son los bits por palabra de nuestro modelo menos los del predictor: si es positivo, el predictor ve algo que el modelo no recoge. Al Voynich se le escapa algo si su hueco supera al mayor de los textos de control de su formato. En la calibración, solo con controles, se corrigió un fallo que dejaba al predictor ver la respuesta al empezar cada página. Predicción: al Voynich no se le escapa nada, y su hueco es mayor que el de todos los escribas sin mensaje, porque tiene menos copia de la que nuestro modelo sabe aprovechar. Sello: commit <code>2bfb23b</code>.",
+                   "The theory-free predictor bets on the next glyph by looking at the ones before, from none to eight, across words and lines. It keeps two counts, that of the other bifolia and that of the page it is reading, and weighs each by how well it does: it is the scheme of text compressors. It knows the same as the model (the place of each word) and is charged the same. The gap is the bits per word of our model minus those of the predictor: if positive, the predictor sees something the model does not capture. The Voynich escapes the model if its gap exceeds the largest of the control texts of its format. In calibration, with controls only, a bug that let the predictor see the answer at the start of each page was fixed. Prediction: nothing of the Voynich escapes, and its gap is larger than that of every scribe without a message, because it has less copying than our model knows how to exploit. Seal: commit <code>2bfb23b</code>."),
+                  f"""<p>{t("Bits por palabra:", "Bits per word:")}</p>
+{t1}
+<p>{t(f"Se cumplen las dos predicciones. En los {len(P143C)} ajustes de control el hueco va de {N(min(hc), 1)} a {N(max(hc), 1)}: nuestro modelo gana por mucho en los escribas ({ran(min(fam('escriba')), max(fam('escriba')), 1)}), que están hechos de copia, y el predictor gana en el galimatías ({ran(min(fam('galimatías')), max(fam('galimatías')), 1)}) y en los manuscritos. En el Voynich, dos modelos hechos con ideas distintas se quedan en el mismo punto. Por clases de palabras:",
+     f"Both predictions hold. In the {len(P143C)} control fits the gap runs from {N(min(hc), 1)} to {N(max(hc), 1)}: our model wins by far on the scribes ({ran(min(fam('escriba')), max(fam('escriba')), 1)}), which are made of copying, and the predictor wins on the gibberish ({ran(min(fam('galimatías')), max(fam('galimatías')), 1)}) and on the manuscripts. On the Voynich, two models built on different ideas stop at the same point. By kind of word:")}</p>
+{t2}
+<p>{t('La cuenta entera, bloque por bloque, y lo que se reconsidera en este punto de parada están al principio, en <a href="#recientes">Cambios recientes</a>.', 'The whole account, block by block, and what is being reconsidered at this stopping point are at the top, in <a href="#recientes">Recent changes</a>.')}</p>""",
+                  ("La regla es holgada: el mayor hueco de los controles sale del galimatías y de la lengua sin cifrar, donde el predictor aprende letras que nuestro modelo no mira. Un predictor con más memoria, o de otro tipo, podría ver algo que este no ve. Que los dos empaten no dice que no haya más estructura: dice que ninguno de los dos la encuentra.",
+                   "The rule is loose: the largest gap of the controls comes from the gibberish and from plain language, where the predictor learns letters our model does not look at. A predictor with more memory, or of another kind, might see something this one does not. That the two tie does not mean there is no more structure: it means neither of them finds it."))
+    return h if L == "es" else [x.replace(" %", "%") for x in h]
+
+
 def _md(x):
-    """Un trozo de Markdown del README (párrafos, listas de dos niveles, negrita, cursiva y enlaces) en HTML; los números de prueba enlazan con su apartado."""
+    """Un trozo de Markdown del README (párrafos, listas de dos niveles, tablas, negrita, cursiva y enlaces) en HTML; los números de prueba enlazan con su apartado."""
     def linea(s):
         s = s.replace("&", "&amp;").replace("<", "&lt;")
         s = re.sub(r"\((?:pruebas?|tests?) [^()]*\)", lambda m: re.sub(r"(?<![\w.,])(\d{1,3})(?!\w|\.\d)", r'<a href="#p\1">\1</a>', m.group(0)), s)
@@ -4529,6 +4724,10 @@ def _md(x):
             continue
         if out and out[-1].startswith("<figure>") and not out[-1].endswith("</figure>"):
             out[-1] += f"<figcaption>{linea(' '.join(b.split()).strip('*'))}</figcaption></figure>"
+            continue
+        if re.match(r"\s*\|", b):             # tabla: cabecera, línea de alineación y filas
+            filas = [[linea(c.strip()) for c in f.strip().strip("|").split("|")] for f in b.strip().split("\n")]
+            out.append(tabla(filas[0], filas[2:]))
             continue
         if not re.match(r"\s*- ", b):
             out.append(f"<p>{linea(' '.join(b.split()))}</p>")
@@ -4875,6 +5074,11 @@ def informe(L):
 <li><a href="#p136">{t("Prueba 136: la mejor mezcla", "Test 136: the best mixture")}</a></li>
 <li><a href="#p137">{t("Prueba 137: el escriba y el Voynich A", "Test 137: the scribe and Voynich A")}</a></li>
 <li><a href="#p138">{t("Prueba 138: tinta, mismas palabras", "Test 138: ink, same words")}</a></li>
+<li><a href="#p139">{t("Prueba 139: la medida, con controles", "Test 139: the measure, on controls")}</a></li>
+<li><a href="#p140">{t("Prueba 140: qué explica la escritura", "Test 140: what writing explains")}</a></li>
+<li><a href="#p141">{t("Prueba 141: las palabras de antes", "Test 141: the words before")}</a></li>
+<li><a href="#p142">{t("Prueba 142: signos que se intercambian", "Test 142: glyphs that swap")}</a></li>
+<li><a href="#p143">{t("Prueba 143: predictor sin teoría", "Test 143: theory-free predictor")}</a></li>
 <li><a href="#legible">{t("Lo único legible", "The only readable parts")}</a></li>
 <li><a href="#repro">{t("Fuentes, límites y reproducibilidad", "Sources, limits and reproducibility")}</a></li>
 </ol></nav>""")
@@ -5950,7 +6154,7 @@ G3:         {esc(m['G3 Autocopia #1'])}</pre></details>
     h.extend(secciones_97_101(L, t, n))
     h.extend(secciones_102(L, t, n))
     h.extend(secciones_103(L, t, n))
-    for f in (secciones_104, secciones_105, secciones_106, secciones_107, secciones_108, secciones_109, secciones_110, secciones_111, secciones_112, secciones_113, secciones_114_123, secciones_124_128, secciones_129_133, secciones_134_138):
+    for f in (secciones_104, secciones_105, secciones_106, secciones_107, secciones_108, secciones_109, secciones_110, secciones_111, secciones_112, secciones_113, secciones_114_123, secciones_124_128, secciones_129_133, secciones_134_138, secciones_139_143):
         h.extend(f(L, t, n))
 
     # ------------------------------------------------------------- legible

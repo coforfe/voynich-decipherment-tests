@@ -423,6 +423,13 @@ La 109 usa ZL3b y catorce textos que conservan sus párrafos: César, Descartes,
 Curial, Albo, Nissim de Gerona e Ibn al-Baytar. La 110 y la 111 usan ZL3b, los escribas de las pruebas 78 y 105 con sus textos, y los 26 textos reales de la prueba 3 y siguientes. La 112 usa los siete textos en
 verso y los manuscritos de CREMMA de las pruebas 62 y 63, y doce textos en prosa. La 113 usa el orden de los pliegos de la 107 y la tinta medida en la 91 sobre fotos ya guardadas. No descargan nada.
 
+## Usados el 2026-12-24 sin descargas de datos (pruebas 139 a 143)
+
+Las cinco usan ZL3b (los tres bloques de una sola mano: estrellas, herbario A y balneológica) y textos ya guardados. Los controles de la 139, que reutilizan la 140, la 141 y la 143, son: César, el Quijote, Manzoni y Muntaner para calibrar;
+Descartes, Plinio, Fontane, Austen y Boccaccio para comprobar; otras seis lenguas ya guardadas (el *Ackermann* en alemán temprano, los trovadores occitanos, Albo en hebreo, Ibn Battuta en árabe, el Dede Korkut en turco anatolio y Saadi en persa); los manuscritos latinos con sus líneas; el galimatías de los voluntarios de Gaskell y Bowern; y los escribas sin mensaje de
+las pruebas 78, 105, 110 y 131, generados con su código. La 142 usa además los modelos de lengua de la prueba 135 (César, Plinio y Dante). La imagen de la tanda (`docs/img/pruebas/139_143_orden_f103r.jpg`) es un recorte de f103r
+(`raw/beinecke/secciones_2000/`) con marcas puestas a mano. No se ha descargado nada.
+
 ## Usados el 2026-12-24 sin descargas de datos (pruebas 134 a 138)
 
 La 134 usa solo ZL3b. La 135 usa César, Plinio y Dante para los modelos de lengua, Descartes y Boccaccio como controles, los escribas de las pruebas 110 y 131, y ZL3b. La 136 usa César, el Quijote, Manzoni y Muntaner para ajustar, y

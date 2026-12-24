@@ -1,0 +1,49 @@
+bloque,componente,escalon,parte_de_las_palabras
+estrellas (mano 3),nuevo,palabras sueltas,0.16091021322065166
+estrellas (mano 3),frecuencia,palabras sueltas,0.0065004792187284745
+estrellas (mano 3),nuevo_sitio,+ sitio en la línea,0.4921771882314913
+estrellas (mano 3),sitio,+ sitio en la línea,0.05645707688019795
+estrellas (mano 3),vecinas,+ páginas vecinas,0.001028096363943597
+estrellas (mano 3),rep1,+ copia,0.002234878675298988
+estrellas (mano 3),rep2_4,+ copia,0.0025302235223667005
+estrellas (mano 3),arriba,+ copia,0.0021448892565259863
+estrellas (mano 3),pagina,+ copia,0.06153343871177659
+estrellas (mano 3),sigue,+ copia,0.006433145355494753
+estrellas (mano 3),ret_cerca,+ retoque,0.002803323583677945
+estrellas (mano 3),ret_pagina,+ retoque,0.037328028332997885
+estrellas (mano 3),ret_sigue,+ retoque,0.0010236741369223166
+estrellas (mano 3),contacto,+ forma de la anterior,0.13570775279170758
+estrellas (mano 3),inercia,+ forma de la anterior,0.004518600742884186
+estrellas (mano 3),forma,+ forma de la anterior,0.026668990975332936
+herbario A (mano 1),nuevo,palabras sueltas,0.2031221987477324
+herbario A (mano 1),frecuencia,palabras sueltas,0.010734651081057265
+herbario A (mano 1),nuevo_sitio,+ sitio en la línea,0.5948430211378087
+herbario A (mano 1),sitio,+ sitio en la línea,0.022068667628571497
+herbario A (mano 1),vecinas,+ páginas vecinas,0.02382849951013099
+herbario A (mano 1),rep1,+ copia,0.002000446698469543
+herbario A (mano 1),rep2_4,+ copia,0.0031448870193321117
+herbario A (mano 1),arriba,+ copia,0.004103610274230778
+herbario A (mano 1),pagina,+ copia,0.019686958470967478
+herbario A (mano 1),sigue,+ copia,0.0006262674141970189
+herbario A (mano 1),ret_cerca,+ retoque,0.008160542241880706
+herbario A (mano 1),ret_pagina,+ retoque,0.02339211062819241
+herbario A (mano 1),ret_sigue,+ retoque,0.0003456779530697996
+herbario A (mano 1),contacto,+ forma de la anterior,0.05710716575910978
+herbario A (mano 1),inercia,+ forma de la anterior,0.007054803705505334
+herbario A (mano 1),forma,+ forma de la anterior,0.019780491729743582
+balneológica (mano 2),nuevo,palabras sueltas,0.1592833129357618
+balneológica (mano 2),frecuencia,palabras sueltas,0.005090476722461668
+balneológica (mano 2),nuevo_sitio,+ sitio en la línea,0.44762507102517224
+balneológica (mano 2),sitio,+ sitio en la línea,0.025558627872821423
+balneológica (mano 2),vecinas,+ páginas vecinas,0.002550384907321114
+balneológica (mano 2),rep1,+ copia,0.0019784386975400465
+balneológica (mano 2),rep2_4,+ copia,0.007616624828122119
+balneológica (mano 2),arriba,+ copia,0.010880628115925273
+balneológica (mano 2),pagina,+ copia,0.06729783243146495
+balneológica (mano 2),sigue,+ copia,0.008567177102721259
+balneológica (mano 2),ret_cerca,+ retoque,0.005194173646329133
+balneológica (mano 2),ret_pagina,+ retoque,0.026859633617962647
+balneológica (mano 2),ret_sigue,+ retoque,0.0011347530054955793
+balneológica (mano 2),contacto,+ forma de la anterior,0.19250864987614927
+balneológica (mano 2),inercia,+ forma de la anterior,0.004475662229281066
+balneológica (mano 2),forma,+ forma de la anterior,0.033378552985468816

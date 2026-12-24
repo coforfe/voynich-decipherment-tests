@@ -1,4 +1,4 @@
-# Manuscrito Voynich: 138 pruebas reproducibles de desciframiento
+# Manuscrito Voynich: 143 pruebas reproducibles de desciframiento
 
 [English](README.md) · **Español**
 
@@ -9,7 +9,7 @@
 
 ## Resumen ejecutivo
 
-*Última actualización: 24 de diciembre de 2026, tras la prueba 138. Este resumen se revisa a medida que avanza el análisis; lo más
+*Última actualización: 24 de diciembre de 2026, tras la prueba 143. Este resumen se revisa a medida que avanza el análisis; lo más
 nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
@@ -17,12 +17,15 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   leído aunque cuatro de cada cinco palabras fueran relleno copiado (prueba 135). No descarta otras lenguas ni otras formas de cifrar.
 - **Tiene estructura, pero no como una lengua.**
   - Las palabras se construyen con piezas en posiciones fijas.
-  - El orden de las palabras es débil.
+  - El orden de las palabras es débil: saber qué palabras van delante no ayuda a acertar la siguiente (prueba 141).
   - Cada línea funciona como una unidad.
   - Las palabras casi iguales se repiten mucho más que en cualquier lengua.
   - Los párrafos, en cambio, acaban como en una lengua: en palabras más largas y más raras (prueba 109). Un cifrado lo conserva solo si respeta las palabras (prueba 115), y un texto sin mensaje puede
     imitarlo con un gesto (prueba 114).
   - Una palabra larga atrae a otra larga a su lado. Ningún texto con sentido de los medidos llega a tanto; unas voces mágicas sin sentido, las del *Ars notoria*, sí (prueba 117).
+- **Casi toda la información está en qué palabra se elige, y esa elección no mira atrás.** Acertar una palabra en un pliego que no se ha visto cuesta unos 10 u 11 bits.
+  Su sitio en la línea ahorra 0,3; copiar o retocar lo escrito cerca, menos de 0,1; saber qué palabras van delante, nada. Un predictor sin teoría, que lee signo a signo, llega a lo mismo
+  (pruebas 139 a 143). Eso descarta un mensaje que ocupe todas las palabras con un cifrado que las respete. No descarta uno que ocupe la mitad o menos.
 - **Las iniciales de línea se enlazan.** Lo describió antes tavie, en 2024 ([voynich.ninja](https://www.voynich.ninja/thread-4343.html)); aquí se
   confirma por separado. La primera letra de cada línea depende de la de la línea
   anterior: se evita repetirla y se prefieren ciertas parejas (o-q, d-q, q-c). Ninguna lengua medida lo hace. El enlace
@@ -49,13 +52,74 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   vocabulario propio. Y la tinta cambia a lo largo del orden que sale de las palabras. No dice si hay significado.
 
 Este repositorio reúne una serie de pruebas estadísticas sobre el manuscrito Voynich (Beinecke MS 408, Biblioteca de la
-Universidad de Yale). Son 138 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
+Universidad de Yale). Son 143 pruebas, cada una hecha sobre la transliteración completa y comparada con textos reales de
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Cambios recientes y conclusiones
 
 *Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+---
+
+### Pruebas 139 a 143 · 24 de diciembre de 2026
+
+![Folio 103r con las palabras de una línea recuadradas una a una](docs/img/pruebas/139_143_orden_f103r.jpg)
+
+*Folio 103r, sección de las estrellas. En azul, las palabras de una línea. En esta tanda se mide cuánto ayuda lo ya escrito a acertar cada palabra: su sitio en la línea ayuda; saber qué palabras van delante, nada (prueba 141). Beinecke MS 408, Yale University Library.*
+
+**Punto de parada.** Las últimas tandas afinaban detalles cada vez más pequeños. Se paró para volver a un principio sencillo: **explicar un texto es poder predecirlo**. Un solo modelo intenta acertar cada palabra del Voynich en pliegos que no ha visto, y se cuenta en bits lo que ahorra cada cosa que sabemos. Así todo lo anterior entra en una misma cuenta y se ve qué queda sin explicar. Estas cinco pruebas son esa cuenta. Con ella delante se para otra vez, para decidir por dónde seguir.
+
+**En una frase:** casi toda la información del Voynich está en qué palabra se escribe en cada sitio, y esa elección no depende de las palabras de antes; lo demás que sabemos explica poco, y un predictor sin teoría no encuentra nada que se nos escape.
+
+**La cuenta, en bits por palabra.** Cada fila añade algo que se sabe y dice cuánto ahorra. Las dos últimas columnas son textos de control con el formato de las estrellas.
+
+| Lo que se sabe al acertar cada palabra | Estrellas | Herbario A | Balneológica | Latín sin cifrar | Escriba sin mensaje |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Solo las reglas de signos dentro de la palabra | 11,64 | 11,40 | 10,14 | 17,57 | 12,02 |
+| + el vocabulario de los otros pliegos | −0,24 | −0,21 | −0,34 | −4,00 | −0,29 |
+| + copiar o retocar lo escrito en la página | −0,10 | −0,05 | −0,09 | −0,33 | −0,43 |
+| + el sitio en la línea | −0,31 | −0,26 | −0,23 | 0,00 | −0,18 |
+| + las páginas vecinas | 0,00 | 0,00 | 0,00 | −0,02 | 0,00 |
+| + la forma de la palabra anterior | −0,05 | −0,01 | −0,06 | −0,16 | −0,10 |
+| + qué palabras van delante | **0,000** | **−0,002** | **0,000** | −0,152 | 0,000 |
+| + de qué trata la página | 0,000 | −0,001 | 0,000 | −0,007 | 0,000 |
+| **Queda sin explicar** | **10,95** | **10,86** | **9,42** | 12,90 | 11,02 |
+| Predictor sin teoría | 10,87 | 10,91 | 9,51 | 12,59 | 11,43 |
+
+*Las filas de la escritura siguen el orden de una cuenta añadida tras ver los datos de la prueba 140. En el orden sellado, el sitio en la línea ahorra 0,34, 0,28 y 0,26 bits, y la copia con el retoque, 0,07, 0,03 y 0,06.*
+
+- **La medida tiene un límite, y se supo antes de usarla.** Se había anunciado una puerta: si no distinguía un texto con un 20 % de palabras con mensaje de uno sin mensaje, no serviría para acotar. No la pasa. Solo distingue un mensaje que ocupe todas
+  las palabras, en lengua sin cifrar o con un cifrado letra a letra que no abrevie. Con la mitad ya no lo ve, y con un cifrado que abrevia, solo a veces. Se siguió adelante sabiendo que eso es lo único que puede descartar (prueba 139).
+- **Saber qué palabras van delante no ayuda a acertar la siguiente.** En los tres bloques la ganancia es de 0,000 bits por palabra, y como mucho 0,004. En doce textos de lengua sin cifrar, puestos en el mismo formato, va de 0,02 a 0,68. Con un mensaje cifrado en
+  todas las palabras, de 0,02 a 1,1. El Voynich tiene menos orden que casi todo nuestro relleno copiado, y tan poco como nuestros escribas sin mensaje (prueba 141).
+- **Lo que más explica es el sitio en la línea, no la copia.** El sitio ahorra de 0,26 a 0,34 bits por palabra, más que en ningún texto de control. Copiar o retocar palabras de la misma página ahorra menos que en cualquier lengua, y entre 4 y 24 veces menos que
+  en nuestros escribas sin mensaje, que copian demasiado (prueba 140).
+- **El vocabulario pesa muy poco.** Conocer las palabras de los otros pliegos ahorra de 0,2 a 0,3 bits. En una lengua, de 2,8 a 4,5. Casi todo lo que distingue una palabra del Voynich de otra cabe en reglas de signos (prueba 140, cuenta añadida tras ver los datos).
+- **Unir los signos que más se intercambian no descubre nada.** Son «a» y «o», «ch» y «sh», «l» y «r», «k» y «t». Leerlos como el mismo signo, por separado o los cuatro a la vez, no hace aparecer orden, y la lectura sin clave de la prueba 135 sigue sin dar
+  un mensaje. En textos con variantes puestas por nosotros, el mismo método las encuentra y recupera todo el orden (prueba 142).
+- **Un predictor sin teoría no ve nada más.** Lee signo a signo, sin saber qué es una palabra ni una copia. En el Voynich acierta lo mismo que nuestro modelo, con menos de 0,1 bits de diferencia. En los textos de control esa diferencia va de −2,1 a +1,6.
+  Tampoco gana nada mirando los signos de las palabras de antes (prueba 143).
+
+**Predicciones que fallaron.** Tres de 16, y las tres esperaban más estructura de la que hay: que la medida distinguiría también un cifrado que abrevia (prueba 139), que el retoque ahorraría más que en una lengua (prueba 140) y que al Voynich le quedaría algo de orden que nuestros
+escribas no tienen (prueba 141).
+
+**Correcciones.** El orden de las palabras, «pequeño pero no nulo» en las pruebas 95 a 98, sale nulo una vez descontados el sitio en la línea y la forma de la palabra anterior; solo el herbario A queda algo por encima de sus propias líneas barajadas. Los escribas sin
+mensaje de las pruebas 78 a 131 se parecen al Voynich en muchos rasgos, pero están hechos de copia y retoque, y el Voynich no: nuestro modelo los explica a ellos mucho mejor que al manuscrito (prueba 143). Y la prueba 139 lleva dos sellos: el primero no llegó a comprobarse porque el programa se
+paraba al leer dos textos, antes de escribir ningún resultado; la misma predicción se volvió a sellar con otro nombre.
+
+**Lo que no se puede afirmar.** Que no haya un mensaje. Queda fuera de lo que la medida ve uno que ocupe la mitad de las palabras o menos, uno con un cifrado que abrevie o que escriba la misma palabra de muchas maneras, una lista de cosas sueltas o un código de números.
+Tampoco que el texto se hiciera sin copiar: se dice solo que la copia explica poco más de lo que ya explican las reglas de signos. Se han medido tres bloques, cada uno de una sola mano: unas 24.500 de las 34.800 palabras que van en párrafos.
+
+**Reconsiderarlo todo.** Con la cuenta delante, las 143 pruebas dicen tres cosas:
+
+- **Lo que el texto dice de sí mismo ya está casi todo medido.** De los 10 u 11 bits de cada palabra, todo lo que sabemos aparte de las reglas de signos ahorra entre el 5 y el 7 %; en el latín de control, el 27 %. Dos modelos hechos con ideas distintas se quedan en el mismo punto.
+- **Con las cuentas del texto solas no se puede decidir si hay mensaje.** Elegir palabras al azar dentro de las reglas y cifrar bien un mensaje dan los mismos números. Las pruebas han descartado formas concretas de mensaje (una lengua sin cifrar, la sustitución, los cifrados
+  verbosos y por sílabas, letra a letra con relleno, un mensaje en todas las palabras) y formas concretas de texto sin mensaje (copiar y retocar, como hacen nuestros escribas).
+- **Seguir con pruebas pequeñas rinde poco.** Las últimas movían decimales de rasgos sueltos. Lo que falta por explicar no está en el orden de las palabras ni en la página: está dentro de la palabra y en la línea.
+
+**Lo siguiente.** No se ha empezado nada; son caminos para elegir. Uno, buscar el procedimiento más corto que fabrique palabras con esas reglas y esa variedad sin copiar: una tabla, una rejilla o una cuenta. Si existe y es sencillo, es la mejor explicación de un texto sin mensaje; si no,
+es el mejor indicio de lo contrario. Dos, estudiar la línea como unidad de trabajo, que es lo que más explica. Tres, volver a lo que está fuera del texto: etiquetas, dibujos, tinta y pliegos. Cuatro, parar aquí y dejar el repositorio como registro de lo descartado.
 
 ---
 
@@ -506,6 +570,20 @@ Las preguntas que quedaron abiertas en la tanda anterior y las que salieron de s
 | 137 | ¿Imita el escriba sin mensaje también el Voynich A, o solo el B? (predicción sellada) | A ninguno: acierta 24,8 y 24,0 de 32 rasgos, y ajustarlo al A apenas lo mejora (falla una predicción) |
 | 138 | La tinta de las mismas palabras en hojas distintas, ¿va con la costumbre de cada hoja? (predicción sellada) | No se confirma, y tampoco la explican los signos: quedan 15 pliegos y solo se verían relaciones fuertes |
 
+---
+
+### 139 a 143 · Explicar es predecir: la cuenta entera en bits
+
+Un solo modelo intenta acertar cada palabra en pliegos que no ha visto, y se mide lo que ahorra cada cosa que sabemos. [Imagen y conclusiones](#pruebas-139-a-143--24-de-diciembre-de-2026).
+
+| Prueba | Pregunta | Veredicto |
+|:--:|:--|:--|
+| 139 | ¿Distingue la medida nueva un texto con mensaje de uno sin mensaje? Solo con controles (predicción sellada) | Solo si el mensaje ocupa todas las palabras; con la mitad o con un 20 % no lo ve, y la puerta anunciada no se pasa (falla una predicción) |
+| 140 | ¿Qué explica la escritura del Voynich: el sitio en la línea, la copia o el retoque? (predicción sellada) | El sitio en la línea, más que en ningún control; copiar y retocar, muy poco (falla una predicción) |
+| 141 | ¿Ayuda saber qué palabras van delante a acertar la siguiente? (predicción sellada) | No: 0,000 bits por palabra en los tres bloques, menos que cualquier lengua y que un mensaje en todas las palabras (falla una predicción) |
+| 142 | Si «a» y «o», «ch» y «sh», «l» y «r», «k» y «t» fueran el mismo signo, ¿aparecería orden o un mensaje? (predicción sellada) | No, ni por separado ni juntos; el método sí recupera variantes puestas por nosotros |
+| 143 | ¿Ve un predictor sin teoría algo que nuestro modelo no recoge? (predicción sellada) | No: aciertan lo mismo, con menos de 0,1 bits de diferencia |
+
 ![Lo que queda](docs/img/es/remains.jpg)
 
 *Las diapositivas son del vídeo narrado que resume las primeras 71 pruebas (pendiente de actualizar).*
@@ -629,7 +707,7 @@ Las preguntas que quedaron abiertas en la tanda anterior y las que salieron de s
 |:--|:--|
 | [`docs/intro.es.md`](docs/intro.es.md) | Introducción: el manuscrito, su historia, las hipótesis y todas las pruebas, para empezar por aquí |
 | [`video/index.html`](video/index.html) | Infografía de contexto: la historia del manuscrito, las hipótesis principales y los intentos fallidos de descifrarlo |
-| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 138 pruebas, con método, tablas y figuras (HTML autónomo) |
+| [`informes/informe_voynich_es.html`](informes/informe_voynich_es.html) | Informe completo en español: las 143 pruebas, con método, tablas y figuras (HTML autónomo) |
 | [`informes/informe_voynich_en.html`](informes/informe_voynich_en.html) | El mismo informe en inglés |
 | [`informe_voynich.md`](informe_voynich.md) | Registro de trabajo, prueba a prueba, con cada orden y cada semilla |
 | [`datos/PROCEDENCIA.md`](datos/PROCEDENCIA.md) | Procedencia de cada archivo externo: URL, fecha, licencia o derechos y SHA-256 |
