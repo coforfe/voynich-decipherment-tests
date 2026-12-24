@@ -1,0 +1,36 @@
+{
+ "prueba": 142,
+ "fecha": "2026-12-24T11:05:42+01:00",
+ "script_sha256": "bf7186eb1b6bf8496ad1d35cb2fb2de4e46d39ba6ac9fa7f6b9f4cc14f2556d4",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "capas_sha256": "af97b4905da346b32f13bf7b303524e43688670ea4ba1381f083e7a7eb817fb6",
+ "controles_sha256": "5b0b9b62d50b7f506483d75bd0d3b791038735bb519c96a4b1eab686fd31e219",
+ "script_139_sha256": "5107f1cd25220c3d2042bc7f791643fa96fd3c4eefbc30aa4d2c0c5b93c8efcf",
+ "techo_unido": {
+  "estrellas (mano 3)": 0.01241409078022516,
+  "herbario A (mano 1)": 0.01738628278873663,
+  "balneológica (mano 2)": 0.007333687282032258
+ },
+ "escribas_unidos": {
+  "estrellas (mano 3)": 0.0007337075456130333,
+  "herbario A (mano 1)": 0.0006871230312196616,
+  "balneológica (mano 2)": 0.000572342664835659
+ },
+ "umbral_135": {
+  "latín": 0.05164679144240684,
+  "italiano": 0.13559302986004912
+ },
+ "positivo_en_calibracion": {
+  "son_los_plantados": 12,
+  "textos": 12,
+  "recupera_min": 1.0
+ },
+ "lo_ya_visto": "La tabla de retoques del Voynich (prueba 140), de donde salen los cuatro pares, y su ganancia de orden sin unir (prueba 141: 0,000 en los tres bloques). Los controles de esta prueba con los cuatro textos de calibrar. Con las variantes unidas no se ha medido nada del Voynich, ni la ganancia de orden ni la lectura.",
+ "regla": "unir los pares DESCUBRE ORDEN en un bloque si su ganancia de orden supera el techo sin mensaje de los textos unidos de su formato. La lectura PARECE UN MENSAJE si la parte de\ndiccionario llega al umbral que se selló en la prueba 135 (5,2 % en latín y 13,6 % en italiano).",
+ "prediccion": [
+  "Con los textos nuevos, el control positivo funciona: la tabla de retoques pone los dos pares plantados los primeros en todos los textos y, al unirlos, se recupera al menos la mitad del orden perdido.",
+  "Unir los pares no descubre orden en ningún bloque del Voynich, ni por separado ni los cuatro juntos.",
+  "La lectura sin clave del Voynich A y del B con los cuatro pares unidos no parece un mensaje, ni en latín ni en italiano."
+ ]
+}
