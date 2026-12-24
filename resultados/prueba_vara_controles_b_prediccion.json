@@ -1,0 +1,37 @@
+{
+ "prueba": 139,
+ "fecha": "2026-12-24T10:55:00+01:00",
+ "script_sha256": "5107f1cd25220c3d2042bc7f791643fa96fd3c4eefbc30aa4d2c0c5b93c8efcf",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "capas_sha256": "af97b4905da346b32f13bf7b303524e43688670ea4ba1381f083e7a7eb817fb6",
+ "controles_sha256": "5b0b9b62d50b7f506483d75bd0d3b791038735bb519c96a4b1eab686fd31e219",
+ "script_130_sha256": "331caae06c1e9c3691691996c093b940b4ab688d5c90af5455708312bdba7e31",
+ "script_131_sha256": "3c321213762f0550b98b375c45e638314542ab7bf797b7088a442fca9ad07442",
+ "en_la_calibracion": {
+  "completo 100 %": true,
+  "completo 50 %": true,
+  "completo 20 %": false,
+  "completo 10 %": false,
+  "abreviado 100 %": true,
+  "abreviado 50 %": false,
+  "abreviado 20 %": false,
+  "lengua llana": true
+ },
+ "lo_ya_visto": "Los cuatro textos de calibrar, en los tres formatos: ahí se han elegido los componentes del modelo (se añadieron la copia de dos palabras seguidas y la forma conjunta de la anterior, para bajar la ganancia del relleno solo) y se ha decidido que la vara sea la ganancia de orden y no la de orden más asunto, porque el asunto sube en el galimatías de los voluntarios. Los cinco textos nuevos, las semillas nuevas y las otras seis lenguas no se han medido. Del Voynich no se ha leído ninguna palabra: solo el tamaño de sus páginas y sus pliegos.",
+ "regla": "la vara DISTINGUE una parte de mensaje con un cifrado si, en los tres formatos, la ganancia de orden de todos los textos con esa parte queda por encima de la mayor ganancia de orden\nde los textos sin mensaje. La puerta anunciada era el 20 %. Se calibra con cuatro textos y se comprueba con otros cinco, con semillas nuevas.\n\nSegundo sello. El primero (prueba_vara_controles_prediccion.json, commit 1fb83bc) no se llegó a comprobar: el programa se paraba al leer como lengua llana dos de los textos nuevos\n(Descartes y Plinio), antes de escribir ningún resultado. Se corrigió esa lectura en capas_controles.py y la misma predicción se volvió a registrar con otro nombre, sin tocar el primer sello.",
+ "prediccion": [
+  "Con el cifrado completo y todas las palabras con mensaje, la vara lo distingue de los textos sin mensaje.",
+  "La lengua llana (textos sin cifrar y manuscritos) también se distingue.",
+  "La puerta anunciada no se pasa: con el 20 % de palabras con mensaje, la vara no lo distingue, con ningún cifrado.",
+  "Con el cifrado abreviado y todas las palabras con mensaje también lo distingue.",
+  "Los cuatro escribas sin mensaje se quedan por debajo de 0,005 bits de orden por palabra en los tres formatos."
+ ],
+ "esperado": {
+  "completo 100 %": true,
+  "lengua llana": true,
+  "completo 20 %": false,
+  "abreviado 20 %": false,
+  "abreviado 100 %": true
+ }
+}
