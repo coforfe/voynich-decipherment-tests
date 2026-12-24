@@ -116,3 +116,5 @@ prueba	archivo	sha256	fecha	sellado
 130	resultados/prueba_cifrado_relleno_al_registrar.py.txt	331caae06c1e9c3691691996c093b940b4ab688d5c90af5455708312bdba7e31	2026-12-24T07:58:47+01:00	commit local propio, antes de comprobar
 132	resultados/prueba_latin_silabas_prediccion.json	2f5db2c1f8ba236fe6a9664e746e496b1dd234714d7916705b78328393df77d8	2026-12-24T08:23:26+01:00	commit local propio, antes de comprobar
 132	resultados/prueba_latin_silabas_al_registrar.py.txt	9a50d891d48a5e9efca4d274542cebb6d0f5eda4814555d08525db1629dbd362	2026-12-24T08:23:26+01:00	commit local propio, antes de comprobar
+131	resultados/prueba_escriba_corregido_prediccion.json	db90d94b5c0f579677fa3880e79aa440c0c53d63aebe6479a7328ead102fc026	2026-12-24T08:38:54+01:00	commit local propio, antes de comprobar
+131	resultados/prueba_escriba_corregido_al_registrar.py.txt	3c321213762f0550b98b375c45e638314542ab7bf797b7088a442fca9ad07442	2026-12-24T08:38:54+01:00	commit local propio, antes de comprobar
