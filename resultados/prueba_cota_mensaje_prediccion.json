@@ -1,0 +1,69 @@
+{
+ "prueba": 141,
+ "fecha": "2026-12-24T11:01:16+01:00",
+ "script_sha256": "2659f15d64849a56552cee8a51780919d9f968a15a1afd36aad6ee713b8d5d4e",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "capas_sha256": "af97b4905da346b32f13bf7b303524e43688670ea4ba1381f083e7a7eb817fb6",
+ "controles_139_sha256": [
+  "b71e61ae73390b259662a8ff7dd6d2bc71a0fe3240fa829cfe5949d70ff29702",
+  "cf25fce98363b189b5e49ed0c8663293947acefa8062aa591977087b7b2015a8"
+ ],
+ "escala": {
+  "estrellas (mano 3)": {
+   "escribas": 0.0021751927159397765,
+   "techo sin mensaje": 0.02082060479048341,
+   "mensaje entero": 0.02820557981757574,
+   "medias": {
+    "escribas": -3.433628412702151e-05,
+    "relleno solo": 0.009424715753704637,
+    "galimatías": 0.005145871048112003,
+    "20 % completo": 0.0017881740895289975,
+    "50 % completo": 0.02135832997218339,
+    "100 % completo": 0.3163697618239928,
+    "100 % abreviado": 0.05500802859794322,
+    "lengua llana": 0.2115633462852808,
+    "manuscritos": 0.02820557981757574
+   }
+  },
+  "herbario A (mano 1)": {
+   "escribas": 0.002378003848806643,
+   "techo sin mensaje": 0.03160841334305605,
+   "mensaje entero": 0.03273080457964227,
+   "medias": {
+    "escribas": -5.815223828074057e-05,
+    "relleno solo": 0.01421941222354242,
+    "galimatías": 0.019698893157641822,
+    "20 % completo": 0.002821172927795341,
+    "50 % completo": 0.021910811585236646,
+    "100 % completo": 0.19066450753909722,
+    "100 % abreviado": 0.0428234551585157,
+    "lengua llana": 0.21924222467721305,
+    "manuscritos": 0.05614885356835527
+   }
+  },
+  "balneológica (mano 2)": {
+   "escribas": 0.0018835968532327173,
+   "techo sin mensaje": 0.01688561553967091,
+   "mensaje entero": 0.019001640985082287,
+   "medias": {
+    "escribas": -6.02897963697816e-05,
+    "relleno solo": 0.007142427000943341,
+    "galimatías": 0.00029831873567271426,
+    "20 % completo": 0.0029116200695759728,
+    "50 % completo": 0.015352575571152185,
+    "100 % completo": 0.15080297838401882,
+    "100 % abreviado": 0.03450113667638186,
+    "lengua llana": 0.16451600652023662,
+    "manuscritos": 0.019001640985082287
+   }
+  }
+ },
+ "lo_ya_visto": "Los controles de la prueba 139 y la capa de escritura del Voynich (prueba 140: el sitio en la línea ahorra 0,26-0,34 bits por palabra; la copia y el retoque, 0,03-0,07; la forma de la anterior, 0,01-0,06). La capa de identidad no se ha calculado nunca con el Voynich. De pruebas anteriores (95 a 98) se sabe que el orden de sus palabras, medido con barajados, es pequeño pero no nulo.",
+ "regla": "un bloque queda POR DEBAJO DE UN MENSAJE ENTERO si el extremo superior de su intervalo del 95 % no llega al menor mensaje entero; POR ENCIMA DE LOS ESCRIBAS si su ganancia\nsupera a la mayor de ellos; NO SE DISTINGUE DE UN TEXTO SIN MENSAJE si su ganancia no supera el techo sin mensaje. Al lado: el mismo bloque con las palabras barajadas dentro de cada línea, dejando\nla primera y la última en su sitio (cinco barajados), que no debe tener orden.",
+ "prediccion": [
+  "Los tres bloques quedan por debajo de un mensaje entero.",
+  "Los tres bloques quedan por encima de los escribas sin mensaje: al Voynich le queda algo de orden que ellos no tienen.",
+  "Ninguno de los tres bloques se distingue de un texto sin mensaje: su ganancia de orden no supera el techo sin mensaje."
+ ]
+}
