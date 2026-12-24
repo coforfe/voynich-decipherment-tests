@@ -1,0 +1,28 @@
+{
+ "prueba": 132,
+ "fecha": "2026-12-24T08:23:21+01:00",
+ "script_sha256": "9a50d891d48a5e9efca4d274542cebb6d0f5eda4814555d08525db1629dbd362",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "reglas": {
+  "B": {
+   "control": 0.3222396428193326,
+   "acierto_control": 0.5144347826086957,
+   "cuenta": true,
+   "mayor_negativo": 0.09464640545076541,
+   "umbral": 0.1611198214096663
+  },
+  "A": {
+   "control": 0.15534309702493587,
+   "acierto_control": 0.3543636363636364,
+   "cuenta": false
+  }
+ },
+ "script_99_sha256": "637be17deea9f243c9b4294700997831ec954ccef4749f8595a4771b69c8225a",
+ "lo_ya_visto": "Prueba 99, con 10.000 palabras y un método que no leía su control: 0,096 bits en el Voynich B y 0,008 en el A. En la 128 el latín no se aplicó al Voynich. El modelo, la temperatura y las vueltas se han elegido con Descartes cifrado con otra clave, sin mirar el Voynich.",
+ "regla": " si su control se lee (la mitad de las palabras o más bien leídas) y su diferencia pasa en 0,1 bits a la del mayor negativo. Si no lee su control no se aplica al Voynich.\nRegla: un texto ENCAJA si su diferencia llega a la mitad de la del control y pasa en 0,05 bits a la del mayor negativo.\n\n",
+ "prediccion": [
+  "El Voynich B no encaja con el latín por sílabas.",
+  "Se queda por debajo de la tercera parte de la diferencia del control."
+ ]
+}
