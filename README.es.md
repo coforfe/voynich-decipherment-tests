@@ -2,15 +2,18 @@
 
 [English](README.md) · **Español**
 
+> [!IMPORTANT]
+> **Punto de parada · 24 de diciembre de 2026.** Tras la prueba 143 el trabajo está parado para revisar todo lo hecho hasta ahora; no hay pruebas nuevas en marcha. La revisión, hecha con Claude Fable 5.2, está en [Punto de parada y revisión](#punto-de-parada-y-revisión).
+
 **[Intro: qué es el manuscrito Voynich y qué se ha probado](docs/intro.es.md)**
 
-**Ir a:** [Cambios recientes](#cambios-recientes-y-conclusiones) · [Todas las pruebas](#todas-las-pruebas-en-orden) ·
+**Ir a:** [Punto de parada y revisión](#punto-de-parada-y-revisión) · [Cambios recientes](#cambios-recientes-y-conclusiones) · [Todas las pruebas](#todas-las-pruebas-en-orden) ·
 [Hallazgos por temas](#hallazgos-principales) · [Informes completos](#dónde-leer-los-resultados)
 
 ## Resumen ejecutivo
 
 *Última actualización: 24 de diciembre de 2026, tras la prueba 143. Este resumen se revisa a medida que avanza el análisis; lo más
-nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
+nuevo está en [Punto de parada y revisión](#punto-de-parada-y-revisión) y en [Cambios recientes](#cambios-recientes-y-conclusiones).*
 
 - **Ninguna lengua detectada con los métodos probados.** 25 textos en lenguas de la época y la región del manuscrito no
   dan ninguna señal. La sustitución simple y los cifrados verbosos también fallan. Un latín o un italiano cifrado letra a letra se habría
@@ -44,6 +47,7 @@ nuevo está en [Cambios recientes](#cambios-recientes-y-conclusiones).*
   Voynich, pero solo 4,2 de otros ocho que no se le enseñaron (prueba 110). Con dos gestos más imita también los extremos de la línea,
   sin llegar a parecerse del todo (prueba 124). El mejor cifrado
   que solo cambia letras por piezas, palabra por palabra, se queda en 11,8 de 32 (prueba 125); con relleno copiado llega a 20,4 (prueba 136).
+  Los escribas sin mensaje, además, copian demasiado: en el Voynich, copiar y retocar explica entre 4 y 24 veces menos que en ellos (prueba 140).
 - **El dibujo no se refleja en el texto.** Ni el color, ni la forma, ni el detalle a resolución completa de las plantas
   del herbario hacen que el texto de páginas con dibujos parecidos se parezca más; la última comprobación tenía la
   predicción sellada de antemano.
@@ -56,23 +60,35 @@ Universidad de Yale). Son 143 pruebas, cada una hecha sobre la transliteración 
 la época y con controles. Todos los scripts usan una semilla fija. De cada archivo externo, la procedencia recoge de
 dónde salió, cuándo se descargó y su huella SHA-256.
 
-## Cambios recientes y conclusiones
-
-*Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
-
 ---
 
-### Pruebas 139 a 143 · 24 de diciembre de 2026
+## Punto de parada y revisión
 
-![Folio 103r con las palabras de una línea recuadradas una a una](docs/img/pruebas/139_143_orden_f103r.jpg)
+*24 de diciembre de 2026, tras la prueba 143. Esta revisión y las cinco pruebas en que se apoya (139 a 143) se han hecho con Claude Fable 5.2 (Anthropic). Las 138 pruebas anteriores se hicieron con Claude Opus 5.5 y 5.6.*
 
-*Folio 103r, sección de las estrellas. En azul, las palabras de una línea. En esta tanda se mide cuánto ayuda lo ya escrito a acertar cada palabra: su sitio en la línea ayuda; saber qué palabras van delante, nada (prueba 141). Beinecke MS 408, Yale University Library.*
+**Esto no es una tanda más de pruebas.** Es una parada para mirar con una sola medida todo lo hecho hasta ahora, decir qué queda en pie y decidir si se sigue y por dónde. No hay pruebas nuevas en marcha, y no las habrá hasta elegir camino.
 
-**Punto de parada.** Las últimas tandas afinaban detalles cada vez más pequeños. Se paró para volver a un principio sencillo: **explicar un texto es poder predecirlo**. Un solo modelo intenta acertar cada palabra del Voynich en pliegos que no ha visto, y se cuenta en bits lo que ahorra cada cosa que sabemos. Así todo lo anterior entra en una misma cuenta y se ve qué queda sin explicar. Estas cinco pruebas son esa cuenta. Con ella delante se para otra vez, para decidir por dónde seguir.
+### Por qué se para
 
-**En una frase:** casi toda la información del Voynich está en qué palabra se escribe en cada sitio, y esa elección no depende de las palabras de antes; lo demás que sabemos explica poco, y un predictor sin teoría no encuentra nada que se nos escape.
+Las últimas tandas afinaban detalles cada vez más pequeños. Cada prueba contestaba a una pregunta estrecha: si es tal lengua, si es tal cifrado, si un escriba sin mensaje imita tal rasgo. Las respuestas se sumaban, pero no en una cuenta común. Se volvió a un principio sencillo: **explicar un texto es poder predecirlo**. Un solo modelo intenta acertar cada palabra del Voynich en pliegos que no ha visto, y se cuenta en bits lo que ahorra cada cosa que sabemos. Así todo lo anterior entra en la misma cuenta y se ve qué queda sin explicar.
 
-**La cuenta, en bits por palabra.** Cada fila añade algo que se sabe y dice cuánto ahorra. Las dos últimas columnas son textos de control con el formato de las estrellas.
+### Cómo se hizo la revisión
+
+Fueron cinco pasos, cada uno con su predicción sellada antes de mirar el resultado. Se cumplieron 13 de 16 predicciones; las tres que fallaron esperaban más estructura de la que hay.
+
+| Paso | Prueba | Qué se hizo | Qué salió |
+|:--:|:--:|:--|:--|
+| 1 | 139 | Probar la medida solo con textos de control | Solo distingue un mensaje que ocupe todas las palabras |
+| 2 | 140 | Medir qué explica la escritura | El sitio en la línea; copiar y retocar, muy poco |
+| 3 | 141 | Medir qué añade saber qué palabras van delante | Nada: 0,000 bits por palabra |
+| 4 | 142 | Unir los signos que más se intercambian y repetir | No aparece orden ni mensaje |
+| 5 | 143 | Comparar con un predictor sin teoría | Acierta lo mismo que nuestro modelo |
+
+**La medida tiene un límite, y es lo primero que hay que saber.** Antes de usarla se anunció una puerta: si no distinguía un texto con un 20 % de palabras con mensaje de uno sin mensaje, no serviría para acotar. No la pasa. Solo ve un mensaje que ocupe todas las palabras (prueba 139). Nada de lo que sigue dice cuánto mensaje parcial cabe.
+
+### La cuenta entera, en bits por palabra
+
+Cada fila añade algo que se sabe y dice cuánto ahorra al acertar una palabra. Las dos últimas columnas son textos de control con el formato de las estrellas.
 
 | Lo que se sabe al acertar cada palabra | Estrellas | Herbario A | Balneológica | Latín sin cifrar | Escriba sin mensaje |
 |:--|:--:|:--:|:--:|:--:|:--:|
@@ -88,6 +104,64 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 | Predictor sin teoría | 10,87 | 10,91 | 9,51 | 12,59 | 11,43 |
 
 *Las filas de la escritura siguen el orden de una cuenta añadida tras ver los datos de la prueba 140. En el orden sellado, el sitio en la línea ahorra 0,34, 0,28 y 0,26 bits, y la copia con el retoque, 0,07, 0,03 y 0,06.*
+
+Todo lo que sabemos, aparte de las reglas de signos, ahorra el 6, el 5 y el 7 % de los bits. En el latín de control, el 27 %; en el escriba sin mensaje, el 8 %.
+
+### Qué queda de cada hipótesis
+
+| Hipótesis | Lo que se ha probado y no encaja | Lo que sigue abierto |
+|:--|:--|:--|
+| **Una lengua escrita con otro alfabeto** | 25 lenguas de la época no dan ninguna señal, y un diccionario estricto tampoco (pruebas 1 a 22 y 77). Tampoco el hebreo ni el italiano por sílabas (prueba 128), ni el latín por sílabas en el Voynich B (prueba 132). Una lengua sin cifrar deja orden entre las palabras, y aquí no lo hay (prueba 141). | Lenguas que no se han medido. Queda un indicio a favor: los párrafos acaban como en una lengua (prueba 109), aunque un texto sin mensaje lo imita con un gesto (prueba 114). |
+| **Un mensaje cifrado** | La sustitución simple y casi todos los cifrados de la época probados (pruebas 1, 2 y 7). Un cifrado como el Naibbe, que da la forma de las palabras pero no su secuencia (prueba 28). Cambiar letras por piezas, palabra por palabra, con relleno o sin él (pruebas 125 y 136). Un latín o un italiano letra a letra, hasta con un 80 % de relleno (prueba 135). Un mensaje en todas las palabras con un cifrado que las respete (pruebas 139, 141 y 142). | Un mensaje en la mitad de las palabras o menos. Un cifrado que abrevie o que escriba la misma palabra de muchas maneras. Una lista de cosas sueltas o un código de números. |
+| **Un texto sin mensaje** | Copiar y retocar lo ya escrito, como hacen nuestros escribas (pruebas 78 a 131). Imitan muchos rasgos, pero en ellos la copia explica entre 4 y 24 veces más que en el Voynich (prueba 140), y el más completo solo acierta 4,2 de 8 rasgos que no se le enseñaron (prueba 110). | Un procedimiento que fabrique las palabras sin copiar: una tabla, una rejilla o una cuenta. No se ha probado ninguno. |
+
+**Lo que queda firme, sea cual sea la hipótesis.**
+
+- Las palabras se hacen con piezas en sitios fijos, y esas reglas de signos explican casi todo lo que distingue una palabra de otra (prueba 140).
+- La línea es la unidad de trabajo. El sitio en la línea es lo que más explica (prueba 140), y la primera letra de cada línea depende de la de la línea anterior, con una tabla que comparten los cinco escribas.
+- El herbario parece hecho pliego a pliego: las dos hojas de un pliego se parecen en el texto, la tinta y el verde de las plantas.
+- El dibujo no se refleja en el texto.
+
+### Lo que la revisión corrige de lo anterior
+
+- **El orden de las palabras no es «pequeño pero no nulo».** Así salía en las pruebas 95 a 98. Descontados el sitio en la línea y la forma de la palabra anterior, sale nulo; solo el herbario A queda algo por encima de sus propias líneas barajadas (prueba 141).
+- **Los escribas sin mensaje no son el Voynich.** Eran el mejor modelo que teníamos. Se le parecen en muchos rasgos, pero están hechos de copia y retoque, y el Voynich no: nuestro modelo los explica a ellos entre 0,3 y 1 bit mejor que el predictor sin teoría, y al manuscrito no (pruebas 140 y 143).
+- **Contar rasgos imitados no bastaba como medida.** Un escriba deja 25,2 de 32 rasgos dentro de lo que da el Voynich (prueba 110) y aun así está hecho de otra manera. La cuenta en bits lo deja ver; el marcador de rasgos, no.
+
+### Qué se reconsidera
+
+- **Lo que el texto dice de sí mismo ya está casi todo medido.** De los 10 u 11 bits de cada palabra, todo lo que sabemos aparte de las reglas de signos ahorra entre el 5 y el 7 %; en el latín de control, el 27 %. Dos modelos hechos con ideas distintas se quedan en el mismo punto.
+- **Con las cuentas del texto solas no se puede decidir si hay mensaje.** Elegir palabras al azar dentro de las reglas y cifrar bien un mensaje dan los mismos números. Las pruebas han descartado formas concretas de mensaje y formas concretas de texto sin mensaje: las de la tabla de arriba.
+- **Seguir con pruebas pequeñas rinde poco.** Las últimas movían decimales de rasgos sueltos. Lo que falta por explicar no está en el orden de las palabras ni en la página: está dentro de la palabra y en la línea.
+
+**Lo que no se puede afirmar.** Que no haya un mensaje, ni que el texto se hiciera sin copiar: solo que la copia explica poco más de lo que ya explican las reglas de signos. Se han medido tres bloques, cada uno de una sola mano: unas 24.500 de las 34.800 palabras que van en párrafos.
+
+### Por dónde se puede seguir
+
+No se ha empezado ninguno de estos caminos; son para elegir.
+
+- **Fabricar las palabras sin copiar.** Buscar el procedimiento más corto que dé palabras con esas reglas y esa variedad: una tabla, una rejilla o una cuenta. Si existe y es sencillo, es la mejor explicación de un texto sin mensaje; si no, el mejor indicio de lo contrario. Se mide con la misma cuenta: los bits que deja sin explicar.
+- **La línea como unidad de trabajo.** Es lo que más explica: el sitio en la línea, las iniciales enlazadas y el adorno de la primera línea.
+- **Lo que está fuera del texto.** Etiquetas, dibujos, tinta y pliegos. Hasta ahora solo la tinta y los pliegos van con el texto.
+- **Parar aquí.** Dejar el repositorio como registro de lo que se ha probado y descartado.
+
+---
+
+## Cambios recientes y conclusiones
+
+*Lo último, arriba. Cada tanda de pruebas añade su apartado y los anteriores se conservan debajo, tal como se escribieron.*
+
+---
+
+### Pruebas 139 a 143 · 24 de diciembre de 2026
+
+![Folio 103r con las palabras de una línea recuadradas una a una](docs/img/pruebas/139_143_orden_f103r.jpg)
+
+*Folio 103r, sección de las estrellas. En azul, las palabras de una línea. En esta tanda se mide cuánto ayuda lo ya escrito a acertar cada palabra: su sitio en la línea ayuda; saber qué palabras van delante, nada (prueba 141). Beinecke MS 408, Yale University Library.*
+
+**Estas cinco pruebas son la cuenta del punto de parada.** La tabla en bits, lo que queda de cada hipótesis y los caminos para seguir están arriba, en [Punto de parada y revisión](#punto-de-parada-y-revisión). Aquí va, como en las demás tandas, lo que dio cada prueba.
+
+**En una frase:** casi toda la información del Voynich está en qué palabra se escribe en cada sitio, y esa elección no depende de las palabras de antes; lo demás que sabemos explica poco, y un predictor sin teoría no encuentra nada que se nos escape.
 
 - **La medida tiene un límite, y se supo antes de usarla.** Se había anunciado una puerta: si no distinguía un texto con un 20 % de palabras con mensaje de uno sin mensaje, no serviría para acotar. No la pasa. Solo distingue un mensaje que ocupe todas
   las palabras, en lengua sin cifrar o con un cifrado letra a letra que no abrevie. Con la mitad ya no lo ve, y con un cifrado que abrevia, solo a veces. Se siguió adelante sabiendo que eso es lo único que puede descartar (prueba 139).
@@ -111,15 +185,7 @@ paraba al leer dos textos, antes de escribir ningún resultado; la misma predicc
 **Lo que no se puede afirmar.** Que no haya un mensaje. Queda fuera de lo que la medida ve uno que ocupe la mitad de las palabras o menos, uno con un cifrado que abrevie o que escriba la misma palabra de muchas maneras, una lista de cosas sueltas o un código de números.
 Tampoco que el texto se hiciera sin copiar: se dice solo que la copia explica poco más de lo que ya explican las reglas de signos. Se han medido tres bloques, cada uno de una sola mano: unas 24.500 de las 34.800 palabras que van en párrafos.
 
-**Reconsiderarlo todo.** Con la cuenta delante, las 143 pruebas dicen tres cosas:
-
-- **Lo que el texto dice de sí mismo ya está casi todo medido.** De los 10 u 11 bits de cada palabra, todo lo que sabemos aparte de las reglas de signos ahorra entre el 5 y el 7 %; en el latín de control, el 27 %. Dos modelos hechos con ideas distintas se quedan en el mismo punto.
-- **Con las cuentas del texto solas no se puede decidir si hay mensaje.** Elegir palabras al azar dentro de las reglas y cifrar bien un mensaje dan los mismos números. Las pruebas han descartado formas concretas de mensaje (una lengua sin cifrar, la sustitución, los cifrados
-  verbosos y por sílabas, letra a letra con relleno, un mensaje en todas las palabras) y formas concretas de texto sin mensaje (copiar y retocar, como hacen nuestros escribas).
-- **Seguir con pruebas pequeñas rinde poco.** Las últimas movían decimales de rasgos sueltos. Lo que falta por explicar no está en el orden de las palabras ni en la página: está dentro de la palabra y en la línea.
-
-**Lo siguiente.** No se ha empezado nada; son caminos para elegir. Uno, buscar el procedimiento más corto que fabrique palabras con esas reglas y esa variedad sin copiar: una tabla, una rejilla o una cuenta. Si existe y es sencillo, es la mejor explicación de un texto sin mensaje; si no,
-es el mejor indicio de lo contrario. Dos, estudiar la línea como unidad de trabajo, que es lo que más explica. Tres, volver a lo que está fuera del texto: etiquetas, dibujos, tinta y pliegos. Cuatro, parar aquí y dejar el repositorio como registro de lo descartado.
+**Lo siguiente.** Nada está en marcha. Los cuatro caminos para elegir están en [Punto de parada y revisión](#punto-de-parada-y-revisión).
 
 ---
 
@@ -799,7 +865,7 @@ Las pruebas 47-51 y 55 se publicaron con el barajado anterior; para repetirlas e
 - Identificación de los escribas: Lisa Fagin Davis (2020).
 - Cada texto externo y su licencia figuran en `datos/PROCEDENCIA.md`.
 
-Los análisis se escribieron y ejecutaron con ayuda de Claude (Anthropic) como asistente de programación.
+Los análisis se escribieron y ejecutaron con ayuda de Claude (Anthropic) como asistente de programación: las pruebas 1 a 138, con Claude Opus 5.5 y 5.6; las pruebas 139 a 143 y la revisión del punto de parada, con Claude Fable 5.2. Los seis commits que sellan las predicciones de las pruebas 139 a 143 llevan la firma de Claude Opus 5.6 porque la escribe, fija, el script que sella; se hicieron con Fable 5.2 y no se reescriben, para no tocar los sellos.
 
 ## Licencia
 

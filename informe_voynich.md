@@ -5663,6 +5663,10 @@ este no ve. Que los dos empaten no dice que no haya más estructura: dice que ni
 
 ### Punto de parada: la cuenta entera y qué reconsiderar
 
+**Quién y dónde.** Esta revisión y las pruebas 139 a 143 se han hecho con Claude Fable 5.2 (Anthropic); las 138 pruebas anteriores, con Claude Opus 5.5 y 5.6. Los seis commits que sellan sus predicciones llevan la firma de
+Claude Opus 5.6 porque la escribe, fija, el script que sella; se hicieron con Fable 5.2 y no se reescriben, para no tocar los sellos. En los README y en los informes HTML el punto de parada tiene apartado propio, «Punto de parada y
+revisión», separado de las tandas de pruebas y con un aviso al principio. Allí está también, hipótesis por hipótesis, lo que se ha probado y no encaja y lo que sigue abierto (apartado añadido el 2026-12-24, después de publicar la v143).
+
 **La cuenta.** Bits por palabra, con el orden de escalones de la cuenta añadida a la prueba 140. Las dos últimas columnas son controles con el formato de las estrellas.
 
 | Lo que se sabe al acertar cada palabra | Estrellas | Herbario A | Balneológica | Latín sin cifrar (Descartes) | Escriba sin mensaje (131) |

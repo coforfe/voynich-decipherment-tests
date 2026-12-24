@@ -27,7 +27,7 @@ ROOT = Path(sys.argv[1]).resolve()
 RES = ROOT / "resultados"
 OUT = ROOT / "informes"
 OUT.mkdir(exist_ok=True)
-FECHA = "2026-12-22"
+FECHA = "2026-12-24"
 
 # ---------------------------------------------------------------------------
 # Datos
@@ -426,12 +426,16 @@ h3{font-size:1.05rem;margin:22px 0 6px}
 .no{background:#fde8e8;color:#9b1c1c}.parcial{background:#fef3c7;color:#8a5a00}.dato{background:#e1effe;color:#1e429f}
 .tanda{border-top:2px solid #c9cfd8;padding:14px 0 6px}
 .tanda h3{font-size:1.15rem;margin:4px 0 8px}.tanda summary{cursor:pointer;font-weight:600}.tanda li{margin:.3em 0}
+.aviso{background:#fdf6e3;border:1px solid #e6d5a8;border-left:6px solid #b7791f;padding:10px 16px;border-radius:4px;margin:14px 0}.aviso p{margin:0}
+.parada{background:#fdfaf2;border:1px solid #e6d5a8;border-left:6px solid #b7791f;padding:2px 22px 12px;border-radius:6px;margin:40px 0 8px}
+.parada h2{border-top:0;margin:14px 0 6px;padding-top:0}.parada h3{font-size:1.08rem;margin:24px 0 6px}.parada li{margin:.3em 0}
 .nota{background:var(--warn);padding:10px 14px;border-radius:4px;font-size:.92rem}
 table{border-collapse:collapse;margin:12px auto;font-size:.9rem;width:auto}
 th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:center;vertical-align:middle}
 td{white-space:nowrap}td:first-child{white-space:normal}
 th{background:#fafafa;font-weight:600}
 td:first-child,th:first-child{text-align:left}
+td.cen{text-align:center}td.izq{text-align:left;white-space:normal;vertical-align:top}
 tr.voy td{background:#f3f7fd;font-weight:600}
 figure{margin:16px 0;text-align:center}
 figure img{max-width:100%;height:auto}
@@ -4703,10 +4707,14 @@ def secciones_139_143(L, t, n):
 <p>{t(f"Se cumplen las dos predicciones. En los {len(P143C)} ajustes de control el hueco va de {N(min(hc), 1)} a {N(max(hc), 1)}: nuestro modelo gana por mucho en los escribas ({ran(min(fam('escriba')), max(fam('escriba')), 1)}), que están hechos de copia, y el predictor gana en el galimatías ({ran(min(fam('galimatías')), max(fam('galimatías')), 1)}) y en los manuscritos. En el Voynich, dos modelos hechos con ideas distintas se quedan en el mismo punto. Por clases de palabras:",
      f"Both predictions hold. In the {len(P143C)} control fits the gap runs from {N(min(hc), 1)} to {N(max(hc), 1)}: our model wins by far on the scribes ({ran(min(fam('escriba')), max(fam('escriba')), 1)}), which are made of copying, and the predictor wins on the gibberish ({ran(min(fam('galimatías')), max(fam('galimatías')), 1)}) and on the manuscripts. On the Voynich, two models built on different ideas stop at the same point. By kind of word:")}</p>
 {t2}
-<p>{t('La cuenta entera, bloque por bloque, y lo que se reconsidera en este punto de parada están al principio, en <a href="#recientes">Cambios recientes</a>.', 'The whole account, block by block, and what is being reconsidered at this stopping point are at the top, in <a href="#recientes">Recent changes</a>.')}</p>""",
+<p>{t('La cuenta entera, bloque por bloque, y lo que se reconsidera en este punto de parada están al principio, en <a href="#parada">Punto de parada y revisión</a>.', 'The whole account, block by block, and what is being reconsidered at this stopping point are at the top, in <a href="#parada">Stopping point and review</a>.')}</p>""",
                   ("La regla es holgada: el mayor hueco de los controles sale del galimatías y de la lengua sin cifrar, donde el predictor aprende letras que nuestro modelo no mira. Un predictor con más memoria, o de otro tipo, podría ver algo que este no ve. Que los dos empaten no dice que no haya más estructura: dice que ninguno de los dos la encuentra.",
                    "The rule is loose: the largest gap of the controls comes from the gibberish and from plain language, where the predictor learns letters our model does not look at. A predictor with more memory, or of another kind, might see something this one does not. That the two tie does not mean there is no more structure: it means neither of them finds it."))
     return h if L == "es" else [x.replace(" %", "%") for x in h]
+
+
+ANCLAS = {"punto-de-parada-y-revisión": "parada", "stopping-point-and-review": "parada",
+          "cambios-recientes-y-conclusiones": "recientes", "recent-changes-and-conclusions": "recientes"}     # apartados del README que existen en esta página
 
 
 def _md(x):
@@ -4715,6 +4723,7 @@ def _md(x):
         s = s.replace("&", "&amp;").replace("<", "&lt;")
         s = re.sub(r"\((?:pruebas?|tests?) [^()]*\)", lambda m: re.sub(r"(?<![\w.,])(\d{1,3})(?!\w|\.\d)", r'<a href="#p\1">\1</a>', m.group(0)), s)
         s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+        s = re.sub(r"\[([^\]]+)\]\(#([^)]+)\)", lambda m: f'<a href="#{ANCLAS[m.group(2)]}">{m.group(1)}</a>' if m.group(2) in ANCLAS else m.group(1), s)
         return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s))
     out = []
     for b in re.split(r"\n\s*\n", x.strip()):
@@ -4725,9 +4734,11 @@ def _md(x):
         if out and out[-1].startswith("<figure>") and not out[-1].endswith("</figure>"):
             out[-1] += f"<figcaption>{linea(' '.join(b.split()).strip('*'))}</figcaption></figure>"
             continue
-        if re.match(r"\s*\|", b):             # tabla: cabecera, línea de alineación y filas
-            filas = [[linea(c.strip()) for c in f.strip().strip("|").split("|")] for f in b.strip().split("\n")]
-            out.append(tabla(filas[0], filas[2:]))
+        if re.match(r"\s*\|", b):             # tabla: cabecera, línea de alineación (:-- texto, :--: centrado) y filas
+            filas = [[c.strip() for c in f.strip().strip("|").split("|")] for f in b.strip().split("\n")]
+            al = ["cen" if re.fullmatch(r":-+:", c) else "izq" for c in filas[1]]
+            out.append("<table><thead><tr>" + "".join(f"<th>{linea(c)}</th>" for c in filas[0]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f'<td class="{a}">{linea(c)}</td>' for a, c in zip(al, f)) + "</tr>" for f in filas[2:]) + "</tbody></table>")
             continue
         if not re.match(r"\s*- ", b):
             out.append(f"<p>{linea(' '.join(b.split()))}</p>")
@@ -4741,7 +4752,7 @@ def _md(x):
 
 
 def principio(L, t):
-    """Resumen ejecutivo y cambios recientes, tomados del README de cada idioma para que digan lo mismo. La última tanda, abierta; las anteriores, plegadas."""
+    """Resumen ejecutivo, punto de parada (si el README lo lleva) y cambios recientes, tomados del README de cada idioma para que digan lo mismo. La última tanda, abierta; las anteriores, plegadas."""
     s = (ROOT / ("README.es.md" if L == "es" else "README.md")).read_text(encoding="utf-8")
     trozo = lambda a, b: s[s.index(a) + len(a):s.index(b)]     # noqa: E731
     rec, tod = t("## Cambios recientes y conclusiones\n", "## Recent changes and conclusions\n"), t("## Todas las pruebas, en orden\n", "## All the tests, in order\n")
@@ -4749,9 +4760,20 @@ def principio(L, t):
     res = res[res.index("\n- ") + 1:]
     res = res[:re.search(r"\n\n(?!- )", res).start()]
     tandas = [k.split("\n", 1) for k in re.split(r"^### ", re.sub(r"^---$", "", trozo(rec, tod), flags=re.M), flags=re.M)[1:]]
-    h = [f"""<p class="meta">{t("Ir a", "Jump to")}: <a href="#recientes">{t("Cambios recientes", "Recent changes")}</a> · <a href="#hipotesis">{t("Resumen por hipótesis", "Summary by hypothesis")}</a> · <a href="#contenido">{t("Contenido", "Contents")}</a></p>
+    par = t("## Punto de parada y revisión\n", "## Stopping point and review\n")
+    aviso = re.search(r"^> \[!IMPORTANT\]\n((?:>.*\n)+)", s, re.M)
+    parada = []
+    if par in s:     # apartado propio, separado de las tandas: se quita del README cuando se reanude el trabajo
+        ini, *subs = re.split(r"^### ", re.sub(r"^---$", "", trozo(par, rec), flags=re.M), flags=re.M)
+        parada = [f'<section class="parada"><h2 id="parada">{par[3:].strip()}</h2>\n{_md(ini)}']
+        parada += [f"<h3>{k.split(chr(10), 1)[0].strip()}</h3>\n{_md(k.split(chr(10), 1)[1])}" for k in subs]
+        parada.append("</section>")
+    ir = f'<a href="#parada">{par[3:].strip()}</a> · ' if parada else ""
+    h = [f"""<p class="meta">{t("Ir a", "Jump to")}: {ir}<a href="#recientes">{t("Cambios recientes", "Recent changes")}</a> · <a href="#hipotesis">{t("Resumen por hipótesis", "Summary by hypothesis")}</a> · <a href="#contenido">{t("Contenido", "Contents")}</a></p>
+{'<div class="aviso">' + _md(re.sub(r"^> ?", "", aviso.group(1), flags=re.M)) + "</div>" if aviso else ""}
 <h2 id="resumen">{t("Resumen ejecutivo", "Executive summary")}</h2>
 {_md(res)}
+{chr(10).join(parada)}
 <h2 id="recientes">{t("Cambios recientes y conclusiones", "Recent changes and conclusions")}</h2>
 <p>{t("Lo último, arriba. Las tandas anteriores se conservan debajo, tal como se escribieron; se abren con un clic.", "Latest first. Earlier batches stay below as they were written; click to open them.")}</p>"""]
     for k, (tit, cuerpo) in enumerate(tandas):

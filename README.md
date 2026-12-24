@@ -2,15 +2,18 @@
 
 **English** · [Español](README.es.md)
 
+> [!IMPORTANT]
+> **Stopping point · 24 December 2026.** After test 143 the work has stopped to review everything done so far; no new tests are under way. The review, done with Claude Fable 5.2, is in [Stopping point and review](#stopping-point-and-review).
+
 **[Intro: what the Voynich manuscript is and what has been tested](docs/intro.md)**
 
-**Jump to:** [Recent changes](#recent-changes-and-conclusions) · [All the tests](#all-the-tests-in-order) ·
+**Jump to:** [Stopping point and review](#stopping-point-and-review) · [Recent changes](#recent-changes-and-conclusions) · [All the tests](#all-the-tests-in-order) ·
 [Findings by topic](#key-findings) · [Full reports](#read-the-results)
 
 ## Executive summary
 
 *Last updated: 24 December 2026, after test 143. This summary is revised as the analysis progresses; the latest
-is in [Recent changes](#recent-changes-and-conclusions).*
+is in [Stopping point and review](#stopping-point-and-review) and in [Recent changes](#recent-changes-and-conclusions).*
 
 - **No language detected with the methods tried.** 25 texts in languages of the manuscript's time and region show no sign
   of a match. Simple substitution and verbose ciphers fail as well. Latin or Italian enciphered letter by letter would have been read even if
@@ -44,6 +47,7 @@ is in [Recent changes](#recent-changes-and-conclusions).*
   but only 4.2 of eight others it was not shown (test 110). With two more gestures it also imitates the edges of the line, without
   fully resembling it (test 124). The best cipher that
   only replaces letters with pieces, word by word, stays at 11.8 of 32 (test 125); with copied filler it reaches 20.4 (test 136).
+  The scribes without a message, besides, copy too much: in the Voynich, copying and altering explains 4 to 24 times less than in them (test 140).
 - **The drawings are not reflected in the text.** Neither the colour, nor the shape, nor the full-resolution detail of
   the herbal plants makes the text of pages with similar drawings more alike; the last check had its prediction
   sealed in advance.
@@ -56,23 +60,35 @@ Library). It covers 143 tests, each run on the full transliteration and checked 
 against controls. Every script uses a fixed seed. For every external file, the provenance records where it came from,
 when it was downloaded and its SHA-256.
 
-## Recent changes and conclusions
-
-*Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
-
 ---
 
-### Tests 139 to 143 · 24 December 2026
+## Stopping point and review
 
-![Folio 103r with the words of one line boxed one by one](docs/img/pruebas/139_143_orden_f103r.jpg)
+*24 December 2026, after test 143. This review and the five tests it rests on (139 to 143) were done with Claude Fable 5.2 (Anthropic). The 138 earlier tests were done with Claude Opus 5.5 and 5.6.*
 
-*Folio 103r, stars section. In blue, the words of one line. This batch measures how much what is already written helps to guess each word: its place in the line helps; knowing which words come before does not (test 141). Beinecke MS 408, Yale University Library.*
+**This is not one more batch of tests.** It is a stop to look at everything done so far with a single measure, say what still stands and decide whether to go on and where. No new tests are under way, and none will be until a path is chosen.
 
-**Stopping point.** The latest batches were refining smaller and smaller details. We stopped to go back to a simple principle: **to explain a text is to be able to predict it**. A single model tries to guess each word of the Voynich on bifolia it has not seen, and what each thing we know saves is counted in bits. Everything before then fits into one account, and what remains unexplained becomes visible. These five tests are that account. With it in hand we stop again, to decide where to go next.
+### Why stop
 
-**In one sentence:** almost all the information in the Voynich is in which word is written at each place, and that choice does not depend on the words before; the rest of what we know explains little, and a theory-free predictor finds nothing that we are missing.
+The latest batches were refining smaller and smaller details. Each test answered a narrow question: whether it is this language, whether it is that cipher, whether a scribe without a message imitates such a feature. The answers added up, but not into one account. We went back to a simple principle: **to explain a text is to be able to predict it**. A single model tries to guess each word of the Voynich on bifolia it has not seen, and what each thing we know saves is counted in bits. Everything before then fits into the same account, and what remains unexplained becomes visible.
 
-**The account, in bits per word.** Each row adds something that is known and shows how much it saves. The last two columns are control texts laid out in the format of the stars section.
+### How the review was done
+
+There were five steps, each with its prediction sealed before looking at the result. 13 of 16 predictions held; the three that failed expected more structure than there is.
+
+| Step | Test | What was done | What came out |
+|:--:|:--:|:--|:--|
+| 1 | 139 | Try the measure on control texts only | It only tells apart a message that fills every word |
+| 2 | 140 | Measure what writing explains | The place in the line; copying and altering, very little |
+| 3 | 141 | Measure what knowing the words before adds | Nothing: 0.000 bits per word |
+| 4 | 142 | Merge the glyphs that swap most often and repeat | Neither word order nor a message appears |
+| 5 | 143 | Compare with a theory-free predictor | It does as well as our model |
+
+**The measure has a limit, and that comes first.** Before using it a gate was announced: if it could not tell a text with 20% of its words carrying a message from one with none, it would be no use for setting bounds. It does not pass. It only sees a message that fills every word (test 139). Nothing below says how much of a partial message there could be.
+
+### The whole account, in bits per word
+
+Each row adds something that is known and shows how much it saves when guessing a word. The last two columns are control texts laid out in the format of the stars section.
 
 | What is known when guessing each word | Stars | Herbal A | Balneological | Plain Latin | Scribe without a message |
 |:--|:--:|:--:|:--:|:--:|:--:|
@@ -88,6 +104,64 @@ when it was downloaded and its SHA-256.
 | Theory-free predictor | 10.87 | 10.91 | 9.51 | 12.59 | 11.43 |
 
 *The rows on writing follow the order of a count added after seeing the data of test 140. In the sealed order, the place in the line saves 0.34, 0.28 and 0.26 bits, and copying plus altering, 0.07, 0.03 and 0.06.*
+
+Everything we know, apart from the rules of glyphs, saves 6, 5 and 7% of the bits. In the control Latin, 27%; in the scribe without a message, 8%.
+
+### What is left of each hypothesis
+
+| Hypothesis | What was tested and does not fit | What stays open |
+|:--|:--|:--|
+| **A language written in another alphabet** | 25 languages of the period give no signal, and neither does a strict dictionary (tests 1 to 22 and 77). Nor do Hebrew or Italian by syllables (test 128), nor Latin by syllables in Voynich B (test 132). A plain language leaves order among its words, and here there is none (test 141). | Languages that were not measured. One hint in favour remains: paragraphs end as in a language (test 109), although a text without a message imitates it with one gesture (test 114). |
+| **An enciphered message** | Simple substitution and almost all the period ciphers tried (tests 1, 2 and 7). A cipher like the Naibbe, which gives the shape of the words but not their sequence (test 28). Replacing letters with pieces, word by word, with or without filler (tests 125 and 136). A Latin or Italian text letter by letter, even with 80% filler (test 135). A message in every word with a cipher that keeps the words (tests 139, 141 and 142). | A message in half the words or fewer. A cipher that abbreviates or writes the same word in many ways. A list of unconnected items or a code of numbers. |
+| **A text without a message** | Copying and altering what is already written, as our scribes do (tests 78 to 131). They imitate many features, but in them copying explains 4 to 24 times more than in the Voynich (test 140), and the most complete one gets only 4.2 of 8 features it was not taught (test 110). | A procedure that makes the words without copying: a table, a grille or a count. None has been tried. |
+
+**What stands firm, whatever the hypothesis.**
+
+- Words are built from pieces in fixed places, and those rules of glyphs explain almost everything that tells one word from another (test 140).
+- The line is the unit of work. The place in the line is what explains most (test 140), and the first letter of each line depends on that of the line above, with a table shared by the five scribes.
+- The herbal seems made bifolium by bifolium: the two leaves of a bifolium resemble each other in the text, the ink and the green of the plants.
+- The drawing is not reflected in the text.
+
+### What the review corrects
+
+- **Word order is not “small but not zero”.** That is how it came out in tests 95 to 98. Once the place in the line and the shape of the previous word are discounted, it comes out as zero; only Herbal A stays slightly above its own shuffled lines (test 141).
+- **The scribes without a message are not the Voynich.** They were the best model we had. They resemble it in many features, but they are made of copying and altering and the Voynich is not: our model explains them 0.3 to 1 bit better than the theory-free predictor, and not the manuscript (tests 140 and 143).
+- **Counting imitated features was not enough of a measure.** A scribe leaves 25.2 of 32 features inside the range of the Voynich (test 110) and is still made in another way. The account in bits shows it; the feature scoreboard does not.
+
+### What is reconsidered
+
+- **What the text says about itself is almost all measured.** Of the 10 or 11 bits of each word, everything we know apart from the rules of glyphs saves between 5 and 7%; in the control Latin, 27%. Two models built on different ideas stop at the same point.
+- **The statistics of the text alone cannot decide whether there is a message.** Choosing words at random within the rules and enciphering a message well give the same numbers. The tests have ruled out particular kinds of message and particular kinds of text without a message: those in the table above.
+- **Going on with small tests pays little.** The latest ones moved decimals of single features. What is left to explain is not in the order of the words nor in the page: it is inside the word and in the line.
+
+**What cannot be claimed.** That there is no message, nor that the text was made without copying: only that copying explains little beyond what the rules of glyphs already explain. Three blocks were measured, each by a single hand: some 24,500 of the 34,800 words written in paragraphs.
+
+### Where to go from here
+
+None of these paths has been started; they are there to choose from.
+
+- **Make the words without copying.** Look for the shortest procedure that gives words with those rules and that variety: a table, a grille or a count. If it exists and is simple, it is the best explanation of a text without a message; if not, the best hint of the opposite. It is measured with the same account: the bits it leaves unexplained.
+- **The line as the unit of work.** It is what explains most: the place in the line, the linked initials and the ornament of the first line.
+- **What lies outside the text.** Labels, drawings, ink and bifolia. So far only the ink and the bifolia go with the text.
+- **Stop here.** Leave the repository as a record of what has been tested and ruled out.
+
+---
+
+## Recent changes and conclusions
+
+*Latest first. Each batch of tests adds its own section, and earlier ones stay below as they were written.*
+
+---
+
+### Tests 139 to 143 · 24 December 2026
+
+![Folio 103r with the words of one line boxed one by one](docs/img/pruebas/139_143_orden_f103r.jpg)
+
+*Folio 103r, stars section. In blue, the words of one line. This batch measures how much what is already written helps to guess each word: its place in the line helps; knowing which words come before does not (test 141). Beinecke MS 408, Yale University Library.*
+
+**These five tests are the account behind the stopping point.** The table in bits, what is left of each hypothesis and the paths to choose from are above, in [Stopping point and review](#stopping-point-and-review). Here, as in the other batches, is what each test gave.
+
+**In one sentence:** almost all the information in the Voynich is in which word is written at each place, and that choice does not depend on the words before; the rest of what we know explains little, and a theory-free predictor finds nothing that we are missing.
 
 - **The measure has a limit, and it was known before using it.** A gate had been announced: if it could not tell a text with 20% of its words carrying a message from one with none, it would be no use for setting bounds. It does not pass. It only tells apart a message that fills every
   word, in plain language or with a letter-by-letter cipher that does not abbreviate. With half the words it no longer sees it, and with an abbreviating cipher, only sometimes. The work went on knowing that this is all it can rule out (test 139).
@@ -111,15 +185,7 @@ stopped while reading two texts, before writing any result; the same prediction 
 **What cannot be claimed.** That there is no message. Beyond what the measure can see are one filling half the words or fewer, one with a cipher that abbreviates or writes the same word in many ways, a list of unconnected items or a code of numbers.
 Nor that the text was made without copying: the claim is only that copying explains little beyond what the rules of glyphs already explain. Three blocks were measured, each by a single hand: some 24,500 of the 34,800 words written in paragraphs.
 
-**Reconsidering everything.** With the account in hand, the 143 tests say three things:
-
-- **What the text says about itself is almost all measured.** Of the 10 or 11 bits of each word, everything we know apart from the rules of glyphs saves between 5 and 7%; in the control Latin, 27%. Two models built on different ideas stop at the same point.
-- **The statistics of the text alone cannot decide whether there is a message.** Choosing words at random within the rules and enciphering a message well give the same numbers. The tests have ruled out particular kinds of message (a plain language, substitution, verbose and
-  syllable ciphers, letter by letter with filler, a message in every word) and particular kinds of text without a message (copying and altering, as our scribes do).
-- **Going on with small tests pays little.** The latest ones moved decimals of single features. What is left to explain is not in the order of the words nor in the page: it is inside the word and in the line.
-
-**Next.** Nothing has been started; these are paths to choose from. One, look for the shortest procedure that makes words with those rules and that variety without copying: a table, a grille or a count. If it exists and is simple, it is the best explanation of a text without a message; if not,
-it is the best hint of the opposite. Two, study the line as the unit of work, which is what explains most. Three, go back to what lies outside the text: labels, drawings, ink and bifolia. Four, stop here and leave the repository as a record of what has been ruled out.
+**Next.** Nothing is under way. The four paths to choose from are in [Stopping point and review](#stopping-point-and-review).
 
 ---
 
@@ -787,7 +853,7 @@ were published with the earlier shuffle; to rerun them exactly, set `VOYNICH_BAR
 - Scribe identification: Lisa Fagin Davis (2020).
 - Each external text and its licence is listed in `datos/PROCEDENCIA.md`.
 
-The analyses were written and run with the help of Claude (Anthropic) as a coding assistant.
+The analyses were written and run with the help of Claude (Anthropic) as a coding assistant: tests 1 to 138 with Claude Opus 5.5 and 5.6; tests 139 to 143 and the review at the stopping point with Claude Fable 5.2. The six commits that seal the predictions of tests 139 to 143 are signed as Claude Opus 5.6 because the sealing script writes that line, fixed; they were made with Fable 5.2 and are not rewritten, so as not to touch the seals.
 
 ## Licence
 

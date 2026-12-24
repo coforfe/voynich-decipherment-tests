@@ -120,6 +120,9 @@ Este repositorio pone a prueba esas hipótesis una a una. Cada prueba lleva cont
 
 **Dónde estamos.** Casi toda la información del Voynich está en qué palabra se escribe en cada sitio, y esa elección no depende de las palabras de antes; lo demás que sabemos explica poco, y un predictor sin teoría no encuentra nada que se nos escape. Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).
 
+> [!IMPORTANT]
+> **Punto de parada · 24 de diciembre de 2026.** Tras la prueba 143 el trabajo está parado para revisar todo lo hecho hasta ahora; no hay pruebas nuevas en marcha. La revisión, hecha con Claude Fable 5.2, está en [Punto de parada y revisión](../README.es.md#punto-de-parada-y-revisión).
+
 ### Pruebas 1 a 22 · ¿Hay una lengua debajo?
 
 Se comparó el Voynich con lenguas de la época, con cifrados sencillos y con textos sin significado.

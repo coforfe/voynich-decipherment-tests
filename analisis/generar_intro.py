@@ -101,6 +101,8 @@ def intro(L):
             "This repository tests those hypotheses one by one. Each test has controls that show what the method can detect and, in the most recent ones, a prediction sealed before looking."),
           f"**{t('Dónde estamos', 'Where we stand')}.** {' '.join(reciente.split())[0].upper()}{' '.join(reciente.split())[1:]} "
           + t("Las conclusiones de cada tanda están en [Cambios recientes](../README.es.md#cambios-recientes-y-conclusiones).", "The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).")]
+    if aviso := re.search(r"^> \[!IMPORTANT\]\n((?:>.*\n)+)", r, re.M):     # el punto de parada del README, mientras lo lleve
+        o.append("> [!IMPORTANT]\n" + aviso.group(1).rstrip().replace("](#", f"](../{t('README.es.md', 'README.md')}#"))
     for k, (a, b, tit, obj, (alt, f, pie), filas) in enumerate(grupos):
         o += [f"### {t('Pruebas', 'Tests')} {a} {t('a', 'to')} {b} · {tit}", obj]
         if k:     # la del primer grupo ya ilustra el apartado del texto
