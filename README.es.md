@@ -3,7 +3,7 @@
 [English](README.md) · **Español**
 
 > [!IMPORTANT]
-> **Punto de parada · 24 de diciembre de 2026.** Tras la prueba 143 el trabajo está parado para revisar todo lo hecho hasta ahora; no hay pruebas nuevas en marcha. La revisión, hecha con Claude Fable 5.2, está en [Punto de parada y revisión](#punto-de-parada-y-revisión).
+> **Punto de parada · 24 de diciembre de 2026.** Tras la prueba 143 el trabajo está parado para revisar todo lo hecho hasta ahora; no hay pruebas nuevas en marcha. La revisión, hecha con Claude Fable 5.2 Extra, está en [Punto de parada y revisión](#punto-de-parada-y-revisión).
 
 **[Intro: qué es el manuscrito Voynich y qué se ha probado](docs/intro.es.md)**
 
@@ -64,7 +64,7 @@ dónde salió, cuándo se descargó y su huella SHA-256.
 
 ## Punto de parada y revisión
 
-*24 de diciembre de 2026, tras la prueba 143. Esta revisión y las cinco pruebas en que se apoya (139 a 143) se han hecho con Claude Fable 5.2 (Anthropic). Las 138 pruebas anteriores se hicieron con Claude Opus 5.5 y 5.6.*
+*24 de diciembre de 2026, tras la prueba 143. Esta revisión y las cinco pruebas en que se apoya (139 a 143) se han hecho con Claude Fable 5.2 Extra (Anthropic). Las 138 pruebas anteriores se hicieron con Claude Opus 5.5 y 5.6.*
 
 **Esto no es una tanda más de pruebas.** Es una parada para mirar con una sola medida todo lo hecho hasta ahora, decir qué queda en pie y decidir si se sigue y por dónde. No hay pruebas nuevas en marcha, y no las habrá hasta elegir camino.
 
@@ -865,7 +865,7 @@ Las pruebas 47-51 y 55 se publicaron con el barajado anterior; para repetirlas e
 - Identificación de los escribas: Lisa Fagin Davis (2020).
 - Cada texto externo y su licencia figuran en `datos/PROCEDENCIA.md`.
 
-Los análisis se escribieron y ejecutaron con ayuda de Claude (Anthropic) como asistente de programación: las pruebas 1 a 138, con Claude Opus 5.5 y 5.6; las pruebas 139 a 143 y la revisión del punto de parada, con Claude Fable 5.2. Los seis commits que sellan las predicciones de las pruebas 139 a 143 llevan la firma de Claude Opus 5.6 porque la escribe, fija, el script que sella; se hicieron con Fable 5.2 y no se reescriben, para no tocar los sellos.
+Los análisis se escribieron y ejecutaron con ayuda de Claude (Anthropic) como asistente de programación: las pruebas 1 a 138, con Claude Opus 5.5 y 5.6; las pruebas 139 a 143 y la revisión del punto de parada, con Claude Fable 5.2 Extra. Los seis commits que sellan las predicciones de las pruebas 139 a 143 llevan la firma de Claude Opus 5.6 porque la escribe, fija, el script que sella; se hicieron con Fable 5.2 Extra y no se reescriben, para no tocar los sellos.
 
 ## Licencia
 

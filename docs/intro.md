@@ -121,7 +121,7 @@ This repository tests those hypotheses one by one. Each test has controls that s
 **Where we stand.** Almost all the information in the Voynich is in which word is written at each place, and that choice does not depend on the words before; the rest of what we know explains little, and a theory-free predictor finds nothing that we are missing. The conclusions of each batch are in [Recent changes](../README.md#recent-changes-and-conclusions).
 
 > [!IMPORTANT]
-> **Stopping point · 24 December 2026.** After test 143 the work has stopped to review everything done so far; no new tests are under way. The review, done with Claude Fable 5.2, is in [Stopping point and review](../README.md#stopping-point-and-review).
+> **Stopping point · 24 December 2026.** After test 143 the work has stopped to review everything done so far; no new tests are under way. The review, done with Claude Fable 5.2 Extra, is in [Stopping point and review](../README.md#stopping-point-and-review).
 
 ### Tests 1 to 22 · Is there a language underneath?
 

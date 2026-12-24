@@ -3,7 +3,7 @@
 **English** · [Español](README.es.md)
 
 > [!IMPORTANT]
-> **Stopping point · 24 December 2026.** After test 143 the work has stopped to review everything done so far; no new tests are under way. The review, done with Claude Fable 5.2, is in [Stopping point and review](#stopping-point-and-review).
+> **Stopping point · 24 December 2026.** After test 143 the work has stopped to review everything done so far; no new tests are under way. The review, done with Claude Fable 5.2 Extra, is in [Stopping point and review](#stopping-point-and-review).
 
 **[Intro: what the Voynich manuscript is and what has been tested](docs/intro.md)**
 
@@ -64,7 +64,7 @@ when it was downloaded and its SHA-256.
 
 ## Stopping point and review
 
-*24 December 2026, after test 143. This review and the five tests it rests on (139 to 143) were done with Claude Fable 5.2 (Anthropic). The 138 earlier tests were done with Claude Opus 5.5 and 5.6.*
+*24 December 2026, after test 143. This review and the five tests it rests on (139 to 143) were done with Claude Fable 5.2 Extra (Anthropic). The 138 earlier tests were done with Claude Opus 5.5 and 5.6.*
 
 **This is not one more batch of tests.** It is a stop to look at everything done so far with a single measure, say what still stands and decide whether to go on and where. No new tests are under way, and none will be until a path is chosen.
 
@@ -853,7 +853,7 @@ were published with the earlier shuffle; to rerun them exactly, set `VOYNICH_BAR
 - Scribe identification: Lisa Fagin Davis (2020).
 - Each external text and its licence is listed in `datos/PROCEDENCIA.md`.
 
-The analyses were written and run with the help of Claude (Anthropic) as a coding assistant: tests 1 to 138 with Claude Opus 5.5 and 5.6; tests 139 to 143 and the review at the stopping point with Claude Fable 5.2. The six commits that seal the predictions of tests 139 to 143 are signed as Claude Opus 5.6 because the sealing script writes that line, fixed; they were made with Fable 5.2 and are not rewritten, so as not to touch the seals.
+The analyses were written and run with the help of Claude (Anthropic) as a coding assistant: tests 1 to 138 with Claude Opus 5.5 and 5.6; tests 139 to 143 and the review at the stopping point with Claude Fable 5.2 Extra. The six commits that seal the predictions of tests 139 to 143 are signed as Claude Opus 5.6 because the sealing script writes that line, fixed; they were made with Fable 5.2 Extra and are not rewritten, so as not to touch the seals.
 
 ## Licence
 
