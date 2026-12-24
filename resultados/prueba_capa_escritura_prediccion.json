@@ -1,0 +1,198 @@
+{
+ "prueba": 140,
+ "fecha": "2026-12-24T10:59:29+01:00",
+ "script_sha256": "362eb6e4c81ae9f05bb40880dfcf5ca25818b0cafa784d93201676a530b8189a",
+ "comun_sha256": "2702b0d578f2427d847c962e9700cd0f0fb552f876cf1ec1ae268605feae1b3d",
+ "generador_sha256": "cefae5200ae8743ac64e14e2198709682fc4f0e31f5dc7b8543243af4eebbbcf",
+ "capas_sha256": "af97b4905da346b32f13bf7b303524e43688670ea4ba1381f083e7a7eb817fb6",
+ "controles_139_sha256": "b71e61ae73390b259662a8ff7dd6d2bc71a0fe3240fa829cfe5949d70ff29702",
+ "referencias": {
+  "estrellas (mano 3)": {
+   "retoque, mayor de lengua llana": 0.17095932604420128,
+   "sitio, manuscritos": 0.10406319167172384,
+   "sitio en la línea, escribas": [
+    0.07663614898010351,
+    0.23355621703775498
+   ],
+   "páginas vecinas, escribas": [
+    -0.0006834467143086442,
+    0.0962481526490393
+   ],
+   "copia, escribas": [
+    0.2576725279249832,
+    0.9248845898233409
+   ],
+   "retoque, escribas": [
+    0.09978093139607402,
+    0.2801789207195142
+   ],
+   "forma de la anterior, escribas": [
+    0.08624300046581546,
+    0.3879285933321768
+   ],
+   "total, escribas": [
+    0.695027817976861,
+    1.487913586205936
+   ],
+   "queda, escribas": [
+    10.259483693745263,
+    11.18094418664623
+   ],
+   "sitio en la línea, lengua llana": [
+    -0.0016450212333278813,
+    0.0031850233666776973
+   ],
+   "páginas vecinas, lengua llana": [
+    -0.0026186266969290273,
+    0.05635773928802301
+   ],
+   "copia, lengua llana": [
+    0.15120869448618102,
+    1.1364801700862621
+   ],
+   "retoque, lengua llana": [
+    0.002284591800982838,
+    0.1331787447808903
+   ],
+   "forma de la anterior, lengua llana": [
+    0.037002353010500144,
+    0.37652169709661365
+   ],
+   "total, lengua llana": [
+    0.2749069744310262,
+    1.5990336326030636
+   ],
+   "queda, lengua llana": [
+    10.043937267846733,
+    16.684806315781252
+   ]
+  },
+  "herbario A (mano 1)": {
+   "retoque, mayor de lengua llana": 0.10758184834993756,
+   "sitio, manuscritos": 0.12259856305242423,
+   "sitio en la línea, escribas": [
+    0.07050291037732848,
+    0.21017697100688792
+   ],
+   "páginas vecinas, escribas": [
+    0.0010792559829617687,
+    0.2813991993866587
+   ],
+   "copia, escribas": [
+    0.18043329227682747,
+    0.8033169401037288
+   ],
+   "retoque, escribas": [
+    0.05994972710090707,
+    0.27247314139221857
+   ],
+   "forma de la anterior, escribas": [
+    0.07957674143507809,
+    0.38178408253459395
+   ],
+   "total, escribas": [
+    0.5603633877121066,
+    1.3426317575878173
+   ],
+   "queda, escribas": [
+    10.190020627339972,
+    11.209249476219364
+   ],
+   "sitio en la línea, lengua llana": [
+    -0.0013870734047856104,
+    0.007015879974215267
+   ],
+   "páginas vecinas, lengua llana": [
+    0.004816644324652231,
+    0.08868379921015546
+   ],
+   "copia, lengua llana": [
+    0.05385748788775935,
+    0.5895386085671817
+   ],
+   "retoque, lengua llana": [
+    0.000141157815678028,
+    0.10758184834993756
+   ],
+   "forma de la anterior, lengua llana": [
+    0.04241636824943029,
+    0.5182922336706728
+   ],
+   "total, lengua llana": [
+    0.19773767822431765,
+    1.2165319767279623
+   ],
+   "queda, lengua llana": [
+    10.213112772849035,
+    16.749659203597307
+   ]
+  },
+  "balneológica (mano 2)": {
+   "retoque, mayor de lengua llana": 0.19125578556358747,
+   "sitio, manuscritos": 0.1199735297488651,
+   "sitio en la línea, escribas": [
+    0.07202312130582023,
+    0.2261248777300704
+   ],
+   "páginas vecinas, escribas": [
+    -0.002086820809305223,
+    0.09559307626189373
+   ],
+   "copia, escribas": [
+    0.24721857800564173,
+    1.0079459763862868
+   ],
+   "retoque, escribas": [
+    0.08884446245270361,
+    0.3209109995071042
+   ],
+   "forma de la anterior, escribas": [
+    0.0725624845659123,
+    0.3390641086058128
+   ],
+   "total, escribas": [
+    0.6523199031456084,
+    1.5762678401433128
+   ],
+   "queda, escribas": [
+    10.306358566833158,
+    11.239521708041648
+   ],
+   "sitio en la línea, lengua llana": [
+    -0.002254665637648756,
+    0.012490900110611491
+   ],
+   "páginas vecinas, lengua llana": [
+    -0.002522314993303354,
+    0.021068797983831544
+   ],
+   "copia, lengua llana": [
+    0.14369177061885097,
+    1.4085523536755549
+   ],
+   "retoque, lengua llana": [
+    0.009041778936962785,
+    0.16761351222222132
+   ],
+   "forma de la anterior, lengua llana": [
+    0.026591486171547274,
+    0.38248967081995744
+   ],
+   "total, lengua llana": [
+    0.2518212633310384,
+    1.8720728605016372
+   ],
+   "queda, lengua llana": [
+    10.432437458133561,
+    17.181392166875966
+   ]
+  }
+ },
+ "lo_ya_visto": "Los textos de control de la prueba 139 con todos sus escalones. Del Voynich, con este modelo, nada: ni una nota ni una tabla de retoques. De pruebas anteriores se sabe que ch y sh se reparten por costumbre de la hoja (94) y que sh es un ch con adorno en las primeras líneas (134), que k y t alternan, y que el principio y el final de la línea tienen sus palabras.",
+ "regla": "el ahorro de un escalón es mayor que el de un grupo de textos de control si supera al mayor de ese grupo en el mismo formato. Un cambio de signos «está entre los cinco primeros»\nsi lo está el par, sumando los dos sentidos.",
+ "prediccion": [
+  "En los tres bloques, el retoque ahorra más bits por palabra que en cualquier texto de lengua llana del mismo formato.",
+  "En los tres bloques, el sitio en la línea ahorra más que en los manuscritos latinos con sus líneas reales.",
+  "En los tres bloques, cambiar ch por sh (o al revés) y cambiar k por t (o al revés) están entre los cinco cambios de signo más frecuentes."
+ ]
+}
